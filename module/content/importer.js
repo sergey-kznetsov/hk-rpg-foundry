@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
+ */
 // module/content/importer.js
 const CONTENT_BASE = "systems/hk-rpg/data";
 const ITEM_SEED_FILES = ["items-core.json", "rules-core.json"];

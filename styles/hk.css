@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
+ */
 .hk.sheet .hk-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .hk.sheet .profile-img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--color-border-light-2); border-radius: 6px; }
 .hk.sheet .hk-title-block { flex: 1; }
