@@ -49,6 +49,12 @@ const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
 const revoked=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
 assert.equal(active.length,41);
 assert.equal(revoked.length,4);
+assert.equal(Object.keys(c.visualStyle.frozenApprovedReferences??{}).length,41);
+for(const a of active){
+ assert.equal(c.visualStyle.frozenApprovedReferences[a.path],a.sha256,"original style reference hash changed: "+a.path);
+ const bytes=readFileSync(new URL("../"+a.path,import.meta.url));
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),a.sha256,"actual approved image was overwritten: "+a.path);
+}
 const revokedIDs=["focus-0001","focus-0002","focus-0003","focus-0004"];
 assert.deepEqual(revoked.map(a=>a.contentId).sort(),revokedIDs);
 assert.deepEqual([...c.visualStyle.historicIcons.F1.contentIds].sort(),revokedIDs);
