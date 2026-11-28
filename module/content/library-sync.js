@@ -65,3 +65,22 @@ export function planLibrary(registry,seeds,baseline,documents){
   }
   return {operations,missing,conflicts};
 }
+
+export function planEmbeddedLibrary(registry,seeds,baseline,actors){
+  const operations=[],conflicts=[];
+  const itemRegistry={...registry,records:registry.records.filter(r=>!actorType(r))};
+  // Copies can share contentId, including two copies on the same actor.
+  // Plan one copy at a time; never create missing equipment or adopt by name.
+  for(const actor of actors)for(const item of actor.items??[]){
+    const flags=item.flags?.[NS]??{};
+    if(!flags.contentId&&!flags.sourceKey)continue;
+    const plan=planLibrary(itemRegistry,seeds,baseline,[{documentName:"Item",raw:item}]);
+    for(const op of plan.operations){
+      // These are character progression/state, not reference data.
+      delete op.patch["system.rank"];
+      if(Object.keys(op.patch).length)operations.push({...op,parentId:actor._id});
+    }
+    conflicts.push(...plan.conflicts.map(c=>({...c,parentId:actor._id,itemId:item._id})));
+  }
+  return {operations,conflicts};
+}

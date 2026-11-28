@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planEmbeddedLibrary} from "../module/content/library-sync.js";
+const key="weapon:book:Nail";
+const reg={records:[{id:"weapon-0001",type:"weapon",name:"Nail",legacyKey:key,state:"DATA_READY"}]};
+const seeds={"items-core":{source:"book",items:{weapon:[{name:"Nail",system:{attack:{damageBase:4},quantity:99,equipped:true}}]}},"rules-core":{items:{}}};
+const baseline={byKey:{[key]:0},values:[{"system.attack.damageBase":2}]};
+const item=(id,flags={"sourceKey":key,"importedAt":"old"})=>({_id:id,name:"Nail",type:"weapon",system:{attack:{damageBase:2},quantity:1,equipped:false},flags:{"hk-rpg":flags}});
+test("two copies of the same weapon may be independently updated",()=>{const p=planEmbeddedLibrary(reg,seeds,baseline,[{_id:"a",items:[item("i1"),item("i2")]}]);assert.equal(p.operations.length,2);assert.equal(p.operations[0].parentId,"a");assert.equal(p.operations[0].patch["system.attack.damageBase"],4);assert.equal(p.operations[0].patch["system.quantity"],undefined);assert.equal(p.operations[0].patch["system.equipped"],undefined)});
+test("unflagged embedded item is untouched",()=>assert.equal(planEmbeddedLibrary(reg,seeds,baseline,[{_id:"a",items:[item("i",{})]}]).operations.length,0));
+test("conflicting provenance is reported and skipped",()=>{const p=planEmbeddedLibrary(reg,seeds,baseline,[{_id:"a",items:[item("i",{sourceKey:key,contentId:"weapon-9999"})]}]);assert.equal(p.operations.length,0);assert.equal(p.conflicts[0].reason,"identity-mismatch")});

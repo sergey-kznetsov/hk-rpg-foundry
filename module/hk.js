@@ -5,6 +5,7 @@
  */
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
+import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
@@ -155,6 +156,17 @@ export const HK = {
     return succ;
   },
 
+  async rerollFailedDice({roll,count,speaker,label}) {
+    const term=roll.terms?.find(t=>Array.isArray(t?.results));
+    const values=term?.results?.map(r=>r.result)??[];
+    for(const idx of rerollIndices(values,count)){
+      const rr=await(new Roll("1d6")).evaluate();
+      term.results[idx].result=Math.max(values[idx],rr.total);
+      await rr.toMessage({speaker,flavor:`Переброс (${label}): ${values[idx]} → ${rr.total}; сохранён ${term.results[idx].result}`});
+    }
+    return HK.countSuccesses(roll);
+  },
+
   getSquaresBetween(tokenA, tokenB) {
     if (!canvas?.grid || !tokenA?.center || !tokenB?.center) return null;
     const d = canvas.grid.measureDistances([{ ray: new Ray(tokenA.center, tokenB.center) }], { gridSpaces: true })?.[0];
@@ -180,26 +192,19 @@ export const HK = {
     const sourceName = String(payload.sourceName ?? "атака");
     const degradeArmor = asBool(payload.degradeArmor);
 
-    const targetDRRaw = Math.max(0, n(targetActor.system?.derived?.dr));
-    const targetDR = Math.max(0, targetDRRaw - ignoreDR);
-    let afterDR = rawDamage;
-    if (rawDamage > 0) afterDR = Math.max(1, rawDamage - targetDR);
-
-    let absorbSucc = 0;
-    if (damageType === "physical" && afterDR > 0) {
-      const shellDice = Math.max(0, HK.effectiveStat(targetActor, "shell"));
-      const defenseDelta = HK.sumConditionModifier(targetActor, "defenseDiceDelta");
-      const res = await HK.rollPool({
-        dice: Math.max(0, shellDice + defenseDelta),
-        speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-        flavor: `Впитывание (Панцирь): ${targetActor.name} (${shellDice} + сост(${defenseDelta}) d6)`
-      });
-      absorbSucc = res.succ;
+    const armor = HK.getEquippedArmor(targetActor);
+    const softBody=targetActor.items.some(i=>i.type==="trait"&&String(i.name).toLowerCase().replaceAll("ё","е")==="мягкое тело");
+    const defense=defenseProfile({damageType,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
+      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta"),ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+    const targetDR=defense.dr;
+    let absorbSucc=0;
+    if(rawDamage>0&&defense.dice>0){
+      const speaker=ChatMessage.getSpeaker({actor:targetActor});
+      const res=await HK.rollPool({dice:defense.dice,speaker,flavor:`Впитывание: ${targetActor.name} (${defense.dice}d6, броня +${defense.armorDice})`});
+      absorbSucc=await HK.rerollFailedDice({roll:res.roll,count:defense.rerolls,speaker,label:"Впитывание"});
     }
-
-    const absorption = Math.max(0, HK.effectiveMeta(targetActor, "absorption"));
-    const finalDamage = damageAfterAbsorption(afterDR - absorbSucc, absorption);
-    const absorbed = Math.max(0, afterDR - absorbSucc) - finalDamage;
+    const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
+    const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
     const hp = Math.max(0, n(targetActor.system?.pools?.heart?.value));
     const update={"system.pools.heart.value":Math.max(0,hp-finalDamage)};
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
@@ -243,6 +248,16 @@ export const HK = {
     if (mode === "stored") actors = [await actorFromUuid(saved.targetUuid)];
     if (mode === "targeted") actors = selectedTargetActors().targeted;
     if (mode === "controlled") actors = selectedTargetActors().controlled;
+    if(mode==="choose"){
+      const tokens=(canvas?.tokens?.placeables??[]).filter(t=>t.actor);
+      if(!tokens.length)return ui.notifications.warn("На сцене нет токенов.");
+      let uuid=null;
+      await Dialog.prompt({title:"Получатель урона",
+        content:`<div class="form-group"><label>Токен на сцене</label><select id="hkDamageTarget">${tokens.map(t=>`<option value="${esc(t.document.uuid)}">${esc(t.name)} (${esc(t.id.slice(-4))})</option>`).join("")}</select></div>`,
+        label:"Применить урон",rejectClose:false,callback:html=>{uuid=html.find("#hkDamageTarget").val();}});
+      if(!uuid)return;
+      actors=[await actorFromUuid(uuid)];
+    }
 
     actors = uniqueActors(actors.filter(Boolean));
     if (!actors.length) return ui.notifications.warn("Нет цели. Выбери токен или назначь Target, затем нажми кнопку в чате снова.");
@@ -262,6 +277,8 @@ export const HK = {
 
   async rollWeaponAttack(actor, weapon, { sourceToken = null } = {}) {
     if (!actor || !weapon) return ui.notifications.warn("Нужны жук и оружие.");
+    if(!actor.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    if(actor.system?.derived?.character?.encumbrance==="blocked")return ui.notifications.warn("Превышена удвоенная Нагрузка. Сначала разгрузите жука.");
     const targets = Array.from(game.user.targets ?? []);
     const targetToken = targets.length === 1 ? targets[0] : null;
     const attackerToken = sourceToken ?? controlledTokenForActor(actor);
@@ -274,6 +291,8 @@ export const HK = {
     const damageType = String(w.damageType ?? "physical");
     const range = Math.max(0, n(w.range, 1));
     const ignoreDR = Math.max(0, n(weapon.system?.flags?.ignoreDR));
+    const ignoreArmorAbsorb=asBool(weapon.system?.flags?.ignoreArmorAbsorb);
+    const quality=Math.max(0,n(weapon.system?.quality,1));
 
     let distSq = null;
     if (attackerToken && targetToken) distSq = HK.getSquaresBetween(attackerToken, targetToken);
@@ -308,8 +327,8 @@ export const HK = {
       rejectClose: false,
       callback: html => {
         confirmed = true;
-        invested = HK.clampNumber(html.find("#hkInvest")?.val?.() ?? 0, 0, maxInvest);
-        rangePenalty = HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99);
+        invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? 0, 0, maxInvest));
+        rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
       }
     });
 
@@ -322,12 +341,12 @@ export const HK = {
     const statDice = HK.checkStatDice(actor, statKey);
     const skillDice = skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta");
-    const dice = Math.max(0, statDice + skillDice + invested + conditionDice - rangePenalty);
+    const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
 
     const { roll, succ: initialSucc } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
+      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
     const succ = HK.effectiveStatHalf(actor, statKey)
@@ -342,22 +361,20 @@ export const HK = {
       return { roll, succ, damage: 0 };
     }
 
-    const extraSucc = Math.max(0, succ - 1);
-    const addCap = Math.max(baseDamage, invested);
-    const addDamage = Math.min(extraSucc, addCap);
-    const rawDamage = baseDamage + addDamage;
+    const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested);
     const degradeArmor = HK.hasSix(roll);
     const targetUuid = targetActor?.uuid ?? "";
     const targetButton = targetActor ? `<button type="button" class="hk-chat-apply-damage" data-mode="stored" data-target-uuid="${esc(targetUuid)}" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести сохранённой цели: ${esc(targetActor.name)}</button>` : "";
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,damageType,ignoreDR,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "есть 6 — броня цели потеряет 1 Прочность при применении" : "6 нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
+          <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
           ${targetButton}
           <button type="button" class="hk-chat-apply-damage" data-mode="targeted" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести текущим Target-целям</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="controlled" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести выбранному токену</button>
@@ -458,15 +475,21 @@ export const HK = {
   }
 };
 
-Hooks.on("renderChatMessage", (message, html) => {
-  html.find?.(".hk-chat-apply-damage")?.on("click", async ev => {
-    ev.preventDefault();
-    const button=ev.currentTarget;
-    button.disabled=true;
-    try{await HK.handleChatDamageButton(button,message);}
-    finally{button.disabled=false;}
-  });
-});
+const boundDamageButtons=new WeakSet();
+function bindDamageButtons(message,html){
+  const root=html?.querySelectorAll?html:html?.[0];
+  for(const button of root?.querySelectorAll(".hk-chat-apply-damage")??[]){
+    if(boundDamageButtons.has(button))continue;
+    boundDamageButtons.add(button);
+    button.addEventListener("click",async ev=>{
+      ev.preventDefault();button.disabled=true;
+      try{await HK.handleChatDamageButton(button,message);}
+      finally{button.disabled=false;}
+    });
+  }
+}
+Hooks.on("renderChatMessage",bindDamageButtons);
+Hooks.on("renderChatMessageHTML",bindDamageButtons);
 
 function exposeHKApi() {
   const api = {
