@@ -30,6 +30,9 @@ function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
   let importedManual=false;
   const manual=async({apply}={})=>{
     calls.push({type:"manual",apply});
+    if(!apply)return {sourceActors:manualCount,createdActors:0,updatedActors:0,
+      embeddedCreated:0,embeddedUpdated:0,conflicts:0,
+      preview:Array.from({length:manualCount},(_,i)=>({key:"npc-"+i,create:true,blocked:false}))};
     const createdActors=importedManual?0:manualCount;
     importedManual=true;
     return {sourceActors:manualCount,createdActors,updatedActors:0,
@@ -191,4 +194,43 @@ test("one-click import summary differentiates documented content from the index"
     assert.match(call.data.content,/индекс без статблоков: 69/);
     assert.match(call.data.content,/НИПы пока PARTIAL/);
   }finally{e.restore();}
+});
+
+test("previewImportContent is side-effect-free, including folders and embedded NPCs",async()=>{
+  const e=environment();
+  try{
+    const preview=await HKContentImporter.previewAll();
+    assert.equal(preview.dryRun,true);
+    assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[121,0,4]);
+    assert.deepEqual([preview.items.indexOnly,preview.creatures.indexOnly,preview.npcs.indexOnly],[197,89,69]);
+    assert.equal(e.items.length,0);
+    assert.equal(e.actors.length,0);
+    assert.equal(e.folders.length,0);
+    assert.equal(e.calls.length,1,"only the preview callback for documented NPCs");
+    assert.deepEqual(e.calls[0],{type:"manual",apply:false});
+    assert.equal(e.calls.filter(c=>c.type==="items-create").length,0);
+    assert.equal(e.calls.filter(c=>c.type==="chat").length,0);
+  }finally{e.restore();}
+});
+test("registry row removal prevents orphan item import instead of inventing an ID",async()=>{
+  const e=environment(),fetchOriginal=globalThis.fetch;
+  try{
+    globalThis.fetch=async url=>{
+      if(url.endsWith("/content-registry.json")){
+        const copy=structuredClone(fixtures["content-registry"]);
+        copy.records=copy.records.filter(r=>r.id!=="weapon-0001");
+        return {ok:true,json:async()=>structuredClone(copy)};
+      }
+      return fetchOriginal(url);
+    };
+    const result=await HKContentImporter.importItems();
+    assert.equal(result.created,120);
+    assert(result.conflicts>=1);
+    assert(!e.items.some(i=>i.type==="weapon"&&i.name==="Гвоздь"));
+    assert(e.items.every(i=>i.getFlag("hk-rpg","contentId")));
+  }finally{e.restore();}
+});
+test("preview API is exposed to GM without importing content",()=>{
+  const src=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
+  assert.match(src,/previewImportContent:\s*\(\)\s*=>\s*HKContentImporter\.previewAll\(\)/);
 });
