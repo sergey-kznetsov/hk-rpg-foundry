@@ -139,35 +139,38 @@ export function defaultActorSystem(source, kind) {
   };
 }
 
+// An index-only string is NOT a playable document. Never give it guessed
+// health, stats, attack, prices or an empty item sheet in a user's world.
+function hasDocumentedSystem(entry) {
+  return entry && typeof entry === "object" && !Array.isArray(entry) &&
+    typeof entry.name === "string" && entry.name.trim() &&
+    entry.system && typeof entry.system === "object" &&
+    !Array.isArray(entry.system) && Object.keys(entry.system).length>0;
+}
+function indexOnlyCount(raw,field) {
+  const values=field==="items"
+    ?Object.values(raw?.items??{}).flat():Array.isArray(raw)?raw:raw?.actors??[];
+  return values.filter(x=>!hasDocumentedSystem(x)).length;
+}
 function normalizeItems(raw) {
-  if (Array.isArray(raw)) return raw;
-  const source = raw.source ?? "HKRPG content";
-  const result = [];
-  for (const [type, names] of Object.entries(raw.items ?? {})) {
-    for (const entry of names) {
-      if (typeof entry === "string") {
-        result.push({ name: entry, type, system: defaultItemSystem(type, source) });
-      } else {
-        const itemType = entry.type ?? type;
-        const base = defaultItemSystem(itemType, entry.source ?? source, entry);
-        const system = foundry.utils.mergeObject(base, entry.system ?? {}, { inplace: false });
-        result.push({ name: entry.name, type: itemType, img: entry.img, system });
-      }
-    }
+  if(Array.isArray(raw))return raw.filter(hasDocumentedSystem);
+  const source=raw.source??"HKRPG content",result=[];
+  for(const [type,entries] of Object.entries(raw.items??{}))for(const entry of entries){
+    if(!hasDocumentedSystem(entry))continue;
+    const itemType=entry.type??type;
+    const base=defaultItemSystem(itemType,entry.source??source,entry);
+    const system=foundry.utils.mergeObject(base,entry.system,{inplace:false});
+    result.push({name:entry.name,type:itemType,...(entry.img?{img:entry.img}:{}),system});
   }
   return result;
 }
-
-function normalizeActors(raw, kind) {
-  if (Array.isArray(raw) && raw[0]?.type) return raw;
-  const source = raw.source ?? "HKRPG content";
-  const names = Array.isArray(raw) ? raw : (raw.actors ?? []);
-  return names.map(entry => {
-    if (typeof entry !== "string" && entry.type) return entry;
-    const name = typeof entry === "string" ? entry : entry.name;
-    const baseSystem = defaultActorSystem(source, kind);
-    const system = typeof entry === "string" ? baseSystem : foundry.utils.mergeObject(baseSystem, entry.system ?? {}, { inplace: false });
-    return { name, type: "bug", system, items: entry.items ?? [] };
+function normalizeActors(raw,kind) {
+  const source=raw.source??"HKRPG content";
+  const entries=Array.isArray(raw)?raw:raw.actors??[];
+  return entries.filter(hasDocumentedSystem).map(entry=>{
+    const baseSystem=defaultActorSystem(entry.system.source??source,kind);
+    return {...entry,type:entry.type??"bug",
+      system:foundry.utils.mergeObject(baseSystem,entry.system,{inplace:false})};
   });
 }
 
@@ -280,7 +283,7 @@ async function moveExistingDocuments(documentName, docs, folderForDoc, existingB
   return updates.length;
 }
 
-async function createMissingDocuments(documentName, docs, { folderName, folderForDoc, organizeExisting = true } = {}) {
+async function createMissingDocuments(documentName, docs, { folderName, folderForDoc, organizeExisting = false } = {}) {
   const cls = documentName === "Actor" ? Actor : Item;
   const collection = documentName === "Actor" ? game.actors : game.items;
   const existingByKey = new Map();
@@ -315,7 +318,16 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     if (seen.has(key)) { conflicts++; continue; }
     seen.add(key);
     const record=registryByKey.get(key);
-    if (existingByKey.has(key)) continue;
+    if(existingByKey.has(key)){
+      const existing=existingByKey.get(key);
+      // A source key is a provenance claim, not permission to replace a
+      // differently typed, renamed or reassigned world document.
+      if(existing.type!==doc.type||existing.name!==doc.name||
+        (record&&existing.getFlag("hk-rpg","contentId")&&
+         existing.getFlag("hk-rpg","contentId")!==record.id)||
+        (record&&(existingById.get(record.id)??0)>1))conflicts++;
+      continue;
+    }
     if (record && existingById.has(record.id)) { conflicts++; continue; }
     if (ambiguous.has(key) || collection.some(d => d.name === doc.name && d.type === doc.type && !d.getFlag("hk-rpg","sourceKey"))) {
       conflicts++;
@@ -344,37 +356,65 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
 }
 
 async function loadAllItems() {
-  const raws = await Promise.all(ITEM_SEED_FILES.map(loadJson));
-  return raws.flatMap(normalizeItems);
+  const raws=await Promise.all(ITEM_SEED_FILES.map(loadJson));
+  return {items:raws.flatMap(normalizeItems),
+    indexOnly:raws.reduce((sum,raw)=>sum+indexOnlyCount(raw,"items"),0)};
 }
+function activeGM() {
+  const user=game.user,gm=game.users?.activeGM;
+  return Boolean(user?.isGM&&(!gm||gm.id===user.id));
+}
+const emptyImport=()=>({created:0,skipped:0,moved:0,conflicts:0});
 
 export const HKContentImporter = {
   async importItems() {
-    if (!game.user.isGM) return ui.notifications.warn("Импорт HKRPG доступен только Мастеру.");
-    const items = await loadAllItems();
-    const result = await createMissingDocuments("Item", items, { folderForDoc: itemFolderPath });
-    ui.notifications.info(`HKRPG: предметы и правила импортированы. Создано ${result.created}, пропущено ${result.skipped}, перемещено ${result.moved}.`);
+    if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
+    const {items,indexOnly}=await loadAllItems();
+    const result=items.length
+      ?await createMissingDocuments("Item",items,{folderForDoc:itemFolderPath})
+      :emptyImport();
+    result.indexOnly=indexOnly;
+    ui.notifications.info(`HKRPG: создано ${result.created} документных предметов. ${indexOnly} записей только в индексе; фиктивные карточки не создавались. Существующие папки не переносились.`);
     return result;
   },
 
   async importCreatures() {
-    if (!game.user.isGM) return ui.notifications.warn("Импорт HKRPG доступен только Мастеру.");
-    const actors = normalizeActors(await loadJson("actors-creatures.json"), "creature");
-    const result = await createMissingDocuments("Actor", actors, { folderForDoc: actor => actorFolderPath(CREATURE_ROOT, actor) });
-    ui.notifications.info(`HKRPG: существа импортированы. Создано ${result.created}, пропущено ${result.skipped}, перемещено ${result.moved}.`);
+    if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
+    const raw=await loadJson("actors-creatures.json");
+    const actors=normalizeActors(raw,"creature");
+    const result=actors.length
+      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(CREATURE_ROOT,a)})
+      :emptyImport();
+    result.indexOnly=indexOnlyCount(raw,"actors");
+    ui.notifications.info(`HKRPG: документных существ создано ${result.created}; ${result.indexOnly} — только названия без статблоков, не импортированы.`);
     return result;
   },
 
   async importNpcs() {
-    if (!game.user.isGM) return ui.notifications.warn("Импорт HKRPG доступен только Мастеру.");
-    const actors = normalizeActors(await loadJson("actors-npcs.json"), "npc");
-    const result = await createMissingDocuments("Actor", actors, { folderForDoc: actor => actorFolderPath(NPC_ROOT, actor) });
-    ui.notifications.info(`HKRPG: НИПы импортированы. Создано ${result.created}, пропущено ${result.skipped}, перемещено ${result.moved}.`);
+    if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
+    const raw=await loadJson("actors-npcs.json");
+    const actors=normalizeActors(raw,"npc");
+    const result=actors.length
+      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(NPC_ROOT,a)})
+      :emptyImport();
+    // Four reviewed-but-PARTIAL source NPCs are imported through the guarded
+    // Actor/embedded Item synchronizer, never from their name-only index.
+    const manual=game.hk?.syncManualActors;
+    if(typeof manual!=="function")throw Error("HKRPG: документная синхронизация НИПов не загружена");
+    const detailed=await manual({apply:true});
+    if(detailed?.skipped)return detailed;
+    result.created+=detailed.createdActors??0;
+    result.updated=detailed.updatedActors??0;
+    result.embeddedCreated=detailed.embeddedCreated??0;
+    result.embeddedUpdated=detailed.embeddedUpdated??0;
+    result.conflicts+=detailed.conflicts??0;
+    result.indexOnly=Math.max(0,indexOnlyCount(raw,"actors")-(detailed.sourceActors??0));
+    ui.notifications.info(`HKRPG: документных НИПов создано ${result.created}, обновлено ${result.updated}; ${result.indexOnly} остальных записей остаются индексом без фиктивных характеристик.`);
     return result;
   },
 
   async organizeContent() {
-    if (!game.user.isGM) return ui.notifications.warn("Организация HKRPG доступна только Мастеру.");
+    if (!activeGM()) return ui.notifications.warn("Организация HKRPG доступна только активному Мастеру.");
     const items = await this.importItems();
     const creatures = await this.importCreatures();
     const npcs = await this.importNpcs();
@@ -385,7 +425,7 @@ export const HKContentImporter = {
   },
 
   async importAll() {
-    if (!game.user.isGM) return ui.notifications.warn("Импорт HKRPG доступен только Мастеру.");
+    if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const items = await this.importItems();
     const creatures = await this.importCreatures();
     const npcs = await this.importNpcs();
@@ -393,9 +433,9 @@ export const HKContentImporter = {
     console.log("HKRPG | content import", summary);
     ChatMessage.create({
       content: `<h2>HKRPG: импорт контента</h2>
-        <p><b>Предметы и правила:</b> создано ${items.created}, пропущено ${items.skipped}, перемещено ${items.moved}</p>
-        <p><b>Монстры и существа:</b> создано ${creatures.created}, пропущено ${creatures.skipped}, перемещено ${creatures.moved}</p>
-        <p><b>НИПы:</b> создано ${npcs.created}, пропущено ${npcs.skipped}, перемещено ${npcs.moved}</p>`
+        <p><b>Документные предметы и правила:</b> создано ${items.created}; индекс без полных данных: ${items.indexOnly}</p>
+        <p><b>Монстры и существа:</b> создано ${creatures.created}; индекс без статблоков: ${creatures.indexOnly}</p>
+        <p><b>Документные НИПы:</b> создано ${npcs.created}, обновлено ${npcs.updated}; индекс без статблоков: ${npcs.indexOnly}. НИПы пока PARTIAL.</p>`
     });
     return summary;
   }
