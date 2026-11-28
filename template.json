@@ -313,7 +313,11 @@
       "attuned": false,
       "effects": [],
       "price": 0,
-      "source": ""
+      "source": "",
+      "storedTechnique": "",
+      "weightClass": "",
+      "magicFocus": {},
+      "sourceLocator": ""
     },
     "condition": {
       "description": "",
@@ -397,7 +401,10 @@
       "weight": 0,
       "price": 0,
       "effects": [],
-      "notes": ""
+      "notes": "",
+      "manualResolution": false,
+      "foodRules": {},
+      "sourceLocator": ""
     },
     "gear": {
       "description": "",
