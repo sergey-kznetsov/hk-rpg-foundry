@@ -19,6 +19,11 @@
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input type="number" name="system.attack.range" value="{{system.attack.range}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DamageBase"}}</label><input type="number" name="system.attack.damageBase" value="{{system.attack.damageBase}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DamageType"}}</label><input name="system.attack.damageType" value="{{system.attack.damageType}}"/></div>
+    <div class="row"><label>Цена (Слёзы)</label><input type="number" min="0" name="system.price" value="{{system.price}}"/></div>
+    <div class="row"><label>Дальность дополнительного дистанционного режима</label><input type="number" min="0" name="system.attack.rangedRange" value="{{system.attack.rangedRange}}"/></div>
+    <div class="row"><label>Бонус Инициативы</label><input type="number" min="0" name="system.attack.initiativeBonus" value="{{system.attack.initiativeBonus}}"/></div>
+    <div class="row"><label>Перебросы против меньшей Инициативы</label><input type="number" min="0" name="system.attack.lowerInitiativeRerolls" value="{{system.attack.lowerInitiativeRerolls}}"/></div>
+    <div class="row"><label>Образует пару с собой (без другого оружия)</label><input type="checkbox" name="system.flags.selfPair" {{checked system.flags.selfPair}}/></div>
     <div class="row"><label>Перебросы атаки</label><input type="number" min="0" name="system.attack.rerolls" value="{{system.attack.rerolls}}"/></div>
     <div class="row"><label>Урон после специального перемещения</label><input type="number" min="0" name="system.attack.afterMoveDamageBonus" value="{{system.attack.afterMoveDamageBonus}}"/></div>
     <div class="row"><label>Документный режим обычной атаки</label><input type="checkbox" name="system.attack.documentRules" {{checked system.attack.documentRules}}/></div>

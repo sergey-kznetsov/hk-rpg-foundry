@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {weaponInitiativeBonus,lowerInitiativeRerolls,weaponMode,initiativeTotal,lowestDieIndex} from "../module/mechanics/initiative.js";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary} from "../module/content/library-sync.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry"),baseline=load("legacy-item-baseline-0.4.12"),weapons=seeds["items-core"].items.weapon.slice(3,7);
+test("four profiles from p88",()=>assert.deepEqual(weapons.map(w=>[w.name,w.system.attack.damageBase,w.system.attack.range,w.system.attack.rangedRange,w.system.hands,w.system.weight,w.system.price,w.system.attack.initiativeBonus,w.system.attack.lowerInitiativeRerolls]),[["Игла",3,1,3,1,1,100,2,0],["Штопальная игла",3,2,0,2,2,200,1,0],["Шпилька",3,1,0,1,1,150,1,1],["Булавка",2,1,0,1,0,150,0,1]]));
+test("initiative weapon bonuses do not stack and unequipped weapons do not count",()=>{const items=weapons.map(w=>({...w,type:"weapon",system:{...w.system,equipped:true}}));assert.equal(weaponInitiativeBonus(items),2);items[0].system.equipped=false;assert.equal(weaponInitiativeBonus(items),1)});
+test("initiative uses sum, lowest die, bonus",()=>{assert.equal(initiativeTotal([2,5,4],2),13);assert.equal(lowestDieIndex([4,1,1,6]),1);assert.equal(lowestDieIndex([]),-1)});
+test("conditional reroll only if both initiatives known and target strictly lower",()=>{const w=weapons[2].system.attack;assert.equal(lowerInitiativeRerolls(w,9,8),1);assert.equal(lowerInitiativeRerolls(w,9,9),0);assert.equal(lowerInitiativeRerolls(w,9,null),0);assert.equal(lowerInitiativeRerolls(w,0,-1),1)});
+test("needle has grace ranged mode and pow melee",()=>{const a=weapons[0].system.attack;assert.deepEqual(weaponMode(a,"ranged"),{stat:"grace",kind:"ranged",range:3});assert.deepEqual(weaponMode(a),{stat:"pow",kind:"melee",range:1});assert.equal(weaponMode(weapons[1].system.attack,"ranged"),null)});
+test("self-pair is explicit only for pin",()=>{assert.equal(weapons[3].system.flags.selfPair,true);assert.equal(weapons[2].system.flags.selfPair,false)});
+test("registry and seed links are valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
+test("legacy needle gets new fields while equipment state remains",()=>{const r=registry.records.find(r=>r.id==="weapon-0004");const p=planLibrary(registry,seeds,baseline,[{documentName:"Item",raw:{_id:"a",type:"weapon",name:r.name,flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true,attack:{initiativeBonus:0,rangedRange:0,lowerInitiativeRerolls:0}}}}]);assert.equal(p.operations[0].patch["system.attack.initiativeBonus"],2);assert.equal(p.operations[0].patch["system.attack.rangedRange"],3);assert.equal(p.operations[0].patch["system.equipped"],undefined)});

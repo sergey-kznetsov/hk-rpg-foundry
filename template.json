@@ -170,7 +170,10 @@
         "weaponTypes": [],
         "rerolls": 0,
         "afterMoveDamageBonus": 0,
-        "documentRules": false
+        "documentRules": false,
+        "rangedRange": 0,
+        "initiativeBonus": 0,
+        "lowerInitiativeRerolls": 0
       },
       "cost": {
         "stamTax": 1,
@@ -180,7 +183,8 @@
         "ignoreDR": 0,
         "ignoreArmorAbsorb": false,
         "pairable": false,
-        "provokesAdjacent": false
+        "provokesAdjacent": false,
+        "selfPair": false
       },
       "effects": [],
       "price": 0,

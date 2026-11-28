@@ -51,6 +51,7 @@ export class HKBugSheet extends ActorSheet {
     });
 
     html.find(".hk-sync-maximums").on("click", async () => HK.syncActorMaximums(this.actor));
+    html.find(".hk-roll-initiative").on("click", async () => HK.rollInitiative(this.actor));
     html.find(".hk-recover-stamina").on("click", async () => HK.recoverStamina(this.actor));
     html.find(".hk-focus-soul").on("click", async () => HK.focusSoul(this.actor));
     html.find(".hk-rest-short").on("click", async () => HK.rest(this.actor, { long: false }));

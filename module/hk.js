@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
+import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
@@ -44,6 +45,13 @@ function uniqueActors(actors) {
 }
 
 const pendingDamage = new Set();
+function combatantFor(actor,token=null){
+  const list=Array.from(game.combat?.combatants??[]);
+  const tokenId=token?.document?.id??token?.id;
+  if(tokenId)return list.find(c=>c.tokenId===tokenId&&c.actor?.uuid===actor?.uuid)??null;
+  const matches=list.filter(c=>c.actor?.uuid===actor?.uuid);
+  return matches.length===1?matches[0]:null;
+}
 
 function controlledTokenForActor(actor) {
   const controlled = canvas?.tokens?.controlled ?? [];
@@ -186,6 +194,7 @@ export const HK = {
   async applyAttackDamageToActor(targetActor, payload = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if (!targetActor.isOwner && !game.user.isGM) return ui.notifications.warn("Нет прав изменять Сердца этой цели.");
+    if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==targetActor.uuid)return ui.notifications.warn("Этот бросок получил особый переброс против другой цели.");
     if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])return ui.notifications.warn("Урон из этой карточки уже применён.");
 
     const rawDamage = Math.max(0, n(payload.amount));
@@ -314,6 +323,25 @@ export const HK = {
     return results;
   },
 
+  async rollInitiative(actor,{sourceToken=null}={}){
+    if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace")));
+    const bonus=weaponInitiativeBonus(actor.items),speaker=ChatMessage.getSpeaker({actor});
+    const {roll}=await HK.rollPool({dice,speaker,flavor:"Инициатива: Грация "+dice+"d6 (сумма, не успехи)"});
+    const values=HK._resultsFromRoll(roll).slice();
+    if(HK.effectiveStatHalf(actor,"grace")&&values.length){
+      const idx=lowestDieIndex(values),rr=await(new Roll("1d6")).evaluate();
+      const old=values[idx];values[idx]=Math.max(old,rr.total);
+      await rr.toMessage({speaker,flavor:"Переброс Инициативы: "+old+" → "+rr.total+"; сохранён "+values[idx]});
+    }
+    const total=initiativeTotal(values,bonus);
+    const combatant=combatantFor(actor,sourceToken??controlledTokenForActor(actor));
+    let saved=false;
+    if(combatant?.isOwner){await combatant.update({initiative:total});saved=true;}
+    await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: Инициатива ${total} (сумма ${values.join(" + ")||"0"}, оружие +${bonus}). ${saved?"Записана в трекер боя.":"Результат в чате; подходящий доступный участник боя не найден."}</p>`});
+    return {total,values,bonus,saved};
+  },
+
   async rollWeaponAttack(actor, weapon, { sourceToken = null } = {}) {
     if (!actor || !weapon) return ui.notifications.warn("Нужны жук и оружие.");
     if(!actor.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
@@ -324,12 +352,16 @@ export const HK = {
     const targetActor = targetToken?.actor ?? null;
 
     const w = weapon.system?.attack ?? {};
-    const statKey = w.stat ?? "pow";
+    let statKey = w.stat ?? "pow",attackKind=w.kind??"melee";
     const skillKey = w.skill ?? null;
     let baseDamage = Math.max(0, n(w.damageBase, 1));
     const documented=w.documentRules===true;
     const damageType = String(w.damageType ?? "physical");
-    const range = Math.max(0, n(w.range, 1));
+    let range = Math.max(0, n(w.range, 1));
+    const dualMode=documented&&n(w.rangedRange)>0;
+    const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
+    const targetInitiative=targetActor?combatantFor(targetActor,targetToken)?.initiative:null;
+    const conditionalRerolls=lowerInitiativeRerolls(w,ownInitiative,targetInitiative);
     const ignoreDR = Math.max(0, n(weapon.system?.flags?.ignoreDR));
     const ignoreArmorAbsorb=asBool(weapon.system?.flags?.ignoreArmorAbsorb);
     const quality=Math.max(0,n(weapon.system?.quality,1));
@@ -357,6 +389,8 @@ export const HK = {
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${surcharge ? `, включая +${surcharge} за перегруз` : ""}.</p>
       </div>
+      ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${w.rangedRange} кл.)</option></select></div>`:""}
+      ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
       <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
       ${documented?'<div class="form-group"><label>Налог за предыдущие атаки в этом ходу</label><input id="hkTurnTax" type="number" min="0" value="0"/></div>':""}
       ${documented&&n(w.afterMoveDamageBonus)>0?'<div class="form-group"><label>Сразу после Рывка, Прыжка или Удара с отскоком</label><input id="hkAfterMove" type="checkbox"/></div>':""}
@@ -374,10 +408,18 @@ export const HK = {
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
+        if(dualMode){
+          const mode=weaponMode(w,html.find("#hkWeaponMode").val());
+          if(mode){statKey=mode.stat;attackKind=mode.kind;range=mode.range;}
+          // The displayed distance modifier was calculated for melee. If left
+          // untouched, recompute for the selected mode; otherwise honor manual modifier.
+          if(rangePenalty===autoRangePenalty)rangePenalty=distSq==null?0:HK.distancePenalty(Math.max(0,distSq-range));
+        }
       }
     });
 
     if(!confirmed)return;
+    if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend = stamTax + invested;
     const available=Math.max(0,n(actor.system?.pools?.stam?.value));
     if (spend > available) return ui.notifications.warn("Недостаточно Выносливости.");
@@ -394,7 +436,7 @@ export const HK = {
       flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
-    const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)));
+    const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
     const succ=rerolls?await HK.rerollFailedDice({roll,count:rerolls,speaker:ChatMessage.getSpeaker({actor}),label:"Атака"}):initialSucc;
 
     if (succ <= 0) {
@@ -412,7 +454,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:w.kind==="ranged"||w.kind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(w.kind??"melee"),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind),restrictedTargetUuid:conditionalRerolls?targetUuid:"",damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -551,6 +593,7 @@ function exposeHKApi() {
     useConsumable: (item, actor) => HK.useConsumable(item, actor),
     useTechnique: (item, actor) => HK.useTechnique(item, actor),
     toggleEquip: item => HK.toggleEquip(item),
+    rollInitiative: (actor, options) => HK.rollInitiative(actor, options),
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
     applyAttackDamageToActor: (actor, payload) => HK.applyAttackDamageToActor(actor, payload),
     applySizeTemplate: (actor, key) => HK.applySizeTemplate(actor, key),
