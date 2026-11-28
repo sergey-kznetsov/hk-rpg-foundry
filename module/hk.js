@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
+import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
@@ -206,6 +207,8 @@ export const HK = {
     const ignoreDR = Math.max(0, n(payload.ignoreDR));
     const sourceName = String(payload.sourceName ?? "атака");
     const degradeArmor = asBool(payload.degradeArmor);
+    // Older saved chat cards stored only a Boolean; treat them as one six.
+    const attackSixes=Math.max(0,Math.floor(n(payload.attackSixes, degradeArmor?1:0)));
 
     const armor = HK.getEquippedArmor(targetActor);
     const softBody=targetActor.items.some(i=>i.type==="trait"&&String(i.name).toLowerCase().replaceAll("ё","е")==="мягкое тело");
@@ -230,7 +233,7 @@ export const HK = {
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     await targetActor.update(update);
 
-    if (rawDamage>0 && degradeArmor && armor) {
+    if (rawDamage>0 && degradeArmor && armor && modifiedArmorWear({armor:armor.system,damageType,attackSixes}).wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
         if (dv > 0) await armor.update({ "system.defense.durability.value": dv - 1 });
@@ -477,13 +480,14 @@ export const HK = {
     }
 
     const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested);
-    const degradeArmor = HK.hasSix(roll);
+    const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
+    const degradeArmor = attackSixes>0;
     const targetUuid = targetActor?.uuid ?? "";
     const targetButton = targetActor ? `<button type="button" class="hk-chat-apply-damage" data-mode="stored" data-target-uuid="${esc(targetUuid)}" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести сохранённой цели: ${esc(targetActor.name)}</button>` : "";
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -497,7 +501,7 @@ export const HK = {
         ${n(w.bleedOnDamage)>0?`<p>После нанесения урона: за ${n(w.bleedStamCost)} Выносливость добавить ${n(w.bleedOnDamage)} кровотечения (вручную).</p>`:""}
         ${n(w.nextAttackOrDefensePenalty)>0?`<p>Следующий бросок атаки или защиты цели −${n(w.nextAttackOrDefensePenalty)} кость (вручную).</p>`:""}
         ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
-        <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "есть 6 — броня цели потеряет 1 Прочность при применении" : "6 нет — броня не портится"}.</p>
+        <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="choose-parry">Парировать щитом (выбрать цель)</button>
