@@ -399,7 +399,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0028-icon"
+      ]
     },
     {
       "id": "weapon-0029",
@@ -410,7 +412,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0029-icon"
+      ]
     },
     {
       "id": "weapon-0030",
@@ -421,7 +425,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0030-icon"
+      ]
     },
     {
       "id": "weapon-0031",
@@ -432,7 +438,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0031-icon"
+      ]
     },
     {
       "id": "weapon-0032",
@@ -443,7 +451,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0032-icon"
+      ]
     },
     {
       "id": "weapon-0033",
@@ -454,7 +464,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (4/4), с. 91; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0033-icon"
+      ]
     },
     {
       "id": "weapon-0034",
@@ -465,7 +477,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (4/4), с. 91; правила захвата с. 116–119",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0034-icon"
+      ]
     },
     {
       "id": "shield-0001",
@@ -5956,6 +5970,118 @@
       "height": 128,
       "format": "webp",
       "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0028-icon",
+      "contentId": "weapon-0028",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0028.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "1c9245b2bbf7ca96a30327b19929d65667bfe1fd02d8afaab0f5a3e6d89be05e",
+      "gitBlob": "973f8198d931a192f2c0c2c4e276ccfa1bdb0982",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0029-icon",
+      "contentId": "weapon-0029",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0029.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "16e9cfbcc29198b17f1c3e68f1174f7dc05ae972630223680b12990af8e2330e",
+      "gitBlob": "7c04d83a623b1295efd86cd3d608063d2f3b66a6",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0030-icon",
+      "contentId": "weapon-0030",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0030.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "0387ecf404e8736d8a877822647e9e549fca0f58b7ee67a89d9ff5f67393bb53",
+      "gitBlob": "11906c1bc894794c80895fcb9d45641d75a801f7",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0031-icon",
+      "contentId": "weapon-0031",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0031.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "91d79946eee05da48d115ff13af487a85aed5f0c996c79dfc51cb0d2cf68a67e",
+      "gitBlob": "4fd7a748aee01686f49a8ed3cbf402957862a31c",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0032-icon",
+      "contentId": "weapon-0032",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0032.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "8d03103c0e3b5edfe674207943902700aa2443c46941299b50fe93c315a39b12",
+      "gitBlob": "1eaf84d1d63ca96bf8d686bfb0600d5d0377da24",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0033-icon",
+      "contentId": "weapon-0033",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0033.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "d6c537e66002ad37f8b0d3a68d8107360f3fcbdb826d36c1fd5eb68029eacff8",
+      "gitBlob": "a7e50d84a9817227bb7c277990505ca63c9dcb1a",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "weapon-0034-icon",
+      "contentId": "weapon-0034",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0034.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все семь иконок ответом «согласовано»",
+      "provenance": "Авторская ИИ-графика проекта; gen_id 9c6865b4-774f-4735-9e37-5b3acde985f1; исходный PNG SHA-256 9a9fcf332c5ecb46f08f2e1a9b77cf1b0c36853d30af5872960d2ed93b8ecaa3; выделено соответствующее изображение, пропорционально уменьшено до 128×128 без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "80314ab668a877d26f0933b6510fe8bc2b36cf9ef052f8d094fb2883ff9ed83d",
+      "gitBlob": "a4fa26ba5811b0990d6526d4ac3ca076f26f168e",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
     }
   ]
 }
