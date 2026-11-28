@@ -1,9 +1,11 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import { sourceKey, flatten, parseBaseline, planMerge, matchManaged, indexSeeds, newManagedData } from "./sync-plan.js";
-import { defaultActorSystem } from "./importer.js";
+/* MP-03: conservative synchronization of source-backed manual NPC actors.
+ * No update or creation occurs without durable, awaited backup of the plan. */
+import {sourceKey,flatten,parseBaseline,planMerge,matchManaged,indexSeeds,newManagedData,equal} from "./sync-plan.js";
+import {defaultActorSystem} from "./importer.js";
+import {persistManualActorBackup} from "./manual-actor-backup.js";
 
-const PATH="systems/hk-rpg/data/manual-actors-core.json";
-const NS="hk-rpg";
+const PATH="systems/hk-rpg/data/manual-actors-core.json",NS="hk-rpg";
 let running=false;
 function snapshot(d){return {id:d.id,key:d.getFlag(NS,"sourceKey"),raw:d.toObject(true),doc:d};}
 function oldFlag(d,key){return d.getFlag(NS,key);}
@@ -16,14 +18,16 @@ function planDocument(existing,seed,legacy={}){
   const previous=parseBaseline(oldFlag(existing.doc,"syncBaseline"));
   const result=planMerge(existing.raw,seed,previous,legacy);
   const patch={...result.patch};
-  const baseline=JSON.stringify(result.baseline);
-  if(baseline!==oldFlag(existing.doc,"syncBaseline"))patch["flags.hk-rpg.syncBaseline"]=baseline;
-  if(oldFlag(existing.doc,"sourceSynced")!==true)patch["flags.hk-rpg.sourceSynced"]=true;
+  if(!equal(previous,result.baseline))
+    patch["flags.hk-rpg.syncBaseline"]=JSON.stringify(result.baseline);
+  if(oldFlag(existing.doc,"sourceSynced")!==true)
+    patch["flags.hk-rpg.sourceSynced"]=true;
   return {patch,conflicts:result.conflicts};
 }
 function actorPlan(seed,world){
   const key=sourceKey(seed),match=matchManaged(world,key,seed);
-  if(match.kind==="conflict")return {key,seed,conflicts:[{reason:match.reason}],blocked:true};
+  if(match.kind==="conflict")
+    return {key,seed,blocked:true,conflicts:[{reason:match.reason}],items:[]};
   const source=seed.system?.source??"actor content";
   const items=(seed.items??[]).map(i=>({...i,system:{...i.system,source:i.system?.source||source}}));
   indexSeeds(items);
@@ -34,75 +38,173 @@ function actorPlan(seed,world){
     return {key,seed,create:data,conflicts:[],items:[]};
   }
   const existing=match.document;
-  const legacy=oldFlag(existing.doc,"importedAt")&&!oldFlag(existing.doc,"sourceSynced")?legacyActor(seed):{};
+  // A reused legacy source key with a different Actor type/name is ambiguous.
+  // Never "adopt" its data or overwrite it on that basis alone.
+  if(existing.raw.type!==seed.type||existing.raw.name!==seed.name)
+    return {key,seed,blocked:true,conflicts:[{reason:"actor-identity-mismatch"}],items:[]};
+  const legacy=oldFlag(existing.doc,"importedAt")&&!oldFlag(existing.doc,"sourceSynced")
+    ?legacyActor(seed):{};
   const update=planDocument(existing,seed,legacy);
   const itemWorld=Array.from(existing.doc.items,snapshot);
   const previousKeys=oldFlag(existing.doc,"syncEmbeddedKeys");
-  const known=new Set(previousKeys?JSON.parse(previousKeys):[]);
-  // Legacy synced actors lack a roster. Missing items may have been deliberately removed.
+  const parsed=previousKeys?JSON.parse(previousKeys):[];
+  if(!Array.isArray(parsed)||parsed.some(x=>typeof x!=="string"))
+    return {key,seed,blocked:true,conflicts:[{reason:"invalid-embedded-roster"}],items:[]};
+  const known=new Set(parsed);
+  // A legacy actor whose roster was never recorded may have had items removed
+  // intentionally; do not silently restore those absent from its inventory.
   const legacySynced=!previousKeys&&oldFlag(existing.doc,"sourceSynced")===true;
   const operations=[];
   for(const item of items){
     const itemKey=sourceKey(item),m=matchManaged(itemWorld,itemKey,item);
-    if(m.kind==="conflict"){update.conflicts.push({item:item.name,reason:m.reason});continue;}
+    if(m.kind==="conflict"){
+      update.conflicts.push({item:item.name,reason:m.reason});continue;
+    }
     if(m.kind==="create"){
-      if(known.has(itemKey)||legacySynced){update.conflicts.push({item:item.name,reason:"possibly-removed-by-user"});known.add(itemKey);continue;}
+      if(known.has(itemKey)||legacySynced){
+        update.conflicts.push({item:item.name,reason:"possibly-removed-by-user"});
+        known.add(itemKey);
+        continue;
+      }
       operations.push({key:itemKey,create:newManagedData(item)});
     }else{
+      if(m.document.raw.type!==item.type||m.document.raw.name!==item.name){
+        update.conflicts.push({item:item.name,reason:"embedded-identity-mismatch"});
+        continue;
+      }
       const p=planDocument(m.document,item);
       update.conflicts.push(...p.conflicts.map(c=>({...c,item:item.name})));
-      if(Object.keys(p.patch).length)operations.push({key:itemKey,id:m.document.id,patch:p.patch});
+      if(Object.keys(p.patch).length)
+        operations.push({key:itemKey,id:m.document.id,before:m.document.raw,patch:p.patch});
     }
     known.add(itemKey);
   }
   const roster=JSON.stringify([...known]);
-  if(roster!==previousKeys)update.patch["flags.hk-rpg.syncEmbeddedKeys"]=roster;
-  return {key,seed,id:existing.id,patch:update.patch,items:operations,conflicts:update.conflicts};
+  if(roster!==previousKeys)
+    update.patch["flags.hk-rpg.syncEmbeddedKeys"]=roster;
+  return {key,seed,id:existing.id,before:existing.raw,patch:update.patch,
+    items:operations,conflicts:update.conflicts};
 }
 function preview(plan){
   return plan.map(p=>({key:p.key,id:p.id,create:!!p.create,blocked:!!p.blocked,
-    fields:Object.keys(p.patch??{}),changes:p.patch??{},embedded:p.items?.map(i=>({key:i.key,create:!!i.create,changes:i.patch??{}}))??[],
+    fields:Object.keys(p.patch??{}),changes:p.patch??{},
+    embedded:p.items?.map(i=>({key:i.key,create:!!i.create,changes:i.patch??{}}))??[],
     conflicts:p.conflicts}));
 }
-function downloadBackup(plan,world){
-  const save=foundry.utils.saveDataToFile??globalThis.saveDataToFile;
-  if(typeof save!=="function")throw new Error("Невозможно создать резервную копию. Синхронизация отменена.");
-  const ids=new Set(plan.filter(p=>p.id&&(Object.keys(p.patch??{}).length||p.items.length)).map(p=>p.id));
-  const backup={world:game.world.id,systemVersion:game.system.version,date:new Date().toISOString(),
-    actors:world.filter(a=>ids.has(a.id)).map(a=>a.raw),plannedCreates:plan.filter(p=>p.create).map(p=>p.key)};
-  save(JSON.stringify(backup,null,2),"application/json","hk-rpg-sync-backup-"+Date.now()+".json");
+function issue(report,p,reason,detail={}){
+  report.conflicts++;
+  report.issues.push({key:p.key,reason,...detail});
+}
+function actorFields(raw){
+  const copy={...raw};delete copy.items;
+  return copy;
+}
+function activeGM(){
+  const user=globalThis.game?.user,gm=globalThis.game?.users?.activeGM;
+  return Boolean(user?.isGM&&(!gm||gm.id===user.id));
 }
 export async function syncManualActors({apply=false}={}){
-  if(!game.user.isGM)return ui.notifications.warn("Синхронизация HKRPG доступна только Мастеру.");
-  if(running)throw new Error("Синхронизация уже выполняется.");
+  if(!activeGM())return {skipped:"not-active-gm",updatedActors:0,createdActors:0};
+  if(running)throw Error("HKRPG: manual actor sync already running");
   running=true;
   try{
     const response=await fetch(PATH,{cache:"no-cache"});
-    if(!response.ok)throw new Error("Не удалось загрузить документные данные: "+response.status);
+    if(!response.ok)throw Error("HKRPG: manual actor source "+response.status);
     const raw=await response.json();
     const seeds=indexSeeds((Array.isArray(raw)?raw:raw.actors??[]).map(seedActor));
-    const world=Array.from(game.actors,snapshot),plan=seeds.map(s=>actorPlan(s,world));
-    const report={dryRun:!apply,sourceActors:seeds.length,createdActors:0,updatedActors:0,embeddedCreated:0,embeddedUpdated:0,
-      conflicts:plan.reduce((sum,p)=>sum+p.conflicts.length,0),preview:preview(plan)};
-    console.log("HKRPG | sync preview",report);
-    if(!apply){ui.notifications.info("HKRPG: предварительный просмотр в консоли. Изменений нет.");return report;}
-    if(plan.some(p=>p.create||Object.keys(p.patch??{}).length||p.items?.length))downloadBackup(plan,world);
-    for(const p of plan){
-      if(p.blocked)continue;
+    const world=Array.from(game.actors,snapshot);
+    const plan=seeds.map(seed=>{
+      try{return actorPlan(seed,world);}
+      catch(error){return {key:sourceKey(seed),seed,blocked:true,items:[],
+        conflicts:[{reason:"invalid-source-or-sync-metadata",detail:String(error)}]};}
+    });
+    const report={dryRun:!apply,sourceActors:seeds.length,
+      createdActors:0,updatedActors:0,embeddedCreated:0,embeddedUpdated:0,
+      conflicts:plan.reduce((sum,p)=>sum+p.conflicts.length,0),
+      issues:plan.flatMap(p=>p.conflicts.map(c=>({key:p.key,...c}))),
+      preview:preview(plan)};
+    console.log("HKRPG | manual actor sync preview",report);
+    if(!apply)return report;
+    const actionable=plan.filter(p=>!p.blocked&&(
+      p.create||Object.keys(p.patch??{}).length||p.items?.length));
+    if(!actionable.length)return report;
+    // Persist BEFORE any Actor.create, Item.create or document update.
+    await persistManualActorBackup(game.settings,actionable,{
+      world:game.world.id,systemVersion:game.system.version,
+      createdAt:new Date().toISOString()
+    });
+    for(const p of actionable){
       if(p.create){
-        await Actor.create(p.create);
-        report.createdActors++;report.embeddedCreated+=p.create.items.length;continue;
+        const current=Array.from(game.actors,snapshot);
+        if(matchManaged(current,p.key,p.seed).kind!=="create"){
+          issue(report,p,"actor-created-or-renamed-during-sync");
+          continue;
+        }
+        try{
+          await Actor.create(p.create);
+          report.createdActors++;report.embeddedCreated+=p.create.items.length;
+        }catch(error){issue(report,p,"actor-create-failed",{detail:String(error)});}
+        continue;
       }
       const actor=game.actors.get(p.id);
-      if(!actor||actor.getFlag(NS,"sourceKey")!==p.key)throw new Error("Актёр изменился после предпросмотра: "+p.key);
-      for(const op of p.items){
-        if(op.create){await actor.createEmbeddedDocuments("Item",[op.create]);report.embeddedCreated++;}
-        else{await actor.updateEmbeddedDocuments("Item",[{_id:op.id,...op.patch}]);report.embeddedUpdated++;}
+      if(!actor||actor.getFlag(NS,"sourceKey")!==p.key||
+        !equal(actor.toObject(true),p.before)){
+        issue(report,p,"actor-changed-during-sync");
+        continue;
       }
-      if(Object.keys(p.patch).length){await actor.update(p.patch);report.updatedActors++;}
+      let failedEmbedded=false;
+      for(const op of p.items){
+        if(op.create){
+          const current=Array.from(actor.items,snapshot);
+          if(matchManaged(current,op.key,op.create).kind!=="create"){
+            issue(report,p,"embedded-created-or-renamed-during-sync",{itemKey:op.key});
+            failedEmbedded=true;continue;
+          }
+          try{
+            await actor.createEmbeddedDocuments("Item",[op.create]);
+            report.embeddedCreated++;
+          }catch(error){
+            issue(report,p,"embedded-create-failed",{itemKey:op.key,detail:String(error)});
+            failedEmbedded=true;
+          }
+        }else{
+          const current=actor.items.get(op.id);
+          if(!current||current.getFlag(NS,"sourceKey")!==op.key||
+            !equal(current.toObject(true),op.before)){
+            issue(report,p,"embedded-changed-during-sync",{itemKey:op.key});
+            failedEmbedded=true;continue;
+          }
+          try{
+            await actor.updateEmbeddedDocuments("Item",[{_id:op.id,...op.patch}]);
+            report.embeddedUpdated++;
+          }catch(error){
+            issue(report,p,"embedded-update-failed",{itemKey:op.key,detail:String(error)});
+            failedEmbedded=true;
+          }
+        }
+      }
+      // A failed embedded write must not mark the entire roster as synced,
+      // or a subsequent run would silently suppress the missing item.
+      if(failedEmbedded){
+        if(Object.keys(p.patch??{}).length)
+          issue(report,p,"actor-update-deferred-due-to-embedded-failure");
+        continue;
+      }
+      if(Object.keys(p.patch??{}).length){
+        if(!equal(actorFields(actor.toObject(true)),actorFields(p.before))){
+          issue(report,p,"actor-fields-changed-during-sync");
+          continue;
+        }
+        try{
+          await actor.update(p.patch);
+          report.updatedActors++;
+        }catch(error){issue(report,p,"actor-update-failed",{detail:String(error)});}
+      }
     }
-    console.log("HKRPG | sync result",report);
-    ui.notifications.info("HKRPG: синхронизация завершена. Конфликтов: "+report.conflicts+". Подробности в консоли.");
+    console.log("HKRPG | manual actor sync result",report);
+    ui.notifications.info("HKRPG: синхронизация актёров. Создано "+
+      report.createdActors+", обновлено "+report.updatedActors+
+      ", конфликтов "+report.conflicts+". См. консоль.");
     return report;
   }finally{running=false;}
 }
