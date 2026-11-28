@@ -7,6 +7,7 @@
 import {itemRuleHighlights} from "./item-rule-summary.js";
 import {modificationOptions,validateEquipmentModifications,equipmentModificationCost,modifiedArmorStats,modifiedShieldStats} from "../mechanics/equipment-modifications.js";
 import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,weaponModificationCost,weaponUpgradeCost,validateWeaponModifiers,effectiveWeaponStats} from "../mechanics/weapon-modifications.js";
+import {previewOwnedWeaponUpgrade,purchaseWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 
 class HKBaseItemSheet extends ItemSheet {
   getData(options) {
@@ -47,6 +48,16 @@ class HKBaseItemSheet extends ItemSheet {
         (effect.rangedRange?"/"+effect.rangedRange:"")+
         ", кости атаки "+(effect.attackDiceModifier>=0?"+":"")+effect.attackDiceModifier;
       data.weaponModErrors=effect.errors;
+      const owner=this.item.actor??this.item.parent;
+      const next=WEAPON_UPGRADES.find(t=>(t.prerequisite??"")===(sys.upgradeStage??""));
+      if(owner?.documentName==="Actor"&&next){
+        const preview=previewOwnedWeaponUpgrade(owner,this.item,next.id);
+        data.weaponPurchase={
+          id:next.id,name:next.name,cost:weaponUpgradeCost(next.id,sys.price),
+          balance:owner.system?.currency??null,allowed:preview.ok,
+          reason:preview.reason??null
+        };
+      }
     }
     if(["armor","shield"].includes(this.item.type)){
       const selected=new Set(this.item.system?.modifications??[]);
@@ -93,6 +104,12 @@ class HKBaseItemSheet extends ItemSheet {
           trickWeaponPrice:String(formData["system.modificationParameters.trickWeaponPrice"]??
             this.item.system?.modificationParameters?.trickWeaponPrice??"").trim()
         }};
+      const pending=this.item.actor?.getFlag?.("hk-rpg","weaponUpgradePending")
+        ??this.item.parent?.getFlag?.("hk-rpg","weaponUpgradePending");
+      if(pending&&candidate.upgradeStage!==(this.item.system?.upgradeStage??"")){
+        ui.notifications.error("HKRPG: нельзя вручную менять степень улучшения, пока незавершённое списание не восстановлено.");
+        return false;
+      }
       const check=validateWeaponModifiers(candidate);
       if(!check.valid){
         ui.notifications.error("HKRPG: "+check.errors.join(" "));
@@ -125,6 +142,40 @@ class HKBaseItemSheet extends ItemSheet {
 }
 
 export class HKWeaponSheet extends HKBaseItemSheet {
+  activateListeners(html) {
+    super.activateListeners(html);
+    html.find(".hk-buy-weapon-upgrade").on("click", async ev => {
+      const actor=this.item.actor??this.item.parent;
+      const stage=ev.currentTarget.dataset.stage;
+      const next=WEAPON_UPGRADES.find(t=>t.id===stage);
+      if(!next)return;
+      const initial=previewOwnedWeaponUpgrade(actor,this.item,stage);
+      if(!initial.ok){
+        ui.notifications.warn("HKRPG: улучшение недоступно ("+initial.reason+").");
+        return;
+      }
+      const accepted=await Dialog.confirm({
+        title:"HKRPG: оплата улучшения",
+        content:"<p>Применить «"+next.name+"» за "+initial.cost.geo+
+          " Гео и "+initial.cost.paleOre+
+          " Бледной руды? Операция изменит оружие и баланс персонажа.</p>",
+        defaultYes:false
+      });
+      if(!accepted)return;
+      try{
+        const result=await purchaseWeaponUpgrade(actor,this.item,stage);
+        if(result.ok)ui.notifications.info("HKRPG: «"+next.name+"» куплено, ресурсы списаны.");
+        else ui.notifications.error("HKRPG: улучшение не завершено ("+result.reason+
+          (result.recovery?", восстановление: "+result.recovery:"")+
+          "). Если операция незавершена, используйте восстановление в листе персонажа.");
+      }catch(err){
+        ui.notifications.error("HKRPG: ошибка улучшения; проверьте историю и возможную незавершённую операцию.");
+        console.error("HKRPG | weapon upgrade purchase",err);
+      }
+      this.render(false);
+      actor?.sheet?.render(false);
+    });
+  }
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["hk", "sheet", "item"],
