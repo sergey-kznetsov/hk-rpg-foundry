@@ -292,6 +292,13 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     else existingByKey.set(key,d);
   }
   for(const key of ambiguous)existingByKey.delete(key);
+  const registry = await loadJson("content-registry.json");
+  const registryByKey = new Map(registry.records.map(r => [r.legacyKey,r]));
+  const existingById = new Map();
+  for(const d of collection){
+    const id=d.getFlag("hk-rpg","contentId");
+    if(id)existingById.set(id,(existingById.get(id)??0)+1);
+  }
   const pending = [];
   const seen = new Set();
   let conflicts = 0;
@@ -307,14 +314,16 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     const key = sourceKey(doc);
     if (seen.has(key)) { conflicts++; continue; }
     seen.add(key);
+    const record=registryByKey.get(key);
     if (existingByKey.has(key)) continue;
+    if (record && existingById.has(record.id)) { conflicts++; continue; }
     if (ambiguous.has(key) || collection.some(d => d.name === doc.name && d.type === doc.type && !d.getFlag("hk-rpg","sourceKey"))) {
       conflicts++;
       continue;
     }
 
     const copy = foundry.utils.mergeObject(foundry.utils.deepClone(doc), {
-      flags: { "hk-rpg": { sourceKey: key, importedAt: new Date().toISOString() } }
+      flags: { "hk-rpg": { sourceKey: key, ...(record ? {contentId:record.id} : {}), importedAt: new Date().toISOString() } }
     }, { inplace: false });
 
     const path = makePath(doc);

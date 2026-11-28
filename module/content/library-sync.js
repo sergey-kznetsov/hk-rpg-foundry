@@ -1,0 +1,67 @@
+/* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+import {sourceKey,planMerge,parseBaseline} from "./sync-plan.js";
+const NS="hk-rpg";
+const own=(o,k)=>Object.hasOwn(o??{},k);
+const ready=new Set(["DATA_READY","VERIFIED","DONE"]);
+const actorType=r=>["npc","creature"].includes(r.type);
+export function collectExplicitItems(seeds){
+  const out=new Map();
+  for(const file of ["items-core","rules-core"]){
+    const raw=seeds[file];
+    if(!raw?.items)throw Error("Missing "+file);
+    for(const [group,entries] of Object.entries(raw.items))for(const e of entries){
+      const type=e.type??group,name=typeof e==="string"?e:e.name;
+      const key=[type,e.source??raw.source,name].join(":");
+      if(out.has(key))throw Error("Duplicate item: "+key);
+      if(typeof e==="string")out.set(key,null);
+      else out.set(key,{name,type,system:{...(e.system??{})},...(e.img?{img:e.img}:{})});
+    }
+  }
+  return out;
+}
+// Pure world-level planner. Never adopts a document by name; never creates or deletes.
+export function planLibrary(registry,seeds,baseline,documents){
+  const explicit=collectExplicitItems(seeds), operations=[],missing=[],conflicts=[];
+  const idIndex=new Map(),keyIndex=new Map();
+  function add(map,key,doc){if(!key)return;if(!map.has(key))map.set(key,[]);map.get(key).push(doc);}
+  for(const doc of documents){
+    const f=doc.raw.flags?.[NS]??{};
+    add(idIndex,f.contentId,doc);add(keyIndex,f.sourceKey,doc);
+  }
+  for(const r of registry.records){
+    const actor=actorType(r),expected=actor?"Actor":"Item";
+    if(!actor&&!explicit.has(r.legacyKey))continue; // scenes and journals are not handled yet
+    const candidates=[...new Set([...(idIndex.get(r.id)??[]),...(keyIndex.get(r.legacyKey)??[])])];
+    if(!candidates.length){missing.push({id:r.id,name:r.name,documentName:expected});continue;}
+    if(candidates.length!==1){conflicts.push({id:r.id,reason:"duplicate-identity"});continue;}
+    const doc=candidates[0],f=doc.raw.flags?.[NS]??{};
+    if(doc.documentName!==expected||doc.raw.type!==(actor?"bug":r.type)||(f.contentId&&f.contentId!==r.id)||
+       (f.sourceKey&&f.sourceKey!==r.legacyKey)){
+      conflicts.push({id:r.id,reason:"identity-mismatch"});continue;
+    }
+    const patch={};
+    if(f.contentId!==r.id)patch["flags.hk-rpg.contentId"]=r.id;
+    if(!actor){
+      try{
+        const previous=parseBaseline(f.syncBaseline);
+        const legacy=f.importedAt&&f.sourceKey===r.legacyKey&&!f.sourceSynced&&own(baseline.byKey,r.legacyKey)
+          ?baseline.values[baseline.byKey[r.legacyKey]]:{};
+        // Freeze original legacy values even when the current record is incomplete.
+        const known={...legacy,...previous};
+        if(!f.syncBaseline&&Object.keys(known).length)patch["flags.hk-rpg.syncBaseline"]=JSON.stringify(known);
+        // Only explicitly verified source fields enter the world. Defaults never become updates.
+        if(ready.has(r.state)){
+          const seed=explicit.get(r.legacyKey);
+          if(!seed){conflicts.push({id:r.id,reason:"missing-explicit-data"});continue;}
+          const result=planMerge(doc.raw,seed,known);
+          Object.assign(patch,result.patch);
+          const next=JSON.stringify(result.baseline);
+          if(next!==f.syncBaseline)patch["flags.hk-rpg.syncBaseline"]=next;
+          for(const conflict of result.conflicts)conflicts.push({id:r.id,...conflict});
+        }
+      }catch(error){conflicts.push({id:r.id,reason:"invalid-baseline",detail:String(error)});continue;}
+    }
+    if(Object.keys(patch).length)operations.push({id:r.id,documentId:doc.raw._id,documentName:expected,patch,before:doc.raw});
+  }
+  return {operations,missing,conflicts};
+}
