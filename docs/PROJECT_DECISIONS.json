@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "title": "Фарлум — действующие решения владельца и неизменяемые границы",
+  "updatedOn": "2026-11-28",
+  "repository": "sergey-kznetsov/hk-rpg-foundry",
+  "branch": "main",
+  "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
+  "releaseVersion": "0.4.47",
+  "masterPlan": {
+    "path": "MASTER_PLAN.md",
+    "gitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7",
+    "edition": "MP-1.0",
+    "immutableExceptSeparateExplicitOwnerDecision": true
+  },
+  "priorityOrder": [
+    "MASTER_PLAN.md (неизменяемые нормы MP-00—MP-11)",
+    "Первичные игровые источники проекта по MP-01 — единственное основание для оригинальных игровых правил",
+    "Последние явно данные владельцем решения в их конкретной области, при условии отсутствия конфликта с мастер-планом",
+    "Данный журнал актуальных решений и документы docs/extensions/ и docs/decisions/, которые не меняют основу",
+    "Фактические проверенные код, реестр, тесты, состояние ZIP/CI; исторический статус не равен текущему одобрению",
+    "История чатов и старые ответы — вспомогательная информация, а не нормативная память"
+  ],
+  "runtimeRules": {
+    "allWorkOnMain": true,
+    "noBranches": true,
+    "noPR": true,
+    "noForcePush": true,
+    "largeIterations": true,
+    "explicitOwnerArtApprovalBeforePublishing": true,
+    "noInventedGameStats": true,
+    "preserveExistingWorldDataAndUserEdits": true,
+    "previewAndBackupBeforeRiskyMigration": true,
+    "noFoundryE2EClaimsWithoutLiveWorld": true,
+    "noDONEWithoutVerifiedEndToEnd": true,
+    "noUnlicensedThirdPartyArtOrLongSourceText": true
+  },
+  "sources": [
+    "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
+    "Hollow Knight RPG - Лист Жука.pdf",
+    "Начальная_экипировка_и_состояния_жуков.pdf",
+    "ПЕРЕВОД The Duelist's Duelogue- Oakshade NPCs.docx",
+    "Журнал Скальда __ перевод.docx",
+    "Оукшейд - сеттинг для Hollow Knight.pdf",
+    "Lands_Beyond_Kingdom_Building_for_The_Unofficial_Hollow_Knight_RPG.pdf"
+  ],
+  "gameplayMechanics": {
+    "sourceRulesOnly": true,
+    "optionalAndHomebrewOffByDefault": true,
+    "unverifiedOrAmbiguousResolution": "PARTIAL/MANUAL/BLOCKED; источники и решения GM, не выдумывать",
+    "sourcePageRequiredForNewData": true,
+    "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
+    "currentContentRegistry": {
+      "records": 516,
+      "dataReady": 41,
+      "partial": 154,
+      "indexOnly": 321,
+      "done": 0
+    },
+    "liveFoundry13Status": "BLOCKED"
+  },
+  "visualStyle": {
+    "canonicalReferences": [
+      "assets/items/weapons/weapon-0001.webp",
+      "assets/items/weapons/weapon-0012.webp",
+      "assets/items/weapons/weapon-0018.webp",
+      "assets/items/weapons/weapon-0024.webp",
+      "assets/items/weapons/weapon-0032.webp",
+      "assets/items/shields/shield-0002.webp",
+      "assets/items/shields/shield-0004.webp",
+      "assets/items/armor/armor-0001.webp",
+      "assets/items/armor/armor-0003.webp"
+    ],
+    "baselineApprovedCount": 41,
+    "referenceDocument": "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md",
+    "contract": "Один изолированный предмет на прозрачном фоне, без рамки и квадратного задника; приглушённый хитин, кость, металл и бронза; одинаковая читаемость, масштаб, детализация и мягкий свет как у прежних 41 иконок",
+    "forbidden": [
+      "непрозрачный тёмный градиентный квадрат",
+      "кинематографическое свечение",
+      "другой стиль между партиями",
+      "картинки без фактического показа",
+      "публикация до актуального явного одобрения"
+    ],
+    "referenceRule": "Перед каждой графической партией открыть фактические WebP эталона из main, сравнить будущий образец с ними при 128 и 64 px; решение пользователя относится к конкретному показанному варианту",
+    "historicIcons": {
+      "F1": {
+        "contentIds": [
+          "focus-0001",
+          "focus-0002",
+          "focus-0003",
+          "focus-0004"
+        ],
+        "publishedIn": "0.4.46",
+        "historicallyApproved": true,
+        "currentVisualDecision": "REWORK",
+        "reason": "Позднее владелец отклонил талисманы/новые фокусировки и потребовал единого стиля с прежними 41 иконками",
+        "binaryProvenance": "VERIFIED",
+        "publishedWebPRemainForLegacyWorlds": true,
+        "eligibleForNewImport": false,
+        "eligibleForAutoIconSync": false,
+        "replaceOnlyAfterNewExplicitApproval": true
+      },
+      "F2": {
+        "contentIds": [
+          "consumable-0001",
+          "consumable-0002",
+          "consumable-0003",
+          "consumable-0004",
+          "consumable-0005",
+          "consumable-0006",
+          "consumable-0007",
+          "consumable-0008",
+          "consumable-0009"
+        ],
+        "historicallyApprovedForSubjectMapping": true,
+        "currentVisualDecision": "REWORK",
+        "published": false,
+        "reason": "Нужна повторная стилистическая проверка по эталону 41 ранее утверждённой иконки",
+        "replaceOnlyAfterNewExplicitApproval": true
+      }
+    },
+    "technicalPublishedAssetCount": 45,
+    "currentlyApprovedStyleCount": 41
+  },
+  "currentConflictsAndResolutions": [
+    {
+      "id": "C-001",
+      "conflict": "F1 иконки в Git и реестре имели статус VERIFIED после более позднего отрицательного визуального решения",
+      "resolution": "VERIFIED относится только к сохранности бинарного файла, текущий visualReviewState=REWORK отменяет право использовать изображения для новых Item и автоматической синхронизации, не удаляя байты старых миров"
+    },
+    {
+      "id": "C-002",
+      "conflict": "F2 ранее получила согласование содержимого, но более позднее требование единого стиля не выполнено",
+      "resolution": "F2 не публиковать, пересмотреть визуальный стиль и получить новое согласование конкретной версии"
+    }
+  ],
+  "changesProtocol": {
+    "beforeWork": [
+      "Прочитать MASTER_PLAN.md, AGENTS.md, docs/PROJECT_BOOTSTRAP.md и docs/PROJECT_DECISIONS.json из main",
+      "Прочитать docs/IMPLEMENTATION_STATUS.md, последнее решение по затронутой теме и нужный исходный PDF/DOCX",
+      "Проверить реальную версию system.json, статус CI/ZIP и файлы (не доверять старой памяти)",
+      "Если инструкции расходятся с новой датой решения владельца — зафиксировать конфликт, не продолжать спорную часть"
+    ],
+    "afterOwnerDecision": [
+      "Оперативно обновить этот журнал/регулирующий документ и тесты ДО реализации, если решение меняет поведение",
+      "Не трактовать молчание или команду «продолжай» как одобрение конкретного искусства",
+      "Обновить docs/IMPLEMENTATION_STATUS.md и тесты/QA в той же крупной итерации",
+      "Проверить CI и версионированный ZIP прежде чем объявить релиз завершённым"
+    ]
+  }
+}
