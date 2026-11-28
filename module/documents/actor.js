@@ -7,6 +7,7 @@
 import { HK } from "../hk.js";
 import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
 import { carriedItemWeight } from "../mechanics/equipment.js";
+import {validateActorUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
 
 import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
 
@@ -45,6 +46,16 @@ function buildWarnings({ system, traitCount, hunger, hungerMax, usedMarks, marks
 }
 
 export class HKActor extends Actor {
+  async _preUpdate(changes,options,user) {
+    const verdict=validateActorUpgradeWrite(this,changes,options,user);
+    if(!verdict.ok){
+      globalThis.ui?.notifications?.warn?.("HKRPG: изменение Гео, руды или журнала покупки отклонено ("+verdict.reason+").");
+      return false;
+    }
+    return super._preUpdate(changes,options,user);
+  }
+
+
   prepareDerivedData() {
     super.prepareDerivedData();
 
