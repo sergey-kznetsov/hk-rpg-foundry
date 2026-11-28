@@ -24,6 +24,14 @@
     <div class="row"><label>Доля укрытия от дальнего боя</label><input type="number" step="0.25" min="0" max="1" name="system.defense.rangedCoverFraction" value="{{system.defense.rangedCoverFraction}}"/></div>
     <div class="row"><label>Без штрафа дальнего парирования</label><input type="checkbox" name="system.defense.ignoreRangedParryPenalty" {{checked system.defense.ignoreRangedParryPenalty}}/></div>
     <div class="row"><label>Режим стены</label><input type="checkbox" name="system.defense.wallMode" {{checked system.defense.wallMode}}/></div>
+    <h4>Модификация щита (RUS v1.8, с. 95)</h4>
+    <p class="hk-muted">Допускается только одна модификация. Цена показана отдельно, без автоматического списания.</p>
+    {{#each equipmentModOptions}}
+    <div class="row"><label><input type="checkbox" name="hkmod-{{id}}" {{checked selected}}/> {{name}}</label><span title="{{description}}">{{cost}} Гео</span></div>
+    {{/each}}
+    <p class="hk-muted">{{equipmentPreview}}. Исходные параметры выше не меняются.</p>
+    {{#each equipmentModErrors}}<p class="hk-muted">Ошибка выбора: {{this}}</p>{{/each}}
+    <p class="hk-muted">Обманка, Практичный и шипованная контратака пока разрешаются мастером.</p>
     <p class="hk-muted">Особые реакции щитов, удары щитом и стена пока разрешаются мастером по описанию.</p>
   </section>
   {{/if}}

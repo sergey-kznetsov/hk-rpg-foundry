@@ -24,6 +24,15 @@
     <div class="row"><label>Снижение Рывка / Прыжка</label><input type="number" min="0" name="system.defense.dashJumpPenalty" value="{{system.defense.dashJumpPenalty}}"/></div>
     <div class="row"><label>Доп. Выносливость защиты</label><input type="number" min="0" name="system.defense.reactionStamTax" value="{{system.defense.reactionStamTax}}"/></div>
     <div class="row"><label>Выносливость надевания / снятия</label><input type="number" min="0" name="system.defense.equipStamCost" value="{{system.defense.equipStamCost}}"/></div>
+    <h4>Модификации брони (RUS v1.8, с. 97)</h4>
+    <p class="hk-muted">Можно выбрать несколько разных модификаций. Стёганая, Утяжелённая и Шипованная несовместимы.</p>
+    {{#each equipmentModOptions}}
+    <div class="row"><label><input type="checkbox" name="hkmod-{{id}}" {{checked selected}}/> {{name}}</label><span title="{{description}}">{{cost}} Гео</span></div>
+    {{/each}}
+    <div class="row"><label>Вид урона Устойчивой брони</label><input type="text" name="system.modificationParameters.resistantDamageType" value="{{modificationResistanceType}}" placeholder="Например: fire"/></div>
+    <p class="hk-muted">{{equipmentPreview}}. Базовые поля выше остаются исходными; модификации учитываются при расчёте.</p>
+    {{#each equipmentModErrors}}<p class="hk-muted">Ошибка выбора: {{this}}</p>{{/each}}
+    <p class="hk-muted">Эффекты черт, переносимого жука и Блестящей брони требуют разрешения мастера. Цена модификаций показана отдельно и не списывается автоматически.</p>
     <p class="hk-muted">Штрафы движения и защитных реакций пока применяются мастером; ПУ, Впитывание и износ рассчитываются в бою.</p>
     <p class="hk-muted">Источник: {{system.source}}</p>
   </section>

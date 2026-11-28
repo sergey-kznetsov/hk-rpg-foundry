@@ -259,6 +259,10 @@
         "damageBase": 2,
         "noExtraDamage": true,
         "pairable": true
+      },
+      "modifications": [],
+      "modificationParameters": {
+        "resistantDamageType": ""
       }
     },
     "armor": {
@@ -281,7 +285,11 @@
       "equipped": true,
       "effects": [],
       "price": 0,
-      "source": ""
+      "source": "",
+      "modifications": [],
+      "modificationParameters": {
+        "resistantDamageType": ""
+      }
     },
     "focus": {
       "description": "",
