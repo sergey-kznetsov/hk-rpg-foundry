@@ -189,7 +189,13 @@
         "nextAttackOrDefensePenalty": 0,
         "extraSelfImbalance": 0,
         "targetImbalanceUnlessDodged": 0,
-        "nearbyNextTurnSpeedLoss": 0
+        "nearbyNextTurnSpeedLoss": 0,
+        "grappleAttack": false,
+        "grappleReachPowPenalty": 0,
+        "grappleEscapeUsesQuality": false,
+        "imbalanceOncePerTurn": 0,
+        "verticalJumpBonus": 0,
+        "pogoRangeBonus": 0
       },
       "cost": {
         "stamTax": 1,
@@ -205,7 +211,18 @@
         "strictTwoHanded": false,
         "freePoisonAtCombatStart": false,
         "staffMount": false,
-        "fireFromCover": false
+        "fireFromCover": false,
+        "scissorHalf": false,
+        "scissorPairOnly": false,
+        "scissorFreeChangePerTurn": 0,
+        "scissorChangeStamCost": 0,
+        "scissorAssembled": false,
+        "scissorQualityFromParts": false,
+        "scissorModificationsFromParts": false,
+        "scissorDirectModificationForbidden": false,
+        "notPurchasable": false,
+        "grappleQualityOverride": false,
+        "clawFreeHand": false
       },
       "effects": [],
       "price": 0,

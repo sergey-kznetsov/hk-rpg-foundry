@@ -397,8 +397,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Полуножницы",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -408,8 +408,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Ножницы",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -419,8 +419,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Посох",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -430,8 +430,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Парящий прутик",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -441,8 +441,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Перчатка с когтями",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -452,8 +452,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Жуколовка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (4/4), с. 91; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -463,8 +463,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Сеть",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (4/4), с. 91; правила захвата с. 116–119",
+      "state": "DATA_READY",
       "assets": []
     },
     {

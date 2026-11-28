@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary} from "../module/content/library-sync.js";
+import {scissorsChangeCost,assembledScissorsQuality,reachGrapplePowPenalty,grappleEscapeSuccesses} from "../module/mechanics/special-weapons.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry");
+const weapons=seeds["items-core"].items.weapon.slice(27,34);
+test("MP-04 seven weapon entries match original tables pp.90-91",()=>assert.deepEqual(weapons.map(w=>[w.name,w.system.attack.damageBase,w.system.attack.range,w.system.hands,w.system.weight,w.system.price]),[
+ ["Полуножницы",2,1,1,1,70],["Ножницы",4,1,2,2,null],["Посох",1,1,2,1,20],["Парящий прутик",2,2,2,1,50],["Перчатка с когтями",1,1,0,0,20],["Жуколовка",0,2,2,1,100],["Сеть",0,3,1,0,20]
+]));
+test("two scissor halves join once for free per turn",()=>{assert.equal(scissorsChangeCost(0),0);assert.equal(scissorsChangeCost(1),1);assert.equal(scissorsChangeCost(2),1);assert.equal(weapons[0].system.flags.scissorPairOnly,true);assert.equal(weapons[0].system.flags.scissorHalf,true)});
+test("assembled quality sums halves; doesn't invent absent parts or price",()=>{assert.equal(assembledScissorsQuality(1,1),2);assert.equal(assembledScissorsQuality(2,3),5);assert.equal(assembledScissorsQuality(null,3),null);assert.equal(weapons[1].system.flags.scissorDirectModificationForbidden,true);assert.equal(weapons[1].system.flags.scissorModificationsFromParts,true);assert.equal(weapons[1].system.flags.notPurchasable,true)});
+test("staff and floating twig have distinct traits",()=>{assert.equal(weapons[2].system.attack.imbalanceOncePerTurn,1);assert.equal(weapons[2].system.flags.selfPair,true);assert.equal(weapons[3].system.attack.verticalJumpBonus,2);assert.equal(weapons[3].system.attack.pogoRangeBonus,1);assert.equal(weapons[3].system.flags.selfPair,true)});
+test("claw glove occupies zero hands; supports grapple quality override",()=>{assert.equal(weapons[4].system.flags.clawFreeHand,true);assert.equal(weapons[4].system.flags.grappleQualityOverride,true);assert.equal(weapons[4].system.attack.weaponTypes[0],"natural")});
+test("bug net grapple range penalty and net escape quality",()=>{const catcher=weapons[5].system.attack,net=weapons[6].system.attack;assert.equal(catcher.grappleAttack,true);assert.equal(net.grappleAttack,true);assert.equal(reachGrapplePowPenalty(catcher,true),2);assert.equal(reachGrapplePowPenalty(catcher,false),0);assert.equal(reachGrapplePowPenalty(net,true),0);assert.equal(grappleEscapeSuccesses(net,3),3);assert.equal(grappleEscapeSuccesses(catcher,3),null);assert.equal(net.kind,"ranged");assert.equal(net.stat,"grace");assert.equal(net.damageBase,0)});
+test("new items have exact locators, no placeholder icon claims",()=>{for(let i=0;i<7;i++){const r=registry.records.find(r=>r.id===`weapon-${String(i+28).padStart(4,"0")}`);assert.equal(r.state,"DATA_READY");assert.equal(r.locator.includes(i<5?"с. 90":"с. 91"),true);assert.deepEqual(r.assets,[])}assert.equal(validateRegistry(registry).errors.length,0);assert.deepEqual(checkSeedCoverage(registry,seeds),[])});
+test("legacy index-only weapon migrates into verified fields without resetting equipment",()=>{const r=registry.records.find(r=>r.id==="weapon-0034");const actorItem={documentName:"Item",raw:{_id:"net",name:r.name,type:"weapon",flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true,attack:{damageBase:2}}}};const p=planLibrary(registry,seeds,load("legacy-item-baseline-0.4.12"),[actorItem]);const op=p.operations.find(x=>x.id===r.id);assert.equal(op.patch["system.equipped"],undefined);assert.equal(op.patch["system.attack.grappleAttack"],true);assert.equal(op.patch["system.attack.grappleEscapeUsesQuality"],true);assert.equal(op.patch["system.attack.damageBase"],0)});
