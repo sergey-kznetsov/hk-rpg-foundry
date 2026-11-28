@@ -404,7 +404,9 @@
       "notes": "",
       "manualResolution": false,
       "foodRules": {},
-      "sourceLocator": ""
+      "sourceLocator": "",
+      "potionRules": {},
+      "weightClass": ""
     },
     "gear": {
       "description": "",
