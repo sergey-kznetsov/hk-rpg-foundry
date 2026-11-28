@@ -1,0 +1,194 @@
+/* MP-03/04: name-only index records must never be given guessed game stats. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {HKContentImporter} from "../module/content/importer.js";
+const load=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
+const fixtures=Object.fromEntries(["items-core","rules-core","actors-npcs","actors-creatures","content-registry"].map(n=>[n,load(n)]));
+let nextId=0;
+function merge(original,additional){
+  const out=structuredClone(original);
+  for(const [k,v]of Object.entries(additional)){
+    if(v&&typeof v==="object"&&!Array.isArray(v)&&
+      out[k]&&typeof out[k]==="object"&&!Array.isArray(out[k]))out[k]=merge(out[k],v);
+    else out[k]=structuredClone(v);
+  }
+  return out;
+}
+function wrap(raw){
+  const source=structuredClone(raw);
+  return {...source,id:source._id,folder:source.folder
+    ?{id:source.folder}:null,
+    getFlag(ns,key){return source.flags?.[ns]?.[key];}};
+}
+function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
+  const old={game:globalThis.game,foundry:globalThis.foundry,ui:globalThis.ui,
+    fetch:globalThis.fetch,Item:globalThis.Item,Actor:globalThis.Actor,
+    Folder:globalThis.Folder,ChatMessage:globalThis.ChatMessage};
+  const items=foreignItems.map(wrap),actors=[],folders=[],calls=[],warns=[],notes=[];
+  const gm={id:"gm",isGM:true};
+  let importedManual=false;
+  const manual=async({apply}={})=>{
+    calls.push({type:"manual",apply});
+    const createdActors=importedManual?0:manualCount;
+    importedManual=true;
+    return {sourceActors:manualCount,createdActors,updatedActors:0,
+      embeddedCreated:createdActors===0?0:11,embeddedUpdated:0,conflicts:0};
+  };
+  globalThis.game={
+    items,actors,folders,user:activeGM?gm:{id:"other",isGM:true},
+    users:{activeGM:gm},hk:{syncManualActors:manual}
+  };
+  globalThis.foundry={utils:{mergeObject:(a,b)=>merge(a,b),deepClone:structuredClone}};
+  globalThis.ui={notifications:{warn:v=>{warns.push(v);return v;},
+    info:v=>notes.push(v)}};
+  globalThis.fetch=async url=>{
+    const m=/^systems\/hk-rpg\/data\/([a-z0-9-]+)\.json$/.exec(url);
+    if(!m||!Object.hasOwn(fixtures,m[1]))return {ok:false,status:404};
+    return {ok:true,json:async()=>structuredClone(fixtures[m[1]])};
+  };
+  globalThis.Item={
+    async createDocuments(entries){
+      calls.push({type:"items-create",count:entries.length});
+      for(const entry of entries)items.push(wrap({...entry,_id:"new-"+(++nextId)}));
+    },
+    async updateDocuments(entries){calls.push({type:"items-move",count:entries.length});}
+  };
+  globalThis.Actor={
+    async createDocuments(entries){
+      calls.push({type:"actors-create",count:entries.length});
+      for(const entry of entries)actors.push(wrap({...entry,_id:"actor-"+(++nextId)}));
+    },
+    async updateDocuments(entries){calls.push({type:"actors-move",count:entries.length});}
+  };
+  globalThis.Folder={async create(data){
+    const folder={...data,id:"folder-"+(++nextId),_source:{folder:data.folder}};
+    folders.push(folder);return folder;
+  }};
+  globalThis.ChatMessage={create:data=>calls.push({type:"chat",data})};
+  return {items,actors,folders,calls,warns,notes,restore(){
+    for(const [k,v] of Object.entries(old)){
+      if(v===undefined)delete globalThis[k];else globalThis[k]=v;
+    }
+  }};
+}
+test("source fixture: 197 index-only items, 121 documented items, 73 NPC names and 89 creature names",()=>{
+  const structured=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="object").length+
+    Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="object").length;
+  const index=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="string").length+
+    Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="string").length;
+  assert.equal(structured,121);
+  assert.equal(index,197);
+  assert.equal(fixtures["actors-npcs"].actors.length,73);
+  assert.equal(fixtures["actors-creatures"].actors.length,89);
+});
+test("item import creates 121 source-backed records and zero guessed index-only items",async()=>{
+  const e=environment();
+  try{
+    const result=await HKContentImporter.importItems();
+    assert.equal(result.created,121);
+    assert.equal(result.indexOnly,197);
+    assert.equal(result.conflicts,0);
+    assert.equal(e.items.length,121);
+    assert(e.items.every(i=>i.type&&i.getFlag("hk-rpg","sourceKey")&&i.getFlag("hk-rpg","contentId")));
+    assert(e.items.every(i=>i.system?.source));
+    assert(!e.items.some(i=>i.name==="Талисман"));
+    assert(!e.items.some(i=>i.name==="Сырые растения"));
+    assert(!e.items.some(i=>i.name==="Дыхание Ночи"));
+    assert.equal(e.calls.filter(c=>c.type==="items-create").length,1);
+    const second=await HKContentImporter.importItems();
+    assert.equal(second.created,0);
+    assert.equal(second.indexOnly,197);
+    assert.equal(e.items.length,121);
+  }finally{e.restore();}
+});
+test("name-only creatures remain index entries, no fake Actor or folder created",async()=>{
+  const e=environment();
+  try{
+    const result=await HKContentImporter.importCreatures();
+    assert.deepEqual({created:result.created,indexOnly:result.indexOnly},{created:0,indexOnly:89});
+    assert.equal(e.actors.length,0);
+    assert.equal(e.folders.length,0);
+    assert(!e.calls.some(c=>c.type==="actors-create"));
+  }finally{e.restore();}
+});
+test("NPC import delegates four documented actors to protected sync, not 73 default-stat blocks",async()=>{
+  const e=environment();
+  try{
+    const result=await HKContentImporter.importNpcs();
+    assert.equal(result.created,4);
+    assert.equal(result.indexOnly,69);
+    assert.equal(result.embeddedCreated,11);
+    assert.equal(e.calls.filter(c=>c.type==="manual").length,1);
+    assert(!e.calls.some(c=>c.type==="actors-create"));
+    const repeat=await HKContentImporter.importNpcs();
+    assert.equal(repeat.created,0);
+    assert.equal(repeat.indexOnly,69);
+  }finally{e.restore();}
+});
+test("managed item already moved by GM stays in the user-chosen folder",async()=>{
+  const e=environment();
+  try{
+    await HKContentImporter.importItems();
+    const item=e.items.find(i=>i.name==="Гвоздь"&&i.type==="weapon");
+    assert(item);
+    item.folder={id:"personal-group"};
+    const before=e.items.length;
+    const result=await HKContentImporter.importItems();
+    assert.equal(result.moved,0);
+    assert.equal(e.items.length,before);
+    assert.equal(item.folder.id,"personal-group");
+    assert(!e.calls.some(c=>c.type==="items-move"));
+  }finally{e.restore();}
+});
+test("unrelated same-name items are not silently adopted or overwritten",async()=>{
+  const name="Гвоздь";
+  const foreign={_id:"custom",name,type:"weapon",system:{description:"Original GM text"},
+    flags:{},folder:"worlds-custom"};
+  const e=environment({foreignItems:[foreign]});
+  try{
+    const before=structuredClone(e.items[0].system);
+    const result=await HKContentImporter.importItems();
+    assert(result.conflicts>=1);
+    assert.equal(e.items.filter(i=>i.name===name&&i.type==="weapon").length,1);
+    assert.deepEqual(e.items[0].system,before);
+    assert.equal(e.items[0].folder.id,"worlds-custom");
+  }finally{e.restore();}
+});
+test("source key that points to a different content ID is a conflict, not an accepted import",async()=>{
+  const source=fixtures["content-registry"].records.find(x=>x.type==="weapon"&&x.name==="Гвоздь");
+  assert(source);
+  const old={_id:"legacy",name:source.name,type:"weapon",
+    system:{description:"GM edited"},flags:{"hk-rpg":{sourceKey:source.legacyKey,contentId:"weapon-9999"}}};
+  const e=environment({foreignItems:[old]});
+  try{
+    const result=await HKContentImporter.importItems();
+    assert(result.conflicts>=1);
+    assert.equal(e.items.filter(i=>i.name===source.name&&i.type==="weapon").length,1);
+    assert.equal(e.items[0].getFlag("hk-rpg","contentId"),"weapon-9999");
+  }finally{e.restore();}
+});
+test("only active GM may import any content or produce side effects",async()=>{
+  const e=environment({activeGM:false});
+  try{
+    await HKContentImporter.importItems();
+    await HKContentImporter.importCreatures();
+    await HKContentImporter.importNpcs();
+    assert.equal(e.calls.length,0);
+    assert.equal(e.items.length,0);
+    assert.equal(e.actors.length,0);
+    assert(e.warns.length>=3);
+  }finally{e.restore();}
+});
+test("one-click import summary differentiates documented content from the index",async()=>{
+  const e=environment();
+  try{
+    await HKContentImporter.importAll();
+    const call=e.calls.find(c=>c.type==="chat");
+    assert(call);
+    assert.match(call.data.content,/индекс без полных данных: 197/);
+    assert.match(call.data.content,/индекс без статблоков: 89/);
+    assert.match(call.data.content,/индекс без статблоков: 69/);
+    assert.match(call.data.content,/НИПы пока PARTIAL/);
+  }finally{e.restore();}
+});
