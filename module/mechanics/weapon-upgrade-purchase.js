@@ -116,8 +116,11 @@ function validPending(record){
   const tier=WEAPON_UPGRADES.find(x=>x.id===record.nextStage);
   return Boolean(tier&&(tier.prerequisite??"")===(record.previousStage??""));
 }
-async function finalize(actor,record){
-  if(!validPending(record)||pending(actor)?.id!==record.id||!same(wallet(actor),record.after))
+async function finalize(actor,weapon,record){
+  if(!validPending(record)||pending(actor)?.id!==record.id||
+    !same(wallet(actor),record.after)||!weapon||weapon.parent!==actor||
+    weapon.id!==record.weaponId||weapon.uuid!==record.weaponUuid||
+    currentStage(weapon)!==record.nextStage)
     return {ok:false,reason:"pending-or-balance-changed"};
   const old=history(actor);
   if(!Array.isArray(old))return {ok:false,reason:"history-invalid"};
@@ -137,7 +140,7 @@ async function recoverLocked(actor,weapon){
     weapon.parent!==actor||!same(wallet(actor),record.after))
     return {ok:false,reason:"manual-reconciliation-required"};
   if(currentStage(weapon)===record.nextStage){
-    try{return await finalize(actor,record);}
+    try{return await finalize(actor,weapon,record);}
     catch{return {ok:false,reason:"finalization-failed"};}
   }
   if(currentStage(weapon)!==record.previousStage)
@@ -159,7 +162,10 @@ export async function recoverWeaponUpgrade(actor,weapon){
   try{return await recoverLocked(actor,weapon);}
   finally{busy.delete(key);}
 }
-export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
+/* The book (RUS v1.8 p.93) explicitly requires a master weaponsmith.
+ * This option is an acknowledgment of the in-world prerequisite, not a way
+ * to deduct an inventory item or a substitute for the GM's adjudication. */
+export async function purchaseWeaponUpgrade(actor,weapon,nextStage,{smithConfirmed=false}={}){
   if(!weaponUpgradePermission(actor,weapon))return {ok:false,reason:"not-authorized"};
   const key=actor.uuid;
   if(busy.has(key))return {ok:false,reason:"operation-in-progress"};
@@ -167,6 +173,7 @@ export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
   try{
     const preview=previewOwnedWeaponUpgrade(actor,weapon,nextStage);
     if(!preview.ok)return preview;
+    if(smithConfirmed!==true)return {ok:false,reason:"weaponsmith-not-confirmed"};
     const id=globalThis.foundry?.utils?.randomID?.();
     if(!id)return {ok:false,reason:"no-transaction-id"};
     const record=makeRecord(actor,weapon,preview,id);
@@ -185,13 +192,20 @@ export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
       }
       return {ok:false,reason:"debit-failed"};
     }
+    // A second GM browser can overwrite a pending record while the first
+    // update is in flight. Do not mutate the weapon unless our debit still
+    // owns the ledger and the weapon has not changed independently.
+    if(pending(actor)?.id!==record.id||!same(wallet(actor),record.after))
+      return {ok:false,reason:"pending-owner-or-balance-changed"};
+    if(currentStage(weapon)!==record.previousStage)
+      return {ok:false,reason:"weapon-stage-changed-during-purchase"};
     try{await weapon.update({"system.upgradeStage":nextStage},{hkRpgWeaponUpgrade:true});}
     catch{
       const recovered=await recoverLocked(actor,weapon);
       if(recovered.ok&&recovered.reason==="finalized")return {ok:true,reason:"recovered-finalized"};
       return {ok:false,reason:"weapon-update-failed",recovery:recovered.reason};
     }
-    try{return await finalize(actor,record);}
+    try{return await finalize(actor,weapon,record);}
     catch{return {ok:false,reason:"pending-finalization"};}
   }finally{busy.delete(key);}
 }
