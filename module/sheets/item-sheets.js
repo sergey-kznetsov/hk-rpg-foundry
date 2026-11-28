@@ -50,6 +50,7 @@ class HKBaseItemSheet extends ItemSheet {
         ", кости атаки "+(effect.attackDiceModifier>=0?"+":"")+effect.attackDiceModifier;
       data.weaponModErrors=effect.errors;
       const owner=this.item.actor??this.item.parent;
+      data.weaponUpgradePending=owner?.getFlag?.("hk-rpg","weaponUpgradePending")??null;
       const next=WEAPON_UPGRADES.find(t=>(t.prerequisite??"")===(sys.upgradeStage??""));
       if(owner?.documentName==="Actor"&&next){
         const preview=previewOwnedWeaponUpgrade(owner,this.item,next.id);
