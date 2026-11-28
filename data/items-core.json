@@ -1541,27 +1541,468 @@
           "sourceLocator": "RUS v1.8, с. 100, Еда"
         }
       },
-      "Экстракт семянки",
-      "Священная вода",
-      "Фильтрованный сок",
-      "Ветряная мята",
-      "Октопамин",
-      "Паучий укус",
-      "Порошок из корней Айсвейн",
-      "Гигажук",
-      "Кровяная соль",
-      "Светопыль",
-      "Тараканье молочко",
-      "Мутаген",
-      "Объятья вдовы",
-      "Брага",
-      "Травяное вино",
-      "Жучье пиво",
-      "Грибной эль",
-      "Золотой виски",
-      "Медовуха",
-      "Янтарный бренди",
-      "Солнечный сидр",
+      {
+        "name": "Экстракт семянки",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+2 Сердца Славы до конца сцены; пока они есть, -1 к Мощи и Грации.",
+            "overdose": "Обнуление Выносливости; потеря сознания до восстановления трёх единиц.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +2 Сердца Славы до конца сцены; пока они есть, -1 к Мощи и Грации. Передозировка: Обнуление Выносливости; потеря сознания до восстановления трёх единиц.",
+          "sourceLocator": "RUS v1.8, с. 100, Зелья"
+        }
+      },
+      {
+        "name": "Священная вода",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "Защита от эффектов Передозировки до конца сцены.",
+            "overdose": "Отдельного эффекта Передозировки источник не задаёт.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: Защита от эффектов Передозировки до конца сцены. Передозировка: Отдельного эффекта Передозировки источник не задаёт.",
+          "sourceLocator": "RUS v1.8, с. 100, Зелья"
+        }
+      },
+      {
+        "name": "Фильтрованный сок",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+2 к проверкам Проницательности и Концентрации до конца сцены.",
+            "overdose": "Потеря 1 Души; при отсутствии Души — 1 Сердца.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +2 к проверкам Проницательности и Концентрации до конца сцены. Передозировка: Потеря 1 Души; при отсутствии Души — 1 Сердца.",
+          "sourceLocator": "RUS v1.8, с. 100, Зелья"
+        }
+      },
+      {
+        "name": "Ветряная мята",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-2 на все проверки; 2 автоуспеха к Проницательности против психических заклинаний до конца сцены.",
+            "overdose": "Потеря чувств кроме осязания до конца сцены.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: -2 на все проверки; 2 автоуспеха к Проницательности против психических заклинаний до конца сцены. Передозировка: Потеря чувств кроме осязания до конца сцены.",
+          "sourceLocator": "RUS v1.8, с. 100, Зелья"
+        }
+      },
+      {
+        "name": "Октопамин",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "Ярость по Искусству Берсерка; после завершения — потеря 1 Души.",
+            "overdose": "Три раунда атак ближайшей цели без различения союзников и противников.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: Ярость по Искусству Берсерка; после завершения — потеря 1 Души. Передозировка: Три раунда атак ближайшей цели без различения союзников и противников.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Паучий укус",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "1 Парализующий Яд без ослабления до конца сцены; влияние других ядов снижено до 1.",
+            "overdose": "Нельзя выжигать отложенный урон Выносливостью до конца сцены.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: 1 Парализующий Яд без ослабления до конца сцены; влияние других ядов снижено до 1. Передозировка: Нельзя выжигать отложенный урон Выносливостью до конца сцены.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Порошок из корней Айсвейн",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+1 ПУ на три раунда.",
+            "overdose": "Потеря 1 Выносливости, при нуле — 1 Дисбаланс.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +1 ПУ на три раунда. Передозировка: Потеря 1 Выносливости, при нуле — 1 Дисбаланс.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Гигажук",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 2,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+2 к Мощи на три раунда.",
+            "overdose": "-2 к Проницательности на три раунда.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +2 к Мощи на три раунда. Передозировка: -2 к Проницательности на три раунда.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Кровяная соль",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 2,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+1 Выносливость Славы на три раунда.",
+            "overdose": "Потеря Сердец в количестве текущей Выносливости Славы.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +1 Выносливость Славы на три раунда. Передозировка: Потеря Сердец в количестве текущей Выносливости Славы.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Светопыль",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+2 к Скорости на три раунда.",
+            "overdose": "Невпитываемый урон 1 при окончании хода с неизрасходованной Выносливостью, три раунда.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: +2 к Скорости на три раунда. Передозировка: Невпитываемый урон 1 при окончании хода с неизрасходованной Выносливостью, три раунда.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Тараканье молочко",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "rarity": "rare",
+          "strength": 1,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "Отложенное лечение на 2 Сердца.",
+            "overdose": "Запрет получения лечения на один раунд.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: Отложенное лечение на 2 Сердца. Передозировка: Запрет получения лечения на один раунд.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Мутаген",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "rarity": "rare",
+          "strength": 2,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "Черта ценой Голода от -4 до +4; свойства определяет место происхождения мутагена.",
+            "overdose": "2 невпитываемого урона.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: Черта ценой Голода от -4 до +4; свойства определяет место происхождения мутагена. Передозировка: 2 невпитываемого урона.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Объятья вдовы",
+        "system": {
+          "kind": "potion",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 150,
+          "rarity": "rare",
+          "strength": 2,
+          "satiety": null,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "Ядовитая кровь до следующего Отдыха.",
+            "overdose": "Врата Смерти и потеря Выносливости 1 за ход до лечения.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Зелье: Ядовитая кровь до следующего Отдыха. Передозировка: Врата Смерти и потеря Выносливости 1 за ход до лечения.",
+          "sourceLocator": "RUS v1.8, с. 101, Зелья"
+        }
+      },
+      {
+        "name": "Брага",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Проницательность/Грация, +1 ПУ на сцену без суммирования.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Проницательность/Грация, +1 ПУ на сцену без суммирования. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Травяное вино",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Грация, +1 на социальные проверки до конца сцены.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Грация, +1 на социальные проверки до конца сцены. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Жучье пиво",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": 10,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "+1 Мощь без суммирования; -1 Проницательность/Грация до конца сцены.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: +1 Мощь без суммирования; -1 Проницательность/Грация до конца сцены. Восстанавливает 10 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Грибной эль",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Грация; +1 Панцирь без суммирования до конца сцены.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Грация; +1 Панцирь без суммирования до конца сцены. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Золотой виски",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Проницательность на сцену; +2 Отваги Славы до Отдыха.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Проницательность на сцену; +2 Отваги Славы до Отдыха. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Медовуха",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": 10,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Проницательность; +1 ПУ, +1 социальные проверки и 1 кость Выносливости Славы; особые сроки и нескладываемость.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Проницательность; +1 ПУ, +1 социальные проверки и 1 кость Выносливости Славы; особые сроки и нескладываемость. Восстанавливает 10 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Янтарный бренди",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Грация; +1 ПУ без суммирования на сцену; +2 Отваги Славы до Отдыха.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Грация; +1 ПУ без суммирования на сцену; +2 Отваги Славы до Отдыха. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
+      {
+        "name": "Солнечный сидр",
+        "system": {
+          "kind": "alcohol",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": 1,
+          "satiety": 5,
+          "manualResolution": true,
+          "potionRules": {
+            "effect": "-1 Грация; +3 Панцирь, снижается на 1 при получении урона; +2 Отваги Славы до Отдыха.",
+            "overdose": "Тошнота; Сытость пропадает как после Отдыха, счётчик крепости сбрасывается.",
+            "overdoseRequiresShellTest": true,
+            "manualResolution": true
+          },
+          "description": "Алкогольное зелье: -1 Грация; +3 Панцирь, снижается на 1 при получении урона; +2 Отваги Славы до Отдыха. Восстанавливает 5 Сытости. Передозировка требует проверки Панциря.",
+          "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
+        }
+      },
       "Челюсть Пожирателя Глупцов",
       "Снаряд Мшистика",
       "Всплывающая мина",
