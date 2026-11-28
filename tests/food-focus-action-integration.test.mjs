@@ -24,7 +24,7 @@ function patch(target,updates){
 let counter=0;
 function environment({kind="food",name="Паек с мясом",inCombat=false,stamina=3,satiety=2}={}){
  const previous={game:globalThis.game,ui:globalThis.ui,ChatMessage:globalThis.ChatMessage,
-   Dialog:globalThis.Dialog};
+   Dialog:globalThis.Dialog,document:globalThis.document};
  const notifications=[],chat=[];
  const a={id:"actor",uuid:"Actor.actor",name:"Жук",isOwner:true,items:[],
    system:{pools:{satiety:{value:satiety,max:20},stam:{value:stamina,max:3}}},
@@ -47,6 +47,7 @@ function environment({kind="food",name="Паек с мясом",inCombat=false,s
    getSpeaker:({actor})=>({actor:actor.id}),
    async create(data){chat.push(data);return data;}
  };
+ globalThis.document={createElement(){return {textContent:"",get innerHTML(){return this.textContent;}};}};
  globalThis.Dialog={confirm:async()=>true};
  return {a,x,chat,notifications,restore(){
    for(const [k,v]of Object.entries(previous)){
