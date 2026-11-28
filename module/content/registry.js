@@ -20,7 +20,7 @@ export function validateRegistry(registry) {
     if(!a||!idOk(a.id)||!pathOk(a.path)||!idOk(a.contentId)||!["portrait","token","icon","map","illustration"].includes(a.kind)){errors.push(issue("ASSET_SCHEMA",a?.id,"Invalid asset"));continue;}
     if(assets.has(a.id)||assetPaths.has(a.path))errors.push(issue("DUPLICATE_ASSET",a.id,"Duplicate asset ID or path"));
     assets.set(a.id,a);assetPaths.add(a.path);
-    if(!["COMMITTED","LINKED","VERIFIED"].includes(a.status)||!nonempty(a.approval)||!nonempty(a.rights)||a.rights==="review-required"||!/^[a-f0-9]{64}$/.test(a.sha256??"")||!nonempty(a.provenance))
+    if(!["COMMITTED","LINKED","VERIFIED"].includes(a.status)||!["APPROVED","REWORK"].includes(a.visualReviewStatus)||!nonempty(a.approval)||!nonempty(a.rights)||a.rights==="review-required"||!/^[a-f0-9]{64}$/.test(a.sha256??"")||!nonempty(a.provenance))
       errors.push(issue("ASSET_APPROVAL",a.id,"Published asset needs approval, provenance, rights and SHA-256"));
   }
   for(const r of registry.records){
@@ -34,7 +34,7 @@ export function validateRegistry(registry) {
     for(const aId of r.assets){
       const a=assets.get(aId);
       if(!a||a.contentId!==r.id)errors.push(issue("ASSET_REFERENCE",r.id,aId));
-      else if(a.status==="VERIFIED")kinds.add(a.kind);
+      else if(a.status==="VERIFIED"&&a.visualReviewStatus==="APPROVED")kinds.add(a.kind);
     }
     const missing=required.filter(k=>!kinds.has(k));
     if(!r.locator)pending.push(issue("NO_SOURCE_LOCATOR",r.id,"Exact source page or section not verified"));
