@@ -14,6 +14,8 @@ import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrap
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
+import {previewFoodUse,foodUseInActiveCombat} from "./mechanics/source-consumables.js";
+import {previewFocusAttunement} from "./mechanics/focus-rules.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
@@ -794,18 +796,61 @@ export const HK = {
   },
 
   async useConsumable(item, actor = item?.actor) {
-    if (!item || item.type !== "consumable" || !actor) return ui.notifications.warn("Нужен расходник на листе жука.");
-    const qty = n(item.system?.quantity, 1);
-    if (qty <= 0) return ui.notifications.warn("Расходник закончился.");
-    const satiety = n(item.system?.satiety);
-    const satietyMax = HK.effectivePoolMax(actor, "satiety") || n(actor.system?.pools?.satiety?.max);
-    const satietyNow = n(actor.system?.pools?.satiety?.value);
-    const updates = {};
-    if (satiety !== 0) updates["system.pools.satiety.value"] = Math.min(satietyMax, satietyNow + satiety);
-    if (!item.system?.reusable) await item.update({ "system.quantity": Math.max(0, qty - 1) });
-    if (Object.keys(updates).length) await actor.update(updates);
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<b>${esc(actor.name)}</b> использует <b>${esc(item.name)}</b>${satiety ? ` и получает ${satiety} Сытости` : ""}.${item.system?.effect ? `<p>${esc(item.system.effect)}</p>` : ""}` });
-    return true;
+    if(!item||!actor||!actor.isOwner)
+      return ui.notifications.warn("HKRPG: нельзя использовать чужой предмет.");
+    const key=item.uuid??actor.uuid+":"+item.id;
+    if(foodUsesInFlight.has(key))
+      return ui.notifications.warn("HKRPG: применение этой порции уже выполняется.");
+    foodUsesInFlight.add(key);
+    try{
+      const combat=foodUseInActiveCombat(actor,game.combat);
+      const maximum=HK.effectivePoolMax(actor,"satiety")||
+        actor.system?.pools?.satiety?.max;
+      const plan=previewFoodUse(item,actor,{inCombat:combat,satietyMax:maximum});
+      if(!plan.ok){
+        const reason=plan.reason==="manual-food-resolution"
+          ?"Нектар, мёд и амброзия требуют ручного разрешения особых эффектов Мастером."
+          :plan.reason==="not-food"
+            ?"Автоматически разрешается только обычная еда; зелья, яды и другие расходники требуют отдельного правила."
+            :"Приём пищи недоступен ("+plan.reason+").";
+        return ui.notifications.warn("HKRPG: "+reason);
+      }
+      // Item first. On Actor failure, refund the portion only if neither
+      // the actor nor its inventory changed. No claim of server atomicity.
+      const fields={};
+      if(plan.satietyAfter!==plan.satietyBefore)
+        fields["system.pools.satiety.value"]=plan.satietyAfter;
+      if(plan.staminaCost)
+        fields["system.pools.stam.value"]=plan.staminaAfter;
+      try{
+        await item.update({"system.quantity":plan.quantityAfter});
+        if(item.system.quantity!==plan.quantityAfter)
+          throw Error("HKRPG: item quantity update was not applied");
+      }catch(error){
+        console.error("HKRPG | could not consume food portion",error);
+        return ui.notifications.error("HKRPG: порция не списана; изменения запасов не выполнялись.");
+      }
+      try{
+        if(Object.keys(fields).length)await actor.update(fields);
+        if(actor.system?.pools?.satiety?.value!==plan.satietyAfter||
+          actor.system?.pools?.stam?.value!==plan.staminaAfter)
+          throw Error("HKRPG: Actor resource write was not applied");
+      }catch(error){
+        console.error("HKRPG | food resource update failed",error);
+        if(item.system?.quantity===plan.quantityAfter&&
+          actor.system?.pools?.satiety?.value===plan.satietyBefore&&
+          actor.system?.pools?.stam?.value===plan.staminaBefore){
+          try{await item.update({"system.quantity":plan.quantityBefore});}
+          catch(rollbackError){console.error("HKRPG | unsafe food refund requires GM",rollbackError);}
+        }
+        return ui.notifications.error("HKRPG: приём пищи не завершён. Мастер должен сверить количество и запасы; автоматическая компенсация возможна только при неизменных данных.");
+      }
+      try{
+        await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
+          content:`<b>${esc(actor.name)}</b> съедает порцию «${esc(item.name)}». Сытость: ${plan.satietyBefore} → ${plan.satietyAfter}; Выносливость: ${plan.staminaBefore} → ${plan.staminaAfter}.${plan.manualNotes?" <i>Порча при хранении проверяется Мастером.</i>":""}`});
+      }catch(error){console.error("HKRPG | food chat message not sent",error);}
+      return true;
+    }finally{foodUsesInFlight.delete(key);}
   },
 
   async useTechnique(item, actor = item?.actor) {
@@ -821,13 +866,35 @@ export const HK = {
   },
 
   async toggleEquip(item) {
-    if (!item) return;
-    const field = item.type === "focus" ? "attuned" : "equipped";
-    if (!Object.hasOwn(item.system ?? {}, field)) return ui.notifications.warn("У этого предмета нет переключателя экипировки.");
-    await item.update({ [`system.${field}`]: !item.system[field] });
+    if(!item)return;
+    if(item.type==="focus"){
+      const actor=item.actor??item.parent;
+      if(!actor?.isOwner)return ui.notifications.warn("HKRPG: фокусировка должна принадлежать жукам персонажа.");
+      if(item.system?.attuned){
+        await item.update({"system.attuned":false},{hkRpgFocusAttune:true});
+        return true;
+      }
+      const pre=previewFocusAttunement(actor,item,{duringRest:true});
+      if(!pre.ok)return ui.notifications.warn("HKRPG: настройка невозможна ("+pre.reason+").");
+      const accepted=await Dialog.confirm({
+        title:"HKRPG: настройка магической фокусировки",
+        content:"<p>По книге (с. 98) настройка проводится во время Отдыха. Подтвердите, что персонаж отдыхает и выбранная известная Техника «"+
+          esc(pre.technique)+"» действительно ему доступна. Одновременно можно быть настроенным только на одну фокусировку.</p>",
+        defaultYes:false
+      });
+      if(!accepted)return false;
+      const again=previewFocusAttunement(actor,item,{duringRest:true});
+      if(!again.ok)return ui.notifications.warn("HKRPG: фокусировка изменилась ("+again.reason+").");
+      await item.update({"system.attuned":true},{hkRpgFocusAttune:true});
+      return true;
+    }
+    if(!Object.hasOwn(item.system??{},"equipped"))
+      return ui.notifications.warn("У этого предмета нет переключателя экипировки.");
+    await item.update({"system.equipped":!item.system.equipped});
   }
 };
 
+const foodUsesInFlight=new Set();
 const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
    const root=html?.querySelectorAll?html:html?.[0];
