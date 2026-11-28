@@ -39,7 +39,9 @@ test("one ordinary modifier may combine with threaded; two ordinary cannot",()=>
 test("extended prohibits existing reach and ranged weapons; increases reach, grip and burden",()=>{
  assert.equal(validateWeaponModifiers(mk(["weapon-extended"])).valid,true);
  assert.equal(validateWeaponModifiers(mk(["weapon-extended"],{attack:{...weapon.attack,range:2}})).valid,false);
- assert.equal(validateWeaponModifiers(mk(["weapon-extended"],{attack:{...weapon.attack,kind:"ranged"}})).valid,false);
+ assert.equal(validateWeaponModifiers(mk(["weapon-extended"],{attack:{...weapon.attack,kind:"ranged",range:5}})).valid,true);
+ const ranged=effectiveWeaponStats(mk(["weapon-extended"],{attack:{...weapon.attack,kind:"ranged",range:5}}));
+ assert.equal(ranged.range,5);assert.equal(ranged.reach,true);
  const s=effectiveWeaponStats(mk(["weapon-extended"]));
  assert.equal(s.range,2);assert.equal(s.hands,2);assert.equal(s.weight,2);
 });

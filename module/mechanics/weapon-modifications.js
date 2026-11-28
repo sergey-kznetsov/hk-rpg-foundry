@@ -59,9 +59,8 @@ export function validateWeaponModifiers(weapon={}){
     seen.add(id);
   }
   if(other.length>1)errors.push("Допускается одна обычная модификация оружия; Нитяное совместимо с ней.");
-  if(seen.has("weapon-extended")&&(
-    weapon.attack?.kind!=="melee"||n(weapon.attack?.range,1)>1
-  ))errors.push("Удлинённое возможно лишь для оружия ближнего боя без Досягаемости.");
+  if(seen.has("weapon-extended")&&weapon.attack?.kind==="melee"&&n(weapon.attack?.range,1)>1)
+    errors.push("Удлинённое нельзя применять к оружию с уже имеющейся Досягаемостью.");
   if(seen.has("weapon-universal")){
     const type=weapon.modificationParameters?.universalType??"";
     if(!WEAPON_TYPES.includes(type)||weapon.attack?.weaponTypes?.includes(type))
@@ -84,7 +83,7 @@ export function effectiveWeaponStats(weapon={}){
   const quality=Math.max(0,nat(weapon.quality)+(tier?.qualityBonus??0)-(mods.has("weapon-worn")?1:0));
   const attack=weapon.attack??{},types=new Set(attack.weaponTypes??[]);
   let range=Math.max(0,n(attack.range,1)),rangedRange=Math.max(0,n(attack.rangedRange));
-  if(mods.has("weapon-extended"))range=Math.max(range,2);
+  if(mods.has("weapon-extended")&&attack.kind==="melee")range=Math.max(range,2);
   if(mods.has("weapon-balanced")){
     if(range>=3)range+=1;
     if(rangedRange>=3)rangedRange+=1;
@@ -97,7 +96,7 @@ export function effectiveWeaponStats(weapon={}){
     valid:valid.valid,errors:valid.errors,modifications:[...mods],
     upgradeStage:tier?.id??"",
     quality,weight,hands:nat(weapon.hands)+(mods.has("weapon-extended")?1:0),
-    range,rangedRange,weaponTypes:[...types],
+    range,rangedRange,reach:mods.has("weapon-extended")||attack.kind==="melee"&&range>1,weaponTypes:[...types],
     damageBase:Math.max(0,n(attack.damageBase)+(mods.has("weapon-heavy")?1:0)
       -(mods.has("weapon-lightweight")?1:0)+(mods.has("weapon-butcher")?1:0)),
     attackDiceModifier:(mods.has("weapon-lightweight")?1:0)-(mods.has("weapon-heavy")?1:0),
