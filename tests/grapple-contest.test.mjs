@@ -145,4 +145,6 @@ test("escape chat provides separately GM-applied Cruel 2-soakable-damage and opp
  assert.match(hk,/restrictedTargetUuid:actor\.uuid/);
  assert.match(hk,/Мастер: применить 2 впитываемого урона/);
  assert.match(hk,/resolvedEscapeAttempts/);
+ const tpl=readFileSync(new URL("../templates/actor-bug-sheet.hbs",import.meta.url),"utf8");
+ assert.match(tpl,/grappleStatus\.cruelEscape/);
 });

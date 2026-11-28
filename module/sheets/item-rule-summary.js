@@ -18,7 +18,7 @@ export function itemRuleHighlights(item){
         (effective.rangedRange?"/"+effective.rangedRange:"")+".");
       if(effective.damageCapBonus)lines.push("Изящное: предел дополнительного урона +1.");
       if(effective.beastDamageBonus)lines.push("Убийца зверей: +2 к урону Зверям (мастер отмечает цель при атаке).");
-      if(effective.cruel)lines.push("Жестокое: +1 урона при дополнительном вложении Выносливости в парирование, если атака не полностью отражена; другие защиты и захват разрешает мастер.");
+      if(effective.cruel)lines.push("Жестокое: +1 урона при вложении Выносливости в парирование, если атака не полностью отражена. При попытке выхода из захвата этим оружием — 2 впитываемого физического урона; мастер применяет его из чата отдельной кнопкой.");
       if(effective.arcane||effective.pipette||effective.dreamforged||effective.trick)
         lines.push("Некоторые ситуативные свойства требуют ручного разрешения мастера; см. модификации.");
     }
