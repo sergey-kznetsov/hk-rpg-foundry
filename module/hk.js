@@ -9,7 +9,8 @@ import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveD
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
-import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold,escapeCheck,grappleStatus} from "./mechanics/grapple.js";
+import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
+import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
@@ -340,6 +341,97 @@ export const HK = {
     return results;
   },
 
+  async confirmGrappleFromChat(message){
+    if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
+      return ui.notifications.warn("Подтверждать захват может только активный Мастер.");
+    const saved=message?.getFlag("hk-rpg","grappleAttack");
+    if(!message?.id||!saved?.targetUuid||!saved.attackerUuid||!Number.isInteger(saved.attackSuccesses)||saved.attackSuccesses<1)
+      return ui.notifications.warn("В карточке захвата нет однозначной цели или успехов.");
+    const target=await actorFromUuid(saved.targetUuid);
+    if(!target||target.uuid!==saved.targetUuid)
+      return ui.notifications.warn("Связанная цель захвата больше недоступна.");
+    const lock=message.id+":"+target.uuid;
+    if(pendingGrapple.has(lock))return ui.notifications.warn("Этот захват уже обрабатывается.");
+    pendingGrapple.add(lock);
+    try{
+      if(target.getFlag("hk-rpg","appliedGrapples")?.[message.id])
+        return ui.notifications.warn("Эта карточка захвата уже была разрешена.");
+      if(target.system?.combat?.statuses?.grappled)
+        return ui.notifications.warn("Цель уже схвачена. Освободите её до нового захвата.");
+      let defense=null;
+      await Dialog.prompt({title:"Подтверждение захвата: "+target.name,
+        content:'<p>Атака набрала '+saved.attackSuccesses+
+          ' успех(ов). Сначала разрешите защитную реакцию цели, затем укажите число отменённых успехов.</p>'+
+          '<div class="form-group"><label>Успехи защиты</label><input id="hkGrappleDefense" type="number" min="0" max="'+
+          saved.attackSuccesses+'" value="0"/></div>'+
+          '<p>При отсутствии оставшихся успехов статус не накладывается; урона нет.</p>',
+        label:"Разрешить результат",rejectClose:false,
+        callback:html=>{defense=Number(html.find("#hkGrappleDefense").val());}
+      });
+      if(defense===null)return null;
+      const result=await confirmGrapple({target,attackMessageId:message.id,payload:saved,defenseSuccesses:defense});
+      if(!result.ok)return ui.notifications.warn("Захват не применён: "+result.reason);
+      await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:target}),
+        content:'<div class="hk-chat-card"><h3>Результат захвата</h3><p>'+
+          esc(target.name)+(result.caught?' схвачен. Осталось успехов: '+result.remaining+
+          '. Штраф −1 к атаке/защите; самостоятельное перемещение запрещено.':
+          ' защитился от захвата. Наложения состояния нет.')+'</p></div>'});
+      return result;
+    }finally{pendingGrapple.delete(lock);}
+  },
+
+  async escapeGrapple(actor){
+    if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    const active=actor.system?.combat?.statuses?.grappled;
+    if(!active)return ui.notifications.warn("Персонаж не схвачен.");
+    const lock="escape:"+actor.uuid;
+    if(pendingGrapple.has(lock))return ui.notifications.warn("Освобождение уже обрабатывается.");
+    pendingGrapple.add(lock);
+    try{
+      let selection=null;
+      const maxExtra=Math.max(0,Math.floor(n(actor.system?.pools?.stam?.value))-1);
+      await Dialog.prompt({title:"Попытка освобождения: "+actor.name,
+        content:'<p>По книге (с. 117) попытка стоит 1 Выносливость; можно вложить больше. '+
+          (active.escapeRequired!==null?'Из сети требуется '+active.escapeRequired+' успех(ов).':
+            'Обычный захват требует состязания с Мощью схватившего; решение подтверждает мастер.')+
+          '</p><div class="form-group"><label>Проверка</label><select id="hkEscapeStat">'+
+          '<option value="pow">Мощь</option><option value="grace">Грация</option></select></div>'+
+          '<div class="form-group"><label>Дополнительно вложить Выносливость (0..'+maxExtra+
+          ')</label><input type="number" id="hkEscapeExtra" min="0" max="'+maxExtra+'" value="0"/></div>',
+        label:"Потратить Выносливость и бросить",rejectClose:false,
+        callback:html=>selection={stat:html.find("#hkEscapeStat").val(),
+          extraStamina:Number(html.find("#hkEscapeExtra").val())}});
+      if(!selection)return null;
+      const preview=previewEscape(actor,selection);
+      if(!preview.valid)return ui.notifications.warn("Освобождение недоступно: "+preview.reason);
+      const debit=await spendEscapeStamina(actor,preview);
+      if(!debit.ok)return ui.notifications.warn("Освобождение не проведено: "+debit.reason);
+      const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,selection.stat)))+selection.extraStamina;
+      const speaker=ChatMessage.getSpeaker({actor});
+      const result=await HK.rollPool({dice,speaker,flavor:"Освобождение: "+actor.name+
+        " ("+selection.stat+" "+dice+"d6; Выносливость "+preview.cost+")"});
+      let successes=result.succ;
+      if(HK.effectiveStatHalf(actor,selection.stat))
+        successes=await HK.rerollOneFailureFromHalf({roll:result.roll,speaker,label:"Освобождение"});
+      const outcome=await finishEscape(actor,{status:preview.status,successes});
+      await ChatMessage.create({speaker,content:'<div class="hk-chat-card"><h3>Освобождение: '+esc(actor.name)+'</h3>'+
+        '<p>Потрачено Выносливости: '+preview.cost+'; успехов: '+successes+'.</p>'+
+        (outcome.opposed?'<p>Состязание против Мощи схватившего: мастер сравнивает результаты и снимает статус вручную.</p>':
+          outcome.escaped?'<p>Требуемые успехи набраны. Захват снят.</p>':
+          '<p>Освободиться не удалось, захват продолжается.</p>')+'</div>'});
+      return outcome;
+    }finally{pendingGrapple.delete(lock);}
+  },
+
+  async releaseGrapple(actor){
+    if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
+      return ui.notifications.warn("Снять подтверждённый захват вручную может только активный Мастер.");
+    if(!actor?.system?.combat?.statuses?.grappled)return ui.notifications.warn("Персонаж не схвачен.");
+    const result=await releaseGrapple(actor);
+    if(result.ok)ui.notifications.info("Снят захват: "+actor.name);
+    return result;
+  },
+
   async rollInitiative(actor,{sourceToken=null}={}){
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace")));
@@ -486,10 +578,21 @@ export const HK = {
     }
 
     if(grappleAttack){
-      const escape=grappleEscapeThreshold(w,quality);
+      const escapeRequired=grappleEscapeThreshold(w,quality);
+      const targetUuid=targetActor?.uuid??"";
       await ChatMessage.create({
         speaker:ChatMessage.getSpeaker({actor}),
-        content:`<div class="hk-chat-card"><h3>Захват: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b>: ${succ} успех(ов), без обычного урона.</p>${escape!==null?`<p>Для освобождения требуется ${escape} успех(ов) (Качество сети).</p>`:""}<p>Применение захвата и освобождение подтверждает мастер; кнопки нанесения урона нет.</p></div>`
+        flags:{"hk-rpg":{grappleAttack:{
+          attackerUuid:actor.uuid,targetUuid,weaponUuid:weapon.uuid,
+          weaponName:weapon.name,attackSuccesses:succ,escapeRequired
+        }}},
+        content:'<div class="hk-chat-card"><h3>Захват: '+esc(weapon.name)+'</h3>'+
+          '<p><b>'+esc(actor.name)+'</b>: '+succ+' успех(ов), без обычного урона. Бросок по Мощи; цель может защититься.</p>'+
+          (escapeRequired!==null?'<p>Освобождение из сети: '+escapeRequired+' успех(ов) (Качество сети).</p>':
+            '<p>Освобождение от обычного захвата: состязание Мощи или Грации против Мощи схватившего.</p>')+
+          (targetUuid?'<button type="button" class="hk-chat-apply-grapple">Мастер: подтвердить захват после защиты цели</button>':
+            '<p>Цель не выбрана. Состояние из этого броска не назначается; повторите атаку с Target.</p>')+
+          '<p>Статус возникает лишь при оставшихся после защиты успехах и подтверждении мастера.</p></div>'
       });
       return {roll,succ,damage:0,grapple:true,targetActor};
     }
@@ -625,6 +728,16 @@ export const HK = {
 
 const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
+   const root=html?.querySelectorAll?html:html?.[0];
+   for(const button of root?.querySelectorAll(".hk-chat-apply-grapple")??[]){
+     if(boundDamageButtons.has(button))continue;
+     boundDamageButtons.add(button);
+     button.addEventListener("click",async ev=>{
+       ev.preventDefault();button.disabled=true;
+       try{await HK.confirmGrappleFromChat(message);}
+       finally{button.disabled=false;}
+     });
+   }
   const root=html?.querySelectorAll?html:html?.[0];
   for(const button of root?.querySelectorAll(".hk-chat-apply-damage")??[]){
     if(boundDamageButtons.has(button))continue;
@@ -658,6 +771,8 @@ function exposeHKApi() {
     toggleEquip: item => HK.toggleEquip(item),
     rollInitiative: (actor, options) => HK.rollInitiative(actor, options),
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
+    escapeGrapple: actor => HK.escapeGrapple(actor),
+    releaseGrapple: actor => HK.releaseGrapple(actor),
     applyAttackDamageToActor: (actor, payload) => HK.applyAttackDamageToActor(actor, payload),
     applySizeTemplate: (actor, key) => HK.applySizeTemplate(actor, key),
     syncActorMaximums: actor => HK.syncActorMaximums(actor)
