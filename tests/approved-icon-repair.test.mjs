@@ -13,7 +13,7 @@ const source=(t=target,img="icons/svg/item-bag.svg",extra={})=>({
 });
 test("all approved icon paths exactly match listed local image seeds",()=>{
   const {targets,errors}=approvedIconTargets(registry,seeds);
-  assert.deepEqual(errors,[]);assert.equal(targets.size,45);
+  assert.deepEqual(errors,[]);assert.equal(targets.size,41);
   assert.equal(targets.get(target.legacyKey).img,icon);
 });
 test("previously imported generic weapon art receives approved icon and baseline",()=>{
@@ -72,32 +72,22 @@ test("shield and armor reference items inherit their approved icons",()=>{
   assert(p.operations.every(o=>o.img.startsWith("systems/hk-rpg/assets/items/")));
 });
 
-test("approved MP-09-A focus icons are eligible although rule mechanics remain PARTIAL",()=>{
-  const {targets,errors}=approvedIconTargets(registry,seeds);
-  assert.deepEqual(errors,[]);
-  for(let i=1;i<=4;i++){
-    const id="focus-"+String(i).padStart(4,"0"),r=registry.records.find(r=>r.id===id);
-    assert(r);assert.equal(r.state,"PARTIAL");
-    assert.equal(targets.get(r.legacyKey).assetId,id+"-icon");
-    const plan=planApprovedIconRepair(registry,seeds,{items:[source(r)],actors:[]});
-    assert.equal(plan.planned,1,id);
-    assert.deepEqual(plan.conflicts,[]);
-    const op=plan.operations[0];
-    assert.equal(op.img,"systems/hk-rpg/assets/items/focus/"+id+".webp");
-    assert.deepEqual(Object.keys(op.patch).sort(),["flags.hk-rpg.syncBaseline","img"].sort());
-    assert.equal(planApprovedIconRepair(registry,seeds,{items:[source(r,op.img)],actors:[]}).planned,0);
-  }
-});
-test("approved focus icons never replace user art, actor resources or custom baselines",()=>{
- const r=registry.records.find(r=>r.id==="focus-0001"),art="worlds/custom/mage-talisman.webp";
- const p=planApprovedIconRepair(registry,seeds,{
-   items:[],actors:[{_id:"a",system:{pools:{heart:{value:1}}},
-     items:[source(r,"icons/svg/item-bag.svg",{syncBaseline:JSON.stringify({img:"icons/svg/item-bag.svg","system.quality":2})}),
-       source(r,art)]}]
- });
- assert.equal(p.planned,1);
- assert.equal(p.operations[0].parentId,"a");
- assert.equal(p.operations[0].patch["system.quality"],undefined);
- assert.equal(JSON.parse(p.operations[0].patch["flags.hk-rpg.syncBaseline"])["system.quality"],2);
- assert(p.conflicts.some(x=>x.reason==="custom-art-preserved"));
+
+test("revoked F1 icons cannot re-enter approved targets or touch old user documents",()=>{
+ const {targets,errors}=approvedIconTargets(registry,seeds);
+ assert.deepEqual(errors,[]);
+ assert.equal(targets.size,41);
+ for(let i=1;i<=4;i++){
+   const id="focus-"+String(i).padStart(4,"0"),r=registry.records.find(r=>r.id===id);
+   assert(r);assert.equal(r.state,"PARTIAL");
+   assert.equal(registry.assets.find(a=>a.id===id+"-icon").visualReviewStatus,"REWORK");
+   assert(!targets.has(r.legacyKey));
+   for(const img of ["icons/svg/item-bag.svg","worlds/custom/mage-talisman.webp",
+       "systems/hk-rpg/assets/items/focus/"+id+".webp"]){
+     const x=source(r,img,{syncBaseline:JSON.stringify({img,"system.quality":2})});
+     const p=planApprovedIconRepair(registry,seeds,{items:[x],actors:[]});
+     assert.equal(p.planned,0);
+     assert.deepEqual(p.operations,[]);
+   }
+ }
 });
