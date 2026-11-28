@@ -8,6 +8,13 @@
     </div>
   </header>
 
+  {{#if isPartialContent}}
+  <section class="box">
+    <p class="hk-muted"><b>PARTIAL — документная запись не завершена.</b> Внесены только имеющиеся исходные данные. Неперенесённые эффекты и ограничения требуют проверки Мастером; статус DONE не присвоен.</p>
+  </section>
+  {{/if}}
+
+
   {{#if isShield}}
   <section class="box">
     <h3>{{localize "HKRPG.Shield"}}</h3>
