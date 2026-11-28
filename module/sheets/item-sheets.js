@@ -160,12 +160,12 @@ export class HKWeaponSheet extends HKBaseItemSheet {
         title:"HKRPG: оплата улучшения",
         content:"<p>Применить «"+next.name+"» за "+initial.cost.geo+
           " Гео и "+initial.cost.paleOre+
-          " Бледной руды? Операция изменит оружие и баланс персонажа.</p>",
+          " Бледной руды?</p><p>Для улучшения по правилам нужен мастер-оружейник (RUS v1.8, с. 93). Нажимая «Да», мастер подтверждает наличие его услуг. Будут изменены оружие и баланс персонажа; отдельные предметы руды в инвентаре не расходуются автоматически.</p>",
         defaultYes:false
       });
       if(!accepted)return;
       try{
-        const result=await purchaseWeaponUpgrade(actor,this.item,stage);
+        const result=await purchaseWeaponUpgrade(actor,this.item,stage,{smithConfirmed:true});
         if(result.ok)ui.notifications.info("HKRPG: «"+next.name+"» куплено, ресурсы списаны.");
         else ui.notifications.error("HKRPG: улучшение не завершено ("+result.reason+
           (result.recovery?", восстановление: "+result.recovery:"")+
