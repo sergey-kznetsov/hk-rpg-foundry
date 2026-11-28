@@ -61,7 +61,7 @@ test("MP-03: transaction journal can only be updated by active GM purchase/recov
     assert.equal(validateActorUpgradeWrite(a,payload,{hkRpgWeaponUpgrade:true},player).reason,"gm-required");
     assert.equal(validateActorUpgradeWrite(a,payload,{hkRpgWeaponUpgrade:true},gm).ok,true);
   }
-  globalThis.game.users.activeGM.id="different";
+  globalThis.game.users.activeGM={id:"different",isGM:true};
   assert.equal(validateActorUpgradeWrite(a,{"system.currency.geo":10},{},gm).reason,"gm-required");
 }));
 test("MP-03: player cannot set upgraded stage through Item.update; GM can correct manually",()=>asActiveGM(()=>{
