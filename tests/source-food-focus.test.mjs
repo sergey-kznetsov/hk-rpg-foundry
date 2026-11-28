@@ -33,6 +33,8 @@ function item(name="Паек с растениями",a=actor()){
 }
 function focus(name="Палочка",a=actor()){
   const data=focusByName(name);
+  if(!a.items.some(i=>i.type==="art"&&i.name==="Целебная Пыльца"))
+    a.items.push({id:"known-art",type:"art",name:"Целебная Пыльца",system:{prepared:false}});
   const x={id:name,type:"focus",parent:a,system:{...data.system,storedTechnique:"Целебная Пыльца"}};
   a.items.push(x);return x;
 }
@@ -78,8 +80,8 @@ test("13 upgrades are PARTIAL with source page locators, not DONE or art-approve
  assert.equal(rows.length,13);
  assert(rows.every(r=>r.state==="PARTIAL"&&r.locator&&!r.assets.length));
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,133);
- assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,342);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,154);
+ assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,321);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
 });
 test("raw food records manual spoilage but not invented automatic poison rolls",()=>{
@@ -196,4 +198,22 @@ test("Item hook and item sheet are wired without turning pending rules into DONE
  const schema=JSON.parse(file("template.json"));
  assert.equal(schema.Item.focus.storedTechnique,"");
  assert.equal(schema.Item.consumable.manualResolution,false);
+});
+
+test("focus attunement verifies actual known Art or Spell in Actor inventory",()=>{
+ const a=actor(),f=focus("Палочка",a);
+ f.system.storedTechnique="Несуществующая Тайна";
+ assert.equal(previewFocusAttunement(a,f,{duringRest:true}).reason,"technique-not-known");
+ a.items.push({id:"known-spell",type:"spell",name:"Несуществующая Тайна",system:{prepared:false}});
+ const valid=previewFocusAttunement(a,f,{duringRest:true});
+ assert.equal(valid.ok,true);
+ assert.equal(valid.techniqueId,"known-spell");
+ a.items.push({id:"duplicate",type:"art",name:"Несуществующая Тайна",system:{}});
+ assert.equal(previewFocusAttunement(a,f,{duringRest:true}).reason,"ambiguous-technique-name");
+});
+test("focus may use a known but not currently prepared technique, as on source p.98",()=>{
+ const a=actor(),f=focus("Скипетр",a);
+ const technique=a.items.find(x=>x.type==="art");
+ assert.equal(technique.system.prepared,false);
+ assert.equal(previewFocusAttunement(a,f,{duringRest:true}).ok,true);
 });
