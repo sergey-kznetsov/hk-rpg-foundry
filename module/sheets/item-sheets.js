@@ -33,7 +33,12 @@ class HKBaseItemSheet extends ItemSheet {
       const quality=Number(this.item.system?.quality);
       const next=focusUpgradeQuote(quality,quality+1);
       data.focusUpgradeQuote=next.ok?next:null;
-      data.focusCanAttune=!!String(this.item.system?.storedTechnique??"").trim();
+      const owner=this.item.actor??this.item.parent;
+      data.focusKnownTechniques=Array.from(owner?.items??[])
+        .filter(i=>["art","spell"].includes(i.type))
+        .map(i=>({id:i.id,name:i.name,type:i.type==="spell"?"Тайна":"Искусство"}));
+      data.focusCanAttune=data.focusKnownTechniques.some(t=>
+        t.name===String(this.item.system?.storedTechnique??"").trim());
     }
     if(this.item.type==="weapon"){
       const sys=this.item.system??{},selected=new Set(sys.modifications??[]);
