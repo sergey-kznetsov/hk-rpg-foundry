@@ -98,7 +98,7 @@ export class HKBugSheet extends ActorSheet {
   }
 
   async _rollStat(statKey) {
-    const dice = HK.effectiveStat(this.actor, statKey);
+    const dice = HK.checkStatDice(this.actor, statKey);
     const rerollFromHalf = HK.effectiveStatHalf(this.actor, statKey) ? 1 : 0;
     const speaker = ChatMessage.getSpeaker({ actor: this.actor });
     const { roll } = await HK.rollPool({ dice, speaker, flavor: `Проверка: ${HK.statLabels[statKey] ?? statKey} (${dice}d6)` });
@@ -106,7 +106,7 @@ export class HKBugSheet extends ActorSheet {
   }
 
   async _rollSkill(statKey, skillKey) {
-    const statDice = HK.effectiveStat(this.actor, statKey);
+    const statDice = HK.checkStatDice(this.actor, statKey);
     const skillDice = HK.effectiveSkill(this.actor, skillKey);
     const dice = statDice + skillDice;
     const speaker = ChatMessage.getSpeaker({ actor: this.actor });

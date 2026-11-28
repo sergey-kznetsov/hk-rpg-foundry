@@ -110,6 +110,36 @@ export function applyNumberEffects(base, effects, key) {
   return value;
 }
 
+// Core numerical rules: Russian rulebook v1.8, pp. 5, 7–9.
+export function normalizeStat(value, half = 0) {
+  const units = Math.max(0, Math.round(n(value) * 2 + n(half)));
+  return { value: Math.floor(units / 2), half: units % 2 };
+}
+
+export function encumbranceFor(carry, weight) {
+  const limit = Math.max(0, Math.floor(n(carry)));
+  const carried = Math.max(0, n(weight));
+  const state = carried > 2 * limit ? "blocked" : carried > limit ? "overloaded" : "ok";
+  return { state, penalty: state === "ok" ? 0 : -1, surcharge: state === "ok" ? 0 : 1 };
+}
+
+export function checkStatDice(actor, key) {
+  const penalty = ["pow", "grace"].includes(key) ? n(actor.system?.derived?.encumbrancePenalty) : 0;
+  return Math.max(0, effectiveStat(actor, key) + penalty);
+}
+
+export function selectEquippedArmor(items) {
+  return Array.from(items ?? []).find(i => i.type === "armor" && i.system?.equipped === true &&
+    n(i.system?.defense?.durability?.value) > 0) ?? null;
+}
+
+export function damageAfterAbsorption(damage, absorption) {
+  const remaining = Math.max(0, n(damage));
+  const rating = Math.max(0, n(absorption));
+  if (remaining === 0 || rating === 0) return remaining;
+  return Math.max(0, remaining - 1 - Math.floor(remaining / rating));
+}
+
 export function calculateEffectiveSystem(actor) {
   const system = actor.system ?? {};
   const effects = collectItemEffects(actor);
@@ -123,10 +153,10 @@ export function calculateEffectiveSystem(actor) {
 
   for (const key of STAT_KEYS) {
     const base = system.stats?.[key] ?? {};
-    effective.stats[key] = {
-      value: applyNumberEffects(n(base.value), effects, `stats.${key}.value`),
-      half: applyNumberEffects(n(base.half), effects, `stats.${key}.half`)
-    };
+    effective.stats[key] = normalizeStat(
+      applyNumberEffects(n(base.value), effects, `stats.${key}.value`),
+      applyNumberEffects(n(base.half), effects, `stats.${key}.half`)
+    );
   }
 
   for (const key of SKILL_KEYS) {

@@ -4,7 +4,7 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/hk.js
-import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf } from "./mechanics/effects.js";
+import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
@@ -66,6 +66,7 @@ export const HK = {
   content: HKContentImporter,
   effectiveStat,
   effectiveStatHalf,
+  checkStatDice,
   effectiveSkill,
   effectivePoolMax,
   effectiveMeta,
@@ -159,10 +160,7 @@ export const HK = {
   },
 
   getEquippedArmor(actor) {
-    const armors = actor.items.filter(i => i.type === "armor");
-    const equipped = armors.filter(a => a.system?.equipped !== false);
-    const usable = equipped.find(a => (a.system?.defense?.durability?.value ?? 0) > 0);
-    return usable ?? equipped[0] ?? armors[0] ?? null;
+    return selectEquippedArmor(actor.items);
   },
 
   sumConditionModifier(actor, key) {
@@ -197,7 +195,8 @@ export const HK = {
     }
 
     const absorption = Math.max(0, HK.effectiveMeta(targetActor, "absorption"));
-    const finalDamage = Math.max(0, afterDR - absorbSucc - absorption);
+    const finalDamage = damageAfterAbsorption(afterDR - absorbSucc, absorption);
+    const absorbed = Math.max(0, afterDR - absorbSucc) - finalDamage;
     const hp = Math.max(0, n(targetActor.system?.pools?.heart?.value));
     await targetActor.update({ "system.pools.heart.value": Math.max(0, hp - finalDamage) });
 
@@ -211,7 +210,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${finalDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощение: ${absorption}; Сердца: ${hp} → ${Math.max(0, hp - finalDamage)}.</p></div>`
+      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${finalDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); Сердца: ${hp} → ${Math.max(0, hp - finalDamage)}.</p></div>`
     });
 
     return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption, finalDamage };
@@ -299,16 +298,20 @@ export const HK = {
     if (spend > currentStam) return ui.notifications.warn("Недостаточно Выносливости.");
     if (spend > 0) await actor.update({ "system.pools.stam.value": currentStam - spend });
 
-    const statDice = Math.max(0, HK.effectiveStat(actor, statKey));
+    const statDice = HK.checkStatDice(actor, statKey);
     const skillDice = skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta");
     const dice = Math.max(0, statDice + skillDice + invested + conditionDice - rangePenalty);
 
-    const { roll, succ } = await HK.rollPool({
+    const { roll, succ: initialSucc } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
       flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
+
+    const succ = HK.effectiveStatHalf(actor, statKey)
+      ? await HK.rerollOneFailureFromHalf({ roll, speaker: ChatMessage.getSpeaker({ actor }), label: HK.statLabels[statKey] ?? statKey })
+      : initialSucc;
 
     if (succ <= 0) {
       await ChatMessage.create({

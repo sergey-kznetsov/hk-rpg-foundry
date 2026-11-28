@@ -1,0 +1,17 @@
+name: HKRPG regression tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-default-type=module --test tests/*.test.mjs
+      - run: find module -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check

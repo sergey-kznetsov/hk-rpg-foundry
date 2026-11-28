@@ -5,7 +5,7 @@
  */
 // module/documents/actor.js
 import { HK } from "../hk.js";
-import { calculateEffectiveSystem } from "../mechanics/effects.js";
+import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
 
 const TECH_TYPES = new Set(["art", "spell"]);
 const WEIGHT_TYPES = new Set(["weapon", "shield", "armor", "focus", "consumable", "gear"]);
@@ -68,17 +68,9 @@ export class HKActor extends Actor {
     const carry = Math.floor(rawPow);
     const carriedWeight = this.items.reduce((total, item) => total + itemWeight(item), 0);
     const hardLoad = Math.max(0, carry * 2);
-    const encumbrance = carriedWeight > hardLoad ? "blocked" : (carriedWeight > carry ? "overloaded" : "ok");
-    const encumbrancePenalty = encumbrance === "ok" ? 0 : -1;
-    const staminaSurcharge = encumbrance === "ok" ? 0 : 1;
-
-    if (encumbrancePenalty) {
-      s.effective.stats.pow.value = Math.max(0, rawPow + encumbrancePenalty);
-      s.effective.stats.grace.value = Math.max(0, rawGrace + encumbrancePenalty);
-    }
-
-    const pow = n(s.effective?.stats?.pow?.value ?? rawPow);
-    const grace = n(s.effective?.stats?.grace?.value ?? rawGrace);
+    const { state: encumbrance, penalty: encumbrancePenalty, surcharge: staminaSurcharge } = encumbranceFor(carry, carriedWeight);
+    // Encumbrance penalizes checks, not the underlying attributes or derived slots.
+    const grace = rawGrace + n(s.effective?.stats?.grace?.half) / 2;
 
     s.derived ??= {};
     s.derived.carry = carry;
@@ -92,8 +84,8 @@ export class HKActor extends Actor {
     s.derived.dr = (armor && durability > 0) ? dr : 0;
 
     const baseSpeed = n(s.effective?.meta?.speed ?? s.meta?.speed);
-    const speedDelta = HK.sumConditionModifier(this, "speedDelta");
-    s.derived.speed = Math.max(0, baseSpeed + speedDelta);
+    // The effects engine already includes condition speedDelta.
+    s.derived.speed = Math.max(0, baseSpeed);
 
     const traits = this.items.filter(i => i.type === "trait");
     const mainTraits = traits.filter(i => !bool(i.system?.isSubtrait));
