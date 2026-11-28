@@ -116,7 +116,8 @@
             "pairable": false,
             "selfPair": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0004.webp"
       },
       {
         "name": "Штопальная игла",
@@ -148,7 +149,8 @@
             "pairable": false,
             "selfPair": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0005.webp"
       },
       {
         "name": "Шпилька",
@@ -180,7 +182,8 @@
             "pairable": false,
             "selfPair": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0006.webp"
       },
       {
         "name": "Булавка",
@@ -212,7 +215,8 @@
             "pairable": true,
             "selfPair": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0007.webp"
       },
       "Кнопка",
       "Кол",
