@@ -74,12 +74,12 @@ test("source p.98: four distinct focus slots, hands, attack and prices",()=>{
  assert.equal(focusByName("Палочка").system.range,"Дальний (5)");
  assert.equal(focusByName("Посох фокусировки").system.focusType,"Гвоздь");
 });
-test("13 source-backed food and focus cards stay PARTIAL; only four focus icons have approval",()=>{
+test("13 source-backed food and focus cards stay PARTIAL; historic F1 art is REWORK",()=>{
  const names=new Set([...focusNames,...foods.map(x=>x[0])]);
  const rows=registry.records.filter(r=>names.has(r.name)&&["focus","consumable"].includes(r.type));
  assert.equal(rows.length,13);
  assert(rows.every(r=>r.state==="PARTIAL"&&r.locator));
- assert(rows.filter(r=>r.type==="focus").every(r=>r.assets.length===1));
+ assert(rows.filter(r=>r.type==="focus").every(r=>r.assets.length===1&&registry.assets.find(a=>a.id===r.assets[0]).visualReviewStatus==="REWORK"));
  assert(rows.filter(r=>r.type==="consumable").every(r=>r.assets.length===0));
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
  assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,154);
