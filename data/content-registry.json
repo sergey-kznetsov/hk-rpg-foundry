@@ -217,7 +217,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0014-icon"
+      ]
     },
     {
       "id": "weapon-0015",
@@ -228,7 +230,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0015-icon"
+      ]
     },
     {
       "id": "weapon-0016",
@@ -239,7 +243,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0016-icon"
+      ]
     },
     {
       "id": "weapon-0017",
@@ -250,7 +256,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0017-icon"
+      ]
     },
     {
       "id": "weapon-0018",
@@ -261,7 +269,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0018-icon"
+      ]
     },
     {
       "id": "weapon-0019",
@@ -272,7 +282,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0019-icon"
+      ]
     },
     {
       "id": "weapon-0020",
@@ -283,7 +295,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Оружие (2/4), с. 89",
       "state": "DATA_READY",
-      "assets": []
+      "assets": [
+        "weapon-0020-icon"
+      ]
     },
     {
       "id": "weapon-0021",
@@ -5704,6 +5718,118 @@
       "height": 128,
       "format": "webp",
       "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0014-icon",
+      "contentId": "weapon-0014",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0014.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "7e021f9a05bf3c049bc362463952e09e306952fb5d5f32dbfd7a96cd8a288591",
+      "gitBlob": "f3a8da2e29e6485b22978a638f423ad89681a719",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0015-icon",
+      "contentId": "weapon-0015",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0015.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "8139bd2ba57d63d62748d3e4785d058e7f53bb64c4bbc348419fd6d891d3e9c3",
+      "gitBlob": "d40aa678410730ca2e90202c54438958cbbb1f98",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0016-icon",
+      "contentId": "weapon-0016",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0016.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "8999ebcdcd5e077829acf2411a33ba5529e53958f5c81efb7dc578eb3d686c41",
+      "gitBlob": "24ac00ade94602b9d2af6e87b22a5a8cb139b14f",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0017-icon",
+      "contentId": "weapon-0017",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0017.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "111808b599c3efabe50f3024c2a4adb1284635a620bc32571873b503c32e77ef",
+      "gitBlob": "6474ebca4b4071493b6fe7cb8f2ab58c1c1b3a99",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0018-icon",
+      "contentId": "weapon-0018",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0018.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "d841a37b42db6264c774d36b0620904a3acb961050658ddae4eb38c58d88c08b",
+      "gitBlob": "f7e819cf4728f325cc93c7d8fb08f4569fea86e8",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0019-icon",
+      "contentId": "weapon-0019",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0019.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "372ceb91f6eddb95174d649c4d83ea649a79225dfb581b4cd7e7b40cdf7ddae5",
+      "gitBlob": "fa7682b6d71add5f54300e60a14aab3ee6d0236b",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+    },
+    {
+      "id": "weapon-0020-icon",
+      "contentId": "weapon-0020",
+      "kind": "icon",
+      "path": "assets/items/weapons/weapon-0020.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно согласовал семь иконок («согласовано»)",
+      "provenance": "Оригинальная генерация ChatGPT, gen_id de894653-2ec8-4283-81e2-b1c8fa5ecdbf; исходник SHA-256 cf76caba5318f1146ca4ca107942862a10d627f8180425047799b4f9743eb3a9; разделение по компонентам, очистка изолированных артефактов и уменьшение без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+      "sha256": "cc0cf9b5ea2221745ab87e0e3462e5bf737fab43dc288fbd8d24dbe3f1410ac8",
+      "gitBlob": "ed02875f9bad3483dc56fcffd30ea6237da9e275",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
     }
   ]
 }

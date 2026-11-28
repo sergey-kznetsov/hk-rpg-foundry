@@ -463,7 +463,8 @@
             "pairable": false,
             "strictTwoHanded": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0014.webp"
       },
       {
         "name": "Хлыст",
@@ -503,7 +504,8 @@
             "pairable": true,
             "strictTwoHanded": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0015.webp"
       },
       {
         "name": "Бумеранг",
@@ -544,7 +546,8 @@
             "pairable": true,
             "strictTwoHanded": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0016.webp"
       },
       {
         "name": "Винт",
@@ -584,7 +587,8 @@
             "pairable": false,
             "strictTwoHanded": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0017.webp"
       },
       {
         "name": "Клык",
@@ -623,7 +627,8 @@
             "pairable": false,
             "strictTwoHanded": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0018.webp"
       },
       {
         "name": "Длинный клык",
@@ -662,7 +667,8 @@
             "pairable": false,
             "strictTwoHanded": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0019.webp"
       },
       {
         "name": "Ультраклык",
@@ -701,7 +707,8 @@
             "pairable": false,
             "strictTwoHanded": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0020.webp"
       },
       "Болт",
       "Метательный болт",
