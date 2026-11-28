@@ -226,7 +226,12 @@ test("foreign same-named NPC is never adopted or duplicated",async()=>{
   }finally{e.restore();}
 });
 test("concurrent actor modification after backup is skipped, not overwritten",async()=>{
-  const e=environment({actors:[initialActor()],sourceData:{actors:[fixture.actors[0]]},
+  const old=initialActor();
+  old.system.meta.speed=2;
+  const previous=JSON.parse(old.flags["hk-rpg"].syncBaseline);
+  previous["system.meta.speed"]=2;
+  old.flags["hk-rpg"].syncBaseline=JSON.stringify(previous);
+  const e=environment({actors:[old],sourceData:{actors:[fixture.actors[0]]},
     onPersist:({actors})=>{actors[0].raw.system.meta.notes="Other GM edited this";}});
   try{
     const report=await syncManualActors({apply:true});
