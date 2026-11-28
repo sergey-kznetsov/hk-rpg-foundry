@@ -46,7 +46,7 @@
   {{#if isFocus}}
   <section class="box">
     <h3>{{localize "HKRPG.Focus"}}</h3>
-    <div class="row"><label>{{localize "HKRPG.Quality"}}</label><input type="number" name="system.quality" value="{{system.quality}}"/></div>
+    <div class="row"><label>{{localize "HKRPG.Quality"}}</label><input type="number" min="1" max="3" step="1" name="system.quality" value="{{system.quality}}" {{#unless isActiveGM}}disabled{{/unless}}/></div>
     <div class="row"><label>{{localize "HKRPG.Kind"}}</label><input name="system.focusType" value="{{system.focusType}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DamageBase"}}</label><input type="number" name="system.damageBase" value="{{system.damageBase}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
@@ -136,6 +136,12 @@
     <div class="row"><label>{{localize "HKRPG.Quantity"}}</label><input type="number" name="system.quantity" value="{{system.quantity}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Satiety"}}</label><input type="number" name="system.satiety" value="{{system.satiety}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Effect"}}</label><input name="system.effect" value="{{system.effect}}"/></div>
+    <div class="row"><label>Вес порции</label><span>{{system.weight}}</span></div>
+    <div class="row"><label>Цена порции (Гео)</label><span>{{system.price}}</span></div>
+    {{#if system.manualResolution}}
+    <p class="hk-muted"><b>Разрешается Мастером:</b> особый эффект этого расходника пока нельзя безопасно применить одной кнопкой. Порция автоматически не списывается.</p>
+    {{/if}}
+    {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
   {{/if}}
 
