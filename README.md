@@ -46,7 +46,7 @@ FoundryVTT/Data/systems/hk-rpg/system.json
 https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json
 ```
 
-Для установленной системы используйте Setup → Game Systems → Update у HKRPG. Foundry сам получает манифест из main и автоматически загружает пакет напрямую с codeload.github.com; ручная загрузка и распаковка не нужны. Для этого хост Foundry должен иметь HTTPS-доступ к raw.githubusercontent.com и codeload.github.com. При повторном fetch failed проверьте DNS, прокси и сетевые ограничения на самом хосте Foundry. Не удаляйте игровой мир. Прямой codeload — промежуточный канал разработки; версионированные GitHub Releases остаются задачей MP-03.
+Для установленной системы используйте Setup → Game Systems → Update у HKRPG. Foundry автоматически получает system.json и версионированный ZIP с raw.githubusercontent.com. Ручная распаковка не нужна. Разработчик обязан при каждом обновлении версии собрать пакет командой python scripts/package_system.py и опубликовать ZIP и system.json одним коммитом; CI проверяет совпадение файлов. При сетевой ошибке проверять доступ к raw.githubusercontent.com с хоста Foundry.
 
 После перезапуска Foundry создайте мир на системе `Unofficial Hollow Knight RPG`.
 
