@@ -19,6 +19,9 @@
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input type="number" name="system.attack.range" value="{{system.attack.range}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DamageBase"}}</label><input type="number" name="system.attack.damageBase" value="{{system.attack.damageBase}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DamageType"}}</label><input name="system.attack.damageType" value="{{system.attack.damageType}}"/></div>
+    <div class="row"><label>Перебросы атаки</label><input type="number" min="0" name="system.attack.rerolls" value="{{system.attack.rerolls}}"/></div>
+    <div class="row"><label>Урон после специального перемещения</label><input type="number" min="0" name="system.attack.afterMoveDamageBonus" value="{{system.attack.afterMoveDamageBonus}}"/></div>
+    <div class="row"><label>Документный режим обычной атаки</label><input type="checkbox" name="system.attack.documentRules" {{checked system.attack.documentRules}}/></div>
     <hr/>
     <div class="row"><label>{{localize "HKRPG.StamTax"}}</label><input type="number" name="system.cost.stamTax" value="{{system.cost.stamTax}}"/></div>
     <div class="row"><label>{{localize "HKRPG.StamInvestMax"}}</label><input type="number" name="system.cost.stamInvestMax" value="{{system.cost.stamInvestMax}}"/></div>

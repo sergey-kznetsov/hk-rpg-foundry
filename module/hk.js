@@ -326,7 +326,8 @@ export const HK = {
     const w = weapon.system?.attack ?? {};
     const statKey = w.stat ?? "pow";
     const skillKey = w.skill ?? null;
-    const baseDamage = Math.max(0, n(w.damageBase, 1));
+    let baseDamage = Math.max(0, n(w.damageBase, 1));
+    const documented=w.documentRules===true;
     const damageType = String(w.damageType ?? "physical");
     const range = Math.max(0, n(w.range, 1));
     const ignoreDR = Math.max(0, n(weapon.system?.flags?.ignoreDR));
@@ -339,12 +340,13 @@ export const HK = {
     const autoRangePenalty = HK.distancePenalty(autoExtra);
 
     const surcharge = Math.max(0, n(actor.system?.derived?.staminaSurcharge));
-    const stamTax = Math.max(0, n(weapon.system?.cost?.stamTax) + surcharge);
-    const investMax = Math.max(0, n(weapon.system?.cost?.stamInvestMax));
+    let stamTax = Math.max(0, (documented?0:n(weapon.system?.cost?.stamTax)) + surcharge);
+    const investMax = documented?Math.max(0,n(actor.system?.pools?.stam?.value)):Math.max(0,n(weapon.system?.cost?.stamInvestMax));
     const currentStam = Math.max(0, n(actor.system?.pools?.stam?.value));
     const maxInvest = Math.min(investMax, Math.max(0, currentStam - stamTax));
 
-    let invested = 0;
+    if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
+    let invested = documented?1:0;
     let rangePenalty = autoRangePenalty;
     let confirmed = false;
 
@@ -355,7 +357,9 @@ export const HK = {
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${surcharge ? `, включая +${surcharge} за перегруз` : ""}.</p>
       </div>
-      <div class="form-group"><label>Вложенная выносливость (0..${maxInvest})</label><input id="hkInvest" type="number" value="0" min="0" max="${maxInvest}"/></div>
+      <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
+      ${documented?'<div class="form-group"><label>Налог за предыдущие атаки в этом ходу</label><input id="hkTurnTax" type="number" min="0" value="0"/></div>':""}
+      ${documented&&n(w.afterMoveDamageBonus)>0?'<div class="form-group"><label>Сразу после Рывка, Прыжка или Удара с отскоком</label><input id="hkAfterMove" type="checkbox"/></div>':""}
       <div class="form-group"><label>Штраф дальности</label><input id="hkRangePenalty" type="number" value="${autoRangePenalty}" min="0"/></div>
     `;
 
@@ -366,7 +370,9 @@ export const HK = {
       rejectClose: false,
       callback: html => {
         confirmed = true;
-        invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? 0, 0, maxInvest));
+        invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
+        if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
+        if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
       }
     });
@@ -378,7 +384,7 @@ export const HK = {
     if (spend > 0) await actor.update({ "system.pools.stam.value": available - spend });
 
     const statDice = HK.checkStatDice(actor, statKey);
-    const skillDice = skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
+    const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta");
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
 
@@ -388,9 +394,8 @@ export const HK = {
       flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
-    const succ = HK.effectiveStatHalf(actor, statKey)
-      ? await HK.rerollOneFailureFromHalf({ roll, speaker: ChatMessage.getSpeaker({ actor }), label: HK.statLabels[statKey] ?? statKey })
-      : initialSucc;
+    const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)));
+    const succ=rerolls?await HK.rerollFailedDice({roll,count:rerolls,speaker:ChatMessage.getSpeaker({actor}),label:"Атака"}):initialSucc;
 
     if (succ <= 0) {
       await ChatMessage.create({

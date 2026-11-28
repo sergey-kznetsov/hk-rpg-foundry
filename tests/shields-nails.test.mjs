@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary} from "../module/content/library-sync.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry"),baseline=load("legacy-item-baseline-0.4.12");
+const shields=registry.records.filter(r=>r.type==="shield");
+test("all four approved shields have local paths and matching SHA-256",()=>{for(const r of shields){const a=registry.assets.find(x=>x.contentId===r.id);assert.equal(r.assets[0],a.id);assert.equal(seeds["items-core"].items.shield.find(s=>s.name===r.name).img,"systems/hk-rpg/"+a.path);assert.equal(createHash("sha256").update(readFileSync(new URL("../"+a.path,import.meta.url))).digest("hex"),a.sha256)}});
+test("registry and seed links are valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
+test("three nail profiles match pages 87-88",()=>{assert.deepEqual(seeds["items-core"].items.weapon.slice(0,3).map(x=>[x.system.quality,x.system.attack.damageBase,x.system.attack.range,x.system.hands,x.system.weight,x.system.price,x.system.attack.rerolls,x.system.attack.afterMoveDamageBonus]),[[1,3,1,1,1,100,1,0],[1,4,1,2,2,150,1,0],[1,3,2,2,2,200,1,1]])});
+test("legacy shield icon migration preserves custom art",()=>{const r=shields[0],doc=img=>({documentName:"Item",raw:{_id:"x",name:r.name,type:"shield",img,flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{}}});const a=planLibrary(registry,seeds,baseline,[doc("icons/svg/item-bag.svg")]);assert.equal(a.operations[0].patch.img,seeds["items-core"].items.shield[0].img);const b=planLibrary(registry,seeds,baseline,[doc("worlds/custom.webp")]);assert.equal(b.operations[0].patch.img,undefined);assert.equal(b.conflicts.some(x=>x.path==="img"),true)});
+test("documented nail migration enables rules without resetting equipment",()=>{const r=registry.records.find(r=>r.id==="weapon-0001");const p=planLibrary(registry,seeds,baseline,[{documentName:"Item",raw:{_id:"x",name:r.name,type:"weapon",flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true,attack:{rerolls:0,afterMoveDamageBonus:0,documentRules:false}}}}]);assert.equal(p.operations[0].patch["system.attack.documentRules"],true);assert.equal(p.operations[0].patch["system.attack.rerolls"],1);assert.equal(p.operations[0].patch["system.equipped"],undefined)});

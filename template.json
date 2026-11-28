@@ -167,7 +167,10 @@
         "damageBase": 2,
         "damageType": "physical",
         "kind": "melee",
-        "weaponTypes": []
+        "weaponTypes": [],
+        "rerolls": 0,
+        "afterMoveDamageBonus": 0,
+        "documentRules": false
       },
       "cost": {
         "stamTax": 1,

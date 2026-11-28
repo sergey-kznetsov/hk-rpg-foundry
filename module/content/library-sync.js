@@ -53,6 +53,10 @@ export function planLibrary(registry,seeds,baseline,documents){
           ?{"system.defense.dashJumpPenalty":0,"system.defense.reactionStamTax":0,"system.defense.equipStamCost":0,"system.defense.drTypes":[]}: {};
         const schemaDefaults=Object.fromEntries(Object.entries(newArmorDefaults).filter(([path])=>readPath(doc.raw,path).exists));
         const known={...legacy,...schemaDefaults,...previous};
+        if(r.type==="weapon"&&f.importedAt&&f.sourceKey===r.legacyKey&&own(baseline.byKey,r.legacyKey)){
+          const defaults={"system.attack.rerolls":0,"system.attack.afterMoveDamageBonus":0,"system.attack.documentRules":false};
+          for(const [path,value] of Object.entries(defaults))if(!own(known,path)&&readPath(doc.raw,path).exists)known[path]=value;
+        }
         // Only a proven old import with the generic Foundry item icon can
         // adopt a first approved icon automatically. Never overwrite custom art.
         if(f.importedAt&&f.sourceKey===r.legacyKey&&!own(known,"img")&&doc.raw.img==="icons/svg/item-bag.svg")known.img=doc.raw.img;

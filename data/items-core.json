@@ -2,9 +2,88 @@
   "source": "The Unofficial Hollow Knight RPG RUS v1.8",
   "items": {
     "weapon": [
-      "Гвоздь",
-      "Великий гвоздь",
-      "Гвоздь-копье",
+      {
+        "name": "Гвоздь",
+        "system": {
+          "quality": 1,
+          "weight": 1,
+          "hands": 1,
+          "price": 100,
+          "description": "Одна неудачная кость атаки может быть переброшена. Источник: RUS v1.8, с. 87–88.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "nail"
+            ],
+            "rerolls": 1,
+            "afterMoveDamageBonus": 0,
+            "documentRules": true
+          },
+          "flags": {
+            "pairable": false
+          }
+        }
+      },
+      {
+        "name": "Великий гвоздь",
+        "system": {
+          "quality": 1,
+          "weight": 2,
+          "hands": 2,
+          "price": 150,
+          "description": "Двуручное оружие; Жук-тягач или жук с Мощью 5 и выше может держать его одной рукой. Одна неудачная кость атаки может быть переброшена. Тяжёлое оружие: при атаке возникает Дисбаланс. Источник: RUS v1.8, с. 87–88.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "nail",
+              "fang"
+            ],
+            "rerolls": 1,
+            "afterMoveDamageBonus": 0,
+            "documentRules": true
+          },
+          "flags": {
+            "pairable": false
+          }
+        }
+      },
+      {
+        "name": "Гвоздь-копье",
+        "system": {
+          "quality": 1,
+          "weight": 2,
+          "hands": 2,
+          "price": 200,
+          "description": "Двуручное оружие; Жук-тягач или жук с Мощью 5 и выше может держать его одной рукой. Одна неудачная кость атаки может быть переброшена. После Рывка, Прыжка или Удара с отскоком атака наносит на 1 больше урона. Досягаемость — две клетки. Тяжёлое оружие: при атаке возникает Дисбаланс. Источник: RUS v1.8, с. 87–88.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 2,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "nail"
+            ],
+            "rerolls": 1,
+            "afterMoveDamageBonus": 1,
+            "documentRules": true
+          },
+          "flags": {
+            "pairable": false
+          }
+        }
+      },
       "Игла",
       "Штопальная игла",
       "Шпилька",
@@ -55,7 +134,8 @@
             "noExtraDamage": true,
             "pairable": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/shields/shield-0001.webp"
       },
       {
         "name": "Щит-монетка",
@@ -72,7 +152,8 @@
             "noExtraDamage": true,
             "pairable": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/shields/shield-0002.webp"
       },
       {
         "name": "Щит-крыло",
@@ -92,7 +173,8 @@
             "noExtraDamage": true,
             "pairable": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/shields/shield-0003.webp"
       },
       {
         "name": "Панцирный щит",
@@ -120,7 +202,8 @@
             "noExtraDamage": true,
             "pairable": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/shields/shield-0004.webp"
       }
     ],
     "armor": [
