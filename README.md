@@ -1,5 +1,8 @@
 # Unofficial Hollow Knight RPG — Foundry VTT System
 
+**Новому чату проекта:** перед любыми действиями прочитать [MASTER_PLAN.md](MASTER_PLAN.md), [AGENTS.md](AGENTS.md), [обязательную точку входа PROJECT_BOOTSTRAP](docs/PROJECT_BOOTSTRAP.md) и [действующие решения владельца PROJECT_DECISIONS.json](docs/PROJECT_DECISIONS.json) из свежего `main`. Исторические ответы и память ChatGPT не заменяют эти документы. Для включения одинакового поведения во всех чатах [скопируйте готовые инструкции в настройки ChatGPT Project](docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt). CI проверяет неизменность основы, актуальный статус графики и выпуск пакета.
+
+
 Система для Foundry VTT 13 под русскую адаптацию The Unofficial Hollow Knight RPG.
 
 ## Мастер-план и статус разработки
