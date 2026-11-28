@@ -352,7 +352,8 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
   // Planning is entirely read-only: even new folders are deferred until the
   // active GM explicitly applies the import. Existing folders never move by
   // default, including when a source item was reorganized by the GM.
-  if(!apply)return {planned:pending.length,created:0,
+  const partialPlanned=pending.filter(e=>e.copy.flags?.["hk-rpg"]?.contentState==="PARTIAL").length;
+  if(!apply)return {planned:pending.length,partialPlanned,created:0,
     skipped:docs.length-pending.length-conflicts,moved:0,conflicts};
 
   let moved=0;
@@ -367,7 +368,7 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     creations.push(entry.copy);
   }
   if(creations.length)await cls.createDocuments(creations,{keepId:false});
-  return {planned:creations.length,created:creations.length,
+  return {planned:creations.length,partialPlanned,created:creations.length,
     skipped:docs.length-creations.length-conflicts,moved,conflicts};
 }
 
@@ -400,7 +401,7 @@ export const HKContentImporter = {
       :emptyImport();
     result.indexOnly=indexOnly;
     ui.notifications.info(apply
-      ?`HKRPG: создано ${result.created} документных предметов. ${indexOnly} записей только в индексе; фиктивные карточки не создавались. Существующие папки не переносились.`
+      ?`HKRPG: создано ${result.created} предметов/правил (${result.partialPlanned??0} PARTIAL). ${indexOnly} записей только в индексе; фиктивные карточки не создавались. Папки не переносились.`
       :`HKRPG: предпросмотр предметов — запланировано ${result.planned??0}, конфликтов ${result.conflicts}, индекс-only ${indexOnly}. Изменений нет.`);
     return result;
   },
@@ -463,7 +464,7 @@ export const HKContentImporter = {
     console.log("HKRPG | content import", summary);
     ChatMessage.create({
       content: `<h2>HKRPG: импорт контента</h2>
-        <p><b>Документные предметы и правила:</b> создано ${items.created}; индекс без полных данных: ${items.indexOnly}</p>
+        <p><b>Документные предметы и правила:</b> создано ${items.created}, из них PARTIAL: ${items.partialPlanned??0}; индекс без полных данных: ${items.indexOnly}</p>
         <p><b>Монстры и существа:</b> создано ${creatures.created}; индекс без статблоков: ${creatures.indexOnly}</p>
         <p><b>Документные НИПы:</b> создано ${npcs.created}, обновлено ${npcs.updated}; индекс без статблоков: ${npcs.indexOnly}. НИПы пока PARTIAL.</p>`
     });
