@@ -8,7 +8,7 @@ import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effecti
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
-import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty } from "./mechanics/special-weapons.js";
+import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
@@ -361,6 +361,7 @@ export const HK = {
     const skillKey = w.skill ?? null;
     let baseDamage = Math.max(0, n(w.damageBase, 1));
     const documented=w.documentRules===true;
+    const grappleAttack=w.grappleAttack===true;
     const damageType = String(w.damageType ?? "physical");
     let range = Math.max(0, n(w.range, 1));
     const dualMode=documented&&n(w.rangedRange)>0;
@@ -386,6 +387,7 @@ export const HK = {
     let invested = documented?1:0;
     let rangePenalty = autoRangePenalty;
     let confirmed = false;
+    let grappleAtReach=distSq!=null&&distSq>1;
 
     const content = `
       <div class="hk-dialog-help">
@@ -394,6 +396,8 @@ export const HK = {
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${surcharge ? `, включая +${surcharge} за перегруз` : ""}.</p>
       </div>
+      ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
+      ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${w.rangedRange} кл.)</option></select></div>`:""}
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
@@ -414,6 +418,7 @@ export const HK = {
         confirmed = true;
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
+        if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
@@ -434,7 +439,7 @@ export const HK = {
     if (spend > available) return ui.notifications.warn("Недостаточно Выносливости.");
     if (spend > 0) await actor.update({ "system.pools.stam.value": available - spend });
 
-    const statDice = HK.checkStatDice(actor, statKey);
+    const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta");
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
@@ -459,6 +464,15 @@ export const HK = {
         content: `<div class="hk-chat-card"><h3>Промах: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p></div>`
       });
       return { roll, succ, damage: 0 };
+    }
+
+    if(grappleAttack){
+      const escape=grappleEscapeSuccesses(w,quality);
+      await ChatMessage.create({
+        speaker:ChatMessage.getSpeaker({actor}),
+        content:`<div class="hk-chat-card"><h3>Захват: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b>: ${succ} успех(ов), без обычного урона.</p>${escape!==null?`<p>Для освобождения требуется ${escape} успех(ов) (Качество сети).</p>`:""}<p>Применение захвата и освобождение подтверждает мастер; кнопки нанесения урона нет.</p></div>`
+      });
+      return {roll,succ,damage:0,grapple:true,targetActor};
     }
 
     const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested);
