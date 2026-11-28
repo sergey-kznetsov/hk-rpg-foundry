@@ -13,6 +13,7 @@ class HKBaseItemSheet extends ItemSheet {
   getData(options) {
     const data = super.getData(options);
     data.system = this.item.system;
+    data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
     data.type = this.item.type;
     data.isCondition = this.item.type === "condition";
     data.isTrait = this.item.type === "trait";
