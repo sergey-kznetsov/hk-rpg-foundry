@@ -2,7 +2,7 @@
 /* MP-04: explicitly confirmed, GM-only weapon upgrade purchase for owned Items.
  * Two Foundry documents cannot be updated atomically. A durable actor-side
  * pending record is saved together with the debit, allowing safe recovery. */
-import {previewWeaponUpgrade} from "./weapon-modifications.js";
+import {previewWeaponUpgrade,WEAPON_UPGRADES} from "./weapon-modifications.js";
 const NS="hk-rpg";
 const busy=new Set();
 const positiveInt=value=>Number.isSafeInteger(value)&&value>=0;
@@ -43,8 +43,20 @@ function makeRecord(actor,weapon,preview,id){
     createdAt:new Date().toISOString()
   };
 }
+function validPending(record){
+  if(!record||typeof record.id!=="string"||!/^[A-Za-z0-9_-]+$/.test(record.id)||
+    typeof record.weaponId!=="string"||typeof record.weaponUuid!=="string"||
+    !positiveInt(record.before?.geo)||!positiveInt(record.before?.paleOre)||
+    !positiveInt(record.after?.geo)||!positiveInt(record.after?.paleOre)||
+    !positiveInt(record.cost?.geo)||!positiveInt(record.cost?.paleOre)||
+    record.before.geo-record.after.geo!==record.cost.geo||
+    record.before.paleOre-record.after.paleOre!==record.cost.paleOre)
+    return false;
+  const tier=WEAPON_UPGRADES.find(x=>x.id===record.nextStage);
+  return Boolean(tier&&(tier.prerequisite??"")===(record.previousStage??""));
+}
 async function finalize(actor,record){
-  if(pending(actor)?.id!==record.id||!same(wallet(actor),record.after))
+  if(!validPending(record)||pending(actor)?.id!==record.id||!same(wallet(actor),record.after))
     return {ok:false,reason:"pending-or-balance-changed"};
   const old=history(actor);
   if(!Array.isArray(old))return {ok:false,reason:"history-invalid"};
@@ -60,7 +72,7 @@ async function finalize(actor,record){
 async function recoverLocked(actor,weapon){
   const record=pending(actor);
   if(!record)return {ok:true,reason:"nothing-to-recover"};
-  if(!weapon||record.weaponId!==weapon.id||record.weaponUuid!==weapon.uuid||
+  if(!validPending(record)||!weapon||record.weaponId!==weapon.id||record.weaponUuid!==weapon.uuid||
     weapon.parent!==actor||!same(wallet(actor),record.after))
     return {ok:false,reason:"manual-reconciliation-required"};
   if(currentStage(weapon)===record.nextStage){
@@ -115,6 +127,7 @@ export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
     try{await weapon.update({"system.upgradeStage":nextStage});}
     catch{
       const recovered=await recoverLocked(actor,weapon);
+      if(recovered.ok&&recovered.reason==="finalized")return {ok:true,reason:"recovered-finalized"};
       return {ok:false,reason:"weapon-update-failed",recovery:recovered.reason};
     }
     try{return await finalize(actor,record);}
