@@ -4,6 +4,7 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/sheets/item-sheets.js
+import {itemRuleHighlights} from "./item-rule-summary.js";
 import {modificationOptions,validateEquipmentModifications,equipmentModificationCost,modifiedArmorStats,modifiedShieldStats} from "../mechanics/equipment-modifications.js";
 
 class HKBaseItemSheet extends ItemSheet {
@@ -22,6 +23,7 @@ class HKBaseItemSheet extends ItemSheet {
     data.isShield = this.item.type === "shield";
     data.isFocus = this.item.type === "focus";
     data.effectsJson = JSON.stringify(this.item.system?.effects ?? [], null, 2);
+    data.ruleHighlights = itemRuleHighlights(this.item);
     if(["armor","shield"].includes(this.item.type)){
       const selected=new Set(this.item.system?.modifications??[]);
       data.equipmentModOptions=modificationOptions(this.item.type).map(mod=>({

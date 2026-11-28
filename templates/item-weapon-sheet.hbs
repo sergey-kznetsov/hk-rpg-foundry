@@ -48,8 +48,16 @@
     <div class="row"><label>{{localize "HKRPG.IgnoreArmorAbsorb"}}</label><input type="checkbox" name="system.flags.ignoreArmorAbsorb" {{checked system.flags.ignoreArmorAbsorb}}/></div>
   </section>
 
+  {{#if ruleHighlights}}
   <section class="box">
-    <h3>{{localize "HKRPG.EffectsJson"}}</h3>
+    <h3>Особые свойства и действующие правила</h3>
+    {{#each ruleHighlights}}<p class="hk-muted">{{this}}</p>{{/each}}
+  </section>
+  {{/if}}
+
+  <section class="box">
+    <h3>Дополнительные числовые эффекты (JSON)</h3>
+    <p class="hk-muted">Если здесь [], это не означает отсутствия свойств: основные правила оружия, щитов и брони находятся в параметрах выше. JSON предназначен для добавочных числовых эффектов.</p>
     <textarea name="system.effectsJson">{{effectsJson}}</textarea>
   </section>
 

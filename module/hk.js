@@ -17,6 +17,7 @@ import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter } from "./content/importer.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
+import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -629,6 +630,7 @@ function exposeHKApi() {
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
     syncApprovedIcons: options => syncApprovedIcons(options),
+    syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
     recoverStamina: actor => HK.recoverStamina(actor),
@@ -650,6 +652,7 @@ function exposeHKApi() {
 Hooks.once("init", () => {
   console.log("HK-RPG | init");
   registerApprovedIconBackups();
+  registerDocumentedEquipmentBackups();
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
@@ -663,8 +666,20 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   exposeHKApi();
-  void syncApprovedIcons({apply:true,auto:true}).catch(error => {
-    console.error("HKRPG | automatic approved icon repair failed",error);
-    ui.notifications.error("HKRPG: не удалось восстановить согласованные изображения; данные предметов не перезаписывались без резервной копии.");
-  });
+  // Serial migration: the image reconciliation finishes before full document
+  // snapshots are taken. This avoids overwriting a concurrent icon upgrade.
+  void (async () => {
+    try {
+      await syncApprovedIcons({apply:true,auto:true});
+    } catch (error) {
+      console.error("HKRPG | automatic approved icon repair failed",error);
+      ui.notifications.error("HKRPG: автоматическое восстановление иконок не удалось.");
+    }
+    try {
+      await syncDocumentedEquipment({apply:true,auto:true});
+    } catch (error) {
+      console.error("HKRPG | automatic documented equipment upgrade failed",error);
+      ui.notifications.error("HKRPG: автоматическое обновление описаний и механик не удалось; резервная копия и изменения проверяются отдельно.");
+    }
+  })();
 });
