@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary} from "../module/content/library-sync.js";
+import {defenseProfile} from "../module/mechanics/combat.js";
+import {weaponMode} from "../module/mechanics/initiative.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry"),baseline=load("legacy-item-baseline-0.4.12"),w=seeds["items-core"].items.weapon.slice(20,27);
+test("seven weapon profiles match pp89-90",()=>assert.deepEqual(w.map(x=>[x.name,x.system.attack.damageBase,x.system.attack.range,x.system.attack.rangedRange,x.system.attack.kind,x.system.hands,x.system.weight,x.system.price]),[["Болт",3,1,0,"melee",1,1,100],["Метательный болт",2,1,3,"melee",1,0,20],["Колокольчик",3,1,1,"melee",1,1,150],["Великий колокол",4,1,1,"melee",2,2,200],["Праща",2,5,0,"ranged",1,0,20],["Рогатка",2,7,0,"ranged",2,1,100],["Пращепульта",4,5,0,"ranged",2,2,300]]));
+test("bolt armor penetration preserves natural shell",()=>{const armor={equipped:true,defense:{durability:{value:5},dr:3,absorbBonus:1,absorbRerolls:1}};for(const [i,dr] of [[0,1],[1,2]]){const f=w[i].system.flags,p=defenseProfile({armor,shell:3,shellHalf:1,ignoreDR:f.ignoreDR,ignoreArmorAbsorb:f.ignoreArmorAbsorb});assert.deepEqual(p,{dr,dice:3,rerolls:1,armorDice:0,armorRerolls:0})}});
+test("thrown bolt and bells have correct alternate mode range",()=>{assert.deepEqual(weaponMode(w[1].system.attack,"ranged"),{stat:"grace",kind:"ranged",range:3});for(const x of w.slice(2,4))assert.deepEqual(weaponMode(x.system.attack,"ranged"),{stat:"grace",kind:"ranged",range:1})});
+test("slings use grace without an extra melee mode",()=>{for(const x of w.slice(4)){assert.equal(x.system.attack.stat,"grace");assert.equal(x.system.attack.kind,"ranged");assert.equal(x.system.attack.rangedRange,0);assert.equal(x.system.flags.provokesAdjacent,true)}});
+test("staff mount and arcing from cover are distinct",()=>{assert.equal(w[4].system.flags.staffMount,true);assert.equal(w[6].system.flags.fireFromCover,true);assert.equal(w[5].system.flags.strictTwoHanded,true);assert.equal(w[6].system.flags.strictTwoHanded,true)});
+test("registry and seed links valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
+test("legacy bolt migration preserves equipment and custom damage",()=>{const r=registry.records.find(r=>r.id==="weapon-0021");const p=planLibrary(registry,seeds,baseline,[{documentName:"Item",raw:{_id:"x",name:r.name,type:"weapon",flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true,attack:{damageBase:8},flags:{ignoreDR:0,ignoreArmorAbsorb:false}}}}]);assert.equal(p.operations[0].patch["system.flags.ignoreDR"],2);assert.equal(p.operations[0].patch["system.flags.ignoreArmorAbsorb"],true);assert.equal(p.operations[0].patch["system.equipped"],undefined);assert.equal(p.operations[0].patch["system.attack.damageBase"],undefined)});
+test("legacy sling new mount field syncs",()=>{const r=registry.records.find(r=>r.id==="weapon-0025");const p=planLibrary(registry,seeds,baseline,[{documentName:"Item",raw:{_id:"x",name:r.name,type:"weapon",flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{flags:{staffMount:false,provokesAdjacent:false}}}}]);assert.equal(p.operations[0].patch["system.flags.staffMount"],true);assert.equal(p.operations[0].patch["system.flags.provokesAdjacent"],true)});

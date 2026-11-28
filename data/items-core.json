@@ -710,13 +710,203 @@
         },
         "img": "systems/hk-rpg/assets/items/weapons/weapon-0020.webp"
       },
-      "Болт",
-      "Метательный болт",
-      "Колокольчик",
-      "Великий колокол",
-      "Праща",
-      "Рогатка",
-      "Пращепульта",
+      {
+        "name": "Болт",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 1,
+          "price": 100,
+          "description": "Пробивает до 2 единиц ПУ и исключает бонусы брони к Впитыванию. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang"
+            ],
+            "documentRules": true,
+            "rangedRange": 0
+          },
+          "flags": {
+            "pairable": false,
+            "ignoreDR": 2,
+            "ignoreArmorAbsorb": true
+          }
+        }
+      },
+      {
+        "name": "Метательный болт",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 20,
+          "description": "Ближний бой или метательная атака до 3 клеток. Игнорирует 1 ПУ и бонусы Впитывания от брони. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang",
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 3
+          },
+          "flags": {
+            "pairable": true,
+            "ignoreDR": 1,
+            "ignoreArmorAbsorb": true
+          }
+        }
+      },
+      {
+        "name": "Колокольчик",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 1,
+          "price": 150,
+          "description": "Атаку можно считать ближней или дальнобойной; оба режима имеют ближнюю дистанцию. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang",
+              "hook"
+            ],
+            "documentRules": true,
+            "rangedRange": 1
+          },
+          "flags": {
+            "pairable": false
+          }
+        }
+      },
+      {
+        "name": "Великий колокол",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 2,
+          "price": 200,
+          "description": "Атаку можно считать ближней или дальнобойной; оба режима имеют ближнюю дистанцию. Тяжёлое оружие вызывает Дисбаланс; Жук-тягач или Мощь 5+ допускают одноручную хватку. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang",
+              "hook"
+            ],
+            "documentRules": true,
+            "rangedRange": 1
+          },
+          "flags": {
+            "pairable": false
+          }
+        }
+      },
+      {
+        "name": "Праща",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 20,
+          "description": "Дальнобойное оружие. Атака рядом с противником провоцирует его атаку. Может крепиться на верхушке шеста. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "grace",
+            "skill": "",
+            "range": 5,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "ranged",
+            "weaponTypes": [
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 0
+          },
+          "flags": {
+            "pairable": true,
+            "provokesAdjacent": true,
+            "staffMount": true
+          }
+        }
+      },
+      {
+        "name": "Рогатка",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 1,
+          "price": 100,
+          "description": "Дальнобойное оружие с обязательной двуручной хваткой (2Р+). Атака рядом с противником провоцирует его атаку. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "grace",
+            "skill": "",
+            "range": 7,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "ranged",
+            "weaponTypes": [
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 0
+          },
+          "flags": {
+            "pairable": false,
+            "provokesAdjacent": true,
+            "strictTwoHanded": true
+          }
+        }
+      },
+      {
+        "name": "Пращепульта",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 2,
+          "price": 300,
+          "description": "Дальнобойное тяжёлое оружие с обязательной двуручной хваткой (2Р+). Атака рядом с противником провоцирует его атаку. Может стрелять по дуге из укрытия; при атаке возникает Дисбаланс. Источник: RUS v1.8, с. 87, 90.",
+          "attack": {
+            "stat": "grace",
+            "skill": "",
+            "range": 5,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "ranged",
+            "weaponTypes": [
+              "fang",
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 0
+          },
+          "flags": {
+            "pairable": false,
+            "provokesAdjacent": true,
+            "strictTwoHanded": true,
+            "fireFromCover": true
+          }
+        }
+      },
       "Полуножницы",
       "Ножницы",
       "Посох",

@@ -395,6 +395,8 @@ export const HK = {
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${surcharge ? `, включая +${surcharge} за перегруз` : ""}.</p>
       </div>
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${w.rangedRange} кл.)</option></select></div>`:""}
+      ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
+      ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
       <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
       ${documented?'<div class="form-group"><label>Налог за предыдущие атаки в этом ходу</label><input id="hkTurnTax" type="number" min="0" value="0"/></div>':""}
@@ -440,7 +442,7 @@ export const HK = {
     const { roll, succ: initialSucc } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
+      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
@@ -470,6 +472,9 @@ export const HK = {
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        ${ignoreArmorAbsorb?"<p>Бонусы Впитывания и перебросы от брони не действуют; собственный Панцирь цели сохраняется.</p>":""}
+        ${weapon.system?.flags?.provokesAdjacent?"<p>Провоцируемая атака соседнего противника: проверить вручную.</p>":""}
+        ${weapon.system?.flags?.fireFromCover?"<p>Допустима стрельба из укрытия по дуге (вручную).</p>":""}
         ${n(w.soakPenalty)>0?`<p>Впитывание цели: −${n(w.soakPenalty)} куб.</p>`:""}
         ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
         ${shieldIgnored(w,attackKind)?"<p>Метательная атака игнорирует щиты и укрытие (укрытие учитывается Мастером).</p>":""}

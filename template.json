@@ -203,7 +203,9 @@
         "selfPair": false,
         "pairAny": false,
         "strictTwoHanded": false,
-        "freePoisonAtCombatStart": false
+        "freePoisonAtCombatStart": false,
+        "staffMount": false,
+        "fireFromCover": false
       },
       "effects": [],
       "price": 0,

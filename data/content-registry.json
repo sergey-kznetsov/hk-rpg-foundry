@@ -306,8 +306,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Болт",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -317,8 +317,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Метательный болт",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -328,8 +328,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Колокольчик",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -339,8 +339,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Великий колокол",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -350,8 +350,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Праща",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -361,8 +361,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Рогатка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -372,8 +372,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Пращепульта",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (3/4), с. 90",
+      "state": "DATA_READY",
       "assets": []
     },
     {
