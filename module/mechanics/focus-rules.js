@@ -14,11 +14,18 @@ export function previewFocusAttunement(actor,item,{duringRest=false}={}){
   if(!qualityOk(item.system?.quality))return {ok:false,reason:"invalid-focus-quality"};
   if(item.system.attuned===true)return {ok:true,attune:false};
   if(!duringRest)return {ok:false,reason:"rest-required"};
-  if(!String(item.system?.storedTechnique??"").trim())
-    return {ok:false,reason:"known-technique-required"};
+  const name=String(item.system?.storedTechnique??"").trim();
+  if(!name)return {ok:false,reason:"known-technique-required"};
+  // RUS v1.8 p.98 requires a technique the bug actually knows.
+  // Never rely solely on text entered into the focus sheet. No requirement
+  // that the technique is already prepared in regular slots is invented.
+  const matches=Array.from(actor.items??[]).filter(i=>
+    (i.type==="art"||i.type==="spell")&&String(i.name??"").trim()===name);
+  if(!matches.length)return {ok:false,reason:"technique-not-known"};
+  if(matches.length>1)return {ok:false,reason:"ambiguous-technique-name"};
   if(Array.from(actor.items??[]).some(i=>i.type==="focus"&&i.id!==item.id&&i.system?.attuned))
     return {ok:false,reason:"already-attuned-to-another-focus"};
-  return {ok:true,attune:true,technique:item.system.storedTechnique.trim()};
+  return {ok:true,attune:true,technique:name,techniqueId:matches[0].id};
 }
 
 /* Hook-level safety for standard Foundry Item.update calls. The client
