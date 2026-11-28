@@ -127,3 +127,13 @@ test("Foundry sheets expose selectable documented modifications",()=>{
   for(const hbs of [armorSheet,shieldSheet])assert.match(hbs,/hkmod-\{\{id\}\}/);
   assert.match(armorSheet,/modificationResistanceType/);
 });
+
+test("all sixteen source modifications have stable registry coverage without unapproved images",()=>{
+  const reg=load("data/content-registry.json");
+  const mods=reg.records.filter(r=>r.type==="equipment-modification");
+  assert.equal(mods.length,16);
+  assert.equal(new Set(mods.map(r=>r.id)).size,16);
+  assert.equal(mods.filter(r=>r.name.startsWith("Щит:")).length,8);
+  assert.equal(mods.filter(r=>r.name.startsWith("Броня:")).length,8);
+  assert(mods.every(r=>r.state==="PARTIAL"&&r.assets.length===0&&r.locator.includes("с. ")));
+});

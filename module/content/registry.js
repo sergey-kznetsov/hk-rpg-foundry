@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-export const TYPES = new Set(["weapon","shield","armor","focus","consumable","gear","charm","path","condition","trait","art","spell","npc","creature","location","scene","journal","table","recipe"]);
+export const TYPES = new Set(["weapon","shield","armor","focus","consumable","gear","charm","path","condition","trait","art","spell","npc","creature","location","scene","journal","table","recipe","equipment-modification"]);
 export const STATES = new Set(["INDEX_ONLY","PARTIAL","DATA_READY","VERIFIED","DONE","BLOCKED"]);
 const idOk=x=>typeof x==="string"&&/^[a-z][a-z0-9-]*$/.test(x);
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
