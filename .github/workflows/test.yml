@@ -18,3 +18,5 @@ jobs:
       - run: python3 scripts/package_system.py --check
       - run: node --experimental-default-type=module scripts/check_registry.mjs
       - run: node --experimental-default-type=module scripts/audit_import_readiness.mjs
+      - name: Check master plan and cross-chat project decisions
+        run: node --experimental-default-type=module scripts/check_project_contract.mjs
