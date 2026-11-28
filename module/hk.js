@@ -738,7 +738,7 @@ function bindDamageButtons(message,html){
        finally{button.disabled=false;}
      });
    }
-  const root=html?.querySelectorAll?html:html?.[0];
+  
   for(const button of root?.querySelectorAll(".hk-chat-apply-damage")??[]){
     if(boundDamageButtons.has(button))continue;
     boundDamageButtons.add(button);
