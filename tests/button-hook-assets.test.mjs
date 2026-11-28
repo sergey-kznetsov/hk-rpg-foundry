@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary,planEmbeddedLibrary} from "../module/content/library-sync.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry"),baseline=load("legacy-item-baseline-0.4.12");
+const records=registry.records.filter(r=>["weapon-0008","weapon-0009","weapon-0010","weapon-0011","weapon-0012","weapon-0013"].includes(r.id));
+test("all approved assets match their file hashes and local links",()=>{for(const a of registry.assets){const r=registry.records.find(r=>r.id===a.contentId),seed=seeds["items-core"].items[r.type].find(s=>s.name===r.name);assert.equal(r.assets.includes(a.id),true);assert.equal(seed.img,"systems/hk-rpg/"+a.path);assert.equal(createHash("sha256").update(readFileSync(new URL("../"+a.path,import.meta.url))).digest("hex"),a.sha256)}});
+test("six approved weapons have correct IDs and assets",()=>{assert.equal(records.length,6);assert.deepEqual(records.map(r=>r.name),["Кнопка","Кол","Перо","Крюк","Великий крюк","Отпорный крюк"]);for(const r of records){assert.equal(r.assets.length,1);const a=registry.assets.find(a=>a.contentId===r.id);assert.equal(a.width,128);assert.equal(a.height,128);assert.equal(a.status,"VERIFIED")}});
+test("registry and seed links valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
+const doc=(r,img)=>({documentName:"Item",raw:{_id:r.id,name:r.name,type:"weapon",img,flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true}}});
+test("all six icons migrate from known default",()=>{const p=planLibrary(registry,seeds,baseline,records.map(r=>doc(r,"icons/svg/item-bag.svg")));for(const r of records){const op=p.operations.find(o=>o.id===r.id);assert.equal(op.patch.img,seeds["items-core"].items.weapon.find(s=>s.name===r.name).img);assert.equal(op.patch["system.equipped"],undefined)}});
+test("custom icon is preserved",()=>{const r=records[0],p=planLibrary(registry,seeds,baseline,[doc(r,"worlds/custom.webp")]);assert.equal(p.operations[0].patch.img,undefined);assert.equal(p.conflicts.some(x=>x.path==="img"),true)});
+test("embedded icon migration preserves equipment",()=>{const r=records[3],p=planEmbeddedLibrary(registry,seeds,baseline,[{_id:"a",items:[doc(r,"icons/svg/item-bag.svg").raw]}]);assert.equal(p.operations[0].patch.img,seeds["items-core"].items.weapon.find(s=>s.name===r.name).img);assert.equal(p.operations[0].patch["system.equipped"],undefined)});

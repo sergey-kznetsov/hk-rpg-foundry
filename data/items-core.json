@@ -250,7 +250,8 @@
             "strictTwoHanded": false,
             "freePoisonAtCombatStart": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0008.webp"
       },
       {
         "name": "Кол",
@@ -284,7 +285,8 @@
             "strictTwoHanded": false,
             "freePoisonAtCombatStart": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0009.webp"
       },
       {
         "name": "Перо",
@@ -318,7 +320,8 @@
             "strictTwoHanded": false,
             "freePoisonAtCombatStart": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0010.webp"
       },
       {
         "name": "Крюк",
@@ -351,7 +354,8 @@
             "strictTwoHanded": false,
             "freePoisonAtCombatStart": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0011.webp"
       },
       {
         "name": "Великий крюк",
@@ -384,7 +388,8 @@
             "strictTwoHanded": false,
             "freePoisonAtCombatStart": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0012.webp"
       },
       {
         "name": "Отпорный крюк",
@@ -417,7 +422,8 @@
             "strictTwoHanded": true,
             "freePoisonAtCombatStart": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0013.webp"
       },
       "Вилка",
       "Хлыст",
