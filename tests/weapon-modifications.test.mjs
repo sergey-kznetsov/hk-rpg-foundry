@@ -126,4 +126,6 @@ test("weapon sheet exposes selectable modifiers, upgrade costs and active summar
  assert.match(code,/effectiveWeaponStats/);
  assert.match(code,/absorbThreshold/);
  assert.match(code,/damageCapBonus/);
+ assert.match(code,/cruel:effective\.cruel/);
+ assert.match(code,/defenderExtraStamina:p\.investment/);
 });

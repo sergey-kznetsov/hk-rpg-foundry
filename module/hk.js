@@ -5,7 +5,7 @@
  */
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
-import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
+import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
@@ -280,9 +280,11 @@ export const HK = {
     const speaker=ChatMessage.getSpeaker({actor});
     const {roll}=await HK.rollPool({dice:p.dice,speaker,flavor:`Парирование ${shield.name}: ${p.dice}d6; налог ${p.tax}; вложено ${p.investment}`});
     const successes=await HK.rerollFailedDice({roll,count:p.rerolls,speaker,label:"Парирование"});
-    const remaining=remainingAttackSuccesses(payload.successes,successes);
-    const damage=attackDamage(payload.baseDamage,remaining,payload.invested,payload.damageCapBonus);
-    await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: парирование ${successes} успехов, атака ${payload.successes} → ${remaining}; ${remaining?"остаточный урон до защиты "+damage.amount:"атака полностью парирована"}. Расход Выносливости: ${p.cost} при применении результата.</p>`});
+    const damage=resolvedParryDamage({baseDamage:payload.baseDamage,attackSuccesses:payload.successes,
+      parrySuccesses:successes,attackerInvestment:payload.invested,capBonus:payload.damageCapBonus,
+      cruel:payload.cruel===true,defenderExtraStamina:p.investment});
+    const remaining=damage.remaining;
+    await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: парирование ${successes} успехов, атака ${payload.successes} → ${remaining}; ${remaining?"остаточный урон до защиты "+damage.amount:"атака полностью парирована"}${damage.cruelBonus?" (Жестокое: +1 при дополнительной Выносливости защитника)":""}. Расход Выносливости: ${p.cost} при применении результата.</p>`});
     return {...payload,amount:damage.amount,degradeArmor:remaining>0&&payload.degradeArmor,defenseCost:p.cost};
   },
 
@@ -497,7 +499,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -506,7 +508,7 @@ export const HK = {
         ${weapon.system?.flags?.fireFromCover?"<p>Допустима стрельба из укрытия по дуге (вручную).</p>":""}
         ${effective.soakPenalty?`<p>Впитывание цели: −${effective.soakPenalty} куб.</p>`:""}
          ${effective.absorbThreshold===4?"<p>Мясницкое: Впитывание цели успешно уже на 4+.</p>":""}
-         ${effective.cruel?"<p>Жестокое: урон +1 при трате Выносливости на защиту; захват и доп. урон разрешает мастер.</p>":""}
+         ${effective.cruel?"<p>Жестокое: при добровольном вложении дополнительной Выносливости в парирование и оставшемся попадании урон +1 автоматически; другие реакции и урон захваченной цели разрешает мастер.</p>":""}
          ${effective.arcane||effective.pipette||effective.dreamforged||effective.trick?"<p>Ситуативные эффекты Чародейского, Пипетки, Грёз и Обманки разрешает мастер.</p>":""}
         ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
         ${shieldIgnored(w,attackKind)?"<p>Метательная атака игнорирует щиты и укрытие (укрытие учитывается Мастером).</p>":""}
