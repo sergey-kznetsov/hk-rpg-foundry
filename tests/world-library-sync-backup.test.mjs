@@ -101,7 +101,7 @@ test("a field-level backup includes previous and previously absent fields, not c
   assert.deepEqual(back.documents[0].previous["system.newField"],{exists:false,value:null});
   assert.equal(back.documents[0].previous["flags.hk-rpg.contentId"].exists,false);
   assert.equal(JSON.stringify(back).includes("GM secret"),false);
-}));
+});
 test("dry-run does not mutate document or persist any backup",async()=>{
   const e=environment();
   try{
