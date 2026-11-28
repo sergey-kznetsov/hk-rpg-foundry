@@ -52,7 +52,14 @@
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Hands"}}</label><input type="number" name="system.hands" value="{{system.hands}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Weight"}}</label><input type="number" name="system.weight" value="{{system.weight}}"/></div>
-    <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.attuned" {{checked system.attuned}}/></div>
+    <div class="row"><label>Известная Техника для настройки</label><input name="system.storedTechnique" value="{{system.storedTechnique}}" placeholder="Название известного Искусства или Тайны"/></div>
+    <div class="row"><label>Настроена (через Отдых)</label><input type="checkbox" disabled {{checked system.attuned}}/></div>
+    {{#if focusUpgradeQuote}}
+    <p class="hk-muted">Следующее Качество: {{focusUpgradeQuote.to}} — {{focusUpgradeQuote.geo}} Гео (с. 98). Цена показана для Мастера; автоматического списания нет.</p>
+    {{else}}
+    <p class="hk-muted">Повышение качества допускается только до 3. Изменение качества и оплата требуют решения Мастера.</p>
+    {{/if}}
+    <p class="hk-muted">Настройка: одна фокусировка на персонажа, только во время Отдыха. Укажите известную Технику; настройку выполняйте кнопкой на листе жука, не прямым редактированием.</p>
   </section>
   {{/if}}
 
