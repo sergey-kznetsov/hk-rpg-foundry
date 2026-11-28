@@ -8,6 +8,13 @@
     </div>
   </header>
 
+  {{#if isPartialContent}}
+  <section class="box">
+    <p class="hk-muted"><b>PARTIAL — документная запись не завершена.</b> Внесены только имеющиеся исходные данные. Неперенесённые эффекты и ограничения требуют проверки Мастером; статус DONE не присвоен.</p>
+  </section>
+  {{/if}}
+
+
   <section class="box">
     <h3>{{localize "HKRPG.Armor"}}</h3>
     <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.equipped" {{checked system.equipped}}/></div>
