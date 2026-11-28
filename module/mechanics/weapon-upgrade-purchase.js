@@ -50,7 +50,7 @@ export function validateActorUpgradeWrite(actor,changes,options={},user){
   for(const key of ["system.currency.geo","system.currency.paleOre"]){
     if(!Object.hasOwn(flat,key))continue;
     const value=flat[key];
-    if(value===""||!Number.isSafeInteger(Number(value))||Number(value)<0)
+    if(value===null||value===undefined||value===""||!Number.isSafeInteger(Number(value))||Number(value)<0)
       return {ok:false,reason:"invalid-currency"};
   }
   if(editedWallet&&pending(actor)&&options?.hkRpgWeaponUpgrade!==true)
