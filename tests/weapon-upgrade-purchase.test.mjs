@@ -134,3 +134,28 @@ test("fractional source prices cannot be silently rounded to Geo",()=>asGM(async
  assert.equal(previewOwnedWeaponUpgrade(actor,weapon,"weapon-sharpened").reason,"fractional-cost-requires-gm-decision");
  assert.equal(actor.updates.length,0);
 }));
+
+test("late item update error is reconciled as completed, never refunded",()=>asGM(async()=>{
+ const {actor,weapon}=fixture();
+ weapon.update=async patch=>{
+   weapon.system.upgradeStage=patch["system.upgradeStage"];
+   throw new Error("response lost after update");
+ };
+ const result=await purchaseWeaponUpgrade(actor,weapon,"weapon-sharpened");
+ assert.equal(result.ok,true);
+ assert.equal(result.reason,"recovered-finalized");
+ assert.deepEqual(actor.system.currency,{geo:800,paleOre:9});
+ assert.equal(actor.getFlag("hk-rpg","weaponUpgradeHistory").length,1);
+}));
+test("invalid pending journal is never interpreted as permission to refund",()=>asGM(async()=>{
+ const {actor,weapon}=fixture();
+ await actor.update({"flags.hk-rpg.weaponUpgradePending":{
+   id:"damaged",weaponId:weapon.id,weaponUuid:weapon.uuid,
+   previousStage:"",nextStage:"weapon-sharpened",
+   before:{geo:1000,paleOre:10},after:{geo:800,paleOre:9},
+   cost:{geo:999,paleOre:1},createdAt:"2026-11-28"
+ }});
+ actor.system.currency.geo=800;actor.system.currency.paleOre=9;
+ assert.equal((await recoverWeaponUpgrade(actor,weapon)).reason,"manual-reconciliation-required");
+ assert.deepEqual(actor.system.currency,{geo:800,paleOre:9});
+}));
