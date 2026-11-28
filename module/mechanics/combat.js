@@ -11,6 +11,16 @@ export function attackDamage(base,successes,invested,capBonus=0){
   const cap=Math.max(base,int(invested))+int(capBonus),extra=successes?Math.min(successes-1,cap):0;
   return {hit:successes>0,base,extra,cap,amount:successes?base+extra:0};
 }
+/* RUS v1.8 p.93: Cruel grants +1 damage if the defender voluntarily
+ * invests extra Stamina to defend. The bonus cannot revive a fully parried
+ * attack, and the base attack payload remains unchanged for other targets. */
+export function resolvedParryDamage({baseDamage=0,attackSuccesses=0,parrySuccesses=0,
+  attackerInvestment=0,capBonus=0,cruel=false,defenderExtraStamina=0}={}){
+  const remaining=Math.max(0,int(attackSuccesses)-int(parrySuccesses));
+  const result=attackDamage(baseDamage,remaining,attackerInvestment,capBonus);
+  const cruelBonus=cruel===true&&remaining>0&&int(defenderExtraStamina)>0?1:0;
+  return {...result,remaining,cruelBonus,amount:result.amount+cruelBonus};
+}
 export function defenseProfile({damageType="physical",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false,soakPenalty=0}={}){
   const valid=armor?.equipped===true&&int(armor.defense?.durability?.value)>0;
   const d=valid?armor.defense:{};

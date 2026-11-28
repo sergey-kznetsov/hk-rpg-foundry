@@ -18,7 +18,8 @@ export function itemRuleHighlights(item){
         (effective.rangedRange?"/"+effective.rangedRange:"")+".");
       if(effective.damageCapBonus)lines.push("Изящное: предел дополнительного урона +1.");
       if(effective.beastDamageBonus)lines.push("Убийца зверей: +2 к урону Зверям (мастер отмечает цель при атаке).");
-      if(effective.arcane||effective.pipette||effective.dreamforged||effective.trick||effective.cruel)
+      if(effective.cruel)lines.push("Жестокое: +1 урона при дополнительном вложении Выносливости в парирование, если атака не полностью отражена; другие защиты и захват разрешает мастер.");
+      if(effective.arcane||effective.pipette||effective.dreamforged||effective.trick)
         lines.push("Некоторые ситуативные свойства требуют ручного разрешения мастера; см. модификации.");
     }
     if(a.documentRules===true)lines.push("Используется документный режим атаки; вложенная Выносливость учитывается отдельно.");
