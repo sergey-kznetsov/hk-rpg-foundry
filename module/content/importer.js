@@ -343,7 +343,7 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     }
 
     const copy = foundry.utils.mergeObject(foundry.utils.deepClone(doc), {
-      flags: { "hk-rpg": { sourceKey: key, ...(record ? {contentId:record.id} : {}), importedAt: new Date().toISOString() } }
+      flags: { "hk-rpg": { sourceKey: key, contentId:record.id, contentState:record.state, importedAt: new Date().toISOString() } }
     }, { inplace: false });
 
     pending.push({copy,path:makePath(doc)});
