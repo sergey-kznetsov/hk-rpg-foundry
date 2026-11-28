@@ -1,0 +1,81 @@
+/* Continuity must not depend on hidden memory or an older answer in a chat. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {validateRegistry} from "../module/content/registry.js";
+import {approvedIconTargets,planApprovedIconRepair} from "../module/content/approved-icon-plan.js";
+const text=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const json=p=>JSON.parse(text(p));
+const c=json("docs/PROJECT_DECISIONS.json");
+const registry=json("data/content-registry.json");
+const items=json("data/items-core.json"),rules=json("data/rules-core");
+const seeds={"items-core":items,"rules-core":rules};
+test("MASTER_PLAN.md remains exactly the preserved owner-approved MP-1.0",()=>{
+ const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
+ assert.equal(hash,"3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7");
+ assert.equal(c.masterPlan.gitBlobSha,hash);
+ assert.match(text("MASTER_PLAN.md"),/MP-00/);
+ assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
+});
+test("each project chat has a fixed repo-first bootstrap including the source books",()=>{
+ const docs=[
+  text("AGENTS.md"),
+  text("docs/PROJECT_BOOTSTRAP.md"),
+  text("docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt")];
+ for(const s of docs){
+  assert.match(s,/MASTER_PLAN\.md/);
+  assert.match(s,/PROJECT_DECISIONS\.json/);
+ }
+ assert.equal(c.sources.length,7);
+ assert.match(c.priorityOrder[0],/MASTER_PLAN/);
+ assert.equal(c.runtimeRules.allWorkOnMain,true);
+ assert.equal(c.runtimeRules.noBranches,true);
+ assert.equal(c.runtimeRules.noPR,true);
+ assert.equal(c.runtimeRules.largeIterations,true);
+});
+test("source, gameplay, release state and live Foundry blocker stay honest",()=>{
+ const version=json("system.json").version;
+ assert.equal(c.releaseVersion,version);
+ const counts=c.gameplayMechanics.currentContentRegistry;
+ assert.equal(counts.records,registry.records.length);
+ assert.equal(counts.dataReady,registry.records.filter(r=>r.state==="DATA_READY").length);
+ assert.equal(counts.partial,registry.records.filter(r=>r.state==="PARTIAL").length);
+ assert.equal(counts.indexOnly,registry.records.filter(r=>r.state==="INDEX_ONLY").length);
+ assert.equal(counts.done,0);
+ assert.equal(c.gameplayMechanics.liveFoundry13Status,"BLOCKED");
+ assert.deepEqual(validateRegistry(registry).errors,[]);
+});
+test("historic VERIFIED binary is not CURRENT visual approval; rejected foci are never auto-imported",()=>{
+ const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
+ const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
+ assert.equal(active.length,41);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,45);
+ assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
+ const {targets,errors}=approvedIconTargets(registry,seeds);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,41);
+ for(const a of f1){
+  const r=registry.records.find(r=>r.id===a.contentId);
+  assert(!targets.has(r.legacyKey));
+  assert.equal(items.items.focus.find(x=>x.name===r.name).img,undefined);
+  const x={_id:"old-"+r.id,type:"focus",name:r.name,img:"icons/svg/item-bag.svg",
+    flags:{"hk-rpg":{sourceKey:r.legacyKey,contentId:r.id,importedAt:"2026-11-28"}}};
+  assert.equal(planApprovedIconRepair(registry,seeds,{items:[x],actors:[]}).planned,0);
+ }
+});
+test("a future chat cannot silently restore F1 artistic approval in registry",()=>{
+ const edited=structuredClone(registry);
+ for(const a of edited.assets.filter(a=>a.contentId.startsWith("focus-")))
+   a.visualReviewStatus="APPROVED";
+ const a=approvedIconTargets(edited,seeds);
+ assert(a.errors.length>0,"old F1 seed removed, restoring approval needs a separately reviewed new file/seed");
+ assert.equal(c.visualStyle.historicIcons.F1.currentVisualDecision,"REWORK");
+ assert.equal(c.visualStyle.historicIcons.F2.currentVisualDecision,"REWORK");
+});
+test("both release workflows enforce the same project contract before packaging",()=>{
+ for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"]){
+  const workflow=text(p);
+  assert(workflow.includes("scripts/check_project_contract.mjs"));
+  assert.match(workflow,/branches: \[main\]/);
+ }
+});
