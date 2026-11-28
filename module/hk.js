@@ -9,6 +9,7 @@ import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveD
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
+import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold,escapeCheck,grappleStatus} from "./mechanics/grapple.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
@@ -50,6 +51,7 @@ function uniqueActors(actors) {
 }
 
 const pendingDamage = new Set();
+const pendingGrapple = new Set();
 function combatantFor(actor,token=null){
   const list=Array.from(game.combat?.combatants??[]);
   const tokenId=token?.document?.id??token?.id;
@@ -193,7 +195,8 @@ export const HK = {
   },
 
   sumConditionModifier(actor, key) {
-    return actor.items.filter(i => i.type === "condition").reduce((total, condition) => total + n(condition.system?.modifiers?.[key]), 0);
+    return actor.items.filter(i => i.type === "condition").reduce((total, condition) => total + n(condition.system?.modifiers?.[key]), 0)
+      + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
   async applyAttackDamageToActor(targetActor, payload = {}) {
@@ -369,7 +372,7 @@ export const HK = {
     const effective=effectiveWeaponStats(weapon.system??{});
     if(!effective.valid)return ui.notifications.warn("Неверная комбинация модификаций оружия: "+effective.errors.join(" "));
     const weaponAttack={...w,range:effective.range,rangedRange:effective.rangedRange};
-    let statKey = w.stat ?? "pow",attackKind=w.kind??"melee";
+    let statKey = grappleAttackStat(w),attackKind=w.kind??"melee";
     const skillKey = w.skill ?? null;
     let baseDamage = effective.damageBase;
     const documented=w.documentRules===true;
@@ -483,7 +486,7 @@ export const HK = {
     }
 
     if(grappleAttack){
-      const escape=grappleEscapeSuccesses(w,quality);
+      const escape=grappleEscapeThreshold(w,quality);
       await ChatMessage.create({
         speaker:ChatMessage.getSpeaker({actor}),
         content:`<div class="hk-chat-card"><h3>Захват: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b>: ${succ} успех(ов), без обычного урона.</p>${escape!==null?`<p>Для освобождения требуется ${escape} успех(ов) (Качество сети).</p>`:""}<p>Применение захвата и освобождение подтверждает мастер; кнопки нанесения урона нет.</p></div>`
