@@ -283,7 +283,7 @@ async function moveExistingDocuments(documentName, docs, folderForDoc, existingB
   return updates.length;
 }
 
-async function createMissingDocuments(documentName, docs, { folderName, folderForDoc, organizeExisting = false } = {}) {
+async function createMissingDocuments(documentName, docs, { folderName, folderForDoc, organizeExisting = false, apply = true } = {}) {
   const cls = documentName === "Actor" ? Actor : Item;
   const collection = documentName === "Actor" ? game.actors : game.items;
   const existingByKey = new Map();
@@ -318,6 +318,14 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     if (seen.has(key)) { conflicts++; continue; }
     seen.add(key);
     const record=registryByKey.get(key);
+    // Only items and actor seeds with a documented origin may become world
+    // documents. Registry ID and type are not inferred from display names.
+    const expectedType=documentName==="Item"?doc.type:doc.system?.kind;
+    if(!record||record.name!==doc.name||record.type!==expectedType||
+      !["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(record.state)){
+      conflicts++;
+      continue;
+    }
     if(existingByKey.has(key)){
       const existing=existingByKey.get(key);
       // A source key is a provenance claim, not permission to replace a
@@ -338,21 +346,29 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
       flags: { "hk-rpg": { sourceKey: key, ...(record ? {contentId:record.id} : {}), importedAt: new Date().toISOString() } }
     }, { inplace: false });
 
-    const path = makePath(doc);
-    if (path?.length) {
-      const folder = await ensureFolderPath(documentName, path, folderCache);
-      copy.folder = folder.id;
-    }
-
-    pending.push(copy);
+    pending.push({copy,path:makePath(doc)});
   }
 
-  let moved = 0;
-  if (organizeExisting) moved = await moveExistingDocuments(documentName, docs, makePath, existingByKey, folderCache);
+  // Planning is entirely read-only: even new folders are deferred until the
+  // active GM explicitly applies the import. Existing folders never move by
+  // default, including when a source item was reorganized by the GM.
+  if(!apply)return {planned:pending.length,created:0,
+    skipped:docs.length-pending.length-conflicts,moved:0,conflicts};
 
-  if (pending.length) await cls.createDocuments(pending, { keepId: false });
-
-  return { created: pending.length, skipped: docs.length - pending.length - conflicts, moved, conflicts };
+  let moved=0;
+  if(organizeExisting)
+    moved=await moveExistingDocuments(documentName,docs,makePath,existingByKey,folderCache);
+  const creations=[];
+  for(const entry of pending){
+    if(entry.path?.length){
+      const folder=await ensureFolderPath(documentName,entry.path,folderCache);
+      entry.copy.folder=folder.id;
+    }
+    creations.push(entry.copy);
+  }
+  if(creations.length)await cls.createDocuments(creations,{keepId:false});
+  return {planned:creations.length,created:creations.length,
+    skipped:docs.length-creations.length-conflicts,moved,conflicts};
 }
 
 async function loadAllItems() {
@@ -367,49 +383,63 @@ function activeGM() {
 const emptyImport=()=>({created:0,skipped:0,moved:0,conflicts:0});
 
 export const HKContentImporter = {
-  async importItems() {
+  async previewAll() {
+    if(!activeGM())return ui.notifications.warn("Предпросмотр импорта доступен только активному Мастеру.");
+    const items=await this.importItems({apply:false});
+    const creatures=await this.importCreatures({apply:false});
+    const npcs=await this.importNpcs({apply:false});
+    const report={dryRun:true,items,creatures,npcs};
+    console.log("HKRPG | import dry-run preview",report);
+    return report;
+  },
+  async importItems({apply=true}={}) {
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const {items,indexOnly}=await loadAllItems();
     const result=items.length
-      ?await createMissingDocuments("Item",items,{folderForDoc:itemFolderPath})
+      ?await createMissingDocuments("Item",items,{folderForDoc:itemFolderPath,apply})
       :emptyImport();
     result.indexOnly=indexOnly;
-    ui.notifications.info(`HKRPG: создано ${result.created} документных предметов. ${indexOnly} записей только в индексе; фиктивные карточки не создавались. Существующие папки не переносились.`);
+    ui.notifications.info(apply
+      ?`HKRPG: создано ${result.created} документных предметов. ${indexOnly} записей только в индексе; фиктивные карточки не создавались. Существующие папки не переносились.`
+      :`HKRPG: предпросмотр предметов — запланировано ${result.planned??0}, конфликтов ${result.conflicts}, индекс-only ${indexOnly}. Изменений нет.`);
     return result;
   },
 
-  async importCreatures() {
+  async importCreatures({apply=true}={}) {
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const raw=await loadJson("actors-creatures.json");
     const actors=normalizeActors(raw,"creature");
     const result=actors.length
-      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(CREATURE_ROOT,a)})
+      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(CREATURE_ROOT,a),apply})
       :emptyImport();
     result.indexOnly=indexOnlyCount(raw,"actors");
-    ui.notifications.info(`HKRPG: документных существ создано ${result.created}; ${result.indexOnly} — только названия без статблоков, не импортированы.`);
+    ui.notifications.info(`HKRPG: документных существ ${apply?"создано":"запланировано"} ${apply?result.created:result.planned??0}; ${result.indexOnly} — только названия без статблоков.`);
     return result;
   },
 
-  async importNpcs() {
+  async importNpcs({apply=true}={}) {
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const raw=await loadJson("actors-npcs.json");
     const actors=normalizeActors(raw,"npc");
     const result=actors.length
-      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(NPC_ROOT,a)})
+      ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(NPC_ROOT,a),apply})
       :emptyImport();
     // Four reviewed-but-PARTIAL source NPCs are imported through the guarded
     // Actor/embedded Item synchronizer, never from their name-only index.
     const manual=game.hk?.syncManualActors;
     if(typeof manual!=="function")throw Error("HKRPG: документная синхронизация НИПов не загружена");
-    const detailed=await manual({apply:true});
+    const detailed=await manual({apply});
     if(detailed?.skipped)return detailed;
+    result.planned=(result.planned??0)+
+      (detailed.preview?.filter(p=>!p.blocked&&(
+        p.create||p.fields?.length||p.embedded?.length)).length??0);
     result.created+=detailed.createdActors??0;
     result.updated=detailed.updatedActors??0;
     result.embeddedCreated=detailed.embeddedCreated??0;
     result.embeddedUpdated=detailed.embeddedUpdated??0;
     result.conflicts+=detailed.conflicts??0;
     result.indexOnly=Math.max(0,indexOnlyCount(raw,"actors")-(detailed.sourceActors??0));
-    ui.notifications.info(`HKRPG: документных НИПов создано ${result.created}, обновлено ${result.updated}; ${result.indexOnly} остальных записей остаются индексом без фиктивных характеристик.`);
+    ui.notifications.info(`HKRPG: НИПы — ${apply?"создано":"запланировано"} ${apply?result.created:result.planned}, обновлено ${result.updated}; ${result.indexOnly} остаются индексом без статблоков.`);
     return result;
   },
 
