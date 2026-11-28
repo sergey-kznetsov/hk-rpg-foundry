@@ -722,8 +722,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Экстракт семянки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (1/2), с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -733,8 +733,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Священная вода",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (1/2), с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -744,8 +744,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Фильтрованный сок",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (1/2), с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -755,8 +755,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Ветряная мята",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (1/2), с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -766,8 +766,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Октопамин",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -777,8 +777,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Паучий укус",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -788,8 +788,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Порошок из корней Айсвейн",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -799,8 +799,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Гигажук",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -810,8 +810,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Кровяная соль",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -821,8 +821,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Светопыль",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -832,8 +832,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Тараканье молочко",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -843,8 +843,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Мутаген",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -854,8 +854,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Объятья вдовы",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Зелья (2/2), с. 101",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -865,8 +865,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Брага",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -876,8 +876,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Травяное вино",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -887,8 +887,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Жучье пиво",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -898,8 +898,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Грибной эль",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -909,8 +909,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Золотой виски",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -920,8 +920,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Медовуха",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -931,8 +931,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Янтарный бренди",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -942,8 +942,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Солнечный сидр",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Алкогольные напитки, с. 102",
+      "state": "PARTIAL",
       "assets": []
     },
     {
