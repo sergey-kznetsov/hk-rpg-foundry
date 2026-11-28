@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import {planLibrary,planEmbeddedLibrary} from "./library-sync.js";
 import {validateRegistry,checkSeedCoverage} from "./registry.js";
+import {persistWorldSyncBackup} from "./library-sync-backup.js";
 const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 const path="systems/hk-rpg/data/";
 let running=false;
@@ -28,9 +29,13 @@ export async function syncWorldContent({apply=false}={}){
       changes:plan.operations.map(({before,...op})=>op)};
     console.log("HKRPG | world sync preview",report);
     if(!apply||!plan.operations.length){ui.notifications.info("HKRPG: план "+report.planned+", конфликтов "+report.conflicts.length+". Изменений нет.");return report;}
-    const save=foundry.utils.saveDataToFile??globalThis.saveDataToFile;
-    if(typeof save!=="function")throw Error("Экспорт резервной копии недоступен. Изменений нет.");
-    save(JSON.stringify({world:game.world.id,systemVersion:game.system.version,date:new Date().toISOString(),documents:plan.operations.map(op=>({documentName:op.documentName,parentId:op.parentId??null,data:op.before}))},null,2),"application/json","hk-rpg-library-backup-"+Date.now()+".json");
+    // Persist a field-level world-setting backup before the first document write.
+    // Download-only backups cannot prove that the browser saved a file.
+    // Abort the entire operation if the world setting is invalid or cannot be saved.
+    await persistWorldSyncBackup(game.settings,plan.operations,{
+      world:game.world.id,systemVersion:game.system.version,
+      createdAt:new Date().toISOString()
+    });
     for(const op of plan.operations){
       const doc=op.parentId?game.actors.get(op.parentId)?.items.get(op.documentId):(op.documentName==="Actor"?game.actors:game.items).get(op.documentId);
       if(!doc||!same(doc.toObject(true),op.before)){report.conflicts.push({id:op.id,reason:"document-changed-during-sync"});continue;}
