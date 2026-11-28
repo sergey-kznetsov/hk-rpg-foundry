@@ -4,6 +4,7 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/sheets/item-sheets.js
+import {modificationOptions,validateEquipmentModifications,equipmentModificationCost,modifiedArmorStats,modifiedShieldStats} from "../mechanics/equipment-modifications.js";
 
 class HKBaseItemSheet extends ItemSheet {
   getData(options) {
@@ -21,6 +22,21 @@ class HKBaseItemSheet extends ItemSheet {
     data.isShield = this.item.type === "shield";
     data.isFocus = this.item.type === "focus";
     data.effectsJson = JSON.stringify(this.item.system?.effects ?? [], null, 2);
+    if(["armor","shield"].includes(this.item.type)){
+      const selected=new Set(this.item.system?.modifications??[]);
+      data.equipmentModOptions=modificationOptions(this.item.type).map(mod=>({
+        ...mod,selected:selected.has(mod.id),
+        cost:equipmentModificationCost(this.item.type,mod.id,this.item.system?.price)
+      }));
+      data.modificationResistanceType=this.item.system?.modificationParameters?.resistantDamageType??"";
+      const s=this.item.type==="armor"?modifiedArmorStats(this.item.system):modifiedShieldStats(this.item.system);
+      data.equipmentPreview=this.item.type==="armor"
+        ? "Расчётное: вес "+s.weight+", макс. Прочность "+s.durabilityMax+", Впитывание +"+s.absorbBonus+
+          (s.resistantDamageType?", защита от "+s.resistantDamageType:"")
+        : "Расчётное: вес "+s.weight+", Качество "+s.quality+", удар щитом "+s.bashDamage+
+          (s.magicParry?", парирует заклинания":"");
+      data.equipmentModErrors=validateEquipmentModifications(this.item.type,this.item.system?.modifications??[],this.item.system?.modificationParameters??{}).errors;
+    }
     return data;
   }
 
@@ -34,6 +50,25 @@ class HKBaseItemSheet extends ItemSheet {
         ui.notifications.error("JSON эффектов предмета не распознан. Изменения эффектов не сохранены.");
         console.error("HKRPG | item effects parse error", err);
       }
+    }
+    if(["armor","shield"].includes(this.item.type)){
+      const choices=modificationOptions(this.item.type);
+      const selected=choices.filter(mod=>{
+        const key="hkmod-"+mod.id,value=formData[key];
+        delete formData[key];
+        return value===true||value===1||value==="1"||value==="true"||value==="on";
+      }).map(mod=>mod.id);
+      const resistance=String(formData["system.modificationParameters.resistantDamageType"]
+        ??this.item.system?.modificationParameters?.resistantDamageType??"").trim();
+      const check=validateEquipmentModifications(this.item.type,selected,{resistantDamageType:resistance});
+      if(!check.valid){
+        ui.notifications.error("HKRPG: "+check.errors.join(" "));
+        return false;
+      }
+      if(JSON.stringify(selected)!==JSON.stringify(this.item.system?.modifications??[]))
+        formData["system.modifications"]=selected;
+      if(this.item.type==="armor")
+        formData["system.modificationParameters.resistantDamageType"]=resistance;
     }
     return super._updateObject(event, formData);
   }
