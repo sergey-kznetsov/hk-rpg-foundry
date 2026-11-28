@@ -581,7 +581,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "focus-0001-icon"
+      ]
     },
     {
       "id": "focus-0002",
@@ -592,7 +594,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "focus-0002-icon"
+      ]
     },
     {
       "id": "focus-0003",
@@ -603,7 +607,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "focus-0003-icon"
+      ]
     },
     {
       "id": "focus-0004",
@@ -614,7 +620,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "focus-0004-icon"
+      ]
     },
     {
       "id": "consumable-0001",
@@ -6514,6 +6522,74 @@
       "height": 128,
       "format": "webp",
       "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+    },
+    {
+      "id": "focus-0001-icon",
+      "contentId": "focus-0001",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0001.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все четыре F1: «согласовано Талисман, Палочка, Скипетр, Посох фокусировки»",
+      "provenance": "Оригинальная генерация ChatGPT, F1/draft-v1, лист MP09A_focus_approval_v1.png; генерированный исходник 1b91a719-fcfa-43e1-a6c8-7ef53528e9ef; кадрирование и уменьшение 512→256 WebP без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, владелец явно согласовал её публикацию в системе; см. LICENSE",
+      "sha256": "76157d816a5c724968eaf95df3c5611fc86641a512e4e9f24fd5929179e3c075",
+      "gitBlob": "57793edb168da5a3b0d5c2accf488de6cfb5f299",
+      "sourceCommit": "d50523f62ecf2016813b247d8a0cf2c44d4d7d0a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+    },
+    {
+      "id": "focus-0002-icon",
+      "contentId": "focus-0002",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0002.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все четыре F1: «согласовано Талисман, Палочка, Скипетр, Посох фокусировки»",
+      "provenance": "Оригинальная генерация ChatGPT, F1/draft-v1, лист MP09A_focus_approval_v1.png; генерированный исходник 1b91a719-fcfa-43e1-a6c8-7ef53528e9ef; кадрирование и уменьшение 512→256 WebP без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, владелец явно согласовал её публикацию в системе; см. LICENSE",
+      "sha256": "464983581d32e4142453638eeab201204ddca25e724f81e2a04fa5e040b91a13",
+      "gitBlob": "f9c91ed5564354ccb280dc4501675f53783e237d",
+      "sourceCommit": "d50523f62ecf2016813b247d8a0cf2c44d4d7d0a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+    },
+    {
+      "id": "focus-0003-icon",
+      "contentId": "focus-0003",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0003.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все четыре F1: «согласовано Талисман, Палочка, Скипетр, Посох фокусировки»",
+      "provenance": "Оригинальная генерация ChatGPT, F1/draft-v1, лист MP09A_focus_approval_v1.png; генерированный исходник 1b91a719-fcfa-43e1-a6c8-7ef53528e9ef; кадрирование и уменьшение 512→256 WebP без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, владелец явно согласовал её публикацию в системе; см. LICENSE",
+      "sha256": "961496603b6272baec3322e9a1c8a6a0b3d337d8d62d05a5cac62ccf6b594bd1",
+      "gitBlob": "fbd04e37f3abbcc56165bd2ed24ee52d89286403",
+      "sourceCommit": "d50523f62ecf2016813b247d8a0cf2c44d4d7d0a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+    },
+    {
+      "id": "focus-0004-icon",
+      "contentId": "focus-0004",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0004.webp",
+      "status": "VERIFIED",
+      "approval": "2026-11-28: владелец явно утвердил все четыре F1: «согласовано Талисман, Палочка, Скипетр, Посох фокусировки»",
+      "provenance": "Оригинальная генерация ChatGPT, F1/draft-v1, лист MP09A_focus_approval_v1.png; генерированный исходник 1b91a719-fcfa-43e1-a6c8-7ef53528e9ef; кадрирование и уменьшение 512→256 WebP без перерисовки",
+      "rights": "Оригинальная ИИ-графика проекта, владелец явно согласовал её публикацию в системе; см. LICENSE",
+      "sha256": "cd6160e274cc7712c02536e5c8ea3a6355bdd9db83817df22b68cee27b6ace56",
+      "gitBlob": "edc36103033a220be3b12ee5fcbbf6bbb64fe463",
+      "sourceCommit": "d50523f62ecf2016813b247d8a0cf2c44d4d7d0a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
     }
   ]
 }
