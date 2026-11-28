@@ -5862,7 +5862,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "armor-0002-icon",
@@ -5879,7 +5880,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "armor-0003-icon",
@@ -5896,7 +5898,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; бинарные данные, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "shield-0001-icon",
@@ -5913,7 +5916,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "shield-0002-icon",
@@ -5930,7 +5934,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "shield-0003-icon",
@@ -5947,7 +5952,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "shield-0004-icon",
@@ -5964,7 +5970,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0001-icon",
@@ -5981,7 +5988,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0002-icon",
@@ -5998,7 +6006,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0003-icon",
@@ -6015,7 +6024,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0004-icon",
@@ -6032,7 +6042,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0005-icon",
@@ -6049,7 +6060,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0006-icon",
@@ -6066,7 +6078,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0007-icon",
@@ -6083,7 +6096,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0008-icon",
@@ -6100,7 +6114,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0009-icon",
@@ -6117,7 +6132,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0010-icon",
@@ -6134,7 +6150,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0011-icon",
@@ -6151,7 +6168,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0012-icon",
@@ -6168,7 +6186,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0013-icon",
@@ -6185,7 +6204,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0014-icon",
@@ -6201,7 +6221,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0015-icon",
@@ -6217,7 +6238,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0016-icon",
@@ -6233,7 +6255,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0017-icon",
@@ -6249,7 +6272,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0018-icon",
@@ -6265,7 +6289,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0019-icon",
@@ -6281,7 +6306,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0020-icon",
@@ -6297,7 +6323,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0021-icon",
@@ -6313,7 +6340,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0022-icon",
@@ -6329,7 +6357,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0023-icon",
@@ -6345,7 +6374,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0024-icon",
@@ -6361,7 +6391,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0025-icon",
@@ -6377,7 +6408,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0026-icon",
@@ -6393,7 +6425,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0027-icon",
@@ -6409,7 +6442,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено"
+      "verification": "Независимо пересчитан SHA-256; прозрачность, локальная ссылка и пакет проверены; отображение Foundry ещё не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0028-icon",
@@ -6425,7 +6459,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0029-icon",
@@ -6441,7 +6476,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0030-icon",
@@ -6457,7 +6493,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0031-icon",
@@ -6473,7 +6510,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0032-icon",
@@ -6489,7 +6527,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0033-icon",
@@ -6505,7 +6544,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "weapon-0034-icon",
@@ -6521,7 +6561,8 @@
       "width": 128,
       "height": 128,
       "format": "webp",
-      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено"
+      "verification": "Визуально проверена на тёмном фоне и прозрачность; git blob совпал с SHA локального файла; ZIP и GitHub Actions проверяются отдельно, отображение в Foundry не проверено",
+      "visualReviewStatus": "APPROVED"
     },
     {
       "id": "focus-0001-icon",
@@ -6538,7 +6579,9 @@
       "width": 256,
       "height": 256,
       "format": "webp",
-      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED.",
+      "visualReviewStatus": "REWORK",
+      "visualReviewDecision": "2026-11-28: позднее решение владельца — прежние талисманы/фокусировки не подходят по стилю к ранее согласованным 41 иконкам. Согласование F1 отозвано. В Git байты сохранены для обратной совместимости, но не доступны новому импорту/автосинхронизации."
     },
     {
       "id": "focus-0002-icon",
@@ -6555,7 +6598,9 @@
       "width": 256,
       "height": 256,
       "format": "webp",
-      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED.",
+      "visualReviewStatus": "REWORK",
+      "visualReviewDecision": "2026-11-28: позднее решение владельца — прежние талисманы/фокусировки не подходят по стилю к ранее согласованным 41 иконкам. Согласование F1 отозвано. В Git байты сохранены для обратной совместимости, но не доступны новому импорту/автосинхронизации."
     },
     {
       "id": "focus-0003-icon",
@@ -6572,7 +6617,9 @@
       "width": 256,
       "height": 256,
       "format": "webp",
-      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED.",
+      "visualReviewStatus": "REWORK",
+      "visualReviewDecision": "2026-11-28: позднее решение владельца — прежние талисманы/фокусировки не подходят по стилю к ранее согласованным 41 иконкам. Согласование F1 отозвано. В Git байты сохранены для обратной совместимости, но не доступны новому импорту/автосинхронизации."
     },
     {
       "id": "focus-0004-icon",
@@ -6589,7 +6636,9 @@
       "width": 256,
       "height": 256,
       "format": "webp",
-      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED."
+      "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED.",
+      "visualReviewStatus": "REWORK",
+      "visualReviewDecision": "2026-11-28: позднее решение владельца — прежние талисманы/фокусировки не подходят по стилю к ранее согласованным 41 иконкам. Согласование F1 отозвано. В Git байты сохранены для обратной совместимости, но не доступны новому импорту/автосинхронизации."
     }
   ]
 }
