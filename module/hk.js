@@ -21,6 +21,7 @@ import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-s
 import { HKContentImporter } from "./content/importer.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
+import { registerWorldContentBackups } from "./content/library-sync-backup.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -895,6 +896,7 @@ Hooks.once("init", () => {
   console.log("HK-RPG | init");
   registerApprovedIconBackups();
   registerDocumentedEquipmentBackups();
+  registerWorldContentBackups();
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
