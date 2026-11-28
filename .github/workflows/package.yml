@@ -1,0 +1,50 @@
+name: Build versioned Foundry package
+on:
+  push:
+    branches: [main]
+    paths:
+      - system.json
+permissions:
+  contents: write
+concurrency:
+  group: hkrpg-main-package
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test rules, migrations and permissions
+        run: node --experimental-default-type=module --test tests/*.test.mjs
+      - name: Validate module syntax
+        run: find module -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check
+      - name: Validate source and asset registry
+        run: node --experimental-default-type=module scripts/check_registry.mjs
+      - name: Create and verify reproducible distribution
+        run: python3 scripts/package_system.py
+      - name: Commit package to main, never force push
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c 'import json;print(json.load(open("system.json"))["version"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "dist/hk-rpg-${VERSION}.zip"
+          if git diff --cached --quiet; then
+            echo "Package is unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "build: reproducible HKRPG ${VERSION} package"
+          git fetch origin main
+          if ! git merge-base --is-ancestor HEAD^ origin/main; then
+            echo "::error::main advanced since package construction; refusing to publish a stale ZIP"
+            exit 1
+          fi
+          git push origin HEAD:main
