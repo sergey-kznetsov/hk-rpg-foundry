@@ -15,6 +15,7 @@ import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter } from "./content/importer.js";
+import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -623,6 +624,7 @@ function exposeHKApi() {
     importContent: () => HKContentImporter.importAll(),
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
+    syncApprovedIcons: options => syncApprovedIcons(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
     recoverStamina: actor => HK.recoverStamina(actor),
@@ -643,6 +645,7 @@ function exposeHKApi() {
 
 Hooks.once("init", () => {
   console.log("HK-RPG | init");
+  registerApprovedIconBackups();
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
@@ -656,4 +659,8 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   exposeHKApi();
+  void syncApprovedIcons({apply:true,auto:true}).catch(error => {
+    console.error("HKRPG | automatic approved icon repair failed",error);
+    ui.notifications.error("HKRPG: не удалось восстановить согласованные изображения; данные предметов не перезаписывались без резервной копии.");
+  });
 });
