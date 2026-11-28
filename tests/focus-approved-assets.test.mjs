@@ -1,5 +1,5 @@
-/* MP-09-A: explicit owner-approved F1 art must be genuine binary WebP,
- * embedded in the installation package and linked without upgrading PARTIAL rules. */
+/* MP-09-A: revoked F1 images remain byte-verifiable legacy artifacts,
+ * but an older VERIFIED upload NEVER implies current artist approval. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -14,23 +14,20 @@ const pair=[
  ["focus-0004","Посох фокусировки","edc36103033a220be3b12ee5fcbbf6bbb64fe463"]
 ];
 const hash=(v,algo)=>createHash(algo).update(v).digest("hex");
-test("four approved images are real WebP binary with exact Git blob fingerprints",()=>{
+test("four historically published F1 binaries remain intact but their visual approval is REWORK",()=>{
  for(const [id,name,gitBlob] of pair){
   const row=registry.records.find(r=>r.id===id);
   assert(row);assert.equal(row.name,name);
-  assert.equal(row.state,"PARTIAL","art approval must not claim rules are DONE");
+  assert.equal(row.state,"PARTIAL");
   assert.deepEqual(row.assets,[id+"-icon"]);
   const asset=registry.assets.find(a=>a.id===id+"-icon");
   assert(asset);assert.equal(asset.kind,"icon");
-  assert.equal(asset.status,"VERIFIED");
-  assert.equal(asset.contentId,id);
-  assert.match(asset.approval,/владелец явно утвердил все четыре F1/);
-  assert.match(asset.rights,/согласовал/);
+  assert.equal(asset.status,"VERIFIED","binary provenance is not artistic approval");
+  assert.equal(asset.visualReviewStatus,"REWORK");
+  assert.match(asset.visualReviewDecision,/отозвано/);
   assert.equal(asset.gitBlob,gitBlob);
-  assert.equal(asset.sourceCommit,"d50523f62ecf2016813b247d8a0cf2c44d4d7d0a");
   assert.equal(asset.width,256);assert.equal(asset.height,256);
   const bytes=readFileSync(new URL("../"+asset.path,import.meta.url));
-  assert(bytes.length>2000&&bytes.length<20000);
   assert.equal(bytes.toString("ascii",0,4),"RIFF");
   assert.equal(bytes.toString("ascii",8,12),"WEBP");
   assert.equal(bytes.readUInt32LE(4),bytes.length-8);
@@ -38,30 +35,30 @@ test("four approved images are real WebP binary with exact Git blob fingerprints
   const prefix=Buffer.from("blob "+bytes.length+"\0");
   assert.equal(gitBlob,hash(Buffer.concat([prefix,bytes]),"sha1"));
   const seed=items.items.focus.find(x=>x.name===name);
-  assert.equal(seed.img,"systems/hk-rpg/"+asset.path);
+  assert.equal(seed.img,undefined,"new imports must not use rejected old F1 image");
  }
 });
-test("approved-icon targets cover PARTIAL foci without adopting unspecified content",()=>{
+test("approved-icon targets are exactly the 41 legacy style-approved icons; F1 sync is disabled",()=>{
  const seeds={"items-core":items,"rules-core":rules},a=approvedIconTargets(registry,seeds);
  assert.deepEqual(a.errors,[]);
- assert.equal(a.targets.size,45);
+ assert.equal(a.targets.size,41);
  for(const [id]of pair){
   const row=registry.records.find(r=>r.id===id);
-  const doc={_id:"legacy-"+id,type:"focus",name:row.name,img:"icons/svg/item-bag.svg",
+  assert(!a.targets.has(row.legacyKey),"historically approved art cannot reactivate via seed name");
+  const old={_id:"legacy-"+id,type:"focus",name:row.name,img:"icons/svg/item-bag.svg",
     system:{quality:3},flags:{"hk-rpg":{sourceKey:row.legacyKey,contentId:id,importedAt:"2026-01-01"}}};
-  const p=planApprovedIconRepair(registry,seeds,{items:[doc],actors:[]});
-  assert.equal(p.planned,1);
-  assert.equal(p.operations[0].patch["system.quality"],undefined);
-  assert.equal(p.operations[0].patch.img,"systems/hk-rpg/assets/items/focus/"+id+".webp");
-  const user={...doc,img:"worlds/my-focus.webp"};
-  const custom=planApprovedIconRepair(registry,seeds,{items:[user],actors:[]});
-  assert.equal(custom.planned,0);
-  assert(custom.conflicts.some(x=>x.reason==="custom-art-preserved"));
+  const p=planApprovedIconRepair(registry,seeds,{items:[old],actors:[]});
+  assert.equal(p.planned,0);
+  assert.deepEqual(p.operations,[]);
+  assert.equal(old.system.quality,3);
+  const formerlyLinked={...old,img:"systems/hk-rpg/assets/items/focus/"+id+".webp"};
+  assert.equal(planApprovedIconRepair(registry,seeds,{items:[formerlyLinked],actors:[]}).planned,0);
  }
 });
 test("no fabricated icon files or asset links for unapproved food and potions",()=>{
- for(const r of registry.records.filter(x=>x.type==="consumable")){
+ for(const r of registry.records.filter(x=>x.type==="consumable"))
    assert.deepEqual(r.assets,[],"consumable "+r.id+" has no approval");
- }
- assert.equal(registry.assets.length,45);
+ assert.equal(registry.assets.length,45,"four revoked files remain for legacy worlds");
+ assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,41);
+ assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="REWORK").length,4);
 });
