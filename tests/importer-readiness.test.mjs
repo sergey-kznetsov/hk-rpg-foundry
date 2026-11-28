@@ -98,8 +98,8 @@ test("item import creates 134 source-backed records and zero guessed index-only 
     assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="DATA_READY").length,41);
     assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,93);
     assert(e.items.every(i=>i.system?.source));
-    assert(!e.items.some(i=>i.name==="Талисман"));
-    assert(!e.items.some(i=>i.name==="Сырые растения"));
+    assert(e.items.some(i=>i.name==="Талисман"&&i.type==="focus"));
+    assert(e.items.some(i=>i.name==="Сырые растения"&&i.type==="consumable"));
     assert(!e.items.some(i=>i.name==="Дыхание Ночи"));
     assert.equal(e.calls.filter(c=>c.type==="items-create").length,1);
     const second=await HKContentImporter.importItems();
@@ -229,7 +229,7 @@ test("registry row removal prevents orphan item import instead of inventing an I
       return fetchOriginal(url);
     };
     const result=await HKContentImporter.importItems();
-    assert.equal(result.created,120);
+    assert.equal(result.created,133);
     assert(result.conflicts>=1);
     assert(!e.items.some(i=>i.type==="weapon"&&i.name==="Гвоздь"));
     assert(e.items.every(i=>i.getFlag("hk-rpg","contentId")));
