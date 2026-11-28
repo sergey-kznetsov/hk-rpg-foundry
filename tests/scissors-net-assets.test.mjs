@@ -18,7 +18,7 @@ test("local WebP bytes are real, lossless-linked, transparent and hashed",()=>{
  assert.equal(a.width,128);assert.equal(a.height,128);assert.equal(a.format,"webp");
  assert.equal(f.subarray(0,4).toString("ascii"),"RIFF");assert.equal(f.subarray(8,12).toString("ascii"),"WEBP");
  assert.equal(createHash("sha256").update(f).digest("hex"),a.sha256);
- assert.equal(createHash("sha1").update("blob "+f.length+"\\0").update(f).digest("hex"),a.gitBlob);
+ assert.equal(createHash("sha1").update("blob "+f.length+"\0").update(f).digest("hex"),a.gitBlob);
  assert.equal(weapon(r).img,"systems/hk-rpg/"+a.path);assert.deepEqual(r.assets,[a.id]);
  assert.match(a.approval,/согласовал|согласован|утвердил/);assert.match(a.provenance,/9c6865b4/);
  }
