@@ -71,7 +71,18 @@
         {{#each weaponUpgradeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}{{#if cost}} — {{cost.geo}} Гео, {{cost.paleOre}} Бледной руды{{/if}}</option>{{/each}}
       </select>
     </div>
-    <p class="hk-muted">Степени заменяют друг друга, не складываются; стоимость и Бледная руда не списываются автоматически. Требования предыдущих степеней проверяет мастер.</p>
+    <p class="hk-muted">Поле выше — ручная настройка для мастера; оно само не списывает ресурсы. Для оплаченного улучшения сохраните карточку и используйте отдельное подтверждаемое действие ниже.</p>
+    {{#if weaponPurchase}}
+    <div class="box">
+      <h4>Купить следующую степень — {{weaponPurchase.name}}</h4>
+      <p class="hk-muted">Стоимость: {{weaponPurchase.cost.geo}} Гео, {{weaponPurchase.cost.paleOre}} Бледной руды. Запас персонажа: {{weaponPurchase.balance.geo}} Гео, {{weaponPurchase.balance.paleOre}} Бледной руды.</p>
+      {{#if weaponPurchase.allowed}}
+        <button type="button" class="hk-buy-weapon-upgrade" data-stage="{{weaponPurchase.id}}">Подтвердить покупку через мастера</button>
+      {{else}}
+        <p class="hk-muted">Оплата недоступна: {{weaponPurchase.reason}}. Проверьте владельца оружия, наличие ресурсов и незавершённые операции.</p>
+      {{/if}}
+    </div>
+    {{/if}}
     <p class="hk-muted">{{weaponModPreview}}. Базовые поля выше остаются исходными.</p>
     {{#each weaponModErrors}}<p class="hk-muted">Ошибка выбора: {{this}}</p>{{/each}}
     <p class="hk-muted">Обманка, Нитяное, Пипетка, Чародейское, Грёзы, дополнительные условия Жестокого и ручная проверка типа цели требуют решения мастера.</p>

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,
- weaponModificationCost,weaponUpgradeCost,validateWeaponModifiers,effectiveWeaponStats
+ weaponModificationCost,weaponUpgradeCost,validateWeaponModifiers,effectiveWeaponStats,previewWeaponUpgrade
 } from "../module/mechanics/weapon-modifications.js";
 import {attackDamage,attackDice,rerollIndices} from "../module/mechanics/combat.js";
 import {carriedItemWeight} from "../module/mechanics/equipment.js";
@@ -128,4 +128,21 @@ test("weapon sheet exposes selectable modifiers, upgrade costs and active summar
  assert.match(code,/damageCapBonus/);
  assert.match(code,/cruel:effective\.cruel/);
  assert.match(code,/defenderExtraStamina:p\.investment/);
+});
+
+test("paid upgrade preview requires sequential stages and both resources without mutating input",()=>{
+ const initial=mk(), resources={geo:400,paleOre:3};
+ const before=JSON.stringify([initial,resources]);
+ assert.deepEqual(previewWeaponUpgrade(initial,"weapon-sharpened",resources),{
+  ok:true,cost:{geo:200,paleOre:1,requires:null},nextStage:"weapon-sharpened",
+  remaining:{geo:200,paleOre:2}});
+ assert.equal(JSON.stringify([initial,resources]),before);
+ assert.equal(previewWeaponUpgrade(initial,"weapon-pure",{geo:1000,paleOre:4}).reason,"wrong-prerequisite");
+ assert.equal(previewWeaponUpgrade(initial,"weapon-sharpened",{geo:199,paleOre:1}).reason,"insufficient-resources");
+ assert.equal(previewWeaponUpgrade(initial,"weapon-sharpened",{geo:200,paleOre:0}).reason,"insufficient-resources");
+ assert.equal(previewWeaponUpgrade(mk(["weapon-worn"]),"weapon-sharpened",resources).reason,"worn-weapon");
+ assert.equal(previewWeaponUpgrade(mk([],{upgradeStage:"weapon-sharpened"}),"weapon-grooved",resources).remaining.geo,100);
+ assert.equal(previewWeaponUpgrade(initial,"weapon-sharpened",{geo:"200",paleOre:1}).reason,"invalid-resources");
+ assert.equal(previewWeaponUpgrade(initial,"weapon-sharpened",{geo:200,paleOre:1.5}).reason,"invalid-resources");
+ assert.equal(previewWeaponUpgrade(initial,"unknown",resources).reason,"unknown-stage");
 });

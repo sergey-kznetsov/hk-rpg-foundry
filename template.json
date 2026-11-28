@@ -65,6 +65,10 @@
           "max": 0
         }
       },
+      "currency": {
+        "geo": 0,
+        "paleOre": 0
+      },
       "builder": {
         "sizeTemplate": "medium"
       },

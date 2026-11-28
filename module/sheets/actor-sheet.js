@@ -5,6 +5,7 @@
  */
 // module/sheets/actor-sheet.js
 import { HK } from "../hk.js";
+import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -22,6 +23,7 @@ export class HKBugSheet extends ActorSheet {
 
     data.system = this.actor.system;
     data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
+    data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
     data.weapons = byType("weapon");
     data.armors = byType("armor");
@@ -46,6 +48,19 @@ export class HKBugSheet extends ActorSheet {
 
     html.find(".hk-escape-grapple").on("click", async () => HK.escapeGrapple(this.actor));
     html.find(".hk-release-grapple").on("click", async () => HK.releaseGrapple(this.actor));
+    html.find(".hk-recover-weapon-upgrade").on("click", async () => {
+      const record=this.actor.getFlag("hk-rpg","weaponUpgradePending");
+      const weapon=this.actor.items.get(record?.weaponId);
+      try{
+        const result=await recoverWeaponUpgrade(this.actor,weapon);
+        if(result.ok)ui.notifications.info("HKRPG: операция улучшения проверена: "+result.reason);
+        else ui.notifications.error("HKRPG: восстановление требует проверки мастера ("+result.reason+"). Баланс не изменён.");
+      }catch(err){
+        ui.notifications.error("HKRPG: ошибка восстановления; проверьте журнал и состояние персонажа.");
+        console.error("HKRPG | weapon upgrade recovery",err);
+      }
+      this.render(false);
+    });
 
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
@@ -101,6 +116,24 @@ export class HKBugSheet extends ActorSheet {
       const id = li?.dataset?.itemId;
       if (id) await this.actor.deleteEmbeddedDocuments("Item", [id]);
     });
+  }
+
+  async _updateObject(event, formData) {
+    for(const key of ["system.currency.geo","system.currency.paleOre"]){
+      if(!Object.hasOwn(formData,key))continue;
+      const raw=formData[key],value=Number(raw);
+      if(raw===""||!Number.isSafeInteger(value)||value<0){
+        ui.notifications.error("HKRPG: Гео и Бледная руда должны быть целыми неотрицательными числами.");
+        return false;
+      }
+      formData[key]=value;
+      if(this.actor.getFlag("hk-rpg","weaponUpgradePending")&&
+        value!==this.actor.system?.currency?.[key.split(".").at(-1)]){
+        ui.notifications.error("HKRPG: сначала восстановите незавершённое улучшение оружия.");
+        return false;
+      }
+    }
+    return super._updateObject(event,formData);
   }
 
   async _rollStat(statKey) {
