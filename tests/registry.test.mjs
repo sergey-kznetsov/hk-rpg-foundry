@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateRegistry,checkSeedCoverage,summarizeRegistry} from "../module/content/registry.js";
+const base=()=>({schemaVersion:1,scope:"test",sources:[{id:"core",title:"book",rights:"review-required"}],records:[{id:"weapon-0001",type:"weapon",name:"Гвоздь",legacyKey:"weapon:book:Гвоздь",source:"core",seed:"items-core",locator:null,state:"INDEX_ONLY",assets:[]}],assets:[]});
+test("index-only record reports pending, not completed",()=>{const r=base(),v=validateRegistry(r);assert.equal(v.errors.length,0);assert.equal(v.pending.length,3);assert.equal(summarizeRegistry(r).done,0)});
+test("duplicate IDs and keys rejected",()=>{const r=base();r.records.push({...r.records[0]});assert.equal(validateRegistry(r).errors.some(x=>x.code==="DUPLICATE_RECORD"),true)});
+test("unknown source rejected",()=>{const r=base();r.records[0].source="unknown";assert.equal(validateRegistry(r).errors.some(x=>x.code==="UNKNOWN_SOURCE"),true)});
+test("DONE requires locator, verification and approved graphics",()=>{const r=base();r.records[0].state="DONE";const codes=validateRegistry(r).errors.map(x=>x.code);assert.equal(codes.includes("MISSING_LOCATOR"),true);assert.equal(codes.includes("PREMATURE_DONE"),true)});
+test("unapproved published asset rejected",()=>{const r=base();r.assets.push({id:"art-1",contentId:"weapon-0001",kind:"icon",path:"assets/items/nail.webp",status:"COMMITTED"});r.records[0].assets=["art-1"];assert.equal(validateRegistry(r).errors.some(x=>x.code==="ASSET_APPROVAL"),true)});
+test("missing seed registry entry rejected",()=>{const r=base();const seeds={"items-core":{source:"book",items:{weapon:["Гвоздь","Игла"]}},"rules-core":{items:{}},"actors-npcs":{actors:[]},"actors-creatures":{actors:[]}};assert.equal(checkSeedCoverage(r,seeds).some(x=>x.code==="UNREGISTERED_SEED"),true)});
+test("name-only seed cannot claim data ready",()=>{const r=base();r.records[0].state="DATA_READY";r.records[0].locator="p. 10";const seeds={"items-core":{source:"book",items:{weapon:["Гвоздь"]}},"rules-core":{items:{}},"actors-npcs":{actors:[]},"actors-creatures":{actors:[]}};assert.equal(checkSeedCoverage(r,seeds).some(x=>x.code==="UNSUPPORTED_READINESS"),true)});
+test("approved asset reference must belong to record",()=>{const r=base();r.records[0].assets=["unknown"];assert.equal(validateRegistry(r).errors.some(x=>x.code==="ASSET_REFERENCE"),true)});

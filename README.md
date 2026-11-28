@@ -50,6 +50,10 @@ https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.jso
 
 После перезапуска Foundry создайте мир на системе `Unofficial Hollow Knight RPG`.
 
+## Аудит контента (0.4.11+)
+
+Мастер может выполнить `await game.hk.auditContent()` для отчёта о готовности текущих записей, источниках и графике без изменения мира. [Регламент реестра](docs/CONTENT_REGISTRY.md).
+
 ## Импорт контента
 
 Откройте мир под пользователем-Мастером и выполните в консоли браузера или в макросе Foundry:

@@ -2,11 +2,18 @@
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
   "description": "Private HK RPG system for Foundry VTT 13",
-  "version": "0.4.10",
-  "compatibility": { "minimum": 13, "verified": 13 },
-  "authors": [{ "name": "sergey-kznetsov" }],
+  "version": "0.4.11",
+  "compatibility": {
+    "minimum": 13,
+    "verified": 13
+  },
+  "authors": [
+    {
+      "name": "sergey-kznetsov"
+    }
+  ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.10.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.11.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
@@ -15,12 +22,23 @@
     "module/documents/actor.js",
     "module/documents/item.js",
     "module/sheets/actor-sheet.js",
-    "module/sheets/item-sheets.js"
+    "module/sheets/item-sheets.js",
+    "module/content/registry-api.js"
   ],
-  "styles": ["styles/hk.css"],
-  "languages": [{ "lang": "ru", "name": "Русский", "path": "lang/ru.json" }],
+  "styles": [
+    "styles/hk.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
   "documentTypes": {
-    "Actor": { "bug": {} },
+    "Actor": {
+      "bug": {}
+    },
     "Item": {
       "weapon": {},
       "shield": {},
