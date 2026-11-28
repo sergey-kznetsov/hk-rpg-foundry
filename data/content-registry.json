@@ -39,9 +39,9 @@
   }
 ],
   "records": [
-    {"id":"weapon-0001","type":"weapon","name":"Гвоздь","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Гвоздь","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":[]},
-    {"id":"weapon-0002","type":"weapon","name":"Великий гвоздь","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Великий гвоздь","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":[]},
-    {"id":"weapon-0003","type":"weapon","name":"Гвоздь-копье","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Гвоздь-копье","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":[]},
+    {"id":"weapon-0001","type":"weapon","name":"Гвоздь","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Гвоздь","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":["weapon-0001-icon"]},
+    {"id":"weapon-0002","type":"weapon","name":"Великий гвоздь","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Великий гвоздь","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":["weapon-0002-icon"]},
+    {"id":"weapon-0003","type":"weapon","name":"Гвоздь-копье","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Гвоздь-копье","source":"core-rus","seed":"items-core","locator":"Глава 9, Оружие (1/4), с. 87–88; атака с. 116–117","state":"DATA_READY","assets":["weapon-0003-icon"]},
     {"id":"weapon-0004","type":"weapon","name":"Игла","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Игла","source":"core-rus","seed":"items-core","locator":null,"state":"INDEX_ONLY","assets":[]},
     {"id":"weapon-0005","type":"weapon","name":"Штопальная игла","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Штопальная игла","source":"core-rus","seed":"items-core","locator":null,"state":"INDEX_ONLY","assets":[]},
     {"id":"weapon-0006","type":"weapon","name":"Шпилька","legacyKey":"weapon:The Unofficial Hollow Knight RPG RUS v1.8:Шпилька","source":"core-rus","seed":"items-core","locator":null,"state":"INDEX_ONLY","assets":[]},
@@ -639,6 +639,57 @@
     "height": 128,
     "format": "webp",
     "verification": "Совпадение Git blob с локальным файлом; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+  },
+  {
+    "id": "weapon-0001-icon",
+    "contentId": "weapon-0001",
+    "kind": "icon",
+    "path": "assets/items/weapons/weapon-0001.webp",
+    "status": "VERIFIED",
+    "approval": "2026-11-28: владелец явно согласовал второй вариант трёх гвоздей («согласованно»)",
+    "provenance": "Оригинальная генерация ChatGPT, gen_id cfed9708-dd7c-4662-ad06-06cee8eede23; исходник SHA-256 9a3da9e21e0ea42dd7383bfa362139c5c1a8e9f59cf152b16f776a7fa58c2930; обрезка и масштабирование без перерисовки",
+    "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+    "sha256": "33c4e509fc17db06f29ebea1f377e3c20a9213252be62f4f28c33006b77f39e2",
+    "gitBlob": "28e9b38e21b49a23133eefc776eb98f916331398",
+    "sourceCommit": "fdf19623e8f3084d3cda76c80f93ce79d38d61d0",
+    "width": 128,
+    "height": 128,
+    "format": "webp",
+    "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+  },
+  {
+    "id": "weapon-0002-icon",
+    "contentId": "weapon-0002",
+    "kind": "icon",
+    "path": "assets/items/weapons/weapon-0002.webp",
+    "status": "VERIFIED",
+    "approval": "2026-11-28: владелец явно согласовал второй вариант трёх гвоздей («согласованно»)",
+    "provenance": "Оригинальная генерация ChatGPT, gen_id cfed9708-dd7c-4662-ad06-06cee8eede23; исходник SHA-256 9a3da9e21e0ea42dd7383bfa362139c5c1a8e9f59cf152b16f776a7fa58c2930; обрезка и масштабирование без перерисовки",
+    "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+    "sha256": "344236fad0941b51f99d75b20fb634a575dac32828cc0d443fdce76df8c1daa1",
+    "gitBlob": "3989076a6db264af7f9791d2c0c20e5fcc3b9d2f",
+    "sourceCommit": "fdf19623e8f3084d3cda76c80f93ce79d38d61d0",
+    "width": 128,
+    "height": 128,
+    "format": "webp",
+    "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
+  },
+  {
+    "id": "weapon-0003-icon",
+    "contentId": "weapon-0003",
+    "kind": "icon",
+    "path": "assets/items/weapons/weapon-0003.webp",
+    "status": "VERIFIED",
+    "approval": "2026-11-28: владелец явно согласовал второй вариант трёх гвоздей («согласованно»)",
+    "provenance": "Оригинальная генерация ChatGPT, gen_id cfed9708-dd7c-4662-ad06-06cee8eede23; исходник SHA-256 9a3da9e21e0ea42dd7383bfa362139c5c1a8e9f59cf152b16f776a7fa58c2930; обрезка и масштабирование без перерисовки",
+    "rights": "Оригинальная ИИ-графика проекта, согласована владельцем для включения в распространяемую систему; см. LICENSE",
+    "sha256": "7f4a5cc2b566aa0be69bb135f9c927923e30d88856705a23568c053efd947f5c",
+    "gitBlob": "71bf464e2daa15f24fd5cd577dac115b8b47925e",
+    "sourceCommit": "fdf19623e8f3084d3cda76c80f93ce79d38d61d0",
+    "width": 128,
+    "height": 128,
+    "format": "webp",
+    "verification": "Совпадение Git blob и независимо пересчитанного SHA-256; байты, ссылка и пакет проверены; отображение Foundry ещё не проверено"
   }
 ]
 }

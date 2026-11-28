@@ -27,7 +27,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0001.webp"
       },
       {
         "name": "Великий гвоздь",
@@ -55,7 +56,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0002.webp"
       },
       {
         "name": "Гвоздь-копье",
@@ -82,7 +84,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0003.webp"
       },
       "Игла",
       "Штопальная игла",
