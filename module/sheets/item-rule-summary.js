@@ -1,16 +1,26 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* Human-readable rule effects from the same structured fields used by combat. */
 import {modifiedArmorStats,modifiedShieldStats} from "../mechanics/equipment-modifications.js";
+import {effectiveWeaponStats} from "../mechanics/weapon-modifications.js";
 const n=(x)=>Number.isFinite(Number(x))?Number(x):0;
 export function itemRuleHighlights(item){
   const s=item?.system??{},type=item?.type;
   const lines=[];
   if(type==="weapon"){
-    const a=s.attack??{},f=s.flags??{};
+    const a=s.attack??{},f=s.flags??{},effective=effectiveWeaponStats(s);
     lines.push("Базовый урон: "+n(a.damageBase)+
       "; Качество: "+n(s.quality)+
       "; дальность: "+n(a.range)+" клеток"+
       (n(a.rangedRange)>0?" (дальняя атака до "+n(a.rangedRange)+")":"")+".");
+    if(effective.modifications.length||effective.upgradeStage){
+      lines.push("С учётом модификаций: урон "+effective.damageBase+", Качество "+effective.quality+
+        ", вес "+effective.weight+", руки "+effective.hands+", дальность "+effective.range+
+        (effective.rangedRange?"/"+effective.rangedRange:"")+".");
+      if(effective.damageCapBonus)lines.push("Изящное: предел дополнительного урона +1.");
+      if(effective.beastDamageBonus)lines.push("Убийца зверей: +2 к урону Зверям (мастер отмечает цель при атаке).");
+      if(effective.arcane||effective.pipette||effective.dreamforged||effective.trick||effective.cruel)
+        lines.push("Некоторые ситуативные свойства требуют ручного разрешения мастера; см. модификации.");
+    }
     if(a.documentRules===true)lines.push("Используется документный режим атаки; вложенная Выносливость учитывается отдельно.");
     if(n(a.rerolls)>0)lines.push("Перебросы атаки: "+n(a.rerolls)+".");
     if(n(a.initiativeBonus)>0)lines.push("Бонус Инициативы: +"+n(a.initiativeBonus)+" (бонусы оружия не складываются).");

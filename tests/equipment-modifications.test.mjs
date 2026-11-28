@@ -130,7 +130,8 @@ test("Foundry sheets expose selectable documented modifications",()=>{
 
 test("all sixteen source modifications have stable registry coverage without unapproved images",()=>{
   const reg=load("data/content-registry.json");
-  const mods=reg.records.filter(r=>r.type==="equipment-modification");
+  const mods=reg.records.filter(r=>r.type==="equipment-modification"&&
+    /^(shield-mod-|armor-mod-)/.test(r.id));
   assert.equal(mods.length,16);
   assert.equal(new Set(mods.map(r=>r.id)).size,16);
   assert.equal(mods.filter(r=>r.name.startsWith("Щит:")).length,8);

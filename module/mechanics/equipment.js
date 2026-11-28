@@ -1,14 +1,15 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // RUS v1.8 pp.94–97,118. No Foundry globals.
 import {modifiedArmorStats,modifiedShieldStats} from "./equipment-modifications.js";
+import {effectiveWeaponStats} from "./weapon-modifications.js";
 const num=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
 const nat=v=>Math.max(0,Math.floor(num(v)));
 export function carriedItemWeight(item,size="medium"){
   const s=item?.system??{};
   if(!["weapon","shield","armor","focus","consumable","gear"].includes(item?.type))return 0;
-  if(["light","л","легкий","лёгкий"].includes(String(s.weight).trim().toLowerCase())&&!["armor","shield"].includes(item.type))return 0;
+  if(["light","л","легкий","лёгкий"].includes(String(s.weight).trim().toLowerCase())&&!["armor","shield","weapon"].includes(item.type))return 0;
   const quantity=["consumable","gear"].includes(item.type)?Math.max(0,num(s.quantity,1)):1;
-  let weight=item.type==="armor"?modifiedArmorStats(s).weight:item.type==="shield"?modifiedShieldStats(s).weight:Math.max(0,num(s.weight));
+  let weight=item.type==="armor"?modifiedArmorStats(s).weight:item.type==="shield"?modifiedShieldStats(s).weight:item.type==="weapon"?effectiveWeaponStats(s).weight:Math.max(0,num(s.weight));
   // The documented large shield has weight 3 instead of 2. Carry the size
   // difference through future weight modifications rather than resetting them.
   if(item.type==="shield"&&s.defense?.wallMode===true&&size==="large"&&num(s.defense.largeWeight)>0)

@@ -48,6 +48,35 @@
     <div class="row"><label>{{localize "HKRPG.IgnoreArmorAbsorb"}}</label><input type="checkbox" name="system.flags.ignoreArmorAbsorb" {{checked system.flags.ignoreArmorAbsorb}}/></div>
   </section>
 
+  <section class="box">
+    <h3>Модификации оружия (книга, с. 92–93)</h3>
+    <p class="hk-muted">Допускается одна обычная модификация и совместимая с ней «Нитяная». Для изначально лёгкого оружия предусмотрена скидка 50%, кроме Изношенного. Цена модификации не списывается автоматически.</p>
+    {{#each weaponModOptions}}
+    <div class="row"><label><input type="checkbox" name="hkmod-{{id}}" {{checked selected}}/> {{name}}</label><span title="{{note}}">{{cost}} Гео</span></div>
+    {{/each}}
+    <div class="row"><label>Дополнительный тип «Универсального»</label>
+      <select name="system.modificationParameters.universalType">
+        {{#each weaponUniversalTypes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="row"><label>Вторая форма «Обманки» (название)</label>
+      <input type="text" name="system.modificationParameters.trickWeaponName" value="{{weaponTrickForm}}"/>
+    </div>
+    <div class="row"><label>Исходная цена второй формы «Обманки»</label>
+      <input type="number" min="0" name="system.modificationParameters.trickWeaponPrice" value="{{weaponTrickPrice}}"/>
+    </div>
+    <h4>Степень улучшения качества</h4>
+    <div class="row"><label>Улучшение</label>
+      <select name="system.upgradeStage">
+        {{#each weaponUpgradeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}{{#if cost}} — {{cost.geo}} Гео, {{cost.paleOre}} Бледной руды{{/if}}</option>{{/each}}
+      </select>
+    </div>
+    <p class="hk-muted">Степени заменяют друг друга, не складываются; стоимость и Бледная руда не списываются автоматически. Требования предыдущих степеней проверяет мастер.</p>
+    <p class="hk-muted">{{weaponModPreview}}. Базовые поля выше остаются исходными.</p>
+    {{#each weaponModErrors}}<p class="hk-muted">Ошибка выбора: {{this}}</p>{{/each}}
+    <p class="hk-muted">Обманка, Нитяное, Пипетка, Чародейское, Грёзы, дополнительные условия Жестокого и ручная проверка типа цели требуют решения мастера.</p>
+  </section>
+
   {{#if ruleHighlights}}
   <section class="box">
     <h3>Особые свойства и действующие правила</h3>
