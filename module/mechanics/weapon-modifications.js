@@ -117,3 +117,22 @@ export function effectiveWeaponStats(weapon={}){
     trick:mods.has("weapon-trick")
   };
 }
+
+/* Preview a paid, sequential upgrade (RUS v1.8 p.93).
+ * Balances are explicit inputs: this helper never mutates a world or assumes
+ * a storage convention for Geo or Pale Ore. The sheet's manual stage editor
+ * remains separate from a paid upgrade. */
+export function previewWeaponUpgrade(weapon={},nextStage,{geo,paleOre}={}){
+  const current=weapon.upgradeStage??"";
+  const tier=upgrades.get(nextStage);
+  if(!tier)return {ok:false,reason:"unknown-stage"};
+  if(!validateWeaponModifiers(weapon).valid)return {ok:false,reason:"invalid-weapon"};
+  if(getMods(weapon).includes("weapon-worn"))return {ok:false,reason:"worn-weapon"};
+  if((tier.prerequisite??"")!==current)return {ok:false,reason:"wrong-prerequisite"};
+  if(typeof weapon.price!=="number"||!Number.isFinite(weapon.price)||weapon.price<0||
+    typeof geo!=="number"||!Number.isFinite(geo)||geo<0||
+    !Number.isSafeInteger(paleOre)||paleOre<0)return {ok:false,reason:"invalid-resources"};
+  const cost=weaponUpgradeCost(nextStage,weapon.price);
+  if(geo<cost.geo||paleOre<cost.paleOre)return {ok:false,reason:"insufficient-resources",cost};
+  return {ok:true,cost,nextStage,remaining:{geo:geo-cost.geo,paleOre:paleOre-cost.paleOre}};
+}
