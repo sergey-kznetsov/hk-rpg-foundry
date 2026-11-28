@@ -736,7 +736,8 @@
             "ignoreDR": 2,
             "ignoreArmorAbsorb": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0021.webp"
       },
       {
         "name": "Метательный болт",
@@ -765,7 +766,8 @@
             "ignoreDR": 1,
             "ignoreArmorAbsorb": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0022.webp"
       },
       {
         "name": "Колокольчик",
@@ -792,7 +794,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0023.webp"
       },
       {
         "name": "Великий колокол",
@@ -819,7 +822,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0024.webp"
       },
       {
         "name": "Праща",
@@ -847,7 +851,8 @@
             "provokesAdjacent": true,
             "staffMount": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0025.webp"
       },
       {
         "name": "Рогатка",
@@ -875,7 +880,8 @@
             "provokesAdjacent": true,
             "strictTwoHanded": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0026.webp"
       },
       {
         "name": "Пращепульта",
@@ -905,7 +911,8 @@
             "strictTwoHanded": true,
             "fireFromCover": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0027.webp"
       },
       "Полуножницы",
       "Ножницы",
