@@ -68,6 +68,10 @@ export function validateWeaponModifiers(weapon={}){
   }
   if(seen.has("weapon-trick")&&!String(weapon.modificationParameters?.trickWeaponName??"").trim())
     errors.push("Для Обманки укажите вторую форму оружия (превращение разрешает мастер).");
+  if(seen.has("weapon-trick")&&(!String(weapon.modificationParameters?.trickWeaponPrice??"").trim()||
+      !Number.isFinite(Number(weapon.modificationParameters.trickWeaponPrice))||
+      Number(weapon.modificationParameters.trickWeaponPrice)<0))
+    errors.push("Для Обманки укажите исходную цену второй формы, чтобы выбрать более дорогую.");
   const stage=weapon.upgradeStage??"";
   if(stage&&!upgrades.has(stage))errors.push("Неизвестная степень улучшения.");
   if(stage&&seen.has("weapon-worn"))errors.push("Изношенное оружие нельзя улучшить, пока износ не устранён.");

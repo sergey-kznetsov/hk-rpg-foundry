@@ -231,7 +231,8 @@
       "upgradeStage": "",
       "modificationParameters": {
         "universalType": "",
-        "trickWeaponName": ""
+        "trickWeaponName": "",
+        "trickWeaponPrice": ""
       }
     },
     "shield": {

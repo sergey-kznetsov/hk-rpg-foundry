@@ -97,6 +97,8 @@ test("balanced extends only ranges >=3 and contributes Sling type",()=>{
 });
 test("universal takes one additional permitted non-natural, nonduplicate weapon type",()=>{
  assert.deepEqual(WEAPON_TYPES,["nail","needle","hook","fang","sling"]);
+ assert.equal(validateWeaponModifiers(mk(["weapon-trick"],{modificationParameters:{trickWeaponName:"Вилка"}})).valid,false);
+ assert.equal(validateWeaponModifiers(mk(["weapon-trick"],{modificationParameters:{trickWeaponName:"Вилка",trickWeaponPrice:150}})).valid,true);
  assert.equal(validateWeaponModifiers(mk(["weapon-universal"])).valid,false);
  assert.equal(validateWeaponModifiers(mk(["weapon-universal"],{modificationParameters:{universalType:"natural"}})).valid,false);
  assert.equal(validateWeaponModifiers(mk(["weapon-universal"],{modificationParameters:{universalType:"nail"}})).valid,false);

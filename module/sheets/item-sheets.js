@@ -29,7 +29,8 @@ class HKBaseItemSheet extends ItemSheet {
       const sys=this.item.system??{},selected=new Set(sys.modifications??[]);
       data.weaponModOptions=WEAPON_MODIFICATIONS.map(mod=>({
         ...mod,selected:selected.has(mod.id),
-        cost:weaponModificationCost(mod.id,sys.price,sys.weight)
+        cost:mod.id==="weapon-trick"&&!String(sys.modificationParameters?.trickWeaponPrice??"").trim()
+          ?"нужна цена второй формы":weaponModificationCost(mod.id,sys.price,sys.weight,sys.modificationParameters?.trickWeaponPrice)
       }));
       data.weaponUpgradeOptions=[{id:"",name:"Без улучшения",selected:!sys.upgradeStage},
         ...WEAPON_UPGRADES.map(tier=>({
@@ -39,6 +40,7 @@ class HKBaseItemSheet extends ItemSheet {
       data.weaponUniversalTypes=[{id:"",name:"Выберите тип",selected:!sys.modificationParameters?.universalType},
         ...WEAPON_TYPES.map(id=>({id,name:id,selected:sys.modificationParameters?.universalType===id}))];
       data.weaponTrickForm=sys.modificationParameters?.trickWeaponName??"";
+      data.weaponTrickPrice=sys.modificationParameters?.trickWeaponPrice??"";
       const effect=effectiveWeaponStats(sys);
       data.weaponModPreview="Расчётное: урон "+effect.damageBase+", Качество "+effect.quality+
         ", вес "+effect.weight+", хватка "+effect.hands+", дальность "+effect.range+
@@ -87,7 +89,9 @@ class HKBaseItemSheet extends ItemSheet {
           universalType:String(formData["system.modificationParameters.universalType"]??
             this.item.system?.modificationParameters?.universalType??"").trim(),
           trickWeaponName:String(formData["system.modificationParameters.trickWeaponName"]??
-            this.item.system?.modificationParameters?.trickWeaponName??"").trim()
+            this.item.system?.modificationParameters?.trickWeaponName??"").trim(),
+          trickWeaponPrice:String(formData["system.modificationParameters.trickWeaponPrice"]??
+            this.item.system?.modificationParameters?.trickWeaponPrice??"").trim()
         }};
       const check=validateWeaponModifiers(candidate);
       if(!check.valid){
