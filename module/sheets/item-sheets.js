@@ -8,6 +8,7 @@ import {itemRuleHighlights} from "./item-rule-summary.js";
 import {modificationOptions,validateEquipmentModifications,equipmentModificationCost,modifiedArmorStats,modifiedShieldStats} from "../mechanics/equipment-modifications.js";
 import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,weaponModificationCost,weaponUpgradeCost,validateWeaponModifiers,effectiveWeaponStats} from "../mechanics/weapon-modifications.js";
 import {previewOwnedWeaponUpgrade,purchaseWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
+import {focusUpgradeQuote} from "../mechanics/focus-rules.js";
 
 class HKBaseItemSheet extends ItemSheet {
   getData(options) {
@@ -28,6 +29,12 @@ class HKBaseItemSheet extends ItemSheet {
     data.isFocus = this.item.type === "focus";
     data.effectsJson = JSON.stringify(this.item.system?.effects ?? [], null, 2);
     data.ruleHighlights = itemRuleHighlights(this.item);
+    if(this.item.type==="focus"){
+      const quality=Number(this.item.system?.quality);
+      const next=focusUpgradeQuote(quality,quality+1);
+      data.focusUpgradeQuote=next.ok?next:null;
+      data.focusCanAttune=!!String(this.item.system?.storedTechnique??"").trim();
+    }
     if(this.item.type==="weapon"){
       const sys=this.item.system??{},selected=new Set(sys.modifications??[]);
       data.weaponModOptions=WEAPON_MODIFICATIONS.map(mod=>({
