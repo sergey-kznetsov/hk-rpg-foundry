@@ -1291,21 +1291,256 @@
       }
     ],
     "focus": [
-      "Талисман",
-      "Палочка",
-      "Скипетр",
-      "Посох фокусировки"
+      {
+        "name": "Талисман",
+        "system": {
+          "quality": 1,
+          "focusType": "none",
+          "damageBase": null,
+          "range": "",
+          "hands": 0,
+          "weight": 0,
+          "weightClass": "light",
+          "price": 50,
+          "attuned": false,
+          "magicFocus": {
+            "resistanceMagicRerolls": 1,
+            "heldRequired": false
+          },
+          "description": "Носится без рук; при сопротивлении магии позволяет один дополнительный переброс.",
+          "sourceLocator": "RUS v1.8, с. 98, Магическая фокусировка"
+        }
+      },
+      {
+        "name": "Палочка",
+        "system": {
+          "quality": 1,
+          "focusType": "sling",
+          "damageBase": 1,
+          "range": "ranged:5",
+          "hands": 1,
+          "weight": 0,
+          "weightClass": "light",
+          "price": 100,
+          "attuned": false,
+          "magicFocus": {
+            "attackUsesInsight": true,
+            "rangedParry": true,
+            "firstDamageMagical": true,
+            "spellUsesGraceWhenAttuned": true
+          },
+          "description": "Дальнобойная фокусировка на 5 клеток; первая единица урона магическая. Особое применение Проницательности и настроенной Грации разрешается по правилам.",
+          "sourceLocator": "RUS v1.8, с. 98, Магическая фокусировка"
+        }
+      },
+      {
+        "name": "Скипетр",
+        "system": {
+          "quality": 1,
+          "focusType": "fang",
+          "damageBase": 1,
+          "range": "melee",
+          "hands": 1,
+          "weight": 1,
+          "price": 100,
+          "attuned": false,
+          "magicFocus": {
+            "touchSpellsAtReach": true,
+            "touchSpellAttackQualityDice": true,
+            "opposedSpellRerollsPerQualityWhenAttuned": 1
+          },
+          "description": "Позволяет доставлять заклинания касания через атаку с добавлением Качества; настроенный скипетр даёт перебросы в противодействии.",
+          "sourceLocator": "RUS v1.8, с. 98, Магическая фокусировка"
+        }
+      },
+      {
+        "name": "Посох фокусировки",
+        "system": {
+          "quality": 1,
+          "focusType": "nail",
+          "damageBase": 1,
+          "range": "melee",
+          "hands": 2,
+          "weight": 1,
+          "price": 100,
+          "attuned": false,
+          "magicFocus": {
+            "ornamentGeo": 100,
+            "ornamentCampActions": 1,
+            "matchingPathModifierWithoutCost": 1
+          },
+          "description": "Орнамент определённого мистического Пути устанавливается за 100 Гео и одно действие лагеря; соответствующие заклинания могут получить бесплатную модификацию сложности 1.",
+          "sourceLocator": "RUS v1.8, с. 98, Магическая фокусировка"
+        }
+      }
     ],
     "consumable": [
-      "Сырые растения",
-      "Сырое мясо",
-      "Сырые грибы",
-      "Паек с растениями",
-      "Паек с мясом",
-      "Паек с грибами",
-      "Нектар",
-      "Мед",
-      "Амброзия",
+      {
+        "name": "Сырые растения",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 5,
+          "weight": 0.5,
+          "price": 1,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "spoilAfterCamps": 5,
+            "spoilSatietyHalves": true,
+            "poisonOnD6One": true
+          },
+          "description": "Сырой растительный рацион; при хранении пять привалов требуется пересчёт Сытости и проверка порчи.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Сырое мясо",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 10,
+          "weight": 0.25,
+          "price": 5,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "spoilAfterCamps": 5,
+            "spoilSatietyHalves": true,
+            "poisonOnD6One": true
+          },
+          "description": "Сырое мясо портится при длительном хранении; проверка и возможный отложенный яд остаются на усмотрении Мастера.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Сырые грибы",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 10,
+          "weight": 0.25,
+          "price": 6,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "spoilAfterCamps": 5,
+            "spoilSatietyHalves": true,
+            "poisonOnD6One": true
+          },
+          "description": "Сырые грибы подвержены порче после пяти привалов; возможный отложенный яд требует броска.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Паек с растениями",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 6,
+          "weight": 0.25,
+          "price": 2,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "nonPerishable": true
+          },
+          "description": "Растительный паёк: не портится при обычном хранении.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Паек с мясом",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 15,
+          "weight": 0.2,
+          "price": 10,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "nonPerishable": true
+          },
+          "description": "Мясной паёк: не портится при обычном хранении.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Паек с грибами",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 10,
+          "weight": 0.2,
+          "price": 10,
+          "reusable": false,
+          "manualResolution": false,
+          "foodRules": {
+            "nonPerishable": true
+          },
+          "description": "Грибной паёк: не портится при обычном хранении.",
+          "sourceLocator": "RUS v1.8, с. 99, Еда"
+        }
+      },
+      {
+        "name": "Нектар",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 10,
+          "weight": 0.5,
+          "price": 15,
+          "reusable": false,
+          "manualResolution": true,
+          "foodRules": {
+            "freshScenesOutsideFlower": 1,
+            "predatorsNoBenefit": true,
+            "manualResolution": true
+          },
+          "description": "Нектар теряет свежесть после одной сцены вне цветка; для Хищника Сытость не восстанавливает. Требует проверки Мастером.",
+          "sourceLocator": "RUS v1.8, с. 100, Еда"
+        }
+      },
+      {
+        "name": "Мед",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": 20,
+          "weight": 0.5,
+          "price": 50,
+          "reusable": false,
+          "manualResolution": true,
+          "foodRules": {
+            "gloryStaminaUntilRest": 1,
+            "manualResolution": true
+          },
+          "description": "Мёд восполняет Сытость и даёт 1 временную Выносливость Славы до Отдыха. Дополнительный запас решает Мастер.",
+          "sourceLocator": "RUS v1.8, с. 100, Еда"
+        }
+      },
+      {
+        "name": "Амброзия",
+        "system": {
+          "kind": "food",
+          "quantity": 1,
+          "satiety": null,
+          "weight": null,
+          "price": null,
+          "reusable": false,
+          "manualResolution": true,
+          "foodRules": {
+            "weightClass": "light",
+            "fullLongRestRecovery": true,
+            "fullSatiety": true,
+            "manualResolution": true,
+            "priceless": true
+          },
+          "description": "Редкая пища без назначенной цены: восстанавливает как длительный Отдых и полностью восполняет Сытость. Нужен ручной расчёт.",
+          "sourceLocator": "RUS v1.8, с. 100, Еда"
+        }
+      },
       "Экстракт семянки",
       "Священная вода",
       "Фильтрованный сок",
