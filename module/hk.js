@@ -21,7 +21,7 @@ function n(value, fallback = 0) {
 function esc(value) {
   const div = document.createElement("div");
   div.textContent = String(value ?? "");
-  return div.innerHTML;
+  return div.innerHTML.replaceAll('"',"&quot;").replaceAll("'","&#39;");
 }
 
 function asBool(value) {
@@ -46,7 +46,7 @@ const pendingDamage = new Set();
 
 function controlledTokenForActor(actor) {
   const controlled = canvas?.tokens?.controlled ?? [];
-  return controlled.find(t => t.actor?.id === actor?.id) ?? actor?.getActiveTokens(true, true)?.[0] ?? null;
+  return controlled.find(t => t.actor?.uuid === actor?.uuid) ?? actor?.getActiveTokens(true, true)?.[0] ?? null;
 }
 
 function selectedTargetActors() {
@@ -185,6 +185,7 @@ export const HK = {
   async applyAttackDamageToActor(targetActor, payload = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if (!targetActor.isOwner && !game.user.isGM) return ui.notifications.warn("Нет прав изменять Сердца этой цели.");
+    if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])return ui.notifications.warn("Урон из этой карточки уже применён.");
 
     const rawDamage = Math.max(0, n(payload.amount));
     const damageType = String(payload.damageType ?? "physical");
@@ -210,8 +211,7 @@ export const HK = {
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     await targetActor.update(update);
 
-    if (degradeArmor) {
-      const armor = HK.getEquippedArmor(targetActor);
+    if (degradeArmor && armor) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
         if (dv > 0) await armor.update({ "system.defense.durability.value": dv - 1 });

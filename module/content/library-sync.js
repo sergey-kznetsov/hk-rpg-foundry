@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import {sourceKey,planMerge,parseBaseline} from "./sync-plan.js";
+import {sourceKey,planMerge,parseBaseline,readPath} from "./sync-plan.js";
 const NS="hk-rpg";
 const own=(o,k)=>Object.hasOwn(o??{},k);
 const ready=new Set(["DATA_READY","VERIFIED","DONE"]);
@@ -47,7 +47,12 @@ export function planLibrary(registry,seeds,baseline,documents){
         const legacy=f.importedAt&&f.sourceKey===r.legacyKey&&!f.sourceSynced&&own(baseline.byKey,r.legacyKey)
           ?baseline.values[baseline.byKey[r.legacyKey]]:{};
         // Freeze original legacy values even when the current record is incomplete.
-        const known={...legacy,...previous};
+        // Fields introduced in 0.4.15 have known schema defaults. This only
+        // applies to older, proven library imports, not arbitrary custom items.
+        const newArmorDefaults=r.type==="armor"&&f.importedAt&&f.sourceKey===r.legacyKey&&own(baseline.byKey,r.legacyKey)
+          ?{"system.defense.dashJumpPenalty":0,"system.defense.reactionStamTax":0,"system.defense.equipStamCost":0,"system.defense.drTypes":[]}: {};
+        const schemaDefaults=Object.fromEntries(Object.entries(newArmorDefaults).filter(([path])=>readPath(doc.raw,path).exists));
+        const known={...legacy,...schemaDefaults,...previous};
         if(!f.syncBaseline&&Object.keys(known).length)patch["flags.hk-rpg.syncBaseline"]=JSON.stringify(known);
         // Only explicitly verified source fields enter the world. Defaults never become updates.
         if(ready.has(r.state)){

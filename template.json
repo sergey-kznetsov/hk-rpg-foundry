@@ -213,7 +213,10 @@
         },
         "absorbBonus": 1,
         "absorbRerolls": 0,
-        "drTypes": []
+        "drTypes": [],
+        "dashJumpPenalty": 0,
+        "reactionStamTax": 0,
+        "equipStamCost": 0
       },
       "kind": "light",
       "weight": 1,

@@ -20,6 +20,12 @@
     </div>
     <div class="row"><label>{{localize "HKRPG.AbsorbBonus"}}</label><input type="number" name="system.defense.absorbBonus" value="{{system.defense.absorbBonus}}"/></div>
     <div class="row"><label>{{localize "HKRPG.AbsorbRerolls"}}</label><input type="number" name="system.defense.absorbRerolls" value="{{system.defense.absorbRerolls}}"/></div>
+    <div class="row"><label>Цена (Слёзы)</label><input type="number" min="0" name="system.price" value="{{system.price}}"/></div>
+    <div class="row"><label>Снижение Рывка / Прыжка</label><input type="number" min="0" name="system.defense.dashJumpPenalty" value="{{system.defense.dashJumpPenalty}}"/></div>
+    <div class="row"><label>Доп. Выносливость защиты</label><input type="number" min="0" name="system.defense.reactionStamTax" value="{{system.defense.reactionStamTax}}"/></div>
+    <div class="row"><label>Выносливость надевания / снятия</label><input type="number" min="0" name="system.defense.equipStamCost" value="{{system.defense.equipStamCost}}"/></div>
+    <p class="hk-muted">Штрафы движения и защитных реакций пока применяются мастером; ПУ, Впитывание и износ рассчитываются в бою.</p>
+    <p class="hk-muted">Источник: {{system.source}}</p>
   </section>
 
   <section class="box">
