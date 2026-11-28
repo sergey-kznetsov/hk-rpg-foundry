@@ -6,6 +6,7 @@
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
+import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
@@ -188,6 +189,8 @@ export const HK = {
     if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])return ui.notifications.warn("Урон из этой карточки уже применён.");
 
     const rawDamage = Math.max(0, n(payload.amount));
+    const defenseCost=Math.max(0,Math.floor(n(payload.defenseCost)));
+    if(defenseCost>n(targetActor.system?.pools?.stam?.value))return ui.notifications.warn("Недостаточно Выносливости для защиты.");
     const damageType = String(payload.damageType ?? "physical");
     const ignoreDR = Math.max(0, n(payload.ignoreDR));
     const sourceName = String(payload.sourceName ?? "атака");
@@ -208,10 +211,15 @@ export const HK = {
     const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
     const hp = Math.max(0, n(targetActor.system?.pools?.heart?.value));
     const update={"system.pools.heart.value":Math.max(0,hp-finalDamage)};
+    if(defenseCost){
+      const available=n(targetActor.system?.pools?.stam?.value);
+      if(available<defenseCost)return ui.notifications.warn("Выносливость изменилась во время защиты; урон не применён.");
+      update["system.pools.stam.value"]=available-defenseCost;
+    }
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     await targetActor.update(update);
 
-    if (degradeArmor && armor) {
+    if (rawDamage>0 && degradeArmor && armor) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
         if (dv > 0) await armor.update({ "system.defense.durability.value": dv - 1 });
@@ -234,6 +242,33 @@ export const HK = {
     return results;
   },
 
+  async resolveShieldParry(actor,payload) {
+    if(!Number.isInteger(payload.successes)||payload.successes<1||!Number.isInteger(payload.baseDamage)||!Number.isInteger(payload.invested))
+      return ui.notifications.warn("Для парирования требуется новая карточка атаки.");
+    if(payload.parryable!==true)return ui.notifications.warn("Эту атаку нельзя автоматически парировать обычным щитом.");
+    const shields=actor.items.filter(i=>i.type==="shield"&&shieldUsable(i.system));
+    if(!shields.length)return ui.notifications.warn("У цели нет экипированного пригодного щита.");
+    let choice=null;
+    await Dialog.prompt({title:"Парирование щитом: "+actor.name,
+      content:`<p>Атака: ${payload.successes} успехов. Каждый успех парирования отменяет один успех атаки.</p><div class="form-group"><label>Щит</label><select id="hkParryShield">${shields.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join("")}</select></div><div class="form-group"><label>Дополнительно вложить Выносливость</label><input id="hkParryInvest" type="number" min="0" max="${Math.max(0,n(actor.system?.pools?.stam?.value)-1)}" value="0"/></div><p>Базовый налог 1; учитываются тяжёлая броня и перегруз.</p>`,
+      label:"Парировать",rejectClose:false,callback:html=>{choice={id:html.find("#hkParryShield").val(),invested:Math.max(0,Math.floor(n(html.find("#hkParryInvest").val())))};}});
+    if(!choice)return null;
+    const shield=actor.items.get(choice.id);
+    if(shield?.type!=="shield")return null;
+    const armor=HK.getEquippedArmor(actor);
+    const p=shieldParryProfile({shield:shield.system,pow:HK.effectiveStat(actor,"pow"),powHalf:HK.effectiveStatHalf(actor,"pow"),
+      grace:HK.effectiveStat(actor,"grace"),graceHalf:HK.effectiveStatHalf(actor,"grace"),powDice:HK.checkStatDice(actor,"pow"),invested:choice.invested,ranged:payload.ranged===true,
+      armorTax:armor?.system?.defense?.reactionStamTax,encumbranceTax:actor.system?.derived?.staminaSurcharge,modifier:HK.sumConditionModifier(actor,"defenseDiceDelta")});
+    if(!p.allowed||p.cost>n(actor.system?.pools?.stam?.value))return ui.notifications.warn("Парирование недоступно: проверьте щит и Выносливость.");
+    const speaker=ChatMessage.getSpeaker({actor});
+    const {roll}=await HK.rollPool({dice:p.dice,speaker,flavor:`Парирование ${shield.name}: ${p.dice}d6; налог ${p.tax}; вложено ${p.investment}`});
+    const successes=await HK.rerollFailedDice({roll,count:p.rerolls,speaker,label:"Парирование"});
+    const remaining=remainingAttackSuccesses(payload.successes,successes);
+    const damage=attackDamage(payload.baseDamage,remaining,payload.invested);
+    await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: парирование ${successes} успехов, атака ${payload.successes} → ${remaining}; ${remaining?"остаточный урон до защиты "+damage.amount:"атака полностью парирована"}. Расход Выносливости: ${p.cost} при применении результата.</p>`});
+    return {...payload,amount:damage.amount,degradeArmor:remaining>0&&payload.degradeArmor,defenseCost:p.cost};
+  },
+
   async handleChatDamageButton(button, message) {
     // One authoritative GM client; players may still roll attacks.
     if(!game.user.isGM || (game.users.activeGM && game.users.activeGM.id!==game.user.id))
@@ -248,13 +283,13 @@ export const HK = {
     if (mode === "stored") actors = [await actorFromUuid(saved.targetUuid)];
     if (mode === "targeted") actors = selectedTargetActors().targeted;
     if (mode === "controlled") actors = selectedTargetActors().controlled;
-    if(mode==="choose"){
+    if(mode==="choose"||mode==="choose-parry"){
       const tokens=(canvas?.tokens?.placeables??[]).filter(t=>t.actor);
       if(!tokens.length)return ui.notifications.warn("На сцене нет токенов.");
       let uuid=null;
       await Dialog.prompt({title:"Получатель урона",
         content:`<div class="form-group"><label>Токен на сцене</label><select id="hkDamageTarget">${tokens.map(t=>`<option value="${esc(t.document.uuid)}">${esc(t.name)} (${esc(t.id.slice(-4))})</option>`).join("")}</select></div>`,
-        label:"Применить урон",rejectClose:false,callback:html=>{uuid=html.find("#hkDamageTarget").val();}});
+        label:mode==="choose-parry"?"Выбрать для парирования":"Применить урон",rejectClose:false,callback:html=>{uuid=html.find("#hkDamageTarget").val();}});
       if(!uuid)return;
       actors=[await actorFromUuid(uuid)];
     }
@@ -269,7 +304,11 @@ export const HK = {
         continue;
       }
       pendingDamage.add(lock);
-      try{results.push(await HK.applyAttackDamageToActor(actor,payload));}
+      try{
+        const resolved=mode==="choose-parry"?await HK.resolveShieldParry(actor,payload):payload;
+        if(!resolved||typeof resolved!=="object"||!Number.isFinite(resolved.amount))continue;
+        results.push(await HK.applyAttackDamageToActor(actor,resolved));
+      }
       finally{pendingDamage.delete(lock);}
     }
     return results;
@@ -368,13 +407,14 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:w.kind==="ranged"||w.kind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(w.kind??"melee"),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "есть 6 — броня цели потеряет 1 Прочность при применении" : "6 нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
+          <button type="button" class="hk-chat-apply-damage" data-mode="choose-parry">Парировать щитом (выбрать цель)</button>
           ${targetButton}
           <button type="button" class="hk-chat-apply-damage" data-mode="targeted" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести текущим Target-целям</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="controlled" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести выбранному токену</button>

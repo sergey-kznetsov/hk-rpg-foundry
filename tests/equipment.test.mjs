@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {carriedItemWeight,shieldUsable,shieldParryProfile,shieldDurabilityMax,remainingAttackSuccesses} from "../module/mechanics/equipment.js";
+const button={equipped:true,quality:1,defense:{parryGraceAtLeastPowBonus:1}};
+const wing={equipped:true,quality:2,defense:{ignoreRangedParryPenalty:true}};
+const shell={equipped:true,quality:0,weight:2,defense:{wallMode:true,largeWeight:3,durabilityBase:4,durability:{value:2,max:4}}};
+test("shield weight varies with size, not equipped state",()=>{const item={type:"shield",system:{...shell,equipped:false}};assert.equal(carriedItemWeight(item,"large"),3);assert.equal(carriedItemWeight(item,"medium"),2);assert.equal(carriedItemWeight(item,"small"),2)});
+test("modified carapace retains weight delta",()=>assert.equal(carriedItemWeight({type:"shield",system:{...shell,weight:1}},"large"),2));
+test("quantity and light items preserve previous semantics",()=>{assert.equal(carriedItemWeight({type:"gear",system:{weight:2,quantity:3}}),6);assert.equal(carriedItemWeight({type:"shield",system:{weight:"Л"}}),0)});
+test("button compares half-stat values",()=>{assert.equal(shieldParryProfile({shield:button,pow:3,powHalf:1,grace:3}).bonus,0);assert.equal(shieldParryProfile({shield:button,pow:3,powHalf:1,grace:3,graceHalf:1}).bonus,1)});
+test("wing ignores only ranged parry penalty",()=>{assert.equal(shieldParryProfile({shield:wing,pow:3,ranged:true}).dice,5);assert.equal(shieldParryProfile({shield:button,pow:3,grace:2,ranged:true}).dice,3)});
+test("tax and investment are separate; overload dice penalty provided by caller",()=>{const p=shieldParryProfile({shield:button,pow:3,powDice:2,grace:3,invested:2,armorTax:1,encumbranceTax:1});assert.equal(p.cost,5);assert.equal(p.dice,6);assert.equal(p.tax,3)});
+test("unusable shields cannot parry",()=>{assert.equal(shieldParryProfile({shield:{...button,equipped:false}}).allowed,false);assert.equal(shieldUsable({...shell,defense:{...shell.defense,durability:{value:0}}}),false)});
+test("quality drives carapace max without repairing current wear",()=>{const s={...shell,quality:2};assert.equal(shieldDurabilityMax(s),6);assert.equal(s.defense.durability.value,2)});
+test("parry cancels attack successes, never below zero",()=>{assert.equal(remainingAttackSuccesses(4,2),2);assert.equal(remainingAttackSuccesses(1,3),0)});

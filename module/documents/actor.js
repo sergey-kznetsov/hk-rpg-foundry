@@ -6,11 +6,11 @@
 // module/documents/actor.js
 import { HK } from "../hk.js";
 import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
+import { carriedItemWeight } from "../mechanics/equipment.js";
 
 import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
 
 const TECH_TYPES = new Set(["art", "spell"]);
-const WEIGHT_TYPES = new Set(["weapon", "shield", "armor", "focus", "consumable", "gear"]);
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -19,17 +19,6 @@ function n(value, fallback = 0) {
 
 function bool(value) {
   return value === true || value === "true" || value === 1 || value === "1";
-}
-
-function itemQuantity(item) {
-  if (["consumable", "gear"].includes(item.type)) return Math.max(0, n(item.system?.quantity, 1));
-  return 1;
-}
-
-function itemWeight(item) {
-  if (!WEIGHT_TYPES.has(item.type)) return 0;
-  if (item.system?.weight === "light" || item.system?.weight === "Л" || item.system?.weight === "л") return 0;
-  return Math.max(0, n(item.system?.weight, 0)) * itemQuantity(item);
 }
 
 function sizeKey(system) {
@@ -68,7 +57,7 @@ export class HKActor extends Actor {
     const insight = n(s.effective?.stats?.insight?.value ?? s.stats?.insight?.value);
 
     const carry = Math.floor(rawPow);
-    const carriedWeight = this.items.reduce((total, item) => total + itemWeight(item), 0);
+    const carriedWeight = this.items.reduce((total, item) => total + carriedItemWeight(item,sizeKey(s)), 0);
     const hardLoad = Math.max(0, carry * 2);
     const { state: encumbrance, penalty: encumbrancePenalty, surcharge: staminaSurcharge } = encumbranceFor(carry, carriedWeight);
     // Encumbrance penalizes checks, not the underlying attributes or derived slots.
