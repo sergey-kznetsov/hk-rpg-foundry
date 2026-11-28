@@ -943,7 +943,8 @@
             "scissorFreeChangePerTurn": 1,
             "scissorChangeStamCost": 1
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0028.webp"
       },
       {
         "name": "Ножницы",
@@ -975,7 +976,8 @@
             "scissorDirectModificationForbidden": true,
             "notPurchasable": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0029.webp"
       },
       {
         "name": "Посох",
@@ -1004,7 +1006,8 @@
             "pairable": false,
             "selfPair": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0030.webp"
       },
       {
         "name": "Парящий прутик",
@@ -1034,7 +1037,8 @@
             "pairable": false,
             "selfPair": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0031.webp"
       },
       {
         "name": "Перчатка с когтями",
@@ -1062,7 +1066,8 @@
             "grappleQualityOverride": true,
             "clawFreeHand": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0032.webp"
       },
       {
         "name": "Жуколовка",
@@ -1091,7 +1096,8 @@
             "pairable": false,
             "strictTwoHanded": true
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0033.webp"
       },
       {
         "name": "Сеть",
@@ -1119,7 +1125,8 @@
           "flags": {
             "pairable": false
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/weapons/weapon-0034.webp"
       }
     ],
     "shield": [
