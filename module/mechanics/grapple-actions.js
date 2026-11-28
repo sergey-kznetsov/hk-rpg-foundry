@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* Safe Foundry-document mutations for explicitly confirmed grapples.
  * No global Foundry references at module evaluation time, to allow tests. */
-import {grappleStatus,escapeCheck} from "./grapple.js";
+import {grappleStatus,escapeCheck,opposedEscapeResult,holderResistanceDice} from "./grapple.js";
 const NS="hk-rpg";
 const idOk=id=>typeof id==="string"&&/^[A-Za-z0-9_-]+$/.test(id);
 function current(actor){return actor?.system?.combat?.statuses?.grappled??null;}
@@ -18,7 +18,7 @@ export async function confirmGrapple({target,attackMessageId,payload,defenseSucc
     attackerUuid:payload.attackerUuid,targetUuid:payload.targetUuid,
     weaponUuid:payload.weaponUuid,weaponName:payload.weaponName,
     messageId:attackMessageId,attackSuccesses:payload.attackSuccesses,
-    defenseSuccesses,escapeRequired:payload.escapeRequired
+    defenseSuccesses,escapeRequired:payload.escapeRequired,cruelEscape:payload.cruelEscape
   });
   const patch={};
   patch["flags.hk-rpg.appliedGrapples."+attackMessageId]=true;
@@ -64,4 +64,39 @@ export async function releaseGrapple(actor){
   if(!active)return {ok:false,reason:"not-grappled"};
   await actor.update({"system.combat.statuses.grappled":null});
   return {ok:true,old:active};
+}
+
+/* A ChatMessage-bound opposed escape is settled once, regardless of outcome.
+ * A tie is durable but leaves the status for explicit GM adjudication. */
+export async function resolveOpposedEscape({target,attemptMessageId,attempt,
+  holderSuccesses=0,resist=false}={}){
+  if(!target||!idOk(attemptMessageId)||!attempt||attempt.targetUuid!==target.uuid||
+    !Number.isInteger(attempt.escapeSuccesses)||attempt.escapeSuccesses<0)
+    return {ok:false,reason:"invalid-or-unbound-attempt"};
+  const status=current(target);
+  if(!status||status.escapeRequired!==null||status.attackMessageId!==attempt.attackMessageId||
+    status.attackerUuid!==attempt.attackerUuid)
+    return {ok:false,reason:"grapple-changed"};
+  if(target.getFlag(NS,"resolvedEscapeAttempts")?.[attemptMessageId])
+    return {ok:false,reason:"already-resolved"};
+  const result=opposedEscapeResult({escapeSuccesses:attempt.escapeSuccesses,resist,holderSuccesses});
+  if(!result.valid)return {ok:false,reason:result.reason};
+  const patch={["flags.hk-rpg.resolvedEscapeAttempts."+attemptMessageId]:true};
+  if(result.escaped===true)patch["system.combat.statuses.grappled"]=null;
+  await target.update(patch);
+  return {ok:true,...result};
+}
+export function prepareHolderResistance(actor,{powDice=0,naturalWeaponBonus=0,
+  appendageBonus=0,investedStamina=0}={}){
+  const availableStamina=Number(actor?.system?.pools?.stam?.value??0);
+  return holderResistanceDice({powDice,naturalWeaponBonus,appendageBonus,
+    investedStamina,availableStamina});
+}
+export async function spendHolderResistance(actor,preview){
+  if(!actor||!preview?.valid)return {ok:false,reason:"invalid-resistance"};
+  const currentStamina=Number(actor.system?.pools?.stam?.value);
+  if(!Number.isFinite(currentStamina)||currentStamina<preview.cost)
+    return {ok:false,reason:"not-enough-stamina"};
+  if(preview.cost)await actor.update({"system.pools.stam.value":currentStamina-preview.cost});
+  return {ok:true,spent:preview.cost};
 }
