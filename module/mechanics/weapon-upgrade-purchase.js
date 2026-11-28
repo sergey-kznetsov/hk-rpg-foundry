@@ -11,6 +11,67 @@ const pending=actor=>actor?.getFlag?.(NS,"weaponUpgradePending")??null;
 const history=actor=>actor?.getFlag?.(NS,"weaponUpgradeHistory")??[];
 const same=(a,b)=>a?.geo===b?.geo&&a?.paleOre===b?.paleOre;
 const currentStage=weapon=>weapon?.system?.upgradeStage??"";
+/* Foundry v13 calls _preUpdate on the requesting client. These guards
+ * protect normal sheet/API workflows, not a tamper-proof server ledger.
+ * Never identify the editing user from the Actor's owner flag alone. */
+function flattenedChanges(changes,prefix="",out={}){
+  if(!changes||typeof changes!=="object"||Array.isArray(changes))return out;
+  for(const [key,value] of Object.entries(changes)){
+    const path=prefix?prefix+"."+key:key;
+    if(value&&typeof value==="object"&&!Array.isArray(value)&&Object.keys(value).length)
+      flattenedChanges(value,path,out);
+    else out[path]=value;
+  }
+  return out;
+}
+function activeGM(user){
+  const current=globalThis.game?.users?.activeGM;
+  return Boolean(user?.isGM&&(!current||current.id===user.id));
+}
+function changedNumber(value,current){
+  return value===""||value===null||Number(value)!==current;
+}
+export function validateActorUpgradeWrite(actor,changes,options={},user){
+  const flat=flattenedChanges(changes);
+  const walletKeys=Object.keys(flat).filter(key=>key==="system.currency"||key.startsWith("system.currency."));
+  const editedWallet=walletKeys.some(key=>{
+    if(key==="system.currency")return true;
+    if(key==="system.currency.geo")return changedNumber(flat[key],actor?.system?.currency?.geo);
+    if(key==="system.currency.paleOre")return changedNumber(flat[key],actor?.system?.currency?.paleOre);
+    return true;
+  });
+  const editedLedger=Object.keys(flat).some(key=>
+    key==="flags.hk-rpg.weaponUpgradePending"||
+    key.startsWith("flags.hk-rpg.weaponUpgradePending.")||
+    key==="flags.hk-rpg.weaponUpgradeHistory"||
+    key.startsWith("flags.hk-rpg.weaponUpgradeHistory."));
+  if(!editedWallet&&!editedLedger)return {ok:true};
+  if(!activeGM(user))return {ok:false,reason:"gm-required"};
+  for(const key of ["system.currency.geo","system.currency.paleOre"]){
+    if(!Object.hasOwn(flat,key))continue;
+    const value=flat[key];
+    if(value===""||!Number.isSafeInteger(Number(value))||Number(value)<0)
+      return {ok:false,reason:"invalid-currency"};
+  }
+  if(editedWallet&&pending(actor)&&options?.hkRpgWeaponUpgrade!==true)
+    return {ok:false,reason:"pending-transaction"};
+  if(editedLedger&&options?.hkRpgWeaponUpgrade!==true)
+    return {ok:false,reason:"ledger-only-through-purchase"};
+  return {ok:true};
+}
+export function validateWeaponUpgradeWrite(weapon,changes,options={},user){
+  const flat=flattenedChanges(changes);
+  const newStage=flat["system.upgradeStage"];
+  if(!Object.hasOwn(flat,"system.upgradeStage"))return {ok:true};
+  if(newStage===(weapon?.system?.upgradeStage??""))return {ok:true};
+  if(!activeGM(user))return {ok:false,reason:"gm-required"};
+  const pendingRecord=pending(weapon?.parent);
+  if(pendingRecord&&(options?.hkRpgWeaponUpgrade!==true||
+    pendingRecord.weaponId!==weapon?.id||pendingRecord.weaponUuid!==weapon?.uuid||
+    pendingRecord.nextStage!==newStage))
+    return {ok:false,reason:"pending-transaction"};
+  return {ok:true};
+}
 export function weaponUpgradePermission(actor,weapon=null){
   const u=globalThis.game?.user,gm=globalThis.game?.users?.activeGM;
   if(!u?.isGM||(gm&&gm.id!==u.id)||!actor?.isOwner)return false;
@@ -66,7 +127,7 @@ async function finalize(actor,record){
   await actor.update({
     "flags.hk-rpg.weaponUpgradeHistory":updated,
     "flags.hk-rpg.weaponUpgradePending":null
-  });
+  },{hkRpgWeaponUpgrade:true});
   return {ok:true,reason:"finalized",entry};
 }
 async function recoverLocked(actor,weapon){
@@ -86,7 +147,7 @@ async function recoverLocked(actor,weapon){
       "system.currency.geo":record.before.geo,
       "system.currency.paleOre":record.before.paleOre,
       "flags.hk-rpg.weaponUpgradePending":null
-    });
+    },{hkRpgWeaponUpgrade:true});
     return {ok:true,reason:"refunded"};
   }catch{return {ok:false,reason:"refund-failed"};}
 }
@@ -114,7 +175,7 @@ export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
         "system.currency.geo":record.after.geo,
         "system.currency.paleOre":record.after.paleOre,
         "flags.hk-rpg.weaponUpgradePending":record
-      });
+      },{hkRpgWeaponUpgrade:true});
     }catch{
       // The server might have committed the update before the client failed.
       // Never assume a refund is safe unless the pending record proves it.
@@ -124,7 +185,7 @@ export async function purchaseWeaponUpgrade(actor,weapon,nextStage){
       }
       return {ok:false,reason:"debit-failed"};
     }
-    try{await weapon.update({"system.upgradeStage":nextStage});}
+    try{await weapon.update({"system.upgradeStage":nextStage},{hkRpgWeaponUpgrade:true});}
     catch{
       const recovered=await recoverLocked(actor,weapon);
       if(recovered.ok&&recovered.reason==="finalized")return {ok:true,reason:"recovered-finalized"};
