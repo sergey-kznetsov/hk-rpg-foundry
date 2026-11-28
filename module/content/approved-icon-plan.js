@@ -5,7 +5,9 @@ import {collectExplicitItems} from "./library-sync.js";
 import {parseBaseline} from "./sync-plan.js";
 const NS="hk-rpg";
 const LEGACY_ICON="icons/svg/item-bag.svg";
-const ready=new Set(["DATA_READY","VERIFIED","DONE"]);
+// PARTIAL mechanics may still have a fully owner-approved icon. Art approval
+// is independent of source-rule completeness; do not promote record state.
+const ready=new Set(["PARTIAL","DATA_READY","VERIFIED","DONE"]);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k);
 
 export function approvedIconTargets(registry,seeds){
