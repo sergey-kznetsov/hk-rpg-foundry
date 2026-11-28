@@ -3,7 +3,7 @@
  * Pure rules: leave source stats, world equipment state and currencies intact. */
 const n=(x,def=0)=>Number.isFinite(Number(x))?Number(x):def;
 const nat=x=>Math.max(0,Math.floor(n(x)));
-const l=x=>typeof x==="string"&&["light","л","легкий","лёгкий"].includes(x.trim().toLowerCase());
+const l=x=>typeof x==="string"&&["light","л","легкий","лёгкий","легкое","лёгкое"].includes(x.trim().toLowerCase());
 const mod=(id,name,price,note)=>Object.freeze({id,name,price,note});
 export const WEAPON_MODIFICATIONS=Object.freeze([
   mod("weapon-worn","Изношенное","½ цены","Качество −1. Снятие модификации при восстановлении оплачивается отдельно."),
