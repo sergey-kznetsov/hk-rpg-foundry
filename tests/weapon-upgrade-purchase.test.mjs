@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -159,3 +160,21 @@ test("invalid pending journal is never interpreted as permission to refund",()=>
  assert.equal((await recoverWeaponUpgrade(actor,weapon)).reason,"manual-reconciliation-required");
  assert.deepEqual(actor.system.currency,{geo:800,paleOre:9});
 }));
+
+test("character and embedded weapon sheets expose wallet, checkout and recovery without hidden auto-debit",()=>{
+ const file=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+ const schema=JSON.parse(file("template.json"));
+ assert.deepEqual(schema.Actor.bug.currency,{geo:0,paleOre:0});
+ const actor=file("templates/actor-bug-sheet.hbs");
+ const weapon=file("templates/item-weapon-sheet.hbs");
+ const actorScript=file("module/sheets/actor-sheet.js");
+ const weaponScript=file("module/sheets/item-sheets.js");
+ assert.match(actor,/system\.currency\.geo/);
+ assert.match(actor,/system\.currency\.paleOre/);
+ assert.match(actor,/hk-recover-weapon-upgrade/);
+ assert.match(weapon,/hk-buy-weapon-upgrade/);
+ assert.match(weapon,/Подтвердить покупку через мастера/);
+ assert.match(actorScript,/recoverWeaponUpgrade/);
+ assert.match(weaponScript,/purchaseWeaponUpgrade/);
+ assert.match(weapon,/ручная настройка для мастера/);
+});
