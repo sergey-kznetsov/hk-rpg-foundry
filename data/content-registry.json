@@ -579,8 +579,8 @@
       "legacyKey": "focus:The Unofficial Hollow Knight RPG RUS v1.8:Талисман",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Магическая фокусировка, с. 98",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -590,8 +590,8 @@
       "legacyKey": "focus:The Unofficial Hollow Knight RPG RUS v1.8:Палочка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Магическая фокусировка, с. 98",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -601,8 +601,8 @@
       "legacyKey": "focus:The Unofficial Hollow Knight RPG RUS v1.8:Скипетр",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Магическая фокусировка, с. 98",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -612,8 +612,8 @@
       "legacyKey": "focus:The Unofficial Hollow Knight RPG RUS v1.8:Посох фокусировки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Магическая фокусировка, с. 98",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -623,8 +623,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Сырые растения",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -634,8 +634,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Сырое мясо",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -645,8 +645,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Сырые грибы",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -656,8 +656,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Паек с растениями",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -667,8 +667,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Паек с мясом",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -678,8 +678,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Паек с грибами",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Еда, с. 99",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -689,8 +689,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Нектар",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Особая еда, с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -700,8 +700,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Мед",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Особая еда, с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -711,8 +711,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Амброзия",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Особая еда, с. 100",
+      "state": "PARTIAL",
       "assets": []
     },
     {
