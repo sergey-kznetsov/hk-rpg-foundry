@@ -170,7 +170,8 @@ test("legacy world: icons → descriptions/attacks/defense → second launch is 
    const changes=[nail.updates.length,armor.updates.length,shield.updates.length];
    const backupCount=state.setEvents.length;
    assert.equal((await syncApprovedIcons({apply:true})).updated,0);
-   assert.equal((await syncDocumentedEquipment({apply:true})).updated,0);
+   const second=await syncDocumentedEquipment({apply:true});
+   assert.equal(second.updated,0,JSON.stringify(second.changes));
    assert.deepEqual([nail.updates.length,armor.updates.length,shield.updates.length],changes);
    assert.equal(state.setEvents.length,backupCount,"no new backup on second launch");
  }finally{state.restore();}
