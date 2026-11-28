@@ -90,10 +90,13 @@ test("item import creates 121 source-backed records and zero guessed index-only 
   try{
     const result=await HKContentImporter.importItems();
     assert.equal(result.created,121);
+    assert.equal(result.partialPlanned,80);
     assert.equal(result.indexOnly,197);
     assert.equal(result.conflicts,0);
     assert.equal(e.items.length,121);
     assert(e.items.every(i=>i.type&&i.getFlag("hk-rpg","sourceKey")&&i.getFlag("hk-rpg","contentId")));
+    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="DATA_READY").length,41);
+    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,80);
     assert(e.items.every(i=>i.system?.source));
     assert(!e.items.some(i=>i.name==="Талисман"));
     assert(!e.items.some(i=>i.name==="Сырые растения"));
@@ -189,6 +192,7 @@ test("one-click import summary differentiates documented content from the index"
     await HKContentImporter.importAll();
     const call=e.calls.find(c=>c.type==="chat");
     assert(call);
+    assert.match(call.data.content,/из них PARTIAL: 80/);
     assert.match(call.data.content,/индекс без полных данных: 197/);
     assert.match(call.data.content,/индекс без статблоков: 89/);
     assert.match(call.data.content,/индекс без статблоков: 69/);
@@ -202,6 +206,7 @@ test("previewImportContent is side-effect-free, including folders and embedded N
     const preview=await HKContentImporter.previewAll();
     assert.equal(preview.dryRun,true);
     assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[121,0,4]);
+    assert.equal(preview.items.partialPlanned,80);
     assert.deepEqual([preview.items.indexOnly,preview.creatures.indexOnly,preview.npcs.indexOnly],[197,89,69]);
     assert.equal(e.items.length,0);
     assert.equal(e.actors.length,0);
@@ -233,4 +238,15 @@ test("registry row removal prevents orphan item import instead of inventing an I
 test("preview API is exposed to GM without importing content",()=>{
   const src=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
   assert.match(src,/previewImportContent:\s*\(\)\s*=>\s*HKContentImporter\.previewAll\(\)/);
+});
+
+test("partial Item sheets show an explicit source-readiness warning; ready equipment is not mislabelled",()=>{
+  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+  const script=read("module/sheets/item-sheets.js");
+  assert.match(script,/getFlag\?\.\("hk-rpg","contentState"\)==="PARTIAL"/);
+  for(const p of ["item-generic-sheet.hbs","item-weapon-sheet.hbs","item-armor-sheet.hbs"]){
+    const t=read("templates/"+p);
+    assert.match(t,/\{\{#if isPartialContent\}\}/);
+    assert.match(t,/PARTIAL — документная запись не завершена/);
+  }
 });
