@@ -56,6 +56,9 @@ test("heavy +1 weight +1 base damage -1 attack die, lightweight inverse",()=>{
 test("worn lowers quality but cannot coexist with an improvement",()=>{
  assert.equal(effectiveWeaponStats(mk(["weapon-worn"])).quality,0);
  assert.equal(validateWeaponModifiers(mk(["weapon-worn"],{upgradeStage:"weapon-sharpened"})).valid,false);
+ const invalid=effectiveWeaponStats(mk(["weapon-worn"],{upgradeStage:"weapon-pure"}));
+ assert.equal(invalid.valid,false);
+ assert.equal(invalid.quality,1,"conflicting upgrade cannot grant +4 quality");
  assert.equal(effectiveWeaponStats(mk([],{upgradeStage:"weapon-pure"})).quality,5);
  assert.equal(effectiveWeaponStats(mk([],{upgradeStage:"weapon-grooved"})).quality,3);
 });

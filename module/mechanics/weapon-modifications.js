@@ -83,7 +83,8 @@ export function effectiveWeaponStats(weapon={}){
   const valid=validateWeaponModifiers(weapon);
   // Invalid combinations never grant bonuses; base source fields stay intact.
   const mods=new Set(valid.valid?getMods(weapon):[]);
-  const tier=upgrades.get(weapon.upgradeStage??"");
+  // Invalid combinations must not keep an upgrade bonus (e.g. Worn + Pure).
+  const tier=valid.valid?upgrades.get(weapon.upgradeStage??""):null;
   const quality=Math.max(0,nat(weapon.quality)+(tier?.qualityBonus??0)-(mods.has("weapon-worn")?1:0));
   const attack=weapon.attack??{},types=new Set(attack.weaponTypes??[]);
   let range=Math.max(0,n(attack.range,1)),rangedRange=Math.max(0,n(attack.rangedRange));
