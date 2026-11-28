@@ -20,3 +20,36 @@ export function previewFocusAttunement(actor,item,{duringRest=false}={}){
     return {ok:false,reason:"already-attuned-to-another-focus"};
   return {ok:true,attune:true,technique:item.system.storedTechnique.trim()};
 }
+
+/* Hook-level safety for standard Foundry Item.update calls. The client
+ * cannot make this a server-side ACL or a cross-document transaction. */
+function field(changes,path) {
+  if(Object.hasOwn(changes??{},path))return {exists:true,value:changes[path]};
+  let x=changes;
+  for(const key of path.split(".")){
+    if(!x||!Object.hasOwn(x,key))return {exists:false};
+    x=x[key];
+  }
+  return {exists:true,value:x};
+}
+function activeGM(user){
+  const current=globalThis.game?.users?.activeGM;
+  return Boolean(user?.isGM&&(!current||current.id===user.id));
+}
+export function validateFocusDocumentWrite(item,changes,options={},user){
+  if(item?.type!=="focus")return {ok:true};
+  const q=field(changes,"system.quality"),attuned=field(changes,"system.attuned");
+  if(q.exists&&Number(q.value)!==item.system?.quality){
+    if(!activeGM(user))return {ok:false,reason:"gm-required-for-focus-quality"};
+    if(!qualityOk(Number(q.value)))return {ok:false,reason:"focus-quality-outside-1-to-3"};
+  }
+  if(attuned.exists&&attuned.value!==item.system?.attuned){
+    if(options.hkRpgFocusAttune!==true)return {ok:false,reason:"attune-only-during-rest"};
+    if(!item.parent?.isOwner)return {ok:false,reason:"not-owned"};
+    if(attuned.value!==false){
+      const pre=previewFocusAttunement(item.parent,item,{duringRest:true});
+      if(!pre.ok)return pre;
+    }
+  }
+  return {ok:true};
+}
