@@ -124,7 +124,7 @@ function defaultItemSystem(type, source, extra = {}) {
   return base;
 }
 
-function defaultActorSystem(source, kind) {
+export function defaultActorSystem(source, kind) {
   return {
     stats: {
       pow: { value: 3, half: 0 }, grace: { value: 3, half: 0 }, shell: { value: 3, half: 0 }, insight: { value: 3, half: 0 }
@@ -283,8 +283,18 @@ async function moveExistingDocuments(documentName, docs, folderForDoc, existingB
 async function createMissingDocuments(documentName, docs, { folderName, folderForDoc, organizeExisting = true } = {}) {
   const cls = documentName === "Actor" ? Actor : Item;
   const collection = documentName === "Actor" ? game.actors : game.items;
-  const existingByKey = new Map(collection.map(d => [d.getFlag("hk-rpg", "sourceKey") ?? sourceKey(d), d]));
+  const existingByKey = new Map();
+  const ambiguous = new Set();
+  for(const d of collection){
+    const key=d.getFlag("hk-rpg","sourceKey");
+    if(!key)continue;
+    if(existingByKey.has(key))ambiguous.add(key);
+    else existingByKey.set(key,d);
+  }
+  for(const key of ambiguous)existingByKey.delete(key);
   const pending = [];
+  const seen = new Set();
+  let conflicts = 0;
   const folderCache = new Map();
 
   const makePath = doc => {
@@ -295,7 +305,13 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
 
   for (const doc of docs) {
     const key = sourceKey(doc);
+    if (seen.has(key)) { conflicts++; continue; }
+    seen.add(key);
     if (existingByKey.has(key)) continue;
+    if (ambiguous.has(key) || collection.some(d => d.name === doc.name && d.type === doc.type && !d.getFlag("hk-rpg","sourceKey"))) {
+      conflicts++;
+      continue;
+    }
 
     const copy = foundry.utils.mergeObject(foundry.utils.deepClone(doc), {
       flags: { "hk-rpg": { sourceKey: key, importedAt: new Date().toISOString() } }
@@ -315,7 +331,7 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
 
   if (pending.length) await cls.createDocuments(pending, { keepId: false });
 
-  return { created: pending.length, skipped: docs.length - pending.length, moved };
+  return { created: pending.length, skipped: docs.length - pending.length - conflicts, moved, conflicts };
 }
 
 async function loadAllItems() {
