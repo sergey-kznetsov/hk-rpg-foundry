@@ -52,7 +52,11 @@
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Hands"}}</label><input type="number" name="system.hands" value="{{system.hands}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Weight"}}</label><input type="number" name="system.weight" value="{{system.weight}}"/></div>
-    <div class="row"><label>Известная Техника для настройки</label><input name="system.storedTechnique" value="{{system.storedTechnique}}" placeholder="Название известного Искусства или Тайны"/></div>
+    <div class="row"><label>Известная Техника для настройки</label><input name="system.storedTechnique" value="{{system.storedTechnique}}" list="hk-focus-techniques-{{item.id}}" placeholder="Выберите своё Искусство или Тайну"/></div>
+    <datalist id="hk-focus-techniques-{{item.id}}">
+      {{#each focusKnownTechniques}}<option value="{{name}}">{{type}}: {{name}}</option>{{/each}}
+    </datalist>
+    {{#unless focusCanAttune}}<p class="hk-muted">Введённая Техника должна действительно находиться среди известных жуку Искусств или Тайн. Неподтверждённое название не подходит для настройки.</p>{{/unless}}
     <div class="row"><label>Настроена (через Отдых)</label><input type="checkbox" disabled {{checked system.attuned}}/></div>
     {{#if focusUpgradeQuote}}
     <p class="hk-muted">Следующее Качество: {{focusUpgradeQuote.to}} — {{focusUpgradeQuote.geo}} Гео (с. 98). Цена показана для Мастера; автоматического списания нет.</p>
@@ -140,6 +144,13 @@
     <div class="row"><label>Цена порции (Гео)</label><span>{{system.price}}</span></div>
     {{#if system.manualResolution}}
     <p class="hk-muted"><b>Разрешается Мастером:</b> особый эффект этого расходника пока нельзя безопасно применить одной кнопкой. Порция автоматически не списывается.</p>
+    {{#if system.potionRules}}
+    <div class="row"><label>Крепость</label><span>{{system.strength}}</span></div>
+    <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>
+    <p class="hk-muted"><b>Эффект:</b> {{system.potionRules.effect}}</p>
+    <p class="hk-muted"><b>Передозировка:</b> {{system.potionRules.overdose}}</p>
+    <p class="hk-muted">Крепость, проверки Панциря, дозы и длительности рассчитываются Мастером. Автоматического списания нет.</p>
+    {{/if}}
     {{/if}}
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
