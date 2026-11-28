@@ -65,7 +65,7 @@
           "max": 0
         }
       },
-      "builder": {
+      "currency": {\n        "geo": 0,\n        "paleOre": 0\n      },\n      "builder": {
         "sizeTemplate": "medium"
       },
       "profile": {
