@@ -54,7 +54,7 @@ export function planLibrary(registry,seeds,baseline,documents){
         const schemaDefaults=Object.fromEntries(Object.entries(newArmorDefaults).filter(([path])=>readPath(doc.raw,path).exists));
         const known={...legacy,...schemaDefaults,...previous};
         if(r.type==="weapon"&&f.importedAt&&f.sourceKey===r.legacyKey&&own(baseline.byKey,r.legacyKey)){
-          const defaults={"system.attack.rerolls":0,"system.attack.afterMoveDamageBonus":0,"system.attack.documentRules":false,"system.attack.rangedRange":0,"system.attack.initiativeBonus":0,"system.attack.lowerInitiativeRerolls":0,"system.flags.selfPair":false};
+          const defaults={"system.attack.rerolls":0,"system.attack.afterMoveDamageBonus":0,"system.attack.documentRules":false,"system.attack.rangedRange":0,"system.attack.initiativeBonus":0,"system.attack.lowerInitiativeRerolls":0,"system.flags.selfPair":false,"system.attack.soakPenalty":0,"system.attack.hookShellReduction":0,"system.attack.sourceLimitMultiplier":0,"system.flags.pairAny":false,"system.flags.strictTwoHanded":false,"system.flags.freePoisonAtCombatStart":false};
           for(const [path,value] of Object.entries(defaults))if(!own(known,path)&&readPath(doc.raw,path).exists)known[path]=value;
         }
         // Only a proven old import with the generic Foundry item icon can

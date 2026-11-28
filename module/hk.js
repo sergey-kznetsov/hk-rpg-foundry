@@ -208,7 +208,7 @@ export const HK = {
     const armor = HK.getEquippedArmor(targetActor);
     const softBody=targetActor.items.some(i=>i.type==="trait"&&String(i.name).toLowerCase().replaceAll("ё","е")==="мягкое тело");
     const defense=defenseProfile({damageType,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
-      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta"),ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta"),soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
     const targetDR=defense.dr;
     let absorbSucc=0;
     if(rawDamage>0&&defense.dice>0){
@@ -307,6 +307,10 @@ export const HK = {
     if (!actors.length) return ui.notifications.warn("Нет цели. Выбери токен или назначь Target, затем нажми кнопку в чате снова.");
     const results=[];
     for(const actor of actors){
+      if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==actor.uuid){
+        ui.notifications.warn("Этот бросок привязан к другой цели.");
+        continue;
+      }
       const lock=message.id+":"+actor.uuid;
       if(pendingDamage.has(lock)||actor.getFlag("hk-rpg","appliedDamage")?.[message.id]){
         ui.notifications.warn("Урон из этой карточки уже применён к "+actor.name+" или обрабатывается.");
@@ -454,10 +458,12 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind),restrictedTargetUuid:conditionalRerolls?targetUuid:"",damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        ${n(w.soakPenalty)>0?`<p>Впитывание цели: −${n(w.soakPenalty)} куб.</p>`:""}
+        ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "есть 6 — броня цели потеряет 1 Прочность при применении" : "6 нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>

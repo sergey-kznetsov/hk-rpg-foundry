@@ -218,12 +218,207 @@
         },
         "img": "systems/hk-rpg/assets/items/weapons/weapon-0007.webp"
       },
-      "Кнопка",
-      "Кол",
-      "Перо",
-      "Крюк",
-      "Великий крюк",
-      "Отпорный крюк",
+      {
+        "name": "Кнопка",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 10,
+          "description": "Лёгкое оружие ближнего и дальнего боя. Может составить пару с любым оружием. Против него проверка Впитывания получает штраф в одну кость. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 1,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "needle",
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 4,
+            "initiativeBonus": 0,
+            "soakPenalty": 1,
+            "hookShellReduction": 0,
+            "sourceLimitMultiplier": 0
+          },
+          "flags": {
+            "pairable": true,
+            "pairAny": true,
+            "strictTwoHanded": false,
+            "freePoisonAtCombatStart": false
+          }
+        }
+      },
+      {
+        "name": "Кол",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 10,
+          "description": "Лёгкое оружие ближнего и дальнего боя. Может составить пару с любым оружием. В переводе указан пятикратный базовый урон как предел повторного броска; применение этого особого предела требует уточнения и пока не автоматизировано. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 1,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "nail",
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 4,
+            "initiativeBonus": 0,
+            "soakPenalty": 0,
+            "hookShellReduction": 0,
+            "sourceLimitMultiplier": 5
+          },
+          "flags": {
+            "pairable": true,
+            "pairAny": true,
+            "strictTwoHanded": false,
+            "freePoisonAtCombatStart": false
+          }
+        }
+      },
+      {
+        "name": "Перо",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 50,
+          "description": "Лёгкое оружие ближнего и дальнего боя. +2 к броску Инициативы. В начале боя Перо на Поясе можно покрыть любым ядом с Пояса без расхода Выносливости. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 1,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "hook",
+              "sling"
+            ],
+            "documentRules": true,
+            "rangedRange": 4,
+            "initiativeBonus": 2,
+            "soakPenalty": 0,
+            "hookShellReduction": 0,
+            "sourceLimitMultiplier": 0
+          },
+          "flags": {
+            "pairable": true,
+            "pairAny": false,
+            "strictTwoHanded": false,
+            "freePoisonAtCombatStart": true
+          }
+        }
+      },
+      {
+        "name": "Крюк",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 1,
+          "price": 100,
+          "description": "При попадании можно потратить 1 Выносливость и уменьшить Панцирь цели на 1. Общее уменьшение Панциря от крюков не превышает 2. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "hook"
+            ],
+            "documentRules": true,
+            "rangedRange": 0,
+            "initiativeBonus": 0,
+            "soakPenalty": 0,
+            "hookShellReduction": 1,
+            "sourceLimitMultiplier": 0
+          },
+          "flags": {
+            "pairable": false,
+            "pairAny": false,
+            "strictTwoHanded": false,
+            "freePoisonAtCombatStart": false
+          }
+        }
+      },
+      {
+        "name": "Великий крюк",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 2,
+          "price": 150,
+          "description": "При попадании за 1 Выносливость уменьшает Панцирь цели на 2; общий предел уменьшения от крюков равен 2. Тяжёлое оружие вызывает Дисбаланс при атаке. Жук-тягач или Мощь 5+ допускают одноручную хватку. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "hook"
+            ],
+            "documentRules": true,
+            "rangedRange": 0,
+            "initiativeBonus": 0,
+            "soakPenalty": 0,
+            "hookShellReduction": 2,
+            "sourceLimitMultiplier": 0
+          },
+          "flags": {
+            "pairable": false,
+            "pairAny": false,
+            "strictTwoHanded": false,
+            "freePoisonAtCombatStart": false
+          }
+        }
+      },
+      {
+        "name": "Отпорный крюк",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 1,
+          "price": 150,
+          "description": "Оружие с досягаемостью и обязательной двуручной хваткой (2Р+). При попадании за 1 Выносливость уменьшает Панцирь цели на 1; общий предел уменьшения от крюков равен 2. Источник: RUS v1.8, с. 87–89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 2,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "hook"
+            ],
+            "documentRules": true,
+            "rangedRange": 0,
+            "initiativeBonus": 0,
+            "soakPenalty": 0,
+            "hookShellReduction": 1,
+            "sourceLimitMultiplier": 0
+          },
+          "flags": {
+            "pairable": false,
+            "pairAny": false,
+            "strictTwoHanded": true,
+            "freePoisonAtCombatStart": false
+          }
+        }
+      },
       "Вилка",
       "Хлыст",
       "Бумеранг",

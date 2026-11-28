@@ -173,7 +173,10 @@
         "documentRules": false,
         "rangedRange": 0,
         "initiativeBonus": 0,
-        "lowerInitiativeRerolls": 0
+        "lowerInitiativeRerolls": 0,
+        "soakPenalty": 0,
+        "hookShellReduction": 0,
+        "sourceLimitMultiplier": 0
       },
       "cost": {
         "stamTax": 1,
@@ -184,7 +187,10 @@
         "ignoreArmorAbsorb": false,
         "pairable": false,
         "provokesAdjacent": false,
-        "selfPair": false
+        "selfPair": false,
+        "pairAny": false,
+        "strictTwoHanded": false,
+        "freePoisonAtCombatStart": false
       },
       "effects": [],
       "price": 0,

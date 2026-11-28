@@ -10,7 +10,7 @@ export function attackDamage(base,successes,invested){
   const cap=Math.max(base,int(invested)),extra=successes?Math.min(successes-1,cap):0;
   return {hit:successes>0,base,extra,cap,amount:successes?base+extra:0};
 }
-export function defenseProfile({damageType="physical",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false}={}){
+export function defenseProfile({damageType="physical",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false,soakPenalty=0}={}){
   const valid=armor?.equipped===true&&int(armor.defense?.durability?.value)>0;
   const d=valid?armor.defense:{};
   const physical=damageType==="physical";
@@ -18,7 +18,7 @@ export function defenseProfile({damageType="physical",armor=null,shell=0,shellHa
   const dr=drAllowed?Math.max(0,int(d.dr)-int(ignoreDR)):0;
   const armorDice=physical&&!ignoreArmorAbsorb?int(d.absorbBonus):0;
   const armorRerolls=physical&&!ignoreArmorAbsorb?int(d.absorbRerolls):0;
-  const dice=physical?Math.max(0,(softBody?0:int(shell))+armorDice+(Number(modifier)||0)):0;
+  const dice=physical?Math.max(0,(softBody?0:int(shell))+armorDice+(Number(modifier)||0)-int(soakPenalty)):0;
   const rerolls=physical?(softBody?0:int(shellHalf))+armorRerolls:0;
   return {dr,dice,rerolls,armorDice,armorRerolls};
 }
