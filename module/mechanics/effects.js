@@ -5,6 +5,8 @@
  */
 // module/mechanics/effects.js
 
+import { hungerState, satietyRules } from "./rest.js";
+
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
   weapon: "equipped",
@@ -143,6 +145,8 @@ export function damageAfterAbsorption(damage, absorption) {
 export function calculateEffectiveSystem(actor) {
   const system = actor.system ?? {};
   const effects = collectItemEffects(actor);
+  const hunger = hungerState(system.pools?.satiety?.value);
+  if(hunger.statPenalty)for(const key of STAT_KEYS)effects.push({key:`stats.${key}.value`,mode:"add",value:hunger.statPenalty,label:"Голод",sourceType:"hunger"});
   const effective = {
     stats: {},
     skills: {},
@@ -178,6 +182,10 @@ export function calculateEffectiveSystem(actor) {
   for (const key of META_KEYS) {
     effective.meta[key] = applyNumberEffects(n(system.meta?.[key]), effects, `meta.${key}`);
   }
+
+  const satietyMax = satietyRules(effective.meta.hunger).max;
+  effective.pools.satiety.max = satietyMax;
+  effective.pools.satiety.value = Math.min(n(system.pools?.satiety?.value),satietyMax);
 
   const marks = system.meta?.marks ?? {};
   effective.meta.marks = {

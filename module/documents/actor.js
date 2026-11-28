@@ -7,6 +7,8 @@
 import { HK } from "../hk.js";
 import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
 
+import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
+
 const TECH_TYPES = new Set(["art", "spell"]);
 const WEIGHT_TYPES = new Set(["weapon", "shield", "armor", "focus", "consumable", "gear"]);
 
@@ -48,7 +50,7 @@ function buildWarnings({ system, traitCount, hunger, hungerMax, usedMarks, marks
   if (encumbrance === "blocked") warnings.push("Вес выше предельной нагрузки: перед боевым тестом разгрузите персонажа или исправьте снаряжение.");
   const satiety = n(system?.pools?.satiety?.value, 0);
   if (satiety < -100) warnings.push("Сытость ниже -100: жук мёртв от голода и истощения.");
-  else if (satiety < -50) warnings.push("Сытость от -50 до -100: -1 ко всем Главным Характеристикам и ослабленное восстановление.");
+  else if (satiety <= -50) warnings.push("Сытость от -50 до -100: -1 ко всем Главным Характеристикам и ослабленное восстановление.");
   else if (satiety < 0) warnings.push("Сытость ниже 0: во время отдыха восстанавливается только половина Души.");
   return warnings;
 }
@@ -109,8 +111,8 @@ export class HKActor extends Actor {
     const hunger = n(s.effective?.meta?.hunger ?? s.meta?.hunger, 0);
     const hungerMax = n(template?.meta?.hungerMax, 20);
     const hungerStart = n(template?.meta?.hungerStart, 4);
-    const satietyMax = Math.max(10, hunger);
-    const satietyLoss = Math.max(10, hunger);
+    const {max:satietyMax,loss:satietyLoss}=satietyRules(hunger,restFoodMinimum(this.items));
+    s.derived.hungerState=hungerState(s.pools?.satiety?.value);
 
     s.builder ??= {};
     s.derived.character = {

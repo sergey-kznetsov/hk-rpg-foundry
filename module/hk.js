@@ -5,6 +5,7 @@
  */
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
+import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
@@ -36,9 +37,11 @@ async function actorFromUuid(uuid) {
 
 function uniqueActors(actors) {
   const map = new Map();
-  for (const actor of actors.filter(Boolean)) map.set(actor.id, actor);
+  for (const actor of actors.filter(Boolean)) map.set(actor.uuid, actor);
   return Array.from(map.values());
 }
+
+const pendingDamage = new Set();
 
 function controlledTokenForActor(actor) {
   const controlled = canvas?.tokens?.controlled ?? [];
@@ -198,7 +201,9 @@ export const HK = {
     const finalDamage = damageAfterAbsorption(afterDR - absorbSucc, absorption);
     const absorbed = Math.max(0, afterDR - absorbSucc) - finalDamage;
     const hp = Math.max(0, n(targetActor.system?.pools?.heart?.value));
-    await targetActor.update({ "system.pools.heart.value": Math.max(0, hp - finalDamage) });
+    const update={"system.pools.heart.value":Math.max(0,hp-finalDamage)};
+    if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
+    await targetActor.update(update);
 
     if (degradeArmor) {
       const armor = HK.getEquippedArmor(targetActor);
@@ -224,24 +229,35 @@ export const HK = {
     return results;
   },
 
-  async handleChatDamageButton(button) {
-    const payload = {
-      amount: n(button.dataset.amount),
-      damageType: button.dataset.damageType ?? "physical",
-      ignoreDR: n(button.dataset.ignoreDr),
-      degradeArmor: asBool(button.dataset.degradeArmor),
-      sourceName: button.dataset.sourceName ?? "атака"
-    };
+  async handleChatDamageButton(button, message) {
+    // One authoritative GM client; players may still roll attacks.
+    if(!game.user.isGM || (game.users.activeGM && game.users.activeGM.id!==game.user.id))
+      return ui.notifications.warn("Урон из чата применяет активный Мастер.");
+    if(!message?.id)return ui.notifications.warn("Не найдено сообщение атаки.");
+    const saved=message.getFlag("hk-rpg","attackDamage");
+    if(!saved)return ui.notifications.warn("Старая карточка атаки. Сделайте новый бросок.");
+    const payload={...saved,messageId:message.id};
 
     const mode = button.dataset.mode ?? "stored";
     let actors = [];
-    if (mode === "stored") actors = [await actorFromUuid(button.dataset.targetUuid)];
+    if (mode === "stored") actors = [await actorFromUuid(saved.targetUuid)];
     if (mode === "targeted") actors = selectedTargetActors().targeted;
     if (mode === "controlled") actors = selectedTargetActors().controlled;
 
     actors = uniqueActors(actors.filter(Boolean));
     if (!actors.length) return ui.notifications.warn("Нет цели. Выбери токен или назначь Target, затем нажми кнопку в чате снова.");
-    return HK.applyAttackDamageToActors(actors, payload);
+    const results=[];
+    for(const actor of actors){
+      const lock=message.id+":"+actor.uuid;
+      if(pendingDamage.has(lock)||actor.getFlag("hk-rpg","appliedDamage")?.[message.id]){
+        ui.notifications.warn("Урон из этой карточки уже применён к "+actor.name+" или обрабатывается.");
+        continue;
+      }
+      pendingDamage.add(lock);
+      try{results.push(await HK.applyAttackDamageToActor(actor,payload));}
+      finally{pendingDamage.delete(lock);}
+    }
+    return results;
   },
 
   async rollWeaponAttack(actor, weapon, { sourceToken = null } = {}) {
@@ -272,6 +288,7 @@ export const HK = {
 
     let invested = 0;
     let rangePenalty = autoRangePenalty;
+    let confirmed = false;
 
     const content = `
       <div class="hk-dialog-help">
@@ -288,15 +305,19 @@ export const HK = {
       title: `Атака: ${weapon.name}`,
       content,
       label: "Бросить",
+      rejectClose: false,
       callback: html => {
+        confirmed = true;
         invested = HK.clampNumber(html.find("#hkInvest")?.val?.() ?? 0, 0, maxInvest);
         rangePenalty = HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99);
       }
     });
 
+    if(!confirmed)return;
     const spend = stamTax + invested;
-    if (spend > currentStam) return ui.notifications.warn("Недостаточно Выносливости.");
-    if (spend > 0) await actor.update({ "system.pools.stam.value": currentStam - spend });
+    const available=Math.max(0,n(actor.system?.pools?.stam?.value));
+    if (spend > available) return ui.notifications.warn("Недостаточно Выносливости.");
+    if (spend > 0) await actor.update({ "system.pools.stam.value": available - spend });
 
     const statDice = HK.checkStatDice(actor, statKey);
     const skillDice = skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
@@ -331,6 +352,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,damageType,ignoreDR,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -378,20 +400,26 @@ export const HK = {
     return true;
   },
 
-  async rest(actor, { long = false } = {}) {
-    const heart = actor.system?.pools?.heart ?? {};
-    const satiety = actor.system?.pools?.satiety ?? {};
-    const hunger = Math.max(10, HK.effectiveMeta(actor, "hunger"));
-    const heartGain = long ? HK.effectivePoolMax(actor, "heart") : 1;
-    const updates = {
-      "system.pools.heart.value": Math.min(HK.effectivePoolMax(actor, "heart"), n(heart.value) + heartGain),
-      "system.pools.soul.value": HK.effectivePoolMax(actor, "soul"),
-      "system.pools.stam.value": HK.effectivePoolMax(actor, "stam"),
-      "system.pools.satiety.value": n(satiety.value) - hunger,
-      "system.combat.reactionAvailable": true
-    };
-    await actor.update(updates);
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<b>${esc(actor.name)}</b> отдыхает. Душа и Выносливость восстановлены, Сытость уменьшена на ${hunger}.` });
+  async rest(actor, { long = false, sleepActions = null } = {}) {
+    if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    if(sleepActions===null){
+      let choice=null;
+      await Dialog.prompt({title:long?"Продолжительный отдых":"Перерыв",
+        content:`<p>Действий лагеря: ${long?2:1}. Выберите число действий Сна. Остальные действия разрешаются отдельно.</p><div class="form-group"><label>Сон</label><select id="hkSleep"><option value="0">0 — без сна</option><option value="1" selected>1</option>${long?'<option value="2">2</option>':""}</select></div>`,
+        label:"Отдыхать",rejectClose:false,callback:html=>{choice=n(html.find("#hkSleep").val());}});
+      if(choice===null)return;
+      sleepActions=choice;
+    }
+    const pools=actor.system.pools??{};
+    const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),
+      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul")});
+    if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
+    const updates={};
+    if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
+    if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
+    if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
+    if(Object.keys(updates).length)await actor.update(updates);
+    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
     return updates;
   },
 
@@ -430,10 +458,13 @@ export const HK = {
   }
 };
 
-Hooks.on("renderChatMessage", (_message, html) => {
+Hooks.on("renderChatMessage", (message, html) => {
   html.find?.(".hk-chat-apply-damage")?.on("click", async ev => {
     ev.preventDefault();
-    await HK.handleChatDamageButton(ev.currentTarget);
+    const button=ev.currentTarget;
+    button.disabled=true;
+    try{await HK.handleChatDamageButton(button,message);}
+    finally{button.disabled=false;}
   });
 });
 

@@ -33,7 +33,7 @@
       <div class="hk-calc-card"><b>{{localize "HKRPG.Weight"}}</b>: {{system.derived.character.carriedWeight}}/{{system.derived.character.carry}} <span class="hk-muted">{{localize "HKRPG.HardLoad"}}: {{system.derived.character.hardLoad}}</span><small>Нагрузка = Мощь вниз. Сверх Нагрузки: -1 к Мощи/Грации и +1 Выносливость к действиям. Сверх двойной Нагрузки — нельзя нести.</small></div>
       <div class="hk-calc-card"><b>{{localize "HKRPG.PathRanks"}}</b>: {{system.derived.character.pathRanks}} <span class="hk-muted">{{localize "HKRPG.Martial"}} {{system.derived.character.martialRanks}} / {{localize "HKRPG.Mystic"}} {{system.derived.character.mysticRanks}}</span><small>Воинские Ранги повышают максимум Выносливости, мистические — максимум Души, все Ранги дают Метки.</small></div>
       <div class="hk-calc-card"><b>{{localize "HKRPG.SatietyMaxCalc"}}</b>: {{system.derived.character.satietyMax}}<small>Максимум Сытости = Голод или 10, что выше.</small></div>
-      <div class="hk-calc-card"><b>{{localize "HKRPG.SatietyLossRest"}}</b>: {{system.derived.character.satietyLoss}}<small>Расход за отдых = Голод или 10, что выше.</small></div>
+      <div class="hk-calc-card"><b>{{localize "HKRPG.SatietyLossRest"}}</b>: {{system.derived.character.satietyLoss}}<small>Продолжительный отдых: Голод или минимум 10 (5 для Дикого и Цивилизованного). Перерыв не расходует Сытость.</small></div>
     </div>
     {{#if hasCharacterWarnings}}
       <div class="hk-warnings">

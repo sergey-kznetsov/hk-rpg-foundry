@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {hungerState,restFoodMinimum,satietyRules,planRest} from "../module/mechanics/rest.js";
+const base={satiety:10,hunger:4,heart:2,heartMax:7,soul:0,soulMax:5};
+test("short rest costs no food and heals one Heart",()=>{const p=planRest(base);assert.equal(p.satiety,10);assert.equal(p.heart,3);assert.equal(p.soul,5)});
+test("long rest uses food and heals two per sleep when fed",()=>{const p=planRest({...base,long:true,sleepActions:2});assert.equal(p.satiety,0);assert.equal(p.heart,6);assert.equal(p.soul,5)});
+test("no sleep does not restore pools",()=>{const p=planRest({...base,long:true,sleepActions:0});assert.equal(p.heart,2);assert.equal(p.soul,0);assert.equal(p.loss,10)});
+test("hunger restores half Soul rounded up and preserves existing Soul",()=>{assert.equal(planRest({...base,satiety:-1}).soul,3);assert.equal(planRest({...base,satiety:-1,soul:4}).soul,5);assert.equal(planRest({...base,satiety:-1,soul:6}).soul,6)});
+test("starvation boundaries",()=>{assert.equal(hungerState(-49).statPenalty,0);assert.equal(hungerState(-50).statPenalty,-1);assert.equal(hungerState(-100).forageTwice,true);assert.equal(hungerState(-101).dead,true)});
+test("civilized or wild changes cost not cap",()=>{const minimum=restFoodMinimum([{type:"trait",name:"Дикий"}]);assert.equal(minimum,5);assert.equal(satietyRules(4,minimum).loss,5);assert.equal(satietyRules(4,minimum).max,10);assert.equal(restFoodMinimum([{type:"gear",name:"Дикий"}]),10)});
+test("dead cannot rest; crossing lethal boundary does not heal",()=>{assert.equal(planRest({...base,satiety:-101}).blocked,true);const p=planRest({...base,satiety:-95,long:true});assert.equal(p.state.dead,true);assert.equal(p.heart,2);assert.equal(p.soul,0)});
+test("camp action cap and maximums",()=>{const p=planRest({...base,sleepActions:99,heart:7});assert.equal(p.sleepActions,1);assert.equal(p.heart,7)});

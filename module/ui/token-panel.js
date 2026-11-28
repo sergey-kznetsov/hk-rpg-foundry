@@ -44,7 +44,7 @@ function renderPanel() {
         <img src="${actor.img}"/>
         <div>
           <b>${actor.name}</b>
-          <div class="hk-muted">Сердца ${heart.value}/${heart.max} · Душа ${soul.value}/${soul.max} · Вын. ${stam.value}/${stam.max}</div>
+          <div class="hk-muted">Сердца ${heart.value}/${HK.effectivePoolMax(actor,"heart")} · Душа ${soul.value}/${HK.effectivePoolMax(actor,"soul")} · Вын. ${stam.value}/${HK.effectivePoolMax(actor,"stam")}</div>
         </div>
       </header>
       <section>
