@@ -15,7 +15,7 @@ export function approvedIconTargets(registry,seeds){
   const targets=new Map(),errors=[];
   for(const r of registry.records??[]){
     if(!ready.has(r.state)||["npc","creature"].includes(r.type))continue;
-    const icons=(r.assets??[]).map(id=>assets.get(id)).filter(a=>a?.kind==="icon"&&a.status==="VERIFIED");
+    const icons=(r.assets??[]).map(id=>assets.get(id)).filter(a=>a?.kind==="icon"&&a.status==="VERIFIED"&&a.visualReviewStatus==="APPROVED");
     if(!icons.length)continue;
     const seed=explicit.get(r.legacyKey);
     if(icons.length!==1||!seed||seed.name!==r.name||seed.type!==r.type||
