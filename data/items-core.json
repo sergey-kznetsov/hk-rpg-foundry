@@ -38,10 +38,90 @@
       "Сеть"
     ],
     "shield": [
-      "Щит-кнопка",
-      "Щит-монетка",
-      "Щит-крыло",
-      "Панцирный щит"
+      {
+        "name": "Щит-кнопка",
+        "system": {
+          "quality": 1,
+          "weight": 0,
+          "price": 50,
+          "hands": 1,
+          "description": "Лёгкий одноручный щит. При Грации не ниже Мощи добавляет один кубик к парированию этим щитом. Удар обычным щитом: парная атака, Качество 0, базовый урон 2, без дополнительного урона от успехов; исключение — модификация Сбалансированный. Источник: RUS v1.8, с. 94.",
+          "defense": {
+            "parryGraceAtLeastPowBonus": 1
+          },
+          "shieldBash": {
+            "quality": 0,
+            "damageBase": 2,
+            "noExtraDamage": true,
+            "pairable": true
+          }
+        }
+      },
+      {
+        "name": "Щит-монетка",
+        "system": {
+          "quality": 3,
+          "weight": 1,
+          "price": 100,
+          "hands": 1,
+          "description": "Одноручный щит высокого Качества, без дополнительных свойств. Удар обычным щитом: парная атака, Качество 0, базовый урон 2, без дополнительного урона от успехов; исключение — модификация Сбалансированный. Источник: RUS v1.8, с. 94.",
+          "defense": {},
+          "shieldBash": {
+            "quality": 0,
+            "damageBase": 2,
+            "noExtraDamage": true,
+            "pairable": true
+          }
+        }
+      },
+      {
+        "name": "Щит-крыло",
+        "system": {
+          "quality": 2,
+          "weight": 1,
+          "price": 150,
+          "hands": 1,
+          "description": "Одноручный щит, даёт укрытие на четверть от дальнобойных атак и отменяет штрафы парирования таких атак. Удар обычным щитом: парная атака, Качество 0, базовый урон 2, без дополнительного урона от успехов; исключение — модификация Сбалансированный. Источник: RUS v1.8, с. 94.",
+          "defense": {
+            "rangedCoverFraction": 0.25,
+            "ignoreRangedParryPenalty": true
+          },
+          "shieldBash": {
+            "quality": 0,
+            "damageBase": 2,
+            "noExtraDamage": true,
+            "pairable": true
+          }
+        }
+      },
+      {
+        "name": "Панцирный щит",
+        "system": {
+          "quality": 0,
+          "weight": 2,
+          "price": 200,
+          "hands": 1,
+          "description": "Одноручный панцирный щит. В конце хода можно выбрать защищаемую сторону клетки: щит считается стеной с этой стороны до отмены. Смена стороны вне хода стоит 1 Выносливость. Для Большого жука вес 3. Удары по щиту можно парировать им же; его Прочность равна 4 + Качество, Поглощение 4, Впитывание 3. Урон оружия по щиту уменьшает Прочность, а не Качество. Удар обычным щитом: парная атака, Качество 0, базовый урон 2, без дополнительного урона от успехов; исключение — модификация Сбалансированный. Источник: RUS v1.8, с. 94.",
+          "defense": {
+            "durability": {
+              "value": 4,
+              "max": 4
+            },
+            "absorption": 4,
+            "absorbDice": 3,
+            "wallMode": true,
+            "wallChangeStam": 1,
+            "largeWeight": 3,
+            "durabilityBase": 4
+          },
+          "shieldBash": {
+            "quality": 0,
+            "damageBase": 2,
+            "noExtraDamage": true,
+            "pairable": true
+          }
+        }
+      }
     ],
     "armor": [
       {
@@ -64,7 +144,8 @@
             "equipStamCost": 1,
             "drTypes": []
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/armor/armor-0001.webp"
       },
       {
         "name": "Средняя броня",
@@ -86,7 +167,8 @@
             "equipStamCost": 2,
             "drTypes": []
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/armor/armor-0002.webp"
       },
       {
         "name": "Тяжелая броня",
@@ -108,7 +190,8 @@
             "equipStamCost": 3,
             "drTypes": []
           }
-        }
+        },
+        "img": "systems/hk-rpg/assets/items/armor/armor-0003.webp"
       }
     ],
     "focus": [

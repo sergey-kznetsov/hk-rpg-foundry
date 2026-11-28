@@ -17,6 +17,14 @@
     <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.equipped" {{checked system.equipped}}/></div>
     <div class="row"><label>{{localize "HKRPG.DR"}}</label><input type="number" name="system.defense.dr" value="{{system.defense.dr}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Durability"}}</label><input type="number" name="system.defense.durability.value" value="{{system.defense.durability.value}}"/> / <input type="number" name="system.defense.durability.max" value="{{system.defense.durability.max}}"/></div>
+    <div class="row"><label>Цена (Слёзы)</label><input type="number" min="0" name="system.price" value="{{system.price}}"/></div>
+    <div class="row"><label>Поглощение щита</label><input type="number" min="0" name="system.defense.absorption" value="{{system.defense.absorption}}"/></div>
+    <div class="row"><label>Кубики Впитывания щита</label><input type="number" min="0" name="system.defense.absorbDice" value="{{system.defense.absorbDice}}"/></div>
+    <div class="row"><label>Бонус при Грации ≥ Мощи</label><input type="number" min="0" name="system.defense.parryGraceAtLeastPowBonus" value="{{system.defense.parryGraceAtLeastPowBonus}}"/></div>
+    <div class="row"><label>Доля укрытия от дальнего боя</label><input type="number" step="0.25" min="0" max="1" name="system.defense.rangedCoverFraction" value="{{system.defense.rangedCoverFraction}}"/></div>
+    <div class="row"><label>Без штрафа дальнего парирования</label><input type="checkbox" name="system.defense.ignoreRangedParryPenalty" {{checked system.defense.ignoreRangedParryPenalty}}/></div>
+    <div class="row"><label>Режим стены</label><input type="checkbox" name="system.defense.wallMode" {{checked system.defense.wallMode}}/></div>
+    <p class="hk-muted">Особые реакции щитов, удары щитом и стена пока разрешаются мастером по описанию.</p>
   </section>
   {{/if}}
 

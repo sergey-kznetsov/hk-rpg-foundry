@@ -53,6 +53,13 @@ export function planLibrary(registry,seeds,baseline,documents){
           ?{"system.defense.dashJumpPenalty":0,"system.defense.reactionStamTax":0,"system.defense.equipStamCost":0,"system.defense.drTypes":[]}: {};
         const schemaDefaults=Object.fromEntries(Object.entries(newArmorDefaults).filter(([path])=>readPath(doc.raw,path).exists));
         const known={...legacy,...schemaDefaults,...previous};
+        // Only a proven old import with the generic Foundry item icon can
+        // adopt a first approved icon automatically. Never overwrite custom art.
+        if(f.importedAt&&f.sourceKey===r.legacyKey&&!own(known,"img")&&doc.raw.img==="icons/svg/item-bag.svg")known.img=doc.raw.img;
+        if(r.type==="shield"&&f.importedAt&&f.sourceKey===r.legacyKey&&own(baseline.byKey,r.legacyKey)){
+          const defaults={"system.defense.parryGraceAtLeastPowBonus":0,"system.defense.rangedCoverFraction":0,"system.defense.ignoreRangedParryPenalty":false,"system.defense.wallMode":false,"system.defense.wallChangeStam":0,"system.defense.largeWeight":0,"system.defense.durabilityBase":0,"system.shieldBash.quality":0,"system.shieldBash.damageBase":2,"system.shieldBash.noExtraDamage":true,"system.shieldBash.pairable":true};
+          for(const [path,value] of Object.entries(defaults))if(!own(known,path)&&readPath(doc.raw,path).exists)known[path]=value;
+        }
         if(!f.syncBaseline&&Object.keys(known).length)patch["flags.hk-rpg.syncBaseline"]=JSON.stringify(known);
         // Only explicitly verified source fields enter the world. Defaults never become updates.
         if(ready.has(r.state)){

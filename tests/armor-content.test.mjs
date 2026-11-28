@@ -11,7 +11,7 @@ const records=registry.records.filter(r=>r.type==="armor");
 const armor=seeds["items-core"].items.armor;
 test("all three document armor profiles match page 96",()=>{
  assert.deepEqual(armor.map(x=>[x.system.defense.durability.max,x.system.defense.dr,x.system.weight,x.system.price,x.system.defense.absorbBonus,x.system.defense.absorbRerolls,x.system.defense.dashJumpPenalty,x.system.defense.reactionStamTax,x.system.defense.equipStamCost]),[[5,0,1,100,1,1,0,0,1],[7,1,2,200,1,0,1,0,2],[9,2,3,400,1,0,1,1,3]]);
- assert.equal(records.every(r=>r.state==="DATA_READY"&&r.assets.length===0),true);
+ assert.equal(records.every(r=>r.state==="DATA_READY"&&r.assets.length===1),true);
 });
 test("registry and seed links are valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
 const doc=(r)=>({documentName:"Item",raw:{_id:r.id,type:"armor",name:r.name,flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{source:seeds["items-core"].source,kind:"light",weight:1,price:0,description:"",equipped:false,defense:{dr:0,durability:{value:2,max:5},absorbBonus:1,absorbRerolls:0,dashJumpPenalty:0,reactionStamTax:0,equipStamCost:0,drTypes:[]}}}});

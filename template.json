@@ -197,11 +197,24 @@
           "max": 0
         },
         "absorption": 0,
-        "absorbDice": 0
+        "absorbDice": 0,
+        "parryGraceAtLeastPowBonus": 0,
+        "rangedCoverFraction": 0,
+        "ignoreRangedParryPenalty": false,
+        "wallMode": false,
+        "wallChangeStam": 0,
+        "largeWeight": 0,
+        "durabilityBase": 0
       },
       "effects": [],
       "price": 0,
-      "source": ""
+      "source": "",
+      "shieldBash": {
+        "quality": 0,
+        "damageBase": 2,
+        "noExtraDamage": true,
+        "pairable": true
+      }
     },
     "armor": {
       "description": "",
