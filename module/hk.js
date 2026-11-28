@@ -868,6 +868,7 @@ function exposeHKApi() {
     HK,
     content: HKContentImporter,
     importContent: () => HKContentImporter.importAll(),
+    previewImportContent: () => HKContentImporter.previewAll(),
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
     syncApprovedIcons: options => syncApprovedIcons(options),
