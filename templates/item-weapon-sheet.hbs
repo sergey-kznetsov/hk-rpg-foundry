@@ -29,6 +29,10 @@
     <div class="row"><label>Парность с любым оружием</label><input type="checkbox" name="system.flags.pairAny" {{checked system.flags.pairAny}}/></div>
     <div class="row"><label>Обязательная двуручная хватка (2Р+)</label><input type="checkbox" name="system.flags.strictTwoHanded" {{checked system.flags.strictTwoHanded}}/></div>
     <div class="row"><label>Бесплатное нанесение яда в начале боя</label><input type="checkbox" name="system.flags.freePoisonAtCombatStart" {{checked system.flags.freePoisonAtCombatStart}}/></div>
+    <div class="row"><label>Доп. урон при двуручной хватке</label><input type="number" min="0" name="system.attack.twoHandDamageBonus" value="{{system.attack.twoHandDamageBonus}}"/></div>
+    <div class="row"><label>Возвращается при проверке Грации</label><input type="checkbox" name="system.attack.returnOnGrace" {{checked system.attack.returnOnGrace}}/></div>
+    <div class="row"><label>Игнорирует щиты и укрытие при броске</label><input type="checkbox" name="system.attack.ignoreCoverAndShields" {{checked system.attack.ignoreCoverAndShields}}/></div>
+    <div class="row"><label>Штраф парирования не рядом</label><input type="number" min="0" name="system.attack.nonadjacentParryPenalty" value="{{system.attack.nonadjacentParryPenalty}}"/></div>
     <div class="row"><label>Перебросы атаки</label><input type="number" min="0" name="system.attack.rerolls" value="{{system.attack.rerolls}}"/></div>
     <div class="row"><label>Урон после специального перемещения</label><input type="number" min="0" name="system.attack.afterMoveDamageBonus" value="{{system.attack.afterMoveDamageBonus}}"/></div>
     <div class="row"><label>Документный режим обычной атаки</label><input type="checkbox" name="system.attack.documentRules" {{checked system.attack.documentRules}}/></div>

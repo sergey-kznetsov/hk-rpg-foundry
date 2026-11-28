@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateRegistry,checkSeedCoverage} from "../module/content/registry.js";
+import {planLibrary} from "../module/content/library-sync.js";
+import {gripDamageBonus,shieldIgnored,boomerangReturns,whipParryPenalty} from "../module/mechanics/special-weapons.js";
+const load=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url),"utf8"));
+const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
+const seeds=Object.fromEntries(names.map(n=>[n,load(n)])),registry=load("content-registry"),baseline=load("legacy-item-baseline-0.4.12"),w=seeds["items-core"].items.weapon.slice(13,20);
+test("seven weapon profiles match p89",()=>assert.deepEqual(w.map(x=>[x.name,x.system.attack.damageBase,x.system.attack.range,x.system.attack.rangedRange??0,x.system.hands,x.system.weight,x.system.price]),[["Вилка",2,2,0,1,1,150],["Хлыст",2,2,0,1,0,50],["Бумеранг",2,1,4,1,0,50],["Винт",3,1,0,1,1,250],["Клык",4,1,0,2,2,100],["Длинный клык",4,2,0,2,2,150],["Ультраклык",4,1,0,2,3,200]]));
+test("fork grip bonus and prepared flags",()=>{const a=w[0].system.attack;assert.equal(gripDamageBonus(a,true),2);assert.equal(gripDamageBonus(a,false),0);assert.equal(a.preparedNoStamina,true);assert.equal(a.preparedManeuverPenalty,1)});
+test("whip parry penalty only nonadjacent",()=>{assert.equal(whipParryPenalty(w[1].system.attack,false),1);assert.equal(whipParryPenalty(w[1].system.attack,true),0);assert.equal(whipParryPenalty(w[1].system.attack,undefined),0)});
+test("boomerang ranged ignores shield; melee does not",()=>{assert.equal(shieldIgnored(w[2].system.attack,"ranged"),true);assert.equal(shieldIgnored(w[2].system.attack,"melee"),false);assert.equal(shieldIgnored(w[0].system.attack,"ranged"),false)});
+test("return test inclusive and bounded",()=>{assert.equal(boomerangReturns(3,3),true);assert.equal(boomerangReturns(4,3.5),false);assert.equal(boomerangReturns(6,7),true);assert.equal(boomerangReturns(0,3),false)});
+test("bleeding, fang and ultrafang effects are explicit",()=>{assert.equal(w[3].system.attack.bleedOnDamage,2);assert.equal(w[3].system.attack.bleedStamCost,1);assert.equal(w[4].system.attack.nextAttackOrDefensePenalty,1);assert.equal(w[5].system.attack.nextAttackOrDefensePenalty,1);assert.equal(w[6].system.attack.extraSelfImbalance,1);assert.equal(w[6].system.attack.targetImbalanceUnlessDodged,1);assert.equal(w[6].system.attack.nearbyNextTurnSpeedLoss,2);assert.equal(w[5].system.flags.strictTwoHanded,true)});
+test("registry and seed links valid",()=>{assert.equal(validateRegistry(registry).errors.length,0);assert.equal(checkSeedCoverage(registry,seeds).length,0)});
+test("legacy fork migration respects equipped state and custom damage",()=>{const r=registry.records.find(r=>r.id==="weapon-0014");const p=planLibrary(registry,seeds,baseline,[{documentName:"Item",raw:{_id:"x",name:r.name,type:"weapon",flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true,attack:{damageBase:8,twoHandDamageBonus:0}}}}]);assert.equal(p.operations[0].patch["system.attack.twoHandDamageBonus"],2);assert.equal(p.operations[0].patch["system.equipped"],undefined);assert.equal(p.operations[0].patch["system.attack.damageBase"],undefined)});

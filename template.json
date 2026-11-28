@@ -176,7 +176,20 @@
         "lowerInitiativeRerolls": 0,
         "soakPenalty": 0,
         "hookShellReduction": 0,
-        "sourceLimitMultiplier": 0
+        "sourceLimitMultiplier": 0,
+        "twoHandDamageBonus": 0,
+        "preparedNoStamina": false,
+        "preparedManeuverPenalty": 0,
+        "adjacentDodgePenalty": 0,
+        "nonadjacentParryPenalty": 0,
+        "returnOnGrace": false,
+        "ignoreCoverAndShields": false,
+        "bleedOnDamage": 0,
+        "bleedStamCost": 0,
+        "nextAttackOrDefensePenalty": 0,
+        "extraSelfImbalance": 0,
+        "targetImbalanceUnlessDodged": 0,
+        "nearbyNextTurnSpeedLoss": 0
       },
       "cost": {
         "stamTax": 1,

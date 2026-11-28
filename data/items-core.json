@@ -425,13 +425,284 @@
         },
         "img": "systems/hk-rpg/assets/items/weapons/weapon-0013.webp"
       },
-      "Вилка",
-      "Хлыст",
-      "Бумеранг",
-      "Винт",
-      "Клык",
-      "Длинный клык",
-      "Ультраклык",
+      {
+        "name": "Вилка",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 1,
+          "price": 150,
+          "description": "При хватке двумя или более руками базовый урон +2. Подготовленные атаки не расходуют Выносливость и дают штраф 1 Маневренности на удар. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 2,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "needle",
+              "hook"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 2,
+            "preparedNoStamina": true,
+            "preparedManeuverPenalty": 1,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 0,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0
+          },
+          "flags": {
+            "pairable": false,
+            "strictTwoHanded": false
+          }
+        }
+      },
+      {
+        "name": "Хлыст",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 50,
+          "description": "Уклонение от атаки соседнего жука получает штраф 1, парирование атаки несоседнего жука получает штраф 1. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 2,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "needle",
+              "hook"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 1,
+            "nonadjacentParryPenalty": 1,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 0,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0
+          },
+          "flags": {
+            "pairable": true,
+            "strictTwoHanded": false
+          }
+        }
+      },
+      {
+        "name": "Бумеранг",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 0,
+          "price": 50,
+          "description": "После метательной атаки бросьте d6: при результате не выше Грации оружие возвращается. Дуга полёта игнорирует укрытие и щиты. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 2,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "hook",
+              "sling"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": true,
+            "ignoreCoverAndShields": true,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 0,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0,
+            "rangedRange": 4
+          },
+          "flags": {
+            "pairable": true,
+            "strictTwoHanded": false
+          }
+        }
+      },
+      {
+        "name": "Винт",
+        "system": {
+          "quality": 1,
+          "hands": 1,
+          "weight": 1,
+          "price": 250,
+          "description": "После нанесения урона за 1 Выносливость можно причинить 2 пункта кровотечения отложенного урона. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 3,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "nail",
+              "hook"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 2,
+            "bleedStamCost": 1,
+            "nextAttackOrDefensePenalty": 0,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0
+          },
+          "flags": {
+            "pairable": false,
+            "strictTwoHanded": false
+          }
+        }
+      },
+      {
+        "name": "Клык",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 2,
+          "price": 100,
+          "description": "Ошеломлённая цель бросает на одну кость меньше при следующей атаке или защите. Тяжёлое оружие вызывает Дисбаланс. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 1,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0
+          },
+          "flags": {
+            "pairable": false,
+            "strictTwoHanded": false
+          }
+        }
+      },
+      {
+        "name": "Длинный клык",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 2,
+          "price": 150,
+          "description": "Ошеломлённая цель бросает на одну кость меньше при следующей атаке или защите. Обязательная двуручная хватка (2Р+). Тяжёлое оружие вызывает Дисбаланс. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 2,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 1,
+            "extraSelfImbalance": 0,
+            "targetImbalanceUnlessDodged": 0,
+            "nearbyNextTurnSpeedLoss": 0
+          },
+          "flags": {
+            "pairable": false,
+            "strictTwoHanded": true
+          }
+        }
+      },
+      {
+        "name": "Ультраклык",
+        "system": {
+          "quality": 1,
+          "hands": 2,
+          "weight": 3,
+          "price": 200,
+          "description": "Дополнительный Дисбаланс 1 атакующему, Дисбаланс 1 цели, если она не увернулась; цель и соседние существа теряют 2 Скорости в следующем ходу. Обязательная двуручная хватка (2Р+). Тяжёлое оружие вызывает Дисбаланс. Источник: RUS v1.8, с. 87, 89.",
+          "attack": {
+            "stat": "pow",
+            "skill": "",
+            "range": 1,
+            "damageBase": 4,
+            "damageType": "physical",
+            "kind": "melee",
+            "weaponTypes": [
+              "fang"
+            ],
+            "documentRules": true,
+            "twoHandDamageBonus": 0,
+            "preparedNoStamina": false,
+            "preparedManeuverPenalty": 0,
+            "adjacentDodgePenalty": 0,
+            "nonadjacentParryPenalty": 0,
+            "returnOnGrace": false,
+            "ignoreCoverAndShields": false,
+            "bleedOnDamage": 0,
+            "bleedStamCost": 0,
+            "nextAttackOrDefensePenalty": 0,
+            "extraSelfImbalance": 1,
+            "targetImbalanceUnlessDodged": 1,
+            "nearbyNextTurnSpeedLoss": 2
+          },
+          "flags": {
+            "pairable": false,
+            "strictTwoHanded": true
+          }
+        }
+      },
       "Болт",
       "Метательный болт",
       "Колокольчик",

@@ -215,8 +215,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Вилка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -226,8 +226,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Хлыст",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -237,8 +237,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Бумеранг",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -248,8 +248,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Винт",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -259,8 +259,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Клык",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -270,8 +270,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Длинный клык",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {
@@ -281,8 +281,8 @@
       "legacyKey": "weapon:The Unofficial Hollow Knight RPG RUS v1.8:Ультраклык",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Оружие (2/4), с. 89",
+      "state": "DATA_READY",
       "assets": []
     },
     {

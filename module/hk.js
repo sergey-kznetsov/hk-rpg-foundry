@@ -8,6 +8,7 @@ import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effecti
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
+import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
@@ -259,15 +260,15 @@ export const HK = {
     if(!shields.length)return ui.notifications.warn("У цели нет экипированного пригодного щита.");
     let choice=null;
     await Dialog.prompt({title:"Парирование щитом: "+actor.name,
-      content:`<p>Атака: ${payload.successes} успехов. Каждый успех парирования отменяет один успех атаки.</p><div class="form-group"><label>Щит</label><select id="hkParryShield">${shields.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join("")}</select></div><div class="form-group"><label>Дополнительно вложить Выносливость</label><input id="hkParryInvest" type="number" min="0" max="${Math.max(0,n(actor.system?.pools?.stam?.value)-1)}" value="0"/></div><p>Базовый налог 1; учитываются тяжёлая броня и перегруз.</p>`,
-      label:"Парировать",rejectClose:false,callback:html=>{choice={id:html.find("#hkParryShield").val(),invested:Math.max(0,Math.floor(n(html.find("#hkParryInvest").val())))};}});
+      content:`<p>Атака: ${payload.successes} успехов. Каждый успех парирования отменяет один успех атаки.</p><div class="form-group"><label>Щит</label><select id="hkParryShield">${shields.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join("")}</select></div><div class="form-group"><label>Дополнительно вложить Выносливость</label><input id="hkParryInvest" type="number" min="0" max="${Math.max(0,n(actor.system?.pools?.stam?.value)-1)}" value="0"/></div><p>Базовый налог 1; учитываются тяжёлая броня и перегруз.</p>${n(payload.nonadjacentParryPenalty)>0?'<div class="form-group"><label>Атакующий находится не рядом</label><input id="hkWhipFar" type="checkbox"/></div>':""}`,
+      label:"Парировать",rejectClose:false,callback:html=>{choice={id:html.find("#hkParryShield").val(),invested:Math.max(0,Math.floor(n(html.find("#hkParryInvest").val()))),adjacent:!html.find("#hkWhipFar").is(":checked")};}});
     if(!choice)return null;
     const shield=actor.items.get(choice.id);
     if(shield?.type!=="shield")return null;
     const armor=HK.getEquippedArmor(actor);
     const p=shieldParryProfile({shield:shield.system,pow:HK.effectiveStat(actor,"pow"),powHalf:HK.effectiveStatHalf(actor,"pow"),
       grace:HK.effectiveStat(actor,"grace"),graceHalf:HK.effectiveStatHalf(actor,"grace"),powDice:HK.checkStatDice(actor,"pow"),invested:choice.invested,ranged:payload.ranged===true,
-      armorTax:armor?.system?.defense?.reactionStamTax,encumbranceTax:actor.system?.derived?.staminaSurcharge,modifier:HK.sumConditionModifier(actor,"defenseDiceDelta")});
+      armorTax:armor?.system?.defense?.reactionStamTax,encumbranceTax:actor.system?.derived?.staminaSurcharge,modifier:HK.sumConditionModifier(actor,"defenseDiceDelta")-whipParryPenalty(payload,choice.adjacent)});
     if(!p.allowed||p.cost>n(actor.system?.pools?.stam?.value))return ui.notifications.warn("Парирование недоступно: проверьте щит и Выносливость.");
     const speaker=ChatMessage.getSpeaker({actor});
     const {roll}=await HK.rollPool({dice:p.dice,speaker,flavor:`Парирование ${shield.name}: ${p.dice}d6; налог ${p.tax}; вложено ${p.investment}`});
@@ -397,6 +398,7 @@ export const HK = {
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
       <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
       ${documented?'<div class="form-group"><label>Налог за предыдущие атаки в этом ходу</label><input id="hkTurnTax" type="number" min="0" value="0"/></div>':""}
+      ${documented&&n(w.twoHandDamageBonus)>0?'<div class="form-group"><label>Оружие удерживается двумя или более руками</label><input id="hkTwoHands" type="checkbox"/></div>':""}
       ${documented&&n(w.afterMoveDamageBonus)>0?'<div class="form-group"><label>Сразу после Рывка, Прыжка или Удара с отскоком</label><input id="hkAfterMove" type="checkbox"/></div>':""}
       <div class="form-group"><label>Штраф дальности</label><input id="hkRangePenalty" type="number" value="${autoRangePenalty}" min="0"/></div>
     `;
@@ -411,6 +413,7 @@ export const HK = {
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
+        if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
         if(dualMode){
           const mode=weaponMode(w,html.find("#hkWeaponMode").val());
@@ -443,6 +446,11 @@ export const HK = {
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
     const succ=rerolls?await HK.rerollFailedDice({roll,count:rerolls,speaker:ChatMessage.getSpeaker({actor}),label:"Атака"}):initialSucc;
 
+    // Return is checked for any thrown boomerang attack, hit or miss.
+    if(w.returnOnGrace===true&&attackKind==="ranged"){
+      const rr=await(new Roll("1d6")).evaluate(),grace=HK.effectiveStat(actor,"grace")+HK.effectiveStatHalf(actor,"grace")/2;
+      await rr.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:`Возврат ${weapon.name}: ${rr.total} против Грации ${grace}; ${boomerangReturns(rr.total,grace)?"возвращается":"не возвращается — положение предмета определяет Мастер"}`});
+    }
     if (succ <= 0) {
       await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),
@@ -458,12 +466,17 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
         ${n(w.soakPenalty)>0?`<p>Впитывание цели: −${n(w.soakPenalty)} куб.</p>`:""}
         ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
+        ${shieldIgnored(w,attackKind)?"<p>Метательная атака игнорирует щиты и укрытие (укрытие учитывается Мастером).</p>":""}
+        ${n(w.adjacentDodgePenalty)>0?`<p>Хлыст: уклонение рядом −${n(w.adjacentDodgePenalty)}; парирование не рядом −${n(w.nonadjacentParryPenalty)}.</p>`:""}
+        ${n(w.bleedOnDamage)>0?`<p>После нанесения урона: за ${n(w.bleedStamCost)} Выносливость добавить ${n(w.bleedOnDamage)} кровотечения (вручную).</p>`:""}
+        ${n(w.nextAttackOrDefensePenalty)>0?`<p>Следующий бросок атаки или защиты цели −${n(w.nextAttackOrDefensePenalty)} кость (вручную).</p>`:""}
+        ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "есть 6 — броня цели потеряет 1 Прочность при применении" : "6 нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
