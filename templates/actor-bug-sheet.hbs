@@ -8,6 +8,21 @@
     </div>
   </header>
 
+  {{#if grappleStatus}}
+  <section class="box hk-grapple-status">
+    <h3>Состояние: Схвачен</h3>
+    <p>Оружие: {{grappleStatus.weaponName}}; оставшиеся успехи захвата: {{grappleStatus.remaining}}.</p>
+    <p>Атака и защита: −1 кубик. Самостоятельно двигаться нельзя (перемещение контролирует мастер).</p>
+    {{#if grappleStatus.fixedEscape}}
+      <p>Для выхода из Сети требуется {{grappleStatus.escapeRequired}} успех(ов) по Мощи или Грации.</p>
+    {{else}}
+      <p>Выход требует состязания Мощи или Грации со схватившим жуком (кроме Сети с Качеством 0).</p>
+    {{/if}}
+    <button type="button" class="hk-escape-grapple">Попытаться освободиться (1 Выносливость + вложение)</button>
+    {{#if isActiveGM}}<button type="button" class="hk-release-grapple">Мастер: снять захват после проверки</button>{{/if}}
+  </section>
+  {{/if}}
+
   <section class="box hk-calculator">
     <h3>{{localize "HKRPG.CharacterCalculator"}}</h3>
     <p class="hk-help">Калькулятор не заменяет выбор игрока: он показывает закономерности листа и подсвечивает превышения. Сначала выбери шаблон размера, затем добавляй черты, Пути, амулеты, подготовленные техники и снаряжение.</p>

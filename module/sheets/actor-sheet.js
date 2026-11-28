@@ -21,6 +21,8 @@ export class HKBugSheet extends ActorSheet {
     const byType = (type) => this.actor.items.filter(i => i.type === type);
 
     data.system = this.actor.system;
+    data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
+    data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
     data.weapons = byType("weapon");
     data.armors = byType("armor");
     data.conditions = byType("condition");
@@ -41,6 +43,9 @@ export class HKBugSheet extends ActorSheet {
 
   activateListeners(html) {
     super.activateListeners(html);
+
+    html.find(".hk-escape-grapple").on("click", async () => HK.escapeGrapple(this.actor));
+    html.find(".hk-release-grapple").on("click", async () => HK.releaseGrapple(this.actor));
 
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
