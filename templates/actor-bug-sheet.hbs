@@ -85,8 +85,8 @@
 
   <section class="box hk-currency">
     <h3>Ресурсы для улучшения оружия</h3>
-    <div class="row"><label>Гео</label><input type="number" step="1" min="0" name="system.currency.geo" value="{{system.currency.geo}}" {{#if pendingWeaponUpgrade}}disabled{{/if}}/></div>
-    <div class="row"><label>Бледная руда</label><input type="number" step="1" min="0" name="system.currency.paleOre" value="{{system.currency.paleOre}}" {{#if pendingWeaponUpgrade}}disabled{{/if}}/></div>
+    <div class="row"><label>Гео</label><input type="number" step="1" min="0" name="system.currency.geo" value="{{system.currency.geo}}" {{#unless isActiveGM}}disabled{{/unless}} {{#if pendingWeaponUpgrade}}disabled{{/if}}/></div>
+    <div class="row"><label>Бледная руда</label><input type="number" step="1" min="0" name="system.currency.paleOre" value="{{system.currency.paleOre}}" {{#unless isActiveGM}}disabled{{/unless}} {{#if pendingWeaponUpgrade}}disabled{{/if}}/></div>
     <p class="hk-muted">Заполните фактические запасы. Покупка улучшения подтверждается активным мастером в листе оружия. Старые ресурсы, снаряжение и заметки не переносятся и не списываются автоматически.</p>
     {{#if pendingWeaponUpgrade}}
       <p class="hk-muted">Есть незавершённое улучшение оружия. Не изменяйте баланс и степень улучшения до восстановления операции.</p>
