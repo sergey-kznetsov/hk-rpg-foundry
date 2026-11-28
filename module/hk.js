@@ -475,7 +475,7 @@ export const HK = {
           '<div class="form-group"><label>Бонус природного оружия (кубики)</label><input id="hkNaturalBonus" type="number" min="0" max="20" value="0"/></div>'+
           '<div class="form-group"><label>Бонус дополнительных придатков (кубики)</label><input id="hkAppendageBonus" type="number" min="0" max="2" value="0"/></div>'+
           '<div class="form-group"><label>Дополнительно вложить Выносливость</label><input id="hkHolderInvest" type="number" min="0" value="0"/></div>'+
-          '<p>При ничьей система оставит захват активным для решения мастера; отдельное правило разрешения ничьей не задано.</p>',
+          '<p>При равенстве успехов сопротивление схватившего отменяет освобождение (общее правило спасбросков, с. 6).</p>',
         label:"Разрешить",rejectClose:false,callback:html=>selection={
           resist:html.find("#hkHolderResist").val()==="yes",
           naturalWeaponBonus:Number(html.find("#hkNaturalBonus").val()),

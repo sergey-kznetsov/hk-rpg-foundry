@@ -31,16 +31,17 @@ const attempt=(target,successes=2)=>({
  targetUuid:target.uuid,attackerUuid:"Actor.holder",attackMessageId:"initial1",
  escapeSuccesses:successes,escapeStat:"pow",spentStamina:1
 });
-test("opposition is optional, not mandatory; unopposed escape succeeds even with zero successes",()=>{
+test("opposition is optional; a zero-success escape fails even without resistance",()=>{
  assert.deepEqual(opposedEscapeResult({escapeSuccesses:0,resist:false}),{
-   valid:true,escaped:true,decision:"unopposed",tie:false});
+   valid:true,escaped:false,decision:"no-successes",tie:false});
+ assert.equal(opposedEscapeResult({escapeSuccesses:1,resist:false}).escaped,true);
  assert.equal(opposedEscapeResult({escapeSuccesses:1,resist:true,holderSuccesses:0}).escaped,true);
  assert.equal(opposedEscapeResult({escapeSuccesses:0,resist:true,holderSuccesses:1}).escaped,false);
 });
-test("no invented tie breaker: identical opposed successes defer to GM without auto-release",()=>{
+test("source saving-throw tie rule (p.6) protects holder on equal successes",()=>{
  const tie=opposedEscapeResult({escapeSuccesses:2,resist:true,holderSuccesses:2});
- assert.equal(tie.valid,true);assert.equal(tie.escaped,null);
- assert.equal(tie.decision,"tie-requires-gm");
+ assert.equal(tie.valid,true);assert.equal(tie.escaped,false);
+ assert.equal(tie.decision,"held-on-tie");
  assert.equal(tie.tie,true);
  assert.equal(opposedEscapeResult({escapeSuccesses:-1,resist:false}).valid,false);
  assert.equal(opposedEscapeResult({escapeSuccesses:1,resist:true,holderSuccesses:1.5}).valid,false);
@@ -66,10 +67,10 @@ test("holder pays only declared voluntary investment, never an invented base res
  assert.equal((await spendHolderResistance(holder,extra)).ok,false);
  assert.equal(holder.system.pools.stam.value,1);
 });
-test("unopposed attempt releases linked target and prevents replay of identical chat message",async()=>{
+test("unopposed successful attempt releases linked target and prevents replay",async()=>{
  const target=actor();await setHold(target);
  const r=await resolveOpposedEscape({target,attemptMessageId:"attempt1",
-   attempt:attempt(target,0),resist:false});
+   attempt:attempt(target,1),resist:false});
  assert.deepEqual([r.ok,r.escaped,r.decision],[true,true,"unopposed"]);
  assert.equal(target.system.combat.statuses.grappled,null);
  assert.equal(target.flags["hk-rpg"].resolvedEscapeAttempts.attempt1,true);
@@ -94,11 +95,11 @@ test("escapee wins opposed check; holder cannot reapply original attack message"
  assert.equal(r.escaped,true);assert.equal(target.system.combat.statuses.grappled,null);
  assert.equal((await confirmGrapple({target,attackMessageId:"initial1",payload:payload()})).reason,"already-resolved");
 });
-test("tie is durable, leaves grapple unchanged for an explicit GM decision",async()=>{
+test("saving throw tie is durable and leaves grapple active",async()=>{
  const target=actor();await setHold(target);
  const r=await resolveOpposedEscape({target,attemptMessageId:"attempt4",
    attempt:attempt(target,2),resist:true,holderSuccesses:2});
- assert.equal(r.ok,true);assert.equal(r.escaped,null);assert.equal(r.tie,true);
+ assert.equal(r.ok,true);assert.equal(r.escaped,false);assert.equal(r.tie,true);
  assert(target.system.combat.statuses.grappled);
  assert.equal(target.flags["hk-rpg"].resolvedEscapeAttempts.attempt4,true);
  assert.equal(target.updates.length,2);
@@ -147,4 +148,14 @@ test("escape chat provides separately GM-applied Cruel 2-soakable-damage and opp
  assert.match(hk,/resolvedEscapeAttempts/);
  const tpl=readFileSync(new URL("../templates/actor-bug-sheet.hbs",import.meta.url),"utf8");
  assert.match(tpl,/grappleStatus\.cruelEscape/);
+});
+
+test("unresisted zero-success result consumes the escape attempt without releasing a hold",async()=>{
+ const target=actor();await setHold(target);
+ const r=await resolveOpposedEscape({target,attemptMessageId:"attempt0",
+   attempt:attempt(target,0),resist:false});
+ assert.equal(r.ok,true);assert.equal(r.escaped,false);
+ assert.equal(r.decision,"no-successes");
+ assert(target.system.combat.statuses.grappled);
+ assert.equal(target.flags["hk-rpg"].resolvedEscapeAttempts.attempt0,true);
 });
