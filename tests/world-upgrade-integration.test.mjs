@@ -170,11 +170,8 @@ test("legacy world: icons → descriptions/attacks/defense → second launch is 
    const changes=[nail.updates.length,armor.updates.length,shield.updates.length];
    const backupCount=state.setEvents.length;
    assert.equal((await syncApprovedIcons({apply:true})).updated,0);
-   const oldBaseline=JSON.parse(armor.getFlag("hk-rpg","syncBaseline"));
    const second=await syncDocumentedEquipment({apply:true});
-   const nextBaseline=JSON.parse(armor.getFlag("hk-rpg","syncBaseline"));
-   const differences=Object.entries(nextBaseline).filter(([k,v])=>JSON.stringify(oldBaseline[k])!==JSON.stringify(v));
-   assert.equal(second.updated,0,JSON.stringify({changes:second.changes,differences}));
+   assert.equal(second.updated,0,JSON.stringify(second.changes));
    assert.deepEqual([nail.updates.length,armor.updates.length,shield.updates.length],changes);
    assert.equal(state.setEvents.length,backupCount,"no new backup on second launch");
  }finally{state.restore();}

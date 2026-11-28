@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import {sourceKey,planMerge,parseBaseline,readPath} from "./sync-plan.js";
+import {sourceKey,planMerge,parseBaseline,readPath,equal} from "./sync-plan.js";
 const NS="hk-rpg";
 const own=(o,k)=>Object.hasOwn(o??{},k);
 const ready=new Set(["DATA_READY","VERIFIED","DONE"]);
@@ -72,7 +72,9 @@ export function planLibrary(registry,seeds,baseline,documents){
           const result=planMerge(doc.raw,seed,known);
           Object.assign(patch,result.patch);
           const next=JSON.stringify(result.baseline);
-          if(next!==f.syncBaseline)patch["flags.hk-rpg.syncBaseline"]=next;
+          // JSON key insertion order is not meaningful. Compare parsed values
+          // or old worlds repeatedly write a baseline at every login.
+          if(!equal(previous,result.baseline))patch["flags.hk-rpg.syncBaseline"]=next;
           for(const conflict of result.conflicts)conflicts.push({id:r.id,...conflict});
         }
       }catch(error){conflicts.push({id:r.id,reason:"invalid-baseline",detail:String(error)});continue;}

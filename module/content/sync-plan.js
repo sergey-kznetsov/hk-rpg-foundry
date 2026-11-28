@@ -4,7 +4,7 @@ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const safeKey=k=>!["__proto__","constructor","prototype"].includes(k)&&!k.includes(".")&&!k.startsWith("-=");
 const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-const equal=(a,b)=>{
+export const equal=(a,b)=>{
   if(a===b)return true;
   if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((v,i)=>equal(v,b[i]));
   if(record(a)&&record(b))return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>own(b,k)&&equal(a[k],b[k]));
