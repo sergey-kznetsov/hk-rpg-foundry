@@ -67,7 +67,7 @@
     </div>
     <h4>Степень улучшения качества</h4>
     <div class="row"><label>Улучшение</label>
-      <select name="system.upgradeStage">
+      <select name="system.upgradeStage" {{#unless isActiveGM}}disabled{{/unless}} {{#if weaponUpgradePending}}disabled{{/if}}>
         {{#each weaponUpgradeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}{{#if cost}} — {{cost.geo}} Гео, {{cost.paleOre}} Бледной руды{{/if}}</option>{{/each}}
       </select>
     </div>
