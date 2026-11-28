@@ -37,6 +37,10 @@ function environment({kind="food",name="Паек с мясом",inCombat=false,s
    async update(updates,opts){this.updates.push({data:structuredClone(updates),options:opts});patch(this,updates);return this;}
  };
  a.items.push(x);
+ if(kind==="focus")a.items.push({
+   id:"documented-art",type:"art",name:"Целебная Пыльца",
+   system:{prepared:false}
+ });
  globalThis.game={combat:inCombat?{started:true,combatants:[{actor:a}]}:null};
  globalThis.ui={notifications:{
    warn:v=>{notifications.push({severity:"warn",message:v});return false;},
