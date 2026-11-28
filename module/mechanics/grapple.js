@@ -28,12 +28,34 @@ export function escapeCheck({stat="pow",statDice=0,extraStamina=0,successes=0,re
     escaped:required!==null?made>=required:null,
     opposed:required===null};
 }
+/* An opposed escape is optional: the holder MAY resist, RUS v1.8 p.117.
+ * The book does not spell out a tie breaker for this particular check.
+ * On a tie, do not automatically change the grapple; the GM adjudicates. */
+export function opposedEscapeResult({escapeSuccesses=0,resist=false,holderSuccesses=0}={}){
+  if(!Number.isInteger(escapeSuccesses)||escapeSuccesses<0||
+    (resist&&(!Number.isInteger(holderSuccesses)||holderSuccesses<0)))
+    return {valid:false,reason:"invalid-success-count"};
+  if(resist!==true)return {valid:true,escaped:true,decision:"unopposed",tie:false};
+  if(escapeSuccesses===holderSuccesses)
+    return {valid:true,escaped:null,decision:"tie-requires-gm",tie:true};
+  return {valid:true,escaped:escapeSuccesses>holderSuccesses,
+    decision:escapeSuccesses>holderSuccesses?"escaped":"held",tie:false};
+}
+export function holderResistanceDice({powDice=0,naturalWeaponBonus=0,appendageBonus=0,
+  investedStamina=0,availableStamina=0}={}){
+  const values=[powDice,naturalWeaponBonus,appendageBonus,investedStamina,availableStamina];
+  if(values.some(v=>!Number.isInteger(v)||v<0)||investedStamina>availableStamina)
+    return {valid:false,reason:"invalid-resistance-pool"};
+  return {valid:true,dice:powDice+naturalWeaponBonus+appendageBonus+investedStamina,
+    cost:investedStamina};
+}
 export function grappleStatus({attackerUuid,targetUuid,weaponUuid,weaponName="",messageId,
-  attackSuccesses=0,defenseSuccesses=0,escapeRequired=null}={}){
+  attackSuccesses=0,defenseSuccesses=0,escapeRequired=null,cruelEscape=false}={}){
   const result=survivingGrapple({attackSuccesses,defenseSuccesses});
   if(!result.caught)return null;
   if(!attackerUuid||!targetUuid||!messageId)return null;
   if(escapeRequired!==null&&(!Number.isInteger(escapeRequired)||escapeRequired<0))return null;
   return {attackerUuid,targetUuid,weaponUuid:weaponUuid??"",weaponName:String(weaponName),
-    attackMessageId:messageId,remaining:result.remaining,escapeRequired,fixedEscape:escapeRequired!==null};
+    attackMessageId:messageId,remaining:result.remaining,escapeRequired,fixedEscape:escapeRequired!==null,
+    cruelEscape:cruelEscape===true};
 }
