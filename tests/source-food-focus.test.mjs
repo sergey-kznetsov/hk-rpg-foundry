@@ -33,7 +33,7 @@ function item(name="Паек с растениями",a=actor()){
 }
 function focus(name="Палочка",a=actor()){
   const data=focusByName(name);
-  const x={id:"f1",type:"focus",parent:a,system:{...data.system,storedTechnique:"Целебная Пыльца"}};
+  const x={id:name,type:"focus",parent:a,system:{...data.system,storedTechnique:"Целебная Пыльца"}};
   a.items.push(x);return x;
 }
 function asGM(fn){
