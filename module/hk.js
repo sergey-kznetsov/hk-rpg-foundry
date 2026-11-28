@@ -12,7 +12,7 @@ import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
-import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
+import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";

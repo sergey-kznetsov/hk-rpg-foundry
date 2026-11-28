@@ -35,5 +35,5 @@ export function grappleStatus({attackerUuid,targetUuid,weaponUuid,weaponName="",
   if(!attackerUuid||!targetUuid||!messageId)return null;
   if(escapeRequired!==null&&(!Number.isInteger(escapeRequired)||escapeRequired<0))return null;
   return {attackerUuid,targetUuid,weaponUuid:weaponUuid??"",weaponName:String(weaponName),
-    attackMessageId:messageId,remaining:result.remaining,escapeRequired};
+    attackMessageId:messageId,remaining:result.remaining,escapeRequired,fixedEscape:escapeRequired!==null};
 }
