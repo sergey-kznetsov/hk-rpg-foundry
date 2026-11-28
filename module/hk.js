@@ -8,6 +8,7 @@ import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effecti
 import { attackDice, attackDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
+import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty, grappleEscapeSuccesses } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
@@ -146,13 +147,13 @@ export const HK = {
   },
 
   _resultsFromRoll(roll) { const term = roll.terms?.find(t => Array.isArray(t?.results)); return term?.results?.map(r => r.result) ?? []; },
-  countSuccesses(roll) { return HK._resultsFromRoll(roll).filter(v => v >= 5).length; },
+  countSuccesses(roll,successAt=5) { return HK._resultsFromRoll(roll).filter(v => v >= successAt).length; },
   hasSix(roll) { return HK._resultsFromRoll(roll).some(v => v === 6); },
 
-  async rollPool({ dice, speaker, flavor }) {
+  async rollPool({ dice, speaker, flavor, successAt=5 }) {
     const d = Math.max(0, Math.floor(Number(dice) || 0));
     const roll = await (new Roll(d > 0 ? `${d}d6` : "0")).evaluate();
-    const succ = HK.countSuccesses(roll);
+    const succ = HK.countSuccesses(roll,successAt);
     await roll.toMessage({ speaker, flavor: `${flavor} | успехов: ${succ}` });
     return { roll, succ };
   },
@@ -169,15 +170,15 @@ export const HK = {
     return succ;
   },
 
-  async rerollFailedDice({roll,count,speaker,label}) {
+  async rerollFailedDice({roll,count,speaker,label,successAt=5}) {
     const term=roll.terms?.find(t=>Array.isArray(t?.results));
     const values=term?.results?.map(r=>r.result)??[];
-    for(const idx of rerollIndices(values,count)){
+    for(const idx of rerollIndices(values,count,successAt)){
       const rr=await(new Roll("1d6")).evaluate();
       term.results[idx].result=Math.max(values[idx],rr.total);
       await rr.toMessage({speaker,flavor:`Переброс (${label}): ${values[idx]} → ${rr.total}; сохранён ${term.results[idx].result}`});
     }
-    return HK.countSuccesses(roll);
+    return HK.countSuccesses(roll,successAt);
   },
 
   getSquaresBetween(tokenA, tokenB) {
@@ -219,8 +220,9 @@ export const HK = {
     let absorbSucc=0;
     if(rawDamage>0&&defense.dice>0){
       const speaker=ChatMessage.getSpeaker({actor:targetActor});
-      const res=await HK.rollPool({dice:defense.dice,speaker,flavor:`Впитывание: ${targetActor.name} (${defense.dice}d6, броня +${defense.armorDice})`});
-      absorbSucc=await HK.rerollFailedDice({roll:res.roll,count:defense.rerolls,speaker,label:"Впитывание"});
+      const absorbThreshold=n(payload.absorbThreshold)===4?4:5;
+      const res=await HK.rollPool({dice:defense.dice,speaker,successAt:absorbThreshold,flavor:`Впитывание: ${targetActor.name} (${defense.dice}d6, броня +${defense.armorDice}; успех ${absorbThreshold}+)`});
+      absorbSucc=await HK.rerollFailedDice({roll:res.roll,count:defense.rerolls,speaker,label:"Впитывание",successAt:absorbThreshold});
     }
     const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
     const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
@@ -279,7 +281,7 @@ export const HK = {
     const {roll}=await HK.rollPool({dice:p.dice,speaker,flavor:`Парирование ${shield.name}: ${p.dice}d6; налог ${p.tax}; вложено ${p.investment}`});
     const successes=await HK.rerollFailedDice({roll,count:p.rerolls,speaker,label:"Парирование"});
     const remaining=remainingAttackSuccesses(payload.successes,successes);
-    const damage=attackDamage(payload.baseDamage,remaining,payload.invested);
+    const damage=attackDamage(payload.baseDamage,remaining,payload.invested,payload.damageCapBonus);
     await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: парирование ${successes} успехов, атака ${payload.successes} → ${remaining}; ${remaining?"остаточный урон до защиты "+damage.amount:"атака полностью парирована"}. Расход Выносливости: ${p.cost} при применении результата.</p>`});
     return {...payload,amount:damage.amount,degradeArmor:remaining>0&&payload.degradeArmor,defenseCost:p.cost};
   },
@@ -362,20 +364,23 @@ export const HK = {
     const targetActor = targetToken?.actor ?? null;
 
     const w = weapon.system?.attack ?? {};
+    const effective=effectiveWeaponStats(weapon.system??{});
+    if(!effective.valid)return ui.notifications.warn("Неверная комбинация модификаций оружия: "+effective.errors.join(" "));
+    const weaponAttack={...w,range:effective.range,rangedRange:effective.rangedRange};
     let statKey = w.stat ?? "pow",attackKind=w.kind??"melee";
     const skillKey = w.skill ?? null;
-    let baseDamage = Math.max(0, n(w.damageBase, 1));
+    let baseDamage = effective.damageBase;
     const documented=w.documentRules===true;
     const grappleAttack=w.grappleAttack===true;
     const damageType = String(w.damageType ?? "physical");
-    let range = Math.max(0, n(w.range, 1));
-    const dualMode=documented&&n(w.rangedRange)>0;
+    let range = effective.range;
+    const dualMode=documented&&effective.rangedRange>0;
     const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
     const targetInitiative=targetActor?combatantFor(targetActor,targetToken)?.initiative:null;
     const conditionalRerolls=lowerInitiativeRerolls(w,ownInitiative,targetInitiative);
     const ignoreDR = Math.max(0, n(weapon.system?.flags?.ignoreDR));
     const ignoreArmorAbsorb=asBool(weapon.system?.flags?.ignoreArmorAbsorb);
-    const quality=Math.max(0,n(weapon.system?.quality,1));
+    const quality=effective.quality;
 
     let distSq = null;
     if (attackerToken && targetToken) distSq = HK.getSquaresBetween(attackerToken, targetToken);
@@ -393,6 +398,7 @@ export const HK = {
     let rangePenalty = autoRangePenalty;
     let confirmed = false;
     let grappleAtReach=distSq!=null&&distSq>1;
+    let confirmedBeast=false;
 
     const content = `
       <div class="hk-dialog-help">
@@ -403,7 +409,8 @@ export const HK = {
       </div>
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
-      ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${w.rangedRange} кл.)</option></select></div>`:""}
+      ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${effective.rangedRange} кл.)</option></select></div>`:""}
+       ${effective.beastDamageBonus?`<div class="form-group"><label>Цель — Зверь (подтвердил мастер, +${effective.beastDamageBonus} к урону)</label><input id="hkBeastTarget" type="checkbox"/></div>`:""}
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
@@ -424,11 +431,12 @@ export const HK = {
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
+         if(effective.beastDamageBonus)confirmedBeast=html.find("#hkBeastTarget").is(":checked");
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
         if(dualMode){
-          const mode=weaponMode(w,html.find("#hkWeaponMode").val());
+          const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());
           if(mode){statKey=mode.stat;attackKind=mode.kind;range=mode.range;}
           // The displayed distance modifier was calculated for melee. If left
           // untouched, recompute for the selected mode; otherwise honor manual modifier.
@@ -438,6 +446,7 @@ export const HK = {
     });
 
     if(!confirmed)return;
+    if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend = stamTax + invested;
     const available=Math.max(0,n(actor.system?.pools?.stam?.value));
@@ -446,7 +455,7 @@ export const HK = {
 
     const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
-    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta");
+    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier;
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
 
     const { roll, succ: initialSucc } = await HK.rollPool({
@@ -480,7 +489,7 @@ export const HK = {
       return {roll,succ,damage:0,grapple:true,targetActor};
     }
 
-    const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested);
+    const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested,effective.damageCapBonus);
     const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
     const degradeArmor = attackSixes>0;
     const targetUuid = targetActor?.uuid ?? "";
@@ -488,14 +497,17 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:Math.max(0,Math.floor(n(w.soakPenalty))),hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
         ${ignoreArmorAbsorb?"<p>Бонусы Впитывания и перебросы от брони не действуют; собственный Панцирь цели сохраняется.</p>":""}
         ${weapon.system?.flags?.provokesAdjacent?"<p>Провоцируемая атака соседнего противника: проверить вручную.</p>":""}
         ${weapon.system?.flags?.fireFromCover?"<p>Допустима стрельба из укрытия по дуге (вручную).</p>":""}
-        ${n(w.soakPenalty)>0?`<p>Впитывание цели: −${n(w.soakPenalty)} куб.</p>`:""}
+        ${effective.soakPenalty?`<p>Впитывание цели: −${effective.soakPenalty} куб.</p>`:""}
+         ${effective.absorbThreshold===4?"<p>Мясницкое: Впитывание цели успешно уже на 4+.</p>":""}
+         ${effective.cruel?"<p>Жестокое: урон +1 при трате Выносливости на защиту; захват и доп. урон разрешает мастер.</p>":""}
+         ${effective.arcane||effective.pipette||effective.dreamforged||effective.trick?"<p>Ситуативные эффекты Чародейского, Пипетки, Грёз и Обманки разрешает мастер.</p>":""}
         ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
         ${shieldIgnored(w,attackKind)?"<p>Метательная атака игнорирует щиты и укрытие (укрытие учитывается Мастером).</p>":""}
         ${n(w.adjacentDodgePenalty)>0?`<p>Хлыст: уклонение рядом −${n(w.adjacentDodgePenalty)}; парирование не рядом −${n(w.nonadjacentParryPenalty)}.</p>`:""}

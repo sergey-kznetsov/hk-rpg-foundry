@@ -6,9 +6,9 @@ const int=(v)=>Number.isFinite(Number(v))?Math.max(0,Math.floor(Number(v))):0;
 export function attackDice({stat=0,skill=0,quality=0,invested=0,modifier=0,rangePenalty=0}={}){
   return Math.max(0,Math.floor(int(stat)+int(skill)+int(quality)+int(invested)+(Number(modifier)||0)-int(rangePenalty)));
 }
-export function attackDamage(base,successes,invested){
+export function attackDamage(base,successes,invested,capBonus=0){
   base=int(base);successes=int(successes);
-  const cap=Math.max(base,int(invested)),extra=successes?Math.min(successes-1,cap):0;
+  const cap=Math.max(base,int(invested))+int(capBonus),extra=successes?Math.min(successes-1,cap):0;
   return {hit:successes>0,base,extra,cap,amount:successes?base+extra:0};
 }
 export function defenseProfile({damageType="physical",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false,soakPenalty=0}={}){
@@ -31,6 +31,6 @@ export function resolveDamage({amount=0,dr=0,successes=0,absorption=0}={}){
   return {raw,afterDR,afterShell,finalDamage,absorbed:afterShell-finalDamage};
 }
 // Automatic policy: prefer failed dice, each original die at most once.
-export function rerollIndices(values,count){
-  return values.map((value,index)=>({value,index})).filter(x=>x.value<5).sort((a,b)=>a.value-b.value||a.index-b.index).slice(0,int(count)).map(x=>x.index);
+export function rerollIndices(values,count,successAt=5){
+  return values.map((value,index)=>({value,index})).filter(x=>x.value<int(successAt)).sort((a,b)=>a.value-b.value||a.index-b.index).slice(0,int(count)).map(x=>x.index);
 }

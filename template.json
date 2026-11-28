@@ -226,7 +226,13 @@
       },
       "effects": [],
       "price": 0,
-      "source": ""
+      "source": "",
+      "modifications": [],
+      "upgradeStage": "",
+      "modificationParameters": {
+        "universalType": "",
+        "trickWeaponName": ""
+      }
     },
     "shield": {
       "description": "",
