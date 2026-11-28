@@ -101,6 +101,7 @@ function makeRecord(actor,weapon,preview,id){
     cost:{geo:preview.cost.geo,paleOre:preview.cost.paleOre},
     before:{geo:wallet(actor).geo,paleOre:wallet(actor).paleOre},
     after:{geo:preview.remaining.geo,paleOre:preview.remaining.paleOre},
+    smithConfirmed:true,
     createdAt:new Date().toISOString()
   };
 }
@@ -125,7 +126,8 @@ async function finalize(actor,weapon,record){
   const old=history(actor);
   if(!Array.isArray(old))return {ok:false,reason:"history-invalid"};
   const entry={id:record.id,weaponId:record.weaponId,weaponUuid:record.weaponUuid,
-    from:record.previousStage,to:record.nextStage,cost:record.cost,at:record.createdAt};
+    from:record.previousStage,to:record.nextStage,cost:record.cost,
+    smithConfirmed:record.smithConfirmed===true,at:record.createdAt};
   const updated=old.some(x=>x?.id===record.id)?old:[...old,entry];
   await actor.update({
     "flags.hk-rpg.weaponUpgradeHistory":updated,
