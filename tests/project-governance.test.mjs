@@ -9,7 +9,7 @@ const text=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(text(p));
 const c=json("docs/PROJECT_DECISIONS.json");
 const registry=json("data/content-registry.json");
-const items=json("data/items-core.json"),rules=json("data/rules-core");
+const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md remains exactly the preserved owner-approved MP-1.0",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
