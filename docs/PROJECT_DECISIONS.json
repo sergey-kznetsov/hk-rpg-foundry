@@ -315,6 +315,103 @@
         "preparedArchive": "MP09A_approved_F1_F3.zip",
         "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74",
         "blocker": "Контейнер не разрешает DNS github.com; GitHub create_blob принимает base64-строку, не ссылку на локальный файл; автоматическая передача подготовленных бинарных файлов в GitHub не подтверждена."
+      },
+      {
+        "batch": "F4-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+        "generationId": "b8061f8d-6c09-4d49-ae8f-846f3f279ca0",
+        "sourceFile": "a_clean_transparent_background_illustration_a_3x3.png",
+        "sourceSha256": "551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07",
+        "entries": [
+          {
+            "contentId": "consumable-0065",
+            "name": "Кислотная склянка",
+            "preparedFile": "consumable-0065.webp",
+            "sha256": "a8f6eaad664fe0c51f18014e976e96924ffff95e6c9f9cb7cda5e84197072f50",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0066",
+            "name": "Взрывная склянка",
+            "preparedFile": "consumable-0066.webp",
+            "sha256": "b9db60eab1d6b4ca66534c0221d13871c1a25e716890b3b7334cc6e2fea22267",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0067",
+            "name": "Склянка с чешуйками",
+            "preparedFile": "consumable-0067.webp",
+            "sha256": "41dbe5cd2334853a2901aad01c0541c8dd051a423a9897f533b871c1fc4e4e1b",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0068",
+            "name": "Склянка с клеем",
+            "preparedFile": "consumable-0068.webp",
+            "sha256": "ea1b3bef5bef834d4c1f25c9f0bdf54461b51cb8863ee9ff81169a2f8c82fdd7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0069",
+            "name": "Заряженная склянка",
+            "preparedFile": "consumable-0069.webp",
+            "sha256": "51b8616270d7a097f16560af06a1bec796625df4c60ba29e891075561a69e397",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0070",
+            "name": "Склянка с ветропадом",
+            "preparedFile": "consumable-0070.webp",
+            "sha256": "7821c8267d62ecb4b879393e0c8be903889e28de9265882581cbba9379faf811",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0071",
+            "name": "Болотная склянка",
+            "preparedFile": "consumable-0071.webp",
+            "sha256": "d03eec2bcfcd170c396f4c67daef0ce202ab502bc075b569d26d291113b305d6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0072",
+            "name": "Склянка с Живокровью",
+            "preparedFile": "consumable-0072.webp",
+            "sha256": "31d0afe03bddb02870ecf5c78a615be4a12d85e2008db6d84be80afa8b646571",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0073",
+            "name": "Укус вдовы",
+            "preparedFile": "consumable-0073.webp",
+            "sha256": "16316451e66b0949bc3b63c63b4a0786c6c5dc97015c5539cb43b46d8b5c5732",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_F4A.zip",
+        "preparedArchiveFileId": "file_0000000098108246a465e37a5ab8b65b",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
