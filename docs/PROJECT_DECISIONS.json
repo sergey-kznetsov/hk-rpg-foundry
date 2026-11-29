@@ -1343,6 +1343,94 @@
         "preparedArchive": "MP09A_approved_G3.zip",
         "preparedArchiveFileId": "file_000000008ab88246a735dba21eff6f4b",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "G2-B-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+        "generationId": "ce80954f-47af-4e42-9894-45aa9b01706f",
+        "sourceFile": "a_clean_high_detail_illustrated_icon_sheet_on_a_t.png",
+        "sourceSha256": "dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b",
+        "entries": [
+          {
+            "contentId": "gear-0020",
+            "name": "Травяной бальзам",
+            "preparedFile": "gear-0020.webp",
+            "sha256": "85a41163af4e23e641f44a676e2bc90d63a45300883c43a0ab0c7d57db2678b7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0021",
+            "name": "Бинты, покрытые пыльцой",
+            "preparedFile": "gear-0021.webp",
+            "sha256": "aadd11a2416e072d11cccb06ee52678f38a34a140331cf49617798df56a00ca2",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0022",
+            "name": "Лоскутная заплатка",
+            "preparedFile": "gear-0022.webp",
+            "sha256": "86beade475374d3592094c6542d261224febf1f596e82d4571c3c3686dec7c07",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0023",
+            "name": "Заплатка для брони",
+            "preparedFile": "gear-0023.webp",
+            "sha256": "c19208b1df1f12dfbca52c6d9faaf07c4e8c2bbdc921a7f95f1117daa5bd86a8",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0024",
+            "name": "Ремонтный воск",
+            "preparedFile": "gear-0024.webp",
+            "sha256": "3f78335ed7b1e1c418415a9ec1dd5269b7cead4e258dc95fa3cc632f14e66558",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0025",
+            "name": "Брус Панцирного Древа",
+            "preparedFile": "gear-0025.webp",
+            "sha256": "0a877528285c84dc0faa9a50677cfed98d6c122f981c633d9b644763a07081a6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0026",
+            "name": "Кусок руды",
+            "preparedFile": "gear-0026.webp",
+            "sha256": "ff1097806f767f8820252e1ce9439ec9db35066d8f6bfe2474c41b8978dad329",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0027",
+            "name": "Кусок Бледной руды",
+            "preparedFile": "gear-0027.webp",
+            "sha256": "431633277758290f2e0ae29ad52177d334cd1b7cd15ba7954fcbe34204723603",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_G2B.zip",
+        "preparedArchiveFileId": "file_00000000a5308246a0e67119a5aa4643",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
