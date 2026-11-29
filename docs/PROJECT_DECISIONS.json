@@ -1291,6 +1291,58 @@
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_G2A.zip",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "G3-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил лист G3 из четырёх находок.",
+        "generationId": "144041c7-f545-4cc6-ac29-855f2b4acd7f",
+        "sourceFile": "a_clean_high_detail_fantasy_game_icon_sheet_on_a.png",
+        "sourceSha256": "0ad74e3c237cffa194d7e9ed7158aa18b49c409e25c7d0f132d52a5d1c69013e",
+        "entries": [
+          {
+            "contentId": "gear-0028",
+            "name": "Священный лепесток",
+            "preparedFile": "gear-0028.webp",
+            "sha256": "2225890086d2fc1169ee57c57ccdac338329ba1b929a41f20ea5c4eee8d3c2f3",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0029",
+            "name": "Благословенный осколок",
+            "preparedFile": "gear-0029.webp",
+            "sha256": "3fd639869cb87807af187b3f53b600e634a495c328cb52a43a4deb0810bc38fb",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0030",
+            "name": "Осколок сосуда",
+            "preparedFile": "gear-0030.webp",
+            "sha256": "fc3160db4542a559ba48461a0a05634bf319b454b151adf8703867b703063520",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0031",
+            "name": "Ячейка для Метки",
+            "preparedFile": "gear-0031.webp",
+            "sha256": "8300dd92c074fc6c75305a7307d961f946b2d13405d0d1d61204387f9f173dcc",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_G3.zip",
+        "preparedArchiveFileId": "file_000000008ab88246a735dba21eff6f4b",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
