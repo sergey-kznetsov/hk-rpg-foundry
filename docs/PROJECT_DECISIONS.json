@@ -563,6 +563,103 @@
         "preparedArchive": "MP09A_approved_F2.zip",
         "preparedArchiveFileId": "file_000000009bcc8246a095100720afd6ed",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "T1-A-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+        "generationId": "696e69cd-982b-4d04-8a03-c69cbef7eba1",
+        "sourceFile": "a_clean_high_detail_game_style_illustration_on_a.png",
+        "sourceSha256": "186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695",
+        "entries": [
+          {
+            "contentId": "consumable-0031",
+            "name": "Челюсть Пожирателя Глупцов",
+            "preparedFile": "consumable-0031.webp",
+            "sha256": "31d35a4db06a311aa9db4a4898451bfe39ed2d0e452688a5082589bbfed68777",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0032",
+            "name": "Снаряд Мшистика",
+            "preparedFile": "consumable-0032.webp",
+            "sha256": "2fe922bccd57e940a8d844da51f653f82fa960832975f66b8100448f3d5ca820",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0033",
+            "name": "Всплывающая мина",
+            "preparedFile": "consumable-0033.webp",
+            "sha256": "a68e53aeea0f16cdf03a8629810dd03f33e487f0430a9475e513548475b90c61",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0034",
+            "name": "Шипы",
+            "preparedFile": "consumable-0034.webp",
+            "sha256": "d6bae8e3092947b74888dd5d4f4506accbf0369fd0b64dfabd4a0c9c53230602",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0035",
+            "name": "Паучьи силки",
+            "preparedFile": "consumable-0035.webp",
+            "sha256": "3834da6c61049926518bf59f4ad3e4beb02f887fe4c3e81712e62a9c842ac7ee",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0036",
+            "name": "Колючая паутина",
+            "preparedFile": "consumable-0036.webp",
+            "sha256": "cce04a6761ad69639d391c6b1d58ec8a2a145b63ab46a8ac80beb42f5f61d215",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0037",
+            "name": "Падение Бомбардира",
+            "preparedFile": "consumable-0037.webp",
+            "sha256": "d7536ceafd383879287b0f8f5df0140d9f2af112b4dee49994c69aca4bc39e71",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0038",
+            "name": "Малыш-Муравлев",
+            "preparedFile": "consumable-0038.webp",
+            "sha256": "78ec774beeb05b9384bd0903dcd47ee6e5cf5198dbd24ac482d99a9b6be99c63",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0039",
+            "name": "Удар Саранчи",
+            "preparedFile": "consumable-0039.webp",
+            "sha256": "0c7e9394b25aa870d6726fddc45a1c35065a96fb17e8439727b08ecee23bd88c",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_T1A.zip",
+        "preparedArchiveFileId": "file_000000002c4482468434113522b9df82",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
