@@ -712,6 +712,103 @@
         "preparedArchive": "MP09A_approved_T1B.zip",
         "preparedArchiveFileId": "file_00000000d38082468d190aa18ff9c0e1",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "P1-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+        "generationId": "80534470-a4ef-434d-8880-1cfa7afd81a5",
+        "sourceFile": "a_clean_transparent_background_png_sheet_showing_a.png",
+        "sourceSha256": "35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6",
+        "entries": [
+          {
+            "contentId": "consumable-0044",
+            "name": "Смертельный яд",
+            "preparedFile": "consumable-0044.webp",
+            "sha256": "f2f7ef09b30c387a6877ec650472057c3bc71e29ffd354052308a6add9105db5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0045",
+            "name": "Мятная дымка",
+            "preparedFile": "consumable-0045.webp",
+            "sha256": "1715a5be5d9d6c6a3a8acf9c90afa36423f49881c574a2ddd6dcb051bd0d5cff",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0046",
+            "name": "Губка",
+            "preparedFile": "consumable-0046.webp",
+            "sha256": "0f41170b8b6732c445e5cd2a90c47137d4dc9840237e0be8f0d9c7f6a7c24673",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0047",
+            "name": "Камнестан",
+            "preparedFile": "consumable-0047.webp",
+            "sha256": "21113c05dc3c1bee32edd2265580c6f356fba27afc260111da3d38aaf23b2135",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0048",
+            "name": "Янтарник",
+            "preparedFile": "consumable-0048.webp",
+            "sha256": "a5eb567d29859687bfce8e8b8e73ea993b7e92ead0d0ba7061ebf0986bdf798a",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0049",
+            "name": "Мутносок",
+            "preparedFile": "consumable-0049.webp",
+            "sha256": "61cf01025bcee2d77dbc1c2c14ad7c0e9119bd32684135aad5c2a0bd0399cbfd",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0050",
+            "name": "Вертиго",
+            "preparedFile": "consumable-0050.webp",
+            "sha256": "14dd4e2878f32bc5a9e829bab02c5151e748536a68bbc65f920bff154d3a60bf",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0051",
+            "name": "Зимний цвет",
+            "preparedFile": "consumable-0051.webp",
+            "sha256": "2c9bf246de95bc25ba030e19e7509ed55999dbe50822fe7ff4d0db0b21754402",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0052",
+            "name": "Плакун",
+            "preparedFile": "consumable-0052.webp",
+            "sha256": "0a69211bb829a2a3d16ba75d92ac6deacb5d411842eda749aaa9e3b8aa596c92",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_P1A.zip",
+        "preparedArchiveFileId": "file_00000000977c8246bc1fb35cf38fb1ac",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
