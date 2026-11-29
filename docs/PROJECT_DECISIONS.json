@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "title": "Фарлум — действующие решения владельца и неизменяемые границы",
-  "updatedOn": "2026-11-28",
+  "updatedOn": "2026-11-29",
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.47",
+  "releaseVersion": "0.4.48",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7",
@@ -50,9 +50,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 516,
+      "records": 528,
       "dataReady": 41,
-      "partial": 154,
+      "partial": 166,
       "indexOnly": 321,
       "done": 0
     },

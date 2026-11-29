@@ -110,14 +110,14 @@ test("new documented entries preserve all existing content IDs and register PART
    assert.equal(row.seed,"items-core",row.id);
  }
 });
-test("registry audited coverage after this party is 41 ready, 154 partial, 321 index, none DONE",()=>{
- assert.equal(registry.records.length,516);
+test("current registry audited coverage is 41 ready, 166 partial, 321 index, none DONE",()=>{
+ assert.equal(registry.records.length,528);
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,154);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,166);
  assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,321);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
  const items=[...Object.values(data.items).flat(),...Object.values(load("rules-core").items).flat()];
- assert.equal(items.filter(x=>typeof x==="object").length,155);
+ assert.equal(items.filter(x=>typeof x==="object").length,167);
  assert.equal(items.filter(x=>typeof x==="string").length,163);
 });
 test("potion sheet shows source effect/overdose and warns that use is GM-only",()=>{

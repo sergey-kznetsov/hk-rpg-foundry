@@ -5844,6 +5844,138 @@
       "state": "PARTIAL",
       "assets": [],
       "mechanicsStatus": "Степени качества, ресурсы, цена и предпосылки сверены; ресурс не списывается, требуется иконка, Foundry smoke-test."
+    },
+    {
+      "id": "consumable-0044",
+      "type": "consumable",
+      "name": "Смертельный яд",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Смертельный яд",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0045",
+      "type": "consumable",
+      "name": "Мятная дымка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Мятная дымка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0046",
+      "type": "consumable",
+      "name": "Губка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Губка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0047",
+      "type": "consumable",
+      "name": "Камнестан",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Камнестан",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0048",
+      "type": "consumable",
+      "name": "Янтарник",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Янтарник",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0049",
+      "type": "consumable",
+      "name": "Мутносок",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Мутносок",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 106",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0050",
+      "type": "consumable",
+      "name": "Вертиго",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Вертиго",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0051",
+      "type": "consumable",
+      "name": "Зимний цвет",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Зимний цвет",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0052",
+      "type": "consumable",
+      "name": "Плакун",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Плакун",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0053",
+      "type": "consumable",
+      "name": "Яд орхидеи",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Яд орхидеи",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0054",
+      "type": "consumable",
+      "name": "Метка смерти",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Метка смерти",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0055",
+      "type": "consumable",
+      "name": "Крах",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Крах",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
     }
   ],
   "assets": [

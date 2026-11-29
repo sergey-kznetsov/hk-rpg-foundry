@@ -82,7 +82,7 @@ test("13 source-backed food and focus cards stay PARTIAL; historic F1 art is REW
  assert(rows.filter(r=>r.type==="focus").every(r=>r.assets.length===1&&registry.assets.find(a=>a.id===r.assets[0]).visualReviewStatus==="REWORK"));
  assert(rows.filter(r=>r.type==="consumable").every(r=>r.assets.length===0));
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,154);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,166);
  assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,321);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
 });

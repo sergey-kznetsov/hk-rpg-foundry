@@ -406,7 +406,8 @@
       "foodRules": {},
       "sourceLocator": "",
       "potionRules": {},
-      "weightClass": ""
+      "weightClass": "",
+      "poisonRules": {}
     },
     "gear": {
       "description": "",

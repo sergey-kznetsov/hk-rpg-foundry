@@ -144,7 +144,15 @@
     <div class="row"><label>Цена порции (Гео)</label><span>{{system.price}}</span></div>
     {{#if system.manualResolution}}
     <p class="hk-muted"><b>Разрешается Мастером:</b> особый эффект этого расходника пока нельзя безопасно применить одной кнопкой. Порция автоматически не списывается.</p>
-    {{#if system.potionRules}}
+    {{#if system.poisonRules.effect}}
+    <div class="row"><label>Вес</label><span>Лёгкий</span></div>
+    <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>
+    <div class="row"><label>Доз в одной порции</label><span>{{system.poisonRules.doses}}</span></div>
+    <div class="row"><label>Выносливость за нанесение</label><span>{{system.poisonRules.applicationStamina}}</span></div>
+    <p class="hk-muted"><b>Эффект яда:</b> {{system.poisonRules.effect}}</p>
+    <p class="hk-muted">После нанесения яд остаётся на оружии до указанного числа попаданий. Эффект на цели обычно длится до конца сцены; исключения указаны в описании. Нанесение, пригодность оружия, дозы и эффекты разрешаются Мастером вручную. Автоматического списания нет.</p>
+    {{/if}}
+    {{#if system.potionRules.effect}}
     <div class="row"><label>Крепость</label><span>{{system.strength}}</span></div>
     <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>
     <p class="hk-muted"><b>Эффект:</b> {{system.potionRules.effect}}</p>

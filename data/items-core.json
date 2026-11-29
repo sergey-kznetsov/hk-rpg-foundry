@@ -2015,7 +2015,286 @@
       "Заводной Звонокрыл",
       "Заводной Плевун",
       "Гигантский Пожиратель Глупцов",
-      "Тотем"
+      "Тотем",
+      {
+        "name": "Смертельный яд",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 3,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Даёт 1 отложенный урон; повторное действие этого же яда не суммируется."
+          },
+          "description": "Яд; 3 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Даёт 1 отложенный урон; повторное действие этого же яда не суммируется. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Мятная дымка",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 3,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Восприятие цели −2, броски атаки и защиты −1; сопротивление магии воздействия на сознание +1."
+          },
+          "description": "Яд; 3 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Восприятие цели −2, броски атаки и защиты −1; сопротивление магии воздействия на сознание +1. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Губка",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Панцирь цели уменьшается на 1; цель всплывает, как при черте «Водомерка». Допустимо нанесение на дробящее оружие.",
+            "allowBlunt": true
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Панцирь цели уменьшается на 1; цель всплывает, как при черте «Водомерка». Допустимо нанесение на дробящее оружие. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Камнестан",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Атака добавляет 3 пункта паралитического яда, общий предел — 15."
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Атака добавляет 3 пункта паралитического яда, общий предел — 15. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Янтарник",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 1,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Эффект состояния на 5 пунктов: Скорость −2, Грация −1, Панцирь +1 в конце каждого хода. Изменение характеристик восстанавливается на 2 единицы после каждого Отдыха."
+          },
+          "description": "Яд; 1 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Эффект состояния на 5 пунктов: Скорость −2, Грация −1, Панцирь +1 в конце каждого хода. Изменение характеристик восстанавливается на 2 единицы после каждого Отдыха. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Мутносок",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "После попадания цель не может расходовать Душу 1 раунд. Допустимо нанесение на дробящее оружие.",
+            "allowBlunt": true
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: После попадания цель не может расходовать Душу 1 раунд. Допустимо нанесение на дробящее оружие. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 106, Яды"
+        }
+      },
+      {
+        "name": "Вертиго",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 1,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "На протяжении 2 ходов после попадания штраф ко всем броскам, кроме Впитывания, равен числу действий атаки и защиты с начала последнего хода цели."
+          },
+          "description": "Яд; 1 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: На протяжении 2 ходов после попадания штраф ко всем броскам, кроме Впитывания, равен числу действий атаки и защиты с начала последнего хода цели. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Зимний цвет",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Эффект состояния на 5 пунктов: 1 природный урон в начале хода; длительность может складываться. Не опускает Сердца ниже 2."
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Эффект состояния на 5 пунктов: 1 природный урон в начале хода; длительность может складываться. Не опускает Сердца ниже 2. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Плакун",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Естественное исцеление невозможно следующие 2 Отдыха; отложенный урон от кровопотери не рассеивается естественно 3 раунда."
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Естественное исцеление невозможно следующие 2 Отдыха; отложенный урон от кровопотери не рассеивается естественно 3 раунда. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Яд орхидеи",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 1,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Эффект состояния на 5 пунктов нельзя выжечь Выносливостью. ПУ +1 без суммирования; цель не чувствует боль и не подвержена основанным на боли эффектам, включая Раздражающие Щетинки. Чувство Вибрации отключено. Цель обнаруживает действие через 1 раунд."
+          },
+          "description": "Яд; 1 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Эффект состояния на 5 пунктов нельзя выжечь Выносливостью. ПУ +1 без суммирования; цель не чувствует боль и не подвержена основанным на боли эффектам, включая Раздражающие Щетинки. Чувство Вибрации отключено. Цель обнаруживает действие через 1 раунд. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Метка смерти",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "Исцеление при Отдыхе −1, в начале каждой сцены 1 невпитываемый урон. У Врат Смерти такой урон наносится в начале каждого хода. Удаление: 3 успеха Медицины или 3 Отдыха. Допускается попадание с пищей.",
+            "allowIngested": true
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: Исцеление при Отдыхе −1, в начале каждой сцены 1 невпитываемый урон. У Врат Смерти такой урон наносится в начале каждого хода. Удаление: 3 успеха Медицины или 3 Отдыха. Допускается попадание с пищей. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Крах",
+        "system": {
+          "kind": "poison",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "poisonRules": {
+            "doses": 2,
+            "applicationStamina": 1,
+            "defaultDuration": "scene-unless-specified",
+            "manualResolution": true,
+            "effect": "1 отложенный урон складывается с другими ядами, но не с самим собой. Если отложенный урон в раунде не исцелён полностью, его величина растёт на 1 вместо уменьшения на 1."
+          },
+          "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: 1 отложенный урон складывается с другими ядами, но не с самим собой. Если отложенный урон в раунде не исцелён полностью, его величина растёт на 1 вместо уменьшения на 1. Мастер отслеживает дозы, попадания и длительность вручную.",
+          "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      }
     ],
     "gear": [
       "Кирка",
