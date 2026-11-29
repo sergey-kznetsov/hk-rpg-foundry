@@ -1089,6 +1089,112 @@
         "preparedArchive": "MP09A_approved_A1.zip",
         "preparedArchiveFileId": "file_000000006da882469db93424b40fc513",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "G1-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+        "generationId": "922d0183-b8cd-4b87-be7a-24d2e48422b8",
+        "sourceFile": "a_clean_isolated_png_style_illustration_a_transpa.png",
+        "sourceSha256": "519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5",
+        "entries": [
+          {
+            "contentId": "gear-0001",
+            "name": "Кирка",
+            "preparedFile": "gear-0001.webp",
+            "sha256": "37791d524230a6a7c4aa915b613c795ea26d8f2699a4e3773e6ace823b8efa0f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0002",
+            "name": "Лом",
+            "preparedFile": "gear-0002.webp",
+            "sha256": "d8dcda7d8b150d9ef4d835314b030215ad5574d4ab1fa0cbcb2a233fc7dad8df",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0003",
+            "name": "Камуфляжный плащ",
+            "preparedFile": "gear-0003.webp",
+            "sha256": "1294cf78dde323e40b966d4ea165aaa1b83f0b4c59680b271f174c33b3d3f1d7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0004",
+            "name": "Удочка",
+            "preparedFile": "gear-0004.webp",
+            "sha256": "f8e23974c0fa9fa55db4cc62c1c9ac01725120a78c3c01eee41fee0f076d8399",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0005",
+            "name": "Книга",
+            "preparedFile": "gear-0005.webp",
+            "sha256": "a92078f3698954b1bd1dd441ff230b08dc1aa14bacf41021628bacb0485cfe4c",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0006",
+            "name": "Набор хирурга",
+            "preparedFile": "gear-0006.webp",
+            "sha256": "7d3bfbf8c7255690ffa39c64f25e00a146039ace82e7829decbb8ff026ff73af",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0007",
+            "name": "Набор вора",
+            "preparedFile": "gear-0007.webp",
+            "sha256": "50a30d1a7a4102f50c1a6a7fcb2a12f130af41a1423c715725b7d355ba3af5e0",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0008",
+            "name": "Молот и крюки",
+            "preparedFile": "gear-0008.webp",
+            "sha256": "8ea2d0238952163119aa6ad4cf4b22b7b6435d7f35719792aa9750192f628bd6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0009",
+            "name": "Пила",
+            "preparedFile": "gear-0009.webp",
+            "sha256": "1b5dc773595bd420dc2e4e376b56adfb18ce1d9030189fc3e02f9c9f1bebf841",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0010",
+            "name": "Приборы для измерения",
+            "preparedFile": "gear-0010.webp",
+            "sha256": "c66a12b9bc35141345d539dbe95bb3d198bc095db511e91943ebe3f0632c38e1",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_G1.zip",
+        "preparedArchiveFileId": "file_0000000077c08246b57741297280fc2d",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
