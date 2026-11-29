@@ -1431,6 +1431,76 @@
         "preparedArchive": "MP09A_approved_G2B.zip",
         "preparedArchiveFileId": "file_00000000a5308246a0e67119a5aa4643",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "G4-B-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+        "generationId": "0f910655-c95b-4520-aa87-6d6e06891edc",
+        "sourceFile": "a_clean_high_detail_digital_illustration_asset_sh.png",
+        "sourceSha256": "5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693",
+        "entries": [
+          {
+            "contentId": "gear-0038",
+            "name": "Сальник",
+            "preparedFile": "gear-0038.webp",
+            "sha256": "2fd70ae5cccccffa97439bf94acff2f51cb243fe6e54e553a35b8c5d5b932f15",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0039",
+            "name": "Священный янтарь",
+            "preparedFile": "gear-0039.webp",
+            "sha256": "6087e13430ea8808d0c89d77d48f307d19283cb14bed1d9bb94e31ce9fa3948c",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0040",
+            "name": "Кристальное сердце",
+            "preparedFile": "gear-0040.webp",
+            "sha256": "8be4c8ae12c191aa9a08d168a80cc263ee4d4520a9c76818a5a161230c80d30e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0041",
+            "name": "Клешня богомола",
+            "preparedFile": "gear-0041.webp",
+            "sha256": "dc53788252cff6c281f576b3c0bcc1b7cfea9b18a56152ad354ea1644af65379",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0042",
+            "name": "Накидка мотылька",
+            "preparedFile": "gear-0042.webp",
+            "sha256": "bd2d5d76fd0d0a2d7f41034dcab9f9ed5c2d14723e1647f2701508ebb970a937",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0043",
+            "name": "Монаршие крылья",
+            "preparedFile": "gear-0043.webp",
+            "sha256": "484bc38495d90b75e9a0a42859ea6ccb91c284fe17d006b3d670af1c21b9777f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_G4B.zip",
+        "preparedArchiveFileId": "file_000000006dc48246971e4f83b502b1a2",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
