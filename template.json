@@ -407,7 +407,9 @@
       "sourceLocator": "",
       "potionRules": {},
       "weightClass": "",
-      "poisonRules": {}
+      "poisonRules": {},
+      "flaskRules": {},
+      "trapRules": {}
     },
     "gear": {
       "description": "",

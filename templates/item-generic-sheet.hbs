@@ -144,6 +144,28 @@
     <div class="row"><label>Цена порции (Гео)</label><span>{{system.price}}</span></div>
     {{#if system.manualResolution}}
     <p class="hk-muted"><b>Разрешается Мастером:</b> особый эффект этого расходника пока нельзя безопасно применить одной кнопкой. Порция автоматически не списывается.</p>
+    {{#if system.flaskRules.sourceLabel}}
+    <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>
+    <div class="row"><label>Вес</label><span>Лёгкий</span></div>
+    <div class="row"><label>Восстанавливающаяся</label><span>{{#if system.flaskRules.recoverable}}Да{{else}}Нет{{/if}}</span></div>
+    <p>При броске рукой: дальность {{system.flaskRules.handThrowRange}}, качество {{system.flaskRules.handThrowQuality}}, базовый урон {{system.flaskRules.baseDamage}}. Склянка уничтожается при броске; урон от эффекта разрешается отдельно. Неуказанная длительность затяжного эффекта: {{system.flaskRules.defaultLingeringRounds}} раунда.</p>
+    {{#if system.flaskRules.direct}}<p><b>Направленный:</b> {{system.flaskRules.direct}}</p>{{/if}}
+    {{#if system.flaskRules.area}}<p><b>Окружение{{#if system.flaskRules.areaPlus}}+{{/if}}:</b> {{system.flaskRules.area}}</p>{{/if}}
+    {{#if system.flaskRules.ingested}}<p><b>Приём внутрь ({{system.flaskRules.ingestionStamina}} Выносливость, до {{system.flaskRules.ingestionRange}} клетки):</b> {{system.flaskRules.ingested}}</p>{{/if}}
+    {{#if system.flaskRules.special}}<p><b>Особенность:</b> {{system.flaskRules.special}}</p>{{/if}}
+    {{#if system.flaskRules.recoverable}}<p>Черты, применяющие эффект восстанавливающейся склянки: не чаще одного раза за сцену; обычное использование разрешено.</p>{{/if}}
+    <p class="hk-muted">Окружение — площадная атака; Окружение+ увеличивает радиус или Конус на 1 с исключениями с. 103. Цели, расход, длительность и эффекты разрешает Мастер.</p>
+    {{/if}}
+    {{#if system.trapRules.effect}}
+    <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>
+    <div class="row"><label>Вес</label><span>{{#if system.weightClass}}Лёгкий{{else}}{{system.weight}}{{/if}}</span></div>
+    <div class="row"><label>Многоразовая</label><span>{{#if system.reusable}}Да{{else}}Нет{{/if}}</span></div>
+    <p>Установка и обезвреживание: по 1 Выносливости. Обезвреживание требует проверки навыка; провал активирует ловушку. Установка в свободной соседней клетке с учётом особенностей.</p>
+    {{#if system.trapRules.fixedSuccesses}}<div class="row"><label>Фиксированные успехи</label><span>{{system.trapRules.fixedSuccesses}}</span></div>{{/if}}
+    {{#if system.reusable}}<p>Повторная установка — 1 Выносливость; поднятие активированной или обезвреженной ловушки требует Концентрации.</p>{{/if}}
+    <p><b>Эффект:</b> {{system.trapRules.effect}}</p>
+    <p class="hk-muted">Скрытие, клетки активации, разрешение атаки и последствия — вручную. Карточка не создаёт ловушку на сцене автоматически.</p>
+    {{/if}}
     {{#if system.poisonRules.effect}}
     <div class="row"><label>Вес</label><span>Лёгкий</span></div>
     <div class="row"><label>Редкость</label><span>{{system.rarity}}</span></div>

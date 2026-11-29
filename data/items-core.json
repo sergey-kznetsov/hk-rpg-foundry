@@ -2003,19 +2003,354 @@
           "sourceLocator": "RUS v1.8, с. 102, Алкогольные напитки"
         }
       },
-      "Челюсть Пожирателя Глупцов",
-      "Снаряд Мшистика",
-      "Всплывающая мина",
-      "Шипы",
-      "Паучьи силки",
-      "Колючая паутина",
-      "Падение Бомбардира",
-      "Малыш-Муравлев",
-      "Удар Саранчи",
-      "Заводной Звонокрыл",
-      "Заводной Плевун",
-      "Гигантский Пожиратель Глупцов",
-      "Тотем",
+      {
+        "name": "Челюсть Пожирателя Глупцов",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Одиночная атака с 2 успехами; 4 впитываемого урона.",
+          "sourceLocator": "RUS v1.8, с. 108, Ловушки",
+          "reusable": true,
+          "trapRules": {
+            "effect": "Одиночная атака с 2 успехами; 4 впитываемого урона.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": 1,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "damage": 4
+          }
+        }
+      },
+      {
+        "name": "Снаряд Мшистика",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Захват одной цели с 2 успехами; для освобождения нужны 2 успеха.",
+          "sourceLocator": "RUS v1.8, с. 108, Ловушки",
+          "reusable": true,
+          "trapRules": {
+            "effect": "Захват одной цели с 2 успехами; для освобождения нужны 2 успеха.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": 1,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "escapeSuccesses": 2
+          }
+        }
+      },
+      {
+        "name": "Всплывающая мина",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Нужна склянка. При срабатывании распыляется её эффект; Окружение+ увеличивает радиус на 1, иначе затрагиваются клетка мины, соседние клетки и жуки в них как площадная атака с 2 успехами. С Припасами обычная склянка не требует добавочных затрат, известный рецепт иной склянки стоит 1 дополнительный Припас.",
+          "sourceLocator": "RUS v1.8, с. 108, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Нужна склянка. При срабатывании распыляется её эффект; Окружение+ увеличивает радиус на 1, иначе затрагиваются клетка мины, соседние клетки и жуки в них как площадная атака с 2 успехами. С Припасами обычная склянка не требует добавочных затрат, известный рецепт иной склянки стоит 1 дополнительный Припас.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "requiresFlask": true
+          }
+        }
+      },
+      {
+        "name": "Шипы",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Клетка становится пересечённой; при прохождении — 2 впитываемого урона. Можно отравить. Не активируется и не имеет клеток активации.",
+          "sourceLocator": "RUS v1.8, с. 108, Ловушки",
+          "reusable": true,
+          "trapRules": {
+            "effect": "Клетка становится пересечённой; при прохождении — 2 впитываемого урона. Можно отравить. Не активируется и не имеет клеток активации.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": 1,
+            "manualResolution": true,
+            "damage": 2,
+            "noActivationCell": true
+          }
+        }
+      },
+      {
+        "name": "Паучьи силки",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "До 5 клеток между двумя твёрдыми опорами; при установке пройти между опорами, с Припасами достаточно одной. Привязанное оружие атакует пересёкшего с 2 успехами; опасный объект даёт площадной эффект на одну цель с 2 успехами. Возможны рычаг или шумовой сигнал.",
+          "sourceLocator": "RUS v1.8, с. 109, Ловушки",
+          "reusable": true,
+          "trapRules": {
+            "effect": "До 5 клеток между двумя твёрдыми опорами; при установке пройти между опорами, с Припасами достаточно одной. Привязанное оружие атакует пересёкшего с 2 успехами; опасный объект даёт площадной эффект на одну цель с 2 успехами. Возможны рычаг или шумовой сигнал.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": 1,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "maxActivationCells": 5
+          }
+        }
+      },
+      {
+        "name": "Колючая паутина",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Куб 3×3×3 над клеткой; кроме создателя, перемещение стоит 4 Скорости за клетку либо 2 Скорости и 2 впитываемого урона. При принудительном движении урон один раз за перемещение. Сжигается огнём; можно очистить клетку при движении.",
+          "sourceLocator": "RUS v1.8, с. 109, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Куб 3×3×3 над клеткой; кроме создателя, перемещение стоит 4 Скорости за клетку либо 2 Скорости и 2 впитываемого урона. При принудительном движении урон один раз за перемещение. Сжигается огнём; можно очистить клетку при движении.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "size": [
+              3,
+              3,
+              3
+            ],
+            "damage": 2
+          }
+        }
+      },
+      {
+        "name": "Падение Бомбардира",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Нужен доступный потолок; срабатывает на клетках под ловушкой. Обрушение — площадная атака с 2 успехами и 4 впитываемого урона. Для освобождения из-под обломков нужны 2 успешные проверки Мощи, по 1 Выносливости за попытку. Возможна установка в земле и обрушение пола при пустоте под ним.",
+          "sourceLocator": "RUS v1.8, с. 109, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Нужен доступный потолок; срабатывает на клетках под ловушкой. Обрушение — площадная атака с 2 успехами и 4 впитываемого урона. Для освобождения из-под обломков нужны 2 успешные проверки Мощи, по 1 Выносливости за попытку. Возможна установка в земле и обрушение пола при пустоте под ним.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "damage": 4,
+            "escapeChecks": 2
+          }
+        }
+      },
+      {
+        "name": "Малыш-Муравлев",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Выкапывает яму 3×3×3 в пригодном для норы грунте; на стене или потолке роет соответственно вбок или вверх.",
+          "sourceLocator": "RUS v1.8, с. 109, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Выкапывает яму 3×3×3 в пригодном для норы грунте; на стене или потолке роет соответственно вбок или вверх.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "size": [
+              3,
+              3,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "name": "Удар Саранчи",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 75,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Одиночная атака с 2 успехами, 2 впитываемого урона. Без уклонения цель отбрасывается до 3 клеток в заранее выбранную клетку.",
+          "sourceLocator": "RUS v1.8, с. 109, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Одиночная атака с 2 успехами, 2 впитываемого урона. Без уклонения цель отбрасывается до 3 клеток в заранее выбранную клетку.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "damage": 2,
+            "pushMax": 3
+          }
+        }
+      },
+      {
+        "name": "Заводной Звонокрыл",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Настраиваемая зона до 2 клеток. Не исключённый установщиком движущийся жук подвергается дистанционной площадной атаке с 2 успехами, 3 впитываемого урона ему и соседям. При полном промахе на следующем ходу установщика перенацеливается на соседнюю с целью клетку. Попадание уничтожает ловушку.",
+          "sourceLocator": "RUS v1.8, с. 110, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Настраиваемая зона до 2 клеток. Не исключённый установщиком движущийся жук подвергается дистанционной площадной атаке с 2 успехами, 3 впитываемого урона ему и соседям. При полном промахе на следующем ходу установщика перенацеливается на соседнюю с целью клетку. Попадание уничтожает ловушку.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "fixedSuccesses": 2,
+            "damage": 3,
+            "maxActivationRange": 2
+          }
+        }
+      },
+      {
+        "name": "Заводной Плевун",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Настраиваемая зона до 4 клеток. Дистанционная атака по не исключённой движущейся цели не чаще раза на цель за раунд: 3 успеха, 1 впитываемый урон и бросок урона. Ломается после 6 выстрелов.",
+          "sourceLocator": "RUS v1.8, с. 110, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Настраиваемая зона до 4 клеток. Дистанционная атака по не исключённой движущейся цели не чаще раза на цель за раунд: 3 успеха, 1 впитываемый урон и бросок урона. Ломается после 6 выстрелов.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "fixedSuccesses": 3,
+            "damage": 1,
+            "maxActivationRange": 4,
+            "maxShots": 6
+          }
+        }
+      },
+      {
+        "name": "Гигантский Пожиратель Глупцов",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": 2,
+          "weightClass": "",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Поглощает жуков в клетке и соседних клетках. У растения 10 Сердец и уязвимость к огню; поглощённые получают 3 природного урона кислотой в конце своего хода. Открывается и возвращается в исходное состояние после смерти всех целей внутри; выкорчевать можно лишь убив.",
+          "sourceLocator": "RUS v1.8, с. 110, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "Поглощает жуков в клетке и соседних клетках. У растения 10 Сердец и уязвимость к огню; поглощённые получают 3 природного урона кислотой в конце своего хода. Открывается и возвращается в исходное состояние после смерти всех целей внутри; выкорчевать можно лишь убив.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true,
+            "plantHearts": 10,
+            "damage": 3
+          }
+        }
+      },
+      {
+        "name": "Тотем",
+        "system": {
+          "kind": "trap",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "При установке хранит известное произнесённое заклинание; иначе поглощает первое встретившееся. Объект с пустым тотемом может один раз парировать заклинание, поглощая его. При касании применяет сохранённое заклинание с исходным числом успехов.",
+          "sourceLocator": "RUS v1.8, с. 110, Ловушки",
+          "reusable": false,
+          "trapRules": {
+            "effect": "При установке хранит известное произнесённое заклинание; иначе поглощает первое встретившееся. Объект с пустым тотемом может один раз парировать заклинание, поглощая его. При касании применяет сохранённое заклинание с исходным числом успехов.",
+            "setupStamina": 1,
+            "disarmStamina": 1,
+            "resetStamina": null,
+            "manualResolution": true
+          }
+        }
+      },
       {
         "name": "Смертельный яд",
         "system": {
@@ -2293,6 +2628,685 @@
           },
           "description": "Яд; 2 доз при нанесении, 1 Выносливость за нанесение. Обычно подходит колющее или режущее оружие; учитывайте исключения. Эффект: 1 отложенный урон складывается с другими ядами, но не с самим собой. Если отложенный урон в раунде не исцелён полностью, его величина растёт на 1 вместо уменьшения на 1. Мастер отслеживает дозы, попадания и длительность вручную.",
           "sourceLocator": "RUS v1.8, с. 107, Яды"
+        }
+      },
+      {
+        "name": "Склянка с водой",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: Гасит огонь на цели. Намокшая цель не летает без Водомерки или Дыхания Под Водой; получает 1 пункт состояния сопротивления огню. Окружение: Гасит огонь в области.",
+          "sourceLocator": "RUS v1.8, с. 103, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С водой",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "Гасит огонь на цели. Намокшая цель не летает без Водомерки или Дыхания Под Водой; получает 1 пункт состояния сопротивления огню.",
+            "area": "Гасит огонь в области."
+          }
+        }
+      },
+      {
+        "name": "Склянка с кровью",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: Гасит огонь и покрывает цель кровью. Окружение: Гасит огонь в области. Приём внутрь: Кровосос восстанавливает 10 Сытости.",
+          "sourceLocator": "RUS v1.8, с. 103, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С кровью",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": 1,
+            "ingestionRange": 1,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "Гасит огонь и покрывает цель кровью.",
+            "area": "Гасит огонь в области.",
+            "ingested": "Кровосос восстанавливает 10 Сытости."
+          }
+        }
+      },
+      {
+        "name": "Склянка с токсином",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: 3 пункта состояния, уменьшающего максимум Выносливости на 1.",
+          "sourceLocator": "RUS v1.8, с. 103, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С токсином",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "3 пункта состояния, уменьшающего максимум Выносливости на 1."
+          }
+        }
+      },
+      {
+        "name": "Склянка с жиром",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: −2 к захватам цели и самой целью, +1 к протискиванию; штрафы защиты при протискивании снимаются. Окружение: Вошедший жук скользит к противоположной стороне и получает 1 Дисбаланс. Особенность: Жир легко воспламеняется.",
+          "sourceLocator": "RUS v1.8, с. 103, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С жиром",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "−2 к захватам цели и самой целью, +1 к протискиванию; штрафы защиты при протискивании снимаются.",
+            "area": "Вошедший жук скользит к противоположной стороне и получает 1 Дисбаланс.",
+            "special": "Жир легко воспламеняется."
+          }
+        }
+      },
+      {
+        "name": "Горючая склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: Мокрая цель высыхает; эффект причиняет 1 природный урон огнём и 1 отложенный урон неугасающим огнём. Окружение: Горючая местность загорается; вошедшие или закончившие ход в ней цели получают направленный эффект.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Горючая",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "Мокрая цель высыхает; эффект причиняет 1 природный урон огнём и 1 отложенный урон неугасающим огнём.",
+            "area": "Горючая местность загорается; вошедшие или закончившие ход в ней цели получают направленный эффект."
+          }
+        }
+      },
+      {
+        "name": "Склянка с дымом",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: Дым запрещает полёт, речь и зрение; исчезает через 2 раунда.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С дымом",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "Дым запрещает полёт, речь и зрение; исчезает через 2 раунда.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Ржавильная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: Броня теряет 2 Прочности; другое снаряжение получает 1 Износ. При площадной атаке — не более одного предмета у каждого жука.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Ржавильная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "Броня теряет 2 Прочности; другое снаряжение получает 1 Износ. При площадной атаке — не более одного предмета у каждого жука."
+          }
+        }
+      },
+      {
+        "name": "Феромонная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "rarity": "common",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: Обоняние затуманено; +1 к социальным проверкам против жуков в области на 2 раунда. Приём внутрь: Устраняет лишающие сознательного контроля эффекты, например ярость, очарование, панику, бессознательность при наличии Сердец.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Феромонная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": 1,
+            "ingestionRange": 1,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "Обоняние затуманено; +1 к социальным проверкам против жуков в области на 2 раунда.",
+            "areaPlus": true,
+            "ingested": "Устраняет лишающие сознательного контроля эффекты, например ярость, очарование, панику, бессознательность при наличии Сердец."
+          }
+        }
+      },
+      {
+        "name": "Склянка с пыльцой",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: Каждый жук в выбранной области восстанавливает 1 Сердце. Приём внутрь: Цель восстанавливает 2 Сердца.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С пыльцой",
+            "recoverable": true,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": 1,
+            "ingestionRange": 1,
+            "traitUsesPerScene": 1,
+            "manualResolution": true,
+            "area": "Каждый жук в выбранной области восстанавливает 1 Сердце.",
+            "areaPlus": true,
+            "ingested": "Цель восстанавливает 2 Сердца."
+          }
+        }
+      },
+      {
+        "name": "Кислотная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: 2 пункта состояния: каждый ход броня цели теряет 2 Прочности; без целой брони цель получает впитываемый урон, равный текущему эффекту состояния.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Кислотная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "2 пункта состояния: каждый ход броня цели теряет 2 Прочности; без целой брони цель получает впитываемый урон, равный текущему эффекту состояния."
+          }
+        }
+      },
+      {
+        "name": "Взрывная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: 3 урона жукам в области; игнорирует 2 ПУ и Впитывание брони. Возможны разрушения объектов.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Взрывная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "3 урона жукам в области; игнорирует 2 ПУ и Впитывание брони. Возможны разрушения объектов.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Склянка с чешуйками",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: 3 пункта дебаффа: −1 к атакам и защите; видимость ограничена как при дыме. Облако исчезает через 2 раунда.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С чешуйками",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "3 пункта дебаффа: −1 к атакам и защите; видимость ограничена как при дыме. Облако исчезает через 2 раунда.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Склянка с клеем",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: −2 Скорости и запрет особого передвижения. В источнике действие умения с проверкой Мощи сложности 2 и возможностью тратить Выносливость названо «Склеивание»; применение требует сверки Мастером. Окружение+: Пересечённая местность: прохождение клетки требует 2 Скорости.",
+          "sourceLocator": "RUS v1.8, с. 104, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С клеем",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "−2 Скорости и запрет особого передвижения. В источнике действие умения с проверкой Мощи сложности 2 и возможностью тратить Выносливость названо «Склеивание»; применение требует сверки Мастером.",
+            "area": "Пересечённая местность: прохождение клетки требует 2 Скорости.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Заряженная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: Светомухи наносят 1 природный урон жукам в клетке, входящим или заканчивающим ход в ней; исчезают через 2 раунда.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Заряженная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "Светомухи наносят 1 природный урон жукам в клетке, входящим или заканчивающим ход в ней; исчезают через 2 раунда.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Склянка с ветропадом",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: 3 пункта дебаффа, запрещающего тратить дополнительную Выносливость и её заменители на броски атаки и защиты.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С ветропадом",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "3 пункта дебаффа, запрещающего тратить дополнительную Выносливость и её заменители на броски атаки и защиты.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Болотная склянка",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "rarity": "uncommon",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: Отложенный урон равен половине утраченных Сердец с округлением вверх. Для Оболочек вместо него 2 невпитываемого урона.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Болотная",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "Отложенный урон равен половине утраченных Сердец с округлением вверх. Для Оболочек вместо него 2 невпитываемого урона."
+          }
+        }
+      },
+      {
+        "name": "Склянка с Живокровью",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение: Только одна клетка; эффект Нагрузки запрещён. Появляются 3 семени жизни с инициативой 0, которые пытаются уйти в безопасное место. Приём внутрь: 2 Сердца Живокрови.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "С Живокровью",
+            "recoverable": true,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": 1,
+            "ingestionRange": 1,
+            "traitUsesPerScene": 1,
+            "manualResolution": true,
+            "area": "Только одна клетка; эффект Нагрузки запрещён. Появляются 3 семени жизни с инициативой 0, которые пытаются уйти в безопасное место.",
+            "ingested": "2 Сердца Живокрови."
+          }
+        }
+      },
+      {
+        "name": "Укус вдовы",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Направленный: 2 пункта постоянного урона; всё снаряжение цели получает 1 Износ, броня теряет 2 Прочности.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Укус вдовы",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "direct": "2 пункта постоянного урона; всё снаряжение цели получает 1 Износ, броня теряет 2 Прочности."
+          }
+        }
+      },
+      {
+        "name": "Ядовитая желчь",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение+: 3 впитываемого урона и 2 урона Души жукам в клетке.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Ядовитая желчь",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "3 впитываемого урона и 2 урона Души жукам в клетке.",
+            "areaPlus": true
+          }
+        }
+      },
+      {
+        "name": "Мстительная душа",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение: Возникают 4 души; каждая атакует выбранного жука в пределах 4 клеток, причиняя 1 магический урон и 1 урон Души. Сложность атаки заклинания равна броску склянки.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Мстительная душа",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "Возникают 4 души; каждая атакует выбранного жука в пределах 4 клеток, причиняя 1 магический урон и 1 урон Души. Сложность атаки заклинания равна броску склянки."
+          }
+        }
+      },
+      {
+        "name": "Шторм в бутылке",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 75,
+          "rarity": "rare",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Окружение: 3 раунда клетки вокруг центра смещают входящих жуков на 5 позиций по выбранному кругу по или против часовой стрелки. Центр исключён; снаряды через область получают −3 к попаданию.",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Шторм в бутылке",
+            "recoverable": false,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": null,
+            "manualResolution": true,
+            "area": "3 раунда клетки вокруг центра смещают входящих жуков на 5 позиций по выбранному кругу по или против часовой стрелки. Центр исключён; снаряды через область получают −3 к попаданию."
+          }
+        }
+      },
+      {
+        "name": "Философское яйцо",
+        "system": {
+          "kind": "flask",
+          "quantity": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 500,
+          "rarity": "legendary",
+          "strength": null,
+          "satiety": null,
+          "manualResolution": true,
+          "description": "Особенность: При вскрытии или броске появляется выбранная жидкость объёмом одной склянки; воспроизведение жидкостей дороже 200 Гео не подтверждено. Суп и сходная пища равны свежему мёду весом 1 (2 порции).",
+          "sourceLocator": "RUS v1.8, с. 105, Склянки",
+          "reusable": false,
+          "flaskRules": {
+            "sourceLabel": "Философское яйцо",
+            "recoverable": true,
+            "handThrowRange": 4,
+            "handThrowQuality": 0,
+            "baseDamage": 0,
+            "defaultLingeringRounds": 3,
+            "ingestionStamina": null,
+            "ingestionRange": null,
+            "traitUsesPerScene": 1,
+            "manualResolution": true,
+            "special": "При вскрытии или броске появляется выбранная жидкость объёмом одной склянки; воспроизведение жидкостей дороже 200 Гео не подтверждено. Суп и сходная пища равны свежему мёду весом 1 (2 порции)."
+          }
         }
       }
     ],

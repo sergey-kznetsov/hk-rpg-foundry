@@ -961,8 +961,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Челюсть Пожирателя Глупцов",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 108",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -972,8 +972,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Снаряд Мшистика",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 108",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -983,8 +983,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Всплывающая мина",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 108",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -994,8 +994,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Шипы",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 108",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1005,8 +1005,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Паучьи силки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 109",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1016,8 +1016,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Колючая паутина",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 109",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1027,8 +1027,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Падение Бомбардира",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 109",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1038,8 +1038,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Малыш-Муравлев",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 109",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1049,8 +1049,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Удар Саранчи",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 109",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1060,8 +1060,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Заводной Звонокрыл",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 110",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1071,8 +1071,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Заводной Плевун",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 110",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1082,8 +1082,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Гигантский Пожиратель Глупцов",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 110",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1093,8 +1093,8 @@
       "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Тотем",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Ловушки, с. 110",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -5974,6 +5974,248 @@
       "source": "core-rus",
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0056",
+      "type": "consumable",
+      "name": "Склянка с водой",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с водой",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 103 (С водой)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0057",
+      "type": "consumable",
+      "name": "Склянка с кровью",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с кровью",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 103 (С кровью)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0058",
+      "type": "consumable",
+      "name": "Склянка с токсином",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с токсином",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 103 (С токсином)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0059",
+      "type": "consumable",
+      "name": "Склянка с жиром",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с жиром",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 103 (С жиром)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0060",
+      "type": "consumable",
+      "name": "Горючая склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Горючая склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (Горючая)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0061",
+      "type": "consumable",
+      "name": "Склянка с дымом",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с дымом",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (С дымом)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0062",
+      "type": "consumable",
+      "name": "Ржавильная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Ржавильная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (Ржавильная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0063",
+      "type": "consumable",
+      "name": "Феромонная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Феромонная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (Феромонная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0064",
+      "type": "consumable",
+      "name": "Склянка с пыльцой",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с пыльцой",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (С пыльцой)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0065",
+      "type": "consumable",
+      "name": "Кислотная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Кислотная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (Кислотная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0066",
+      "type": "consumable",
+      "name": "Взрывная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Взрывная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (Взрывная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0067",
+      "type": "consumable",
+      "name": "Склянка с чешуйками",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с чешуйками",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (С чешуйками)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0068",
+      "type": "consumable",
+      "name": "Склянка с клеем",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с клеем",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 104 (С клеем)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0069",
+      "type": "consumable",
+      "name": "Заряженная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Заряженная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Заряженная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0070",
+      "type": "consumable",
+      "name": "Склянка с ветропадом",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с ветропадом",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (С ветропадом)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0071",
+      "type": "consumable",
+      "name": "Болотная склянка",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Болотная склянка",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Болотная)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0072",
+      "type": "consumable",
+      "name": "Склянка с Живокровью",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Склянка с Живокровью",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (С Живокровью)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0073",
+      "type": "consumable",
+      "name": "Укус вдовы",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Укус вдовы",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Укус вдовы)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0074",
+      "type": "consumable",
+      "name": "Ядовитая желчь",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Ядовитая желчь",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Ядовитая желчь)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0075",
+      "type": "consumable",
+      "name": "Мстительная душа",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Мстительная душа",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Мстительная душа)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0076",
+      "type": "consumable",
+      "name": "Шторм в бутылке",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Шторм в бутылке",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Шторм в бутылке)",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "consumable-0077",
+      "type": "consumable",
+      "name": "Философское яйцо",
+      "legacyKey": "consumable:The Unofficial Hollow Knight RPG RUS v1.8:Философское яйцо",
+      "source": "core-rus",
+      "seed": "items-core",
+      "locator": "Глава 9, Склянки, с. 105 (Философское яйцо)",
       "state": "PARTIAL",
       "assets": []
     }
