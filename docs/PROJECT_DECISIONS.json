@@ -412,6 +412,58 @@
         "preparedArchive": "MP09A_approved_F4A.zip",
         "preparedArchiveFileId": "file_0000000098108246a465e37a5ab8b65b",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "F4-B-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил «**F4-B** согласовано», только новый лист 2×2.",
+        "generationId": "5165d26d-44a2-42cf-83d2-0ca161691396",
+        "sourceFile": "a_clean_transparent_background_png_with_four_deta.png",
+        "sourceSha256": "c4da4ff3ce94bbdd33aee80e9ce8571102bdd21fd33bbbf4749860e040ab7187",
+        "entries": [
+          {
+            "contentId": "consumable-0074",
+            "name": "Ядовитая желчь",
+            "preparedFile": "consumable-0074.webp",
+            "sha256": "faa2c19aab4f2a560ac540543d44743def20dde32fcbb6c01a4bed9d0e5b25bc",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0075",
+            "name": "Мстительная душа",
+            "preparedFile": "consumable-0075.webp",
+            "sha256": "39ee6936dc50dc4e761044dc9c0bbf2dd20e1aa3ced91a65a9528b5639a46820",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0076",
+            "name": "Шторм в бутылке",
+            "preparedFile": "consumable-0076.webp",
+            "sha256": "56e5cbd7ae5fbb0538c814143969cd38fc7e1bdc7420931db03db9c8315cfe93",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0077",
+            "name": "Философское яйцо",
+            "preparedFile": "consumable-0077.webp",
+            "sha256": "7aeb6ac5a42955041a73ab8d07bbf58a83400e44bb5c2f8aa81a5938e13bd8da",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_F4B.zip",
+        "preparedArchiveFileId": "file_00000000309482469b9b97cccc8c10bf",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
