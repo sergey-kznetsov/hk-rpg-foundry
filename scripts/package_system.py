@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--previous-version", help="Allow local build only for a missing ZIP on an explicit version increase")
     args = parser.parse_args()
+    if args.previous_version is not None and not args.check:
+        parser.error("--previous-version requires --check")
     manifest = json.loads((ROOT / "system.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     target = ROOT / "dist" / f"hk-rpg-{version}.zip"
@@ -26,7 +29,21 @@ def main():
     required = {"system.json", "template.json", "LICENSE", *manifest.get("esmodules", []), *manifest.get("styles", []), *(x["path"] for x in manifest.get("languages", []))}
     assert required <= set(names), "missing required package files"
     payload = {name: (ROOT / name).read_bytes() for name in names}
-    if not args.check:
+    def numeric_version(value):
+        parts = value.split(".")
+        if len(parts) != 3 or not all(p.isascii() and p.isdigit() for p in parts):
+            raise ValueError(f"Expected numeric major.minor.patch: {value}")
+        return tuple(map(int, parts))
+
+    new_missing_zip = False
+    if args.check and args.previous_version is not None:
+        new_missing_zip = (
+            numeric_version(version) > numeric_version(args.previous_version)
+            and not target.exists()
+        )
+    if new_missing_zip:
+        print("New version: building missing ZIP in this checkout for regression verification only")
+    if not args.check or new_missing_zip:
         target.parent.mkdir(exist_ok=True)
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as z:

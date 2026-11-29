@@ -10,12 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --experimental-default-type=module --test tests/*.test.mjs
       - run: find module -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check
-      - run: python3 scripts/package_system.py --check
+      - name: Verify published ZIP or locally build a missing new version
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == push && "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+            previous=$(git show "$BASE_SHA:system.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')
+            python3 scripts/package_system.py --check --previous-version "$previous"
+          else
+            python3 scripts/package_system.py --check
+          fi
       - run: node --experimental-default-type=module scripts/check_registry.mjs
       - run: node --experimental-default-type=module scripts/audit_import_readiness.mjs
       - name: Check master plan and cross-chat project decisions

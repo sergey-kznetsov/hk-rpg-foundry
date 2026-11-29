@@ -1104,8 +1104,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Кирка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1115,8 +1115,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Лом",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1126,8 +1126,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Камуфляжный плащ",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1137,8 +1137,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Удочка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1148,8 +1148,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Книга",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1159,8 +1159,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Набор хирурга",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1170,8 +1170,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Набор вора",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1181,8 +1181,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Молот и крюки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1192,8 +1192,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Пила",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1203,8 +1203,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Приборы для измерения",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Инструменты, с. 111",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1214,8 +1214,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Патронташ",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1225,8 +1225,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Нарядная одежда",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1236,8 +1236,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Сухая соломинка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1247,8 +1247,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:1 клетка нитки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1258,8 +1258,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:1 клетка лески",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1269,8 +1269,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:1 клетка запала для склянки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1280,8 +1280,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Спичка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1291,8 +1291,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Лист осиной бумаги",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1302,8 +1302,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Флакон чернил",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1313,8 +1313,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Травяной бальзам",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1324,8 +1324,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Бинты, покрытые пыльцой",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1335,8 +1335,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Лоскутная заплатка",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1346,8 +1346,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Заплатка для брони",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1357,8 +1357,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Ремонтный воск",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1368,8 +1368,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Брус Панцирного Древа",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1379,8 +1379,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Кусок руды",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1390,8 +1390,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Кусок Бледной руды",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1401,8 +1401,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Священный лепесток",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Находки, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1412,8 +1412,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Благословенный осколок",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Находки, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1423,8 +1423,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Осколок сосуда",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Находки, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1434,8 +1434,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Ячейка для Метки",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Находки, с. 113",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1445,8 +1445,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Подсумок",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1456,8 +1456,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Седло",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1467,8 +1467,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Светокамень",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1478,8 +1478,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Лампочка Светомухи",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1489,8 +1489,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Светомуший фонарь",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1500,8 +1500,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Ловец снов",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1511,8 +1511,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Сальник",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 114",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1522,8 +1522,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Священный янтарь",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 115",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1533,8 +1533,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Кристальное сердце",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 115",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1544,8 +1544,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Клешня богомола",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 115",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1555,8 +1555,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Накидка мотылька",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 115",
+      "state": "PARTIAL",
       "assets": []
     },
     {
@@ -1566,8 +1566,8 @@
       "legacyKey": "gear:The Unofficial Hollow Knight RPG RUS v1.8:Монаршие крылья",
       "source": "core-rus",
       "seed": "items-core",
-      "locator": null,
-      "state": "INDEX_ONLY",
+      "locator": "Глава 9, Предметы Пояса, с. 115",
+      "state": "PARTIAL",
       "assets": []
     },
     {

@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.49",
+  "releaseVersion": "0.4.50",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7",
@@ -52,8 +52,8 @@
     "currentContentRegistry": {
       "records": 550,
       "dataReady": 41,
-      "partial": 201,
-      "indexOnly": 308,
+      "partial": 244,
+      "indexOnly": 265,
       "done": 0
     },
     "liveFoundry13Status": "BLOCKED"

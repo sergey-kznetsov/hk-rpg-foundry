@@ -53,7 +53,7 @@ test("nine page-101 potions have exact documented strength and Geo price",()=>{
   ["Светопыль",1,50],
   ["Тараканье молочко",1,100],
   ["Мутаген",2,100],
-  ["Объятья вдовы",2,150]
+  ["Объятья вдовы",2,107]
  ];
  for(const [name,strength,price]of values){
    const x=lookup(name).system;
@@ -110,15 +110,15 @@ test("new documented entries preserve all existing content IDs and register PART
    assert.equal(row.seed,"items-core",row.id);
  }
 });
-test("current registry audited coverage is 41 ready, 201 partial, 308 index, none DONE",()=>{
+test("current registry audited coverage is 41 ready, 244 partial, 265 index, none DONE",()=>{
  assert.equal(registry.records.length,550);
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,201);
- assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,308);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,244);
+ assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,265);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
  const items=[...Object.values(data.items).flat(),...Object.values(load("rules-core").items).flat()];
- assert.equal(items.filter(x=>typeof x==="object").length,202);
- assert.equal(items.filter(x=>typeof x==="string").length,150);
+ assert.equal(items.filter(x=>typeof x==="object").length,245);
+ assert.equal(items.filter(x=>typeof x==="string").length,107);
 });
 test("potion sheet shows source effect/overdose and warns that use is GM-only",()=>{
  const template=readFileSync(new URL("../templates/item-generic-sheet.hbs",import.meta.url),"utf8");

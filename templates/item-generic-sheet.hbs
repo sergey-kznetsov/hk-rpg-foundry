@@ -190,8 +190,23 @@
   <section class="box">
     <h3>{{localize "HKRPG.Gear"}}</h3>
     <div class="row"><label>{{localize "HKRPG.Kind"}}</label><input name="system.kind" value="{{system.kind}}"/></div>
+    {{#if system.gearRules.effect}}
+    {{#if system.gearRules.hasQuality}}
+    <div class="row"><label>{{localize "HKRPG.Quality"}}</label><input type="number" name="system.quality" value="{{system.quality}}"/></div>
+    {{/if}}
+    <div class="row"><label>{{localize "HKRPG.Weight"}}</label><span>{{gearWeightLabel}}</span></div>
+    <div class="row"><label>Цена (Гео)</label><span>{{gearPriceLabel}}</span></div>
+    {{#if system.gearRules.application}}<p><b>Применение:</b> {{system.gearRules.application}}</p>{{/if}}
+    {{#if system.gearRules.weaponAnalogues.length}}<p><b>Оружейные аналоги:</b> {{#each system.gearRules.weaponAnalogues}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
+    {{#if system.gearRules.beltSlots}}<div class="row"><label>Ячейки Пояса</label><span>{{system.gearRules.beltSlots}}</span></div><p>Действует, пока находится на Поясе.</p>{{/if}}
+    {{#if system.gearRules.required}}<div class="row"><label>Необходимое количество</label><span>{{system.gearRules.required}}</span></div>{{/if}}
+    <p><b>Правило:</b> {{system.gearRules.effect}}</p>
+    <p class="hk-muted">Особые эффекты, оплата, расход, размещение на Поясе и постоянные улучшения разрешаются Мастером; автоматического применения нет.</p>
+    <p class="hk-muted">Источник: {{system.sourceLocator}}</p>
+    {{else}}
     <div class="row"><label>{{localize "HKRPG.Quality"}}</label><input type="number" name="system.quality" value="{{system.quality}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Weight"}}</label><input type="number" name="system.weight" value="{{system.weight}}"/></div>
+    {{/if}}
     <div class="row"><label>{{localize "HKRPG.Quantity"}}</label><input type="number" name="system.quantity" value="{{system.quantity}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.equipped" {{checked system.equipped}}/></div>
   </section>

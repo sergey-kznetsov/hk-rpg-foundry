@@ -420,7 +420,12 @@
       "equipped": false,
       "price": 0,
       "effects": [],
-      "notes": ""
+      "notes": "",
+      "weightClass": "",
+      "priceMode": "",
+      "manualResolution": false,
+      "gearRules": {},
+      "sourceLocator": ""
     }
   }
 }

@@ -25,6 +25,11 @@ class HKBaseItemSheet extends ItemSheet {
     data.isCharm = this.item.type === "charm";
     data.isConsumable = this.item.type === "consumable";
     data.isGear = this.item.type === "gear";
+    if(data.isGear){
+      const s=this.item.system??{};
+      data.gearWeightLabel=s.weightClass==="light"?"Лёгкий":s.weightClass==="unspecified"?"Не указан":s.weight??"Не указан";
+      data.gearPriceLabel=s.priceMode==="variable"?"Различная":s.priceMode==="find-only"?"Только найти":s.priceMode==="per-increment"?String(s.price)+" за +1 ячейку":s.price??"Не указана";
+    }
     data.isShield = this.item.type === "shield";
     data.isFocus = this.item.type === "focus";
     data.effectsJson = JSON.stringify(this.item.system?.effects ?? [], null, 2);

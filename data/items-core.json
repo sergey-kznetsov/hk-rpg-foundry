@@ -3311,49 +3311,983 @@
       }
     ],
     "gear": [
-      "Кирка",
-      "Лом",
-      "Камуфляжный плащ",
-      "Удочка",
-      "Книга",
-      "Набор хирурга",
-      "Набор вора",
-      "Молот и крюки",
-      "Пила",
-      "Приборы для измерения",
-      "Патронташ",
-      "Нарядная одежда",
-      "Сухая соломинка",
-      "1 клетка нитки",
-      "1 клетка лески",
-      "1 клетка запала для склянки",
-      "Спичка",
-      "Лист осиной бумаги",
-      "Флакон чернил",
-      "Травяной бальзам",
-      "Бинты, покрытые пыльцой",
-      "Лоскутная заплатка",
-      "Заплатка для брони",
-      "Ремонтный воск",
-      "Брус Панцирного Древа",
-      "Кусок руды",
-      "Кусок Бледной руды",
-      "Священный лепесток",
-      "Благословенный осколок",
-      "Осколок сосуда",
-      "Ячейка для Метки",
-      "Подсумок",
-      "Седло",
-      "Светокамень",
-      "Лампочка Светомухи",
-      "Светомуший фонарь",
-      "Ловец снов",
-      "Сальник",
-      "Священный янтарь",
-      "Кристальное сердце",
-      "Клешня богомола",
-      "Накидка мотылька",
-      "Монаршие крылья"
+      {
+        "name": "Кирка",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Добыча, раскопки. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Болт, Метательный болт.",
+            "application": "Добыча, раскопки",
+            "weaponAnalogues": [
+              "Болт",
+              "Метательный болт"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Добыча, раскопки. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Болт, Метательный болт.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Лом",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Испытания Мощи, вскрытие ящика. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Клык, Крюк.",
+            "application": "Испытания Мощи, вскрытие ящика",
+            "weaponAnalogues": [
+              "Клык",
+              "Крюк"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Испытания Мощи, вскрытие ящика. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Клык, Крюк.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Камуфляжный плащ",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Скрытность. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Сеть.",
+            "application": "Скрытность",
+            "weaponAnalogues": [
+              "Сеть"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Скрытность. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Сеть.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Удочка",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Рыбалка, подцепка предмета. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Посох, Хлыст.",
+            "application": "Рыбалка, подцепка предмета",
+            "weaponAnalogues": [
+              "Посох",
+              "Хлыст"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Рыбалка, подцепка предмета. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Посох, Хлыст.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Книга",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Навык Знания. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+            "application": "Навык Знания",
+            "weaponAnalogues": [],
+            "upgradeAs": "focus",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Навык Знания. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Набор хирурга",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Хирургия, медицина. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+            "application": "Хирургия, медицина",
+            "weaponAnalogues": [],
+            "upgradeAs": "focus",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Хирургия, медицина. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Набор вора",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Вскрытие замков, обезвреживание ловушек. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+            "application": "Вскрытие замков, обезвреживание ловушек",
+            "weaponAnalogues": [],
+            "upgradeAs": "focus",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Вскрытие замков, обезвреживание ловушек. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Молот и крюки",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Скалолазание. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Болт.",
+            "application": "Скалолазание",
+            "weaponAnalogues": [
+              "Болт"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Скалолазание. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Болт.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Пила",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": 1,
+          "weightClass": "",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Строительство, вырубка растений. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Крюк, Отпорный крюк.",
+            "application": "Строительство, вырубка растений",
+            "weaponAnalogues": [
+              "Крюк",
+              "Отпорный крюк"
+            ],
+            "upgradeAs": "weapon",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Строительство, вырубка растений. Качество инструмента определяет число добавочных перебрасываемых костей. Оружейные аналоги: Крюк, Отпорный крюк.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Приборы для измерения",
+        "system": {
+          "kind": "tool",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 1,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Подходящие проверки: Строительство, установка ловушек. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+            "application": "Строительство, установка ловушек",
+            "weaponAnalogues": [],
+            "upgradeAs": "focus",
+            "hasQuality": true
+          },
+          "description": "Подходящие проверки: Строительство, установка ловушек. Качество инструмента определяет число добавочных перебрасываемых костей. Используется только как инструмент.",
+          "sourceLocator": "RUS v1.8, с. 111, Инструменты"
+        }
+      },
+      {
+        "name": "Патронташ",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "per-increment",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "За каждые 50 Гео, вложенные в патронташ, добавляется 1 ячейка Пояса.",
+            "beltSlotsPerIncrement": 1,
+            "priceIncrement": 50,
+            "priceMode": "per-increment",
+            "hasQuality": false
+          },
+          "description": "За каждые 50 Гео, вложенные в патронташ, добавляется 1 ячейка Пояса.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Нарядная одежда",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Привлекательность владельца увеличивается на 0,5.",
+            "appealBonus": 0.5,
+            "hasQuality": false
+          },
+          "description": "Привлекательность владельца увеличивается на 0,5.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Сухая соломинка",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Переносной насос для жидкости. Склянку распыляет Малым конусом, а склянку с Окружением+ — Большим конусом.",
+            "flaskCone": "small",
+            "areaPlusCone": "large",
+            "hasQuality": false
+          },
+          "description": "Переносной насос для жидкости. Склянку распыляет Малым конусом, а склянку с Окружением+ — Большим конусом.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "1 клетка нитки",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 1,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Одна клетка нити выдерживает Нагрузку до 5; при превышении рвётся.",
+            "lengthCells": 1,
+            "maxLoad": 5,
+            "hasQuality": false
+          },
+          "description": "Одна клетка нити выдерживает Нагрузку до 5; при превышении рвётся.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "1 клетка лески",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 5,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Паучья леска длиной в клетку выдерживает Нагрузку до 10.",
+            "lengthCells": 1,
+            "maxLoad": 10,
+            "hasQuality": false
+          },
+          "description": "Паучья леска длиной в клетку выдерживает Нагрузку до 10.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "1 клетка запала для склянки",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 5,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Горящий запал активирует прикреплённую к нему склянку.",
+            "lengthCells": 1,
+            "hasQuality": false
+          },
+          "description": "Горящий запал активирует прикреплённую к нему склянку.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Спичка",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": 0,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Оружейное применение: Качество 0, базовый урон 1. Зажжённая спичка освещает до 4 клеток, причиняет 1 природный урон огнём и сгорает к концу сцены.",
+            "quality": 0,
+            "baseDamage": 1,
+            "litNaturalFireDamage": 1,
+            "lightRange": 4,
+            "expires": "scene-end",
+            "hasQuality": true
+          },
+          "description": "Оружейное применение: Качество 0, базовый урон 1. Зажжённая спичка освещает до 4 клеток, причиняет 1 природный урон огнём и сгорает к концу сцены.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Лист осиной бумаги",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 5,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Прочная бумага для записей.",
+            "hasQuality": false
+          },
+          "description": "Прочная бумага для записей.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Флакон чернил",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Используется для письма.",
+            "hasQuality": false
+          },
+          "description": "Используется для письма.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Травяной бальзам",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 15,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "При Отдыхе естественное восстановление Сердец увеличивается на 1.",
+            "restHeartBonus": 1,
+            "hasQuality": false
+          },
+          "description": "При Отдыхе естественное восстановление Сердец увеличивается на 1.",
+          "sourceLocator": "RUS v1.8, с. 112, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Бинты, покрытые пыльцой",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 30,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "При Отдыхе естественное восстановление Сердец увеличивается на 2.",
+            "restHeartBonus": 2,
+            "hasQuality": false
+          },
+          "description": "При Отдыхе естественное восстановление Сердец увеличивается на 2.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Лоскутная заплатка",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Вне боя восстанавливает 1 Прочность брони.",
+            "armorDurabilityRestore": 1,
+            "outOfCombat": true,
+            "hasQuality": false
+          },
+          "description": "Вне боя восстанавливает 1 Прочность брони.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Заплатка для брони",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 20,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Вне боя восстанавливает 2 Прочности брони.",
+            "armorDurabilityRestore": 2,
+            "outOfCombat": true,
+            "hasQuality": false
+          },
+          "description": "Вне боя восстанавливает 2 Прочности брони.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Ремонтный воск",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "За 1 Выносливость можно сразу восстановить 2 Прочности/Износа снаряжения либо до 2 Панциря жука.",
+            "staminaCost": 1,
+            "equipmentRestore": 2,
+            "shellRestoreMax": 2,
+            "hasQuality": false
+          },
+          "description": "За 1 Выносливость можно сразу восстановить 2 Прочности/Износа снаряжения либо до 2 Панциря жука.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Брус Панцирного Древа",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": 1,
+          "weightClass": "",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Материал для изготовления щитов, доспехов, мебели и построек.",
+            "hasQuality": false
+          },
+          "description": "Материал для изготовления щитов, доспехов, мебели и построек.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Кусок руды",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Материал для оружия и инструментов.",
+            "hasQuality": false
+          },
+          "description": "Материал для оружия и инструментов.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Кусок Бледной руды",
+        "system": {
+          "kind": "treasure",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": 1,
+          "weightClass": "",
+          "price": 1000,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Особо редкая руда для улучшения оружия.",
+            "hasQuality": false
+          },
+          "description": "Особо редкая руда для улучшения оружия.",
+          "sourceLocator": "RUS v1.8, с. 113, Сокровища и полезные предметы"
+        }
+      },
+      {
+        "name": "Священный лепесток",
+        "system": {
+          "kind": "find",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "unspecified",
+          "price": null,
+          "priceMode": "variable",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Три лепестка исчезают при увеличении максимума Сердец на 1.",
+            "resource": "heart",
+            "required": 3,
+            "bonus": 1,
+            "consumedOnApply": true
+          },
+          "description": "Три лепестка исчезают при увеличении максимума Сердец на 1.",
+          "sourceLocator": "RUS v1.8, с. 113, Находки"
+        }
+      },
+      {
+        "name": "Благословенный осколок",
+        "system": {
+          "kind": "find",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "unspecified",
+          "price": null,
+          "priceMode": "variable",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Три осколка янтаря исчезают при увеличении максимума Выносливости на 1.",
+            "resource": "stam",
+            "required": 3,
+            "bonus": 1,
+            "consumedOnApply": true
+          },
+          "description": "Три осколка янтаря исчезают при увеличении максимума Выносливости на 1.",
+          "sourceLocator": "RUS v1.8, с. 113, Находки"
+        }
+      },
+      {
+        "name": "Осколок сосуда",
+        "system": {
+          "kind": "find",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "unspecified",
+          "price": null,
+          "priceMode": "variable",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Три осколка исчезают при увеличении максимума Души на 1.",
+            "resource": "soul",
+            "required": 3,
+            "bonus": 1,
+            "consumedOnApply": true
+          },
+          "description": "Три осколка исчезают при увеличении максимума Души на 1.",
+          "sourceLocator": "RUS v1.8, с. 113, Находки"
+        }
+      },
+      {
+        "name": "Ячейка для Метки",
+        "system": {
+          "kind": "find",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "unspecified",
+          "price": null,
+          "priceMode": "variable",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Прикрепление к телу добавляет место для одной Метки.",
+            "resource": "marks",
+            "required": 1,
+            "bonus": 1
+          },
+          "description": "Прикрепление к телу добавляет место для одной Метки.",
+          "sourceLocator": "RUS v1.8, с. 113, Находки"
+        }
+      },
+      {
+        "name": "Подсумок",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Вес до 1 внутри не учитывается в Нагрузке; избыток учитывается. Содержимое защищено от среды, пока цел подсумок; единственный предмет доступен как предмет Пояса. Свет внутри продолжает освещать.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "loadExemptMax": 1
+          },
+          "description": "Вес до 1 внутри не учитывается в Нагрузке; избыток учитывается. Содержимое защищено от среды, пока цел подсумок; единственный предмет доступен как предмет Пояса. Свет внутри продолжает освещать.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Седло",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Вес одного переносимого жука считается на 2 меньше.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "carriedBugWeightReduction": 2
+          },
+          "description": "Вес одного переносимого жука считается на 2 меньше.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Светокамень",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": 1,
+          "weightClass": "",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Слабое освещение до 1 клетки, в свободной руке — до 2.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "lightRange": 1,
+            "heldLightRange": 2
+          },
+          "description": "Слабое освещение до 1 клетки, в свободной руке — до 2.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Лампочка Светомухи",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 25,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Слабое освещение до 3 клеток, в руке — до 5. Может разбиться от падения или повреждения, выпустив светомуху.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "lightRange": 3,
+            "heldLightRange": 5
+          },
+          "description": "Слабое освещение до 3 клеток, в руке — до 5. Может разбиться от падения или повреждения, выпустив светомуху.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Светомуший фонарь",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": 1,
+          "weightClass": "",
+          "price": 50,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Слабое освещение до 4 клеток, в руке — до 6. Прочность 4, как у брони.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "lightRange": 4,
+            "heldLightRange": 6,
+            "durabilityMax": 4
+          },
+          "description": "Слабое освещение до 4 клеток, в руке — до 6. Прочность 4, как у брони.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Ловец снов",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 100,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Пустой ловец можно зарядить над свежим трупом; хранит 1 Душу, извлекаемую действием Концентрации.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "soulCapacity": 1
+          },
+          "description": "Пустой ловец можно зарядить над свежим трупом; хранит 1 Душу, извлекаемую действием Концентрации.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Сальник",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": 10,
+          "priceMode": "fixed",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "За Отдых даёт жир на одну склянку; жир на носителе не стирается и не изнашивается при ношении.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "fatFlasksPerRest": 1,
+            "linkedFlaskId": "consumable-0059"
+          },
+          "description": "За Отдых даёт жир на одну склянку; жир на носителе не стирается и не изнашивается при ношении.",
+          "sourceLocator": "RUS v1.8, с. 114, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Священный янтарь",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": null,
+          "priceMode": "find-only",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Великий Рывок доступен, пока жук ещё не двигался в этот ход; тратит всю Скорость и ведёт по одному горизонтальному направлению до стены или добровольной остановки.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "sourceVariantGroup": "Священный янтарь или Кристальное сердце",
+            "alternateContentId": "gear-0040",
+            "greatDash": true
+          },
+          "description": "Великий Рывок доступен, пока жук ещё не двигался в этот ход; тратит всю Скорость и ведёт по одному горизонтальному направлению до стены или добровольной остановки.",
+          "sourceLocator": "RUS v1.8, с. 115, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Кристальное сердце",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": null,
+          "priceMode": "find-only",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Великий Рывок доступен, пока жук ещё не двигался в этот ход; тратит всю Скорость и ведёт по одному горизонтальному направлению до стены или добровольной остановки.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "sourceVariantGroup": "Священный янтарь или Кристальное сердце",
+            "alternateContentId": "gear-0039",
+            "greatDash": true
+          },
+          "description": "Великий Рывок доступен, пока жук ещё не двигался в этот ход; тратит всю Скорость и ведёт по одному горизонтальному направлению до стены или добровольной остановки.",
+          "sourceLocator": "RUS v1.8, с. 115, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Клешня богомола",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": null,
+          "priceMode": "find-only",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Даёт действие как у Карабкающегося; при наличии этой Черты позволяет лазать по скользким поверхностям.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "grantsClimbing": true
+          },
+          "description": "Даёт действие как у Карабкающегося; при наличии этой Черты позволяет лазать по скользким поверхностям.",
+          "sourceLocator": "RUS v1.8, с. 115, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Накидка мотылька",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": null,
+          "priceMode": "find-only",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "Максимальная дистанция Рывка и Прыжка увеличивается на 1.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "dashDistanceBonus": 1,
+            "jumpDistanceBonus": 1
+          },
+          "description": "Максимальная дистанция Рывка и Прыжка увеличивается на 1.",
+          "sourceLocator": "RUS v1.8, с. 115, Предметы Пояса"
+        }
+      },
+      {
+        "name": "Монаршие крылья",
+        "system": {
+          "kind": "belt",
+          "quantity": 1,
+          "equipped": false,
+          "quality": null,
+          "weight": null,
+          "weightClass": "light",
+          "price": null,
+          "priceMode": "find-only",
+          "manualResolution": true,
+          "gearRules": {
+            "effect": "В свой ход можно потратить Душу для применения Полёта. При наличии Малого полёта или Полёта их расход Выносливости уменьшается на 1. Число единиц Души в этой строке не указано.",
+            "beltSlots": 1,
+            "requiresOnBelt": true,
+            "flightStaminaReduction": 1,
+            "flightSoulCost": null
+          },
+          "description": "В свой ход можно потратить Душу для применения Полёта. При наличии Малого полёта или Полёта их расход Выносливости уменьшается на 1. Число единиц Души в этой строке не указано.",
+          "sourceLocator": "RUS v1.8, с. 115, Предметы Пояса"
+        }
+      }
     ],
     "charm": [
       "Дыхание Ночи",
