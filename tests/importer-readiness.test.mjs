@@ -129,7 +129,9 @@ test("item import creates 305 source-backed records and zero guessed index-only 
       assert.equal(group.length,expected);
       assert(group.every(i=>i.folder?.id===folder.id&&i.system.manualResolution===true));
     }
-    assert(!e.items.some(i=>i.name==="Дыхание Ночи"));
+    for(const entry of fixtures["content-registry"].records.filter(r=>r.state==="INDEX_ONLY"&&!["npc","creature"].includes(r.type))){
+      assert(!e.items.some(i=>i.getFlag("hk-rpg","contentId")===entry.id),"Index-only item imported: "+entry.id);
+    }
     assert.equal(e.calls.filter(c=>c.type==="items-create").length,1);
     const second=await HKContentImporter.importItems();
     assert.equal(second.created,0);
