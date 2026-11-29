@@ -949,6 +949,58 @@
         "preparedArchive": "MP09A_approved_Z1A.zip",
         "preparedArchiveFileId": "file_00000000ff24824687d88a94382356be",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "Z1-B-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил лист Z1-B из четырёх зелий; порядок слева направо.",
+        "generationId": "bd699ceb-4bb6-4308-9bfa-e2578cdceab6",
+        "sourceFile": "a_clean_highly_detailed_digital_illustration_on_a.png",
+        "sourceSha256": "9132f79a04cc9b39f806f9b80424314782ef724a9b356c516d9834648492a03f",
+        "entries": [
+          {
+            "contentId": "consumable-0019",
+            "name": "Светопыль",
+            "preparedFile": "consumable-0019.webp",
+            "sha256": "cc4e2111e9739b5230a423c3ae63c7190c74c405699a4e26cad6cc5cf8f1359d",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0020",
+            "name": "Тараканье молочко",
+            "preparedFile": "consumable-0020.webp",
+            "sha256": "c87ea84707ec2f8d022dcae191e2321653b03162a75114bc590724ac13cab0c5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0021",
+            "name": "Мутаген",
+            "preparedFile": "consumable-0021.webp",
+            "sha256": "c7e6efe69fef7af777a07aabc22c131b29e932b10e1cad456c561424d8c7ba34",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0022",
+            "name": "Объятья вдовы",
+            "preparedFile": "consumable-0022.webp",
+            "sha256": "45d78b1a51ed0d0d28a711d548465a19bb824534fd05f657117969212918dc56",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_Z1B.zip",
+        "preparedArchiveFileId": "file_00000000182c8246afddd878ec11ab4b",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
