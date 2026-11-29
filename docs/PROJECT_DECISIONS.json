@@ -660,6 +660,58 @@
         "preparedArchive": "MP09A_approved_T1A.zip",
         "preparedArchiveFileId": "file_000000002c4482468434113522b9df82",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "T1-B-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил T1-B, лист 2×2.",
+        "generationId": "6609af9a-a631-4640-902d-21d3f7505a82",
+        "sourceFile": "a_clean_png_style_illustration_on_a_transparent_ch.png",
+        "sourceSha256": "f3d9b680a1326328ecde4314482d8fd71d82c994c7f6187e48fc86d901b23648",
+        "entries": [
+          {
+            "contentId": "consumable-0040",
+            "name": "Заводной Звонокрыл",
+            "preparedFile": "consumable-0040.webp",
+            "sha256": "629d55be7a8442dcd71f0a03e2544d2de24213f8f560c3bd82847c12ce5a247f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0041",
+            "name": "Заводной Плевун",
+            "preparedFile": "consumable-0041.webp",
+            "sha256": "7bb74db040c2c66b3cd932ddd73bafc722755ab92ce6af376f4ec9eee9a761d0",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0042",
+            "name": "Гигантский Пожиратель Глупцов",
+            "preparedFile": "consumable-0042.webp",
+            "sha256": "40f8db599a1f4e6f82256f00976e6a5774bcf967e44cca472dfc40c1d6620ce8",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0043",
+            "name": "Тотем",
+            "preparedFile": "consumable-0043.webp",
+            "sha256": "29ff4140328437fe816e206e4ff57a10188678691999984c9ff72fba3ec70fb2",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_T1B.zip",
+        "preparedArchiveFileId": "file_00000000d38082468d190aa18ff9c0e1",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
