@@ -117,7 +117,9 @@
         "currentVisualDecision": "REWORK",
         "published": false,
         "reason": "Нужна повторная стилистическая проверка по эталону 41 ранее утверждённой иконки",
-        "replaceOnlyAfterNewExplicitApproval": true
+        "replaceOnlyAfterNewExplicitApproval": true,
+        "newVariantDecision": "APPROVED_PENDING_BINARY_PUBLICATION",
+        "newVariant": "F2-v2"
       }
     },
     "technicalPublishedAssetCount": 45,
@@ -463,6 +465,103 @@
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F4B.zip",
         "preparedArchiveFileId": "file_00000000309482469b9b97cccc8c10bf",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "F2-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+        "generationId": "1aa9f334-b429-4227-a956-6ec6b98acabc",
+        "sourceFile": "a_clean_high_detail_digital_illustration_on_a_tra.png",
+        "sourceSha256": "2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d",
+        "entries": [
+          {
+            "contentId": "consumable-0001",
+            "name": "Сырые растения",
+            "preparedFile": "consumable-0001.webp",
+            "sha256": "60d6eb34ce3191599037b3225c5df129fa069e2f4fe4789376df81b4df1a7a7b",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0002",
+            "name": "Сырое мясо",
+            "preparedFile": "consumable-0002.webp",
+            "sha256": "5f5b6d69055d71577cc028b835cf2d7f0f8705c65bbccf4ce2303c54112dfbe6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0003",
+            "name": "Сырые грибы",
+            "preparedFile": "consumable-0003.webp",
+            "sha256": "4943e424ca4761e9d31b0e60e5aae74dabc2d0d431a62c15228fcd768cdf4d29",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0004",
+            "name": "Паек с растениями",
+            "preparedFile": "consumable-0004.webp",
+            "sha256": "fbc8722a5829ca1439ec5f940c23f4251b05656a28eabfae4b2b32232003e856",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0005",
+            "name": "Паек с мясом",
+            "preparedFile": "consumable-0005.webp",
+            "sha256": "8c916e540c4e6c4864cfbb3bce91496dc6c79df90965f278a8b5ad75afc37f4f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0006",
+            "name": "Паек с грибами",
+            "preparedFile": "consumable-0006.webp",
+            "sha256": "f8fc21e804751be714e4fee3cb12f418039d21f85a8dc8bc2019d9a723b6de64",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0007",
+            "name": "Нектар",
+            "preparedFile": "consumable-0007.webp",
+            "sha256": "0c08872137d3a51a66f69df0a80f0ef0f8330b5f19bdf2ac7ecd78ba8f98de8c",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0008",
+            "name": "Мед",
+            "preparedFile": "consumable-0008.webp",
+            "sha256": "02f9e2eb1e2779ba9715ff34b18890a811093069093627aaaec9731ade487f0e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0009",
+            "name": "Амброзия",
+            "preparedFile": "consumable-0009.webp",
+            "sha256": "1845823c61d2aefd2ad5d6051b69a91ec9afe2d2b944006179fb1a16b9bbbae7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_F2.zip",
+        "preparedArchiveFileId": "file_000000009bcc8246a095100720afd6ed",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
