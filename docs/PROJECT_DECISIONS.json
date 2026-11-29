@@ -97,7 +97,9 @@
         "publishedWebPRemainForLegacyWorlds": true,
         "eligibleForNewImport": false,
         "eligibleForAutoIconSync": false,
-        "replaceOnlyAfterNewExplicitApproval": true
+        "replaceOnlyAfterNewExplicitApproval": true,
+        "newVariantDecision": "APPROVED_PENDING_BINARY_PUBLICATION",
+        "newVariant": "F1-v2"
       },
       "F2": {
         "contentIds": [
@@ -163,7 +165,158 @@
       "assets/items/weapons/weapon-0033.webp": "d6c537e66002ad37f8b0d3a68d8107360f3fcbdb826d36c1fd5eb68029eacff8",
       "assets/items/weapons/weapon-0034.webp": "80314ab668a877d26f0933b6510fe8bc2b36cf9ef052f8d094fb2883ff9ed83d"
     },
-    "frozenReferencesRule": "Не менять байты 41 старых утверждённых иконок без отдельного прямого решения владельца и обновления эталонной контрольной суммы"
+    "frozenReferencesRule": "Не менять байты 41 старых утверждённых иконок без отдельного прямого решения владельца и обновления эталонной контрольной суммы",
+    "pendingApprovedBatches": [
+      {
+        "batch": "F1-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: «F1 согласован, давай дальше по загруженным предметам»",
+        "generationId": "dc7f6ac9-670c-46a8-9ffc-0d8e7c1ee8f0",
+        "sourceFile": "a_clean_png_transparent_background_illustration_of.png",
+        "sourceSha256": "44f22a1c7732293d9aeff8fe7a27d95e78c298dcd40195880899456ebd7623a1",
+        "entries": [
+          {
+            "contentId": "focus-0001",
+            "name": "Талисман",
+            "preparedFile": "focus-0001.webp",
+            "sha256": "fc7039658b028d0e4abe3d94b07a0add8d2ee16b6746ce4b699c193e28a38c4d",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "focus-0002",
+            "name": "Палочка",
+            "preparedFile": "focus-0002.webp",
+            "sha256": "eef54fc6320aa1b1ca242cde0c781e5e402f1f819cb43a604521fec08bf77757",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "focus-0003",
+            "name": "Скипетр",
+            "preparedFile": "focus-0003.webp",
+            "sha256": "a05f69fb9cae24315490c48a443f0709da5455447d3e49eb86abf29583c13bd5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "focus-0004",
+            "name": "Посох фокусировки",
+            "preparedFile": "focus-0004.webp",
+            "sha256": "6c6d39fb824b4170bd12221718a7e1391dafaf19d71ffdb0344bd4dfe68cbe88",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_F1_F3.zip",
+        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74",
+        "blocker": "Контейнер не разрешает DNS github.com; GitHub create_blob принимает base64-строку, не ссылку на локальный файл; автоматическая передача подготовленных бинарных файлов в GitHub не подтверждена."
+      },
+      {
+        "batch": "F3-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+        "generationId": "65116c29-e52c-4a73-91a6-fa4077716666",
+        "sourceFile": "винтажные_флаконы_одобрения_1_9.png",
+        "sourceSha256": "c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a",
+        "entries": [
+          {
+            "contentId": "consumable-0056",
+            "name": "Склянка с водой",
+            "preparedFile": "consumable-0056.webp",
+            "sha256": "b4111074f0ccd5a46549d49b0c3af8c1b8f31198e1e410b14cbb70e72837eef5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0057",
+            "name": "Склянка с кровью",
+            "preparedFile": "consumable-0057.webp",
+            "sha256": "b31d9e3cfd24a7453f94354b380a5c52468621c4f03d50455d45f5c22735ec14",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0058",
+            "name": "Склянка с токсином",
+            "preparedFile": "consumable-0058.webp",
+            "sha256": "86c31ca7a58153a2c3ca6165cbfc2164b6d0b51ecf9c93ae0b71253a324ebef4",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0059",
+            "name": "Склянка с жиром",
+            "preparedFile": "consumable-0059.webp",
+            "sha256": "ef30c3214b6fdcfa4158d3012974a87e1533b7edde75155a019861188b81ad51",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0060",
+            "name": "Горючая склянка",
+            "preparedFile": "consumable-0060.webp",
+            "sha256": "d44dbbd0369ec8abf5b214f1aa9c8de6732b6ae4cd5d8fde996c30b57d740316",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0061",
+            "name": "Склянка с дымом",
+            "preparedFile": "consumable-0061.webp",
+            "sha256": "c6e24209cf2b2d413e875877cd2c99846b3551e06e243d835d611b21ed4472b9",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0062",
+            "name": "Ржавильная склянка",
+            "preparedFile": "consumable-0062.webp",
+            "sha256": "eee812624c526a21fcbcb42d4f723361d5c4ed1079b54507a2ec13a6ae641dc8",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0063",
+            "name": "Феромонная склянка",
+            "preparedFile": "consumable-0063.webp",
+            "sha256": "449fb59b61096d49ad1d87f95b3c209963d3b2566b5fd39bea8496a950bf4f5e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0064",
+            "name": "Склянка с пыльцой",
+            "preparedFile": "consumable-0064.webp",
+            "sha256": "632a4b2fed5aa5a2bff9b94d4b8b2c07842673650a0ed1ad2a3c2c3c49250f98",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_F1_F3.zip",
+        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74",
+        "blocker": "Контейнер не разрешает DNS github.com; GitHub create_blob принимает base64-строку, не ссылку на локальный файл; автоматическая передача подготовленных бинарных файлов в GitHub не подтверждена."
+      }
+    ]
   },
   "currentConflictsAndResolutions": [
     {
@@ -175,6 +328,11 @@
       "id": "C-002",
       "conflict": "F2 ранее получила согласование содержимого, но более позднее требование единого стиля не выполнено",
       "resolution": "F2 не публиковать, пересмотреть визуальный стиль и получить новое согласование конкретной версии"
+    },
+    {
+      "id": "C-003",
+      "conflict": "Новые F1-v2 и F3-v1 явно одобрены; релиз 0.4.52 ещё содержит только старые F1-v1, а коннектор не получил подготовленные байты",
+      "resolution": "Не активировать старый F1-v1 и не менять img/статус реестра без фактических новых файлов. Зафиксировать точные исходники и SHA256 13 новых WebP, завершить публикацию и безопасную привязку после доступной бинарной передачи. F2 и ловушки остаются REWORK."
     }
   ],
   "changesProtocol": {
