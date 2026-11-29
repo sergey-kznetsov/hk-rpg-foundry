@@ -130,6 +130,15 @@
     <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.equipped" {{checked system.equipped}}/></div>
     <div class="row"><label>{{localize "HKRPG.Fragile"}}</label><input type="checkbox" name="system.fragile" {{checked system.fragile}}/></div>
     <div class="row"><label>{{localize "HKRPG.Cursed"}}</label><input type="checkbox" name="system.cursed" {{checked system.cursed}}/></div>
+    {{#if system.charmRules.effect}}
+    <div class="row"><label>Базовая цена (Гео)</label><span>{{system.price}}</span></div>
+    {{#if system.charmRules.sourceAliases.length}}<p><b>Другое название:</b> {{#each system.charmRules.sourceAliases}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
+    <p>Редкие и уникальные амулеты обычно не продаются без решения Мастера. Проклятый или хрупкий вариант получает скидку 100 Гео (минимум 50); хрупкость доступна только до редкой редкости включительно. Варианты и скидки не применяются автоматически.</p>
+    <p><b>Правило:</b> {{system.charmRules.effect}}</p>
+    <p class="hk-muted">Амулеты надеваются и снимаются при Отдыхе; несколько копий одного амулета запрещены. Если остаётся хотя бы одна Метка, можно надеть один амулет сверх лимита: весь получаемый урон удваивается. Хрупкий амулет рассыпается при потере сознания или у Врат Смерти.</p>
+    <p class="hk-muted">Мастер проверяет Метки, уникальность, Переочарование, стоимость и эффект вручную. Отметка «Надето» сама по себе не применяет это документное правило.</p>
+    <p class="hk-muted">Источник: {{system.sourceLocator}}</p>
+    {{/if}}
   </section>
   {{/if}}
 

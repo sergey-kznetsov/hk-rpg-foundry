@@ -4290,62 +4290,1238 @@
       }
     ],
     "charm": [
-      "Дыхание Ночи",
-      "Ловкий Инстинкт",
-      "Трюкач",
-      "Янтарная Чаша",
-      "Снайперский Прием",
-      "Глубокая Фокусировка",
-      "Сияющая Душа",
-      "Панцирь Бальдра",
-      "Отнятое Сердце",
-      "Павший Защитник",
-      "Блестящая Душа",
-      "Ядро Славы",
-      "Первый Камень",
-      "Сердце Славы",
-      "Сердце Очага",
-      "Пылающее Чрево",
-      "Великая Жадность",
-      "Загребущий Рой",
-      "Великое Сердце",
-      "Великая Сила",
-      "Ядро Живокрови",
-      "Сердце Живокрови",
-      "Лёгкий Шаг",
-      "Широкие Карманы",
-      "Спрятанная Стрекоза",
-      "Кровь Улья",
-      "Метка Союзника",
-      "Терпение Охотника",
-      "Облик Унн",
-      "Вооружение Духа",
-      "Быстрые Чары",
-      "Споровый Гриб",
-      "Ловкач",
-      "Крепкий Панцирь",
-      "Возвращающий Рой",
-      "Звездное Сияние",
-      "Запасное Снаряжение",
-      "Герб Защитника",
-      "Капризный Компасс",
-      "Песнь Гусеничек",
-      "Беспечная Мелодия",
-      "Песнь Ткача",
-      "Колючки Страданий",
-      "Наметанный Глаз",
-      "Искажённые Песочные Часы",
-      "Вращающаяся Шестерня",
-      "Метка Хищника",
-      "Выпирающая Мощь",
-      "Язык Темного Охотника",
-      "Дубовый Лотос",
-      "Мрачное Око",
-      "Поцелуй Паразита",
-      "Грация Лепестка",
-      "Взор Славы",
-      "Ржавая Корона",
-      "Общая Душа",
+      {
+        "name": "Дыхание Ночи",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Иммунитет к отрицательным последствиям сильной жары; урон от огненных атак уменьшается на 1.",
+            "heatImmunity": true,
+            "fireAttackDamageReduction": 1
+          },
+          "description": "Иммунитет к отрицательным последствиям сильной жары; урон от огненных атак уменьшается на 1.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ловкий Инстинкт",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "За 1 Выносливость разрешено впитать любой тип урона Грацией вместо Панциря. Полное впитывание считается уклонением.",
+            "staminaCost": 1,
+            "soakStat": "grace",
+            "fullSoakCountsAsDodge": true
+          },
+          "description": "За 1 Выносливость разрешено впитать любой тип урона Грацией вместо Панциря. Полное впитывание считается уклонением.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Трюкач",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Каждое второе применение Рывка или Прыжка не расходует Выносливость.",
+            "freeEvery": 2
+          },
+          "description": "Каждое второе применение Рывка или Прыжка не расходует Выносливость.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Янтарная Чаша",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Клеточные эффекты жидкостей и склянок действуют по всему пути к цели. Окружение+ охватывает и соседние клетки пути; свою клетку можно исключить."
+          },
+          "description": "Клеточные эффекты жидкостей и склянок действуют по всему пути к цели. Окружение+ охватывает и соседние клетки пути; свою клетку можно исключить.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Снайперский Прием",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При метании склянки пращой, рогаткой или пращепультой возможно нанести обычный оружейный урон вдобавок к её эффекту.",
+            "weaponNames": [
+              "Праща",
+              "Рогатка",
+              "Пращепульта"
+            ]
+          },
+          "description": "При метании склянки пращой, рогаткой или пращепультой возможно нанести обычный оружейный урон вдобавок к её эффекту.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Глубокая Фокусировка",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При исцеляющей Фокусировке Души успех на 4 и выше. До следующей Фокусировки нужно пропустить целый ход.",
+            "healingSuccessThreshold": 4,
+            "waitTurns": 1
+          },
+          "description": "При исцеляющей Фокусировке Души успех на 4 и выше. До следующей Фокусировки нужно пропустить целый ход.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сияющая Душа",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "После Отдыха получает 3 Души Славы; запас восстанавливается Отдыхом.",
+            "gloryResource": "soul",
+            "gloryAmount": 3,
+            "recovery": "rest"
+          },
+          "description": "После Отдыха получает 3 Души Славы; запас восстанавливается Отдыхом.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Панцирь Бальдра",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Во время Фокусировки первая атака наносит на 4 урона меньше.",
+            "firstAttackDamageReduction": 4
+          },
+          "description": "Во время Фокусировки первая атака наносит на 4 урона меньше.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Отнятое Сердце",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "После нанесения урона в свой ход следующий полученный урон уменьшается на 1.",
+            "nextDamageReduction": 1
+          },
+          "description": "После нанесения урона в свой ход следующий полученный урон уменьшается на 1.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Павший Защитник",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При парировании или уклонении от атаки с ненулевым уроном её успехи уменьшаются на 1, но не ниже 1.",
+            "attackSuccessReduction": 1,
+            "minSuccesses": 1
+          },
+          "description": "При парировании или уклонении от атаки с ненулевым уроном её успехи уменьшаются на 1, но не ниже 1.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Блестящая Душа",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 1 Душу Славы, пополняемую Отдыхом.",
+            "gloryResource": "soul",
+            "gloryAmount": 1,
+            "recovery": "rest"
+          },
+          "description": "Даёт 1 Душу Славы, пополняемую Отдыхом.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ядро Славы",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 4 Выносливости Славы, пополняемые Отдыхом.",
+            "gloryResource": "stam",
+            "gloryAmount": 4,
+            "recovery": "rest"
+          },
+          "description": "Даёт 4 Выносливости Славы, пополняемые Отдыхом.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Первый Камень",
+        "system": {
+          "rarity": "unique",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Импровизированное метательное оружие не получает штрафа атаки; базовый урон любого метательного оружия не ниже 2.",
+            "improvisedThrowNoPenalty": true,
+            "minThrownBaseDamage": 2
+          },
+          "description": "Импровизированное метательное оружие не получает штрафа атаки; базовый урон любого метательного оружия не ниже 2.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сердце Славы",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 2 Выносливости Славы, пополняемые Отдыхом.",
+            "gloryResource": "stam",
+            "gloryAmount": 2,
+            "recovery": "rest"
+          },
+          "description": "Даёт 2 Выносливости Славы, пополняемые Отдыхом.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сердце Очага",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Игнорирует отрицательные последствия сильного мороза. Природный огонь, безоружные атаки и захваты наносят +1 урона; прочее природное оружие не получает бонуса.",
+            "coldImmunity": true,
+            "damageBonus": 1
+          },
+          "description": "Игнорирует отрицательные последствия сильного мороза. Природный огонь, безоружные атаки и захваты наносят +1 урона; прочее природное оружие не получает бонуса.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Пылающее Чрево",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "В начале хода в бою можно за 1 Душу призвать муху. При видимом враге в пределах 3 клеток каждая муха делает дистанционную атаку одной костью на 1 урон, затем исчезает. Не более 3 мух и 3 атак.",
+            "soulCost": 1,
+            "maxFlies": 3,
+            "maxAttacks": 3,
+            "range": 3,
+            "attackDice": 1,
+            "damage": 1,
+            "combatOnly": true
+          },
+          "description": "В начале хода в бою можно за 1 Душу призвать муху. При видимом враге в пределах 3 клеток каждая муха делает дистанционную атаку одной костью на 1 урон, затем исчезает. Не более 3 мух и 3 атак.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Великая Жадность",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "За убийство разумного живого существа образуется 50 Гео плюс 50 за каждый его Ранг.",
+            "baseGeo": 50,
+            "geoPerRank": 50
+          },
+          "description": "За убийство разумного живого существа образуется 50 Гео плюс 50 за каждый его Ранг.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Загребущий Рой",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "По желанию рой приносит деньги из незапертой комнаты и обозначает руду и контейнеры с ценностями."
+          },
+          "description": "По желанию рой приносит деньги из незапертой комнаты и обозначает руду и контейнеры с ценностями.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Великое Сердце",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Максимум Сердец увеличивается на 1.",
+            "heartMaxBonus": 1
+          },
+          "description": "Максимум Сердец увеличивается на 1.",
+          "sourceLocator": "RUS v1.8, с. 76, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Великая Сила",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При нанесении вероятного урона атака получает дополнительный 1 урон.",
+            "damageBonus": 1
+          },
+          "description": "При нанесении вероятного урона атака получает дополнительный 1 урон.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ядро Живокрови",
+        "system": {
+          "rarity": "rare",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 4 Сердца Живокрови с восстановлением при Отдыхе.",
+            "lifeblood": 4,
+            "recovery": "rest"
+          },
+          "description": "Даёт 4 Сердца Живокрови с восстановлением при Отдыхе.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сердце Живокрови",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 2 Сердца Живокрови с восстановлением при Отдыхе.",
+            "lifeblood": 2,
+            "recovery": "rest"
+          },
+          "description": "Даёт 2 Сердца Живокрови с восстановлением при Отдыхе.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Лёгкий Шаг",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Вход в клетку активации не запускает ловушку, если общий Вес носителя, включая тело, не больше 3.",
+            "maxTotalWeight": 3
+          },
+          "description": "Вход в клетку активации не запускает ловушку, если общий Вес носителя, включая тело, не больше 3.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Широкие Карманы",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При Рывке или движении после уклонения можно оставить ловушку с Пояса на прежней клетке. Без готовой ловушки можно создать её из Припасов по известному рецепту."
+          },
+          "description": "При Рывке или движении после уклонения можно оставить ловушку с Пояса на прежней клетке. Без готовой ловушки можно создать её из Припасов по известному рецепту.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Спрятанная Стрекоза",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт Черту Прыгающий; если она уже есть, расход Выносливости на Прыжок уменьшается на 1.",
+            "grantedTrait": "Прыгающий",
+            "existingTraitStaminaReduction": 1
+          },
+          "description": "Даёт Черту Прыгающий; если она уже есть, расход Выносливости на Прыжок уменьшается на 1.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Кровь Улья",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При получении урона, если есть хотя бы 1 Сердце, в конце следующего своего хода восстанавливает 1 Сердце. Повторный запуск только после восстановления.",
+            "minHeart": 1,
+            "heal": 1,
+            "delay": "next-own-turn-end"
+          },
+          "description": "При получении урона, если есть хотя бы 1 Сердце, в конце следующего своего хода восстанавливает 1 Сердце. Повторный запуск только после восстановления.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Метка Союзника",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Можно парировать атаку за соседнего союзника, если он сам не защищается парированием или уклонением. При частичном парировании либо оставшемся эффекте носитель становится целью."
+          },
+          "description": "Можно парировать атаку за соседнего союзника, если он сам не защищается парированием или уклонением. При частичном парировании либо оставшемся эффекте носитель становится целью.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Терпение Охотника",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Ловушки носителя скрыты даже на открытом месте; число успехов равно применяемому навыку. Не запускаются входом в клетку: носитель активирует их в свой ход или подготовленным действием по цели в зоне активации."
+          },
+          "description": "Ловушки носителя скрыты даже на открытом месте; число успехов равно применяемому навыку. Не запускаются входом в клетку: носитель активирует их в свой ход или подготовленным действием по цели в зоне активации.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Облик Унн",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Первая Фокусировка за ход не заканчивает ход. Обычное и вынужденное перемещение её не прерывает; расход Выносливости и реакции всё ещё прерывают.",
+            "sourceAliases": [
+              "Мистический Поток"
+            ]
+          },
+          "description": "Первая Фокусировка за ход не заканчивает ход. Обычное и вынужденное перемещение её не прерывает; расход Выносливости и реакции всё ещё прерывают.",
+          "sourceLocator": "RUS v1.8, с. 77–78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Вооружение Духа",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Вес оружия и брони уменьшается на 1; парирование оружием и Дисбаланс тяжёлого оружия остаются прежними.",
+            "equipmentWeightReduction": 1
+          },
+          "description": "Вес оружия и брони уменьшается на 1; парирование оружием и Дисбаланс тяжёлого оружия остаются прежними.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Быстрые Чары",
+        "system": {
+          "rarity": "unique",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Первое ускоренное заклинание в каждом ходу не требует повышенной цены.",
+            "freeAccelerationsPerTurn": 1
+          },
+          "description": "Первое ускоренное заклинание в каждом ходу не требует повышенной цены.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Споровый Гриб",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При исцелении образуется облако в своей и соседних клетках до начала следующего хода носителя. Враги, завершившие ход в облаке, получают 2 урона.",
+            "damage": 2,
+            "radius": 1,
+            "expires": "next-own-turn-start"
+          },
+          "description": "При исцелении образуется облако в своей и соседних клетках до начала следующего хода носителя. Враги, завершившие ход в облаке, получают 2 урона.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ловкач",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт +2 Скорости и 1 добавочный переброс Инициативы.",
+            "speedBonus": 2,
+            "initiativeRerolls": 1
+          },
+          "description": "Даёт +2 Скорости и 1 добавочный переброс Инициативы.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Крепкий Панцирь",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "После получения урона до начала следующего своего хода все последующие атаки получают +1 кость Впитывания, даже если обычно впитывать нельзя.",
+            "soakDiceBonus": 1,
+            "expires": "next-own-turn-start"
+          },
+          "description": "После получения урона до начала следующего своего хода все последующие атаки получают +1 кость Впитывания, даже если обычно впитывать нельзя.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Возвращающий Рой",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Метательное оружие и потраченные снаряды возвращаются в конце своего хода либо в начале следующего при применении вне своего хода. При занятых руках — в сумки/ножны/колчан или на землю. Содержимое склянок расходуется, сосуды возвращаются восстановленными."
+          },
+          "description": "Метательное оружие и потраченные снаряды возвращаются в конце своего хода либо в начале следующего при применении вне своего хода. При занятых руках — в сумки/ножны/колчан или на землю. Содержимое склянок расходуется, сосуды возвращаются восстановленными.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Звездное Сияние",
+        "system": {
+          "rarity": "unique",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 1 Душу Славы, восстанавливающуюся после использования в начале следующего хода.",
+            "gloryResource": "soul",
+            "gloryAmount": 1,
+            "recovery": "next-own-turn-start"
+          },
+          "description": "Даёт 1 Душу Славы, восстанавливающуюся после использования в начале следующего хода.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Запасное Снаряжение",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Максимум Припасов +1. Если запаса нет, получает запас 1 для рецептов от Черт.",
+            "suppliesMaxBonus": 1,
+            "initialSuppliesIfAbsent": 1
+          },
+          "description": "Максимум Припасов +1. Если запаса нет, получает запас 1 для рецептов от Черт.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Герб Защитника",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "По желанию источает запах в соседних клетках. Закончившие там ход жуки получают 1 постепенный урон, срабатывающий в конце их хода. Обладатели Зловонного Облака обычно дружелюбнее, прочие испытывают отвращение.",
+            "sourceAliases": [
+              "Герб Султана"
+            ],
+            "delayedDamage": 1,
+            "radius": 1
+          },
+          "description": "По желанию источает запах в соседних клетках. Закончившие там ход жуки получают 1 постепенный урон, срабатывающий в конце их хода. Обладатели Зловонного Облака обычно дружелюбнее, прочие испытывают отвращение.",
+          "sourceLocator": "RUS v1.8, с. 78–79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Капризный Компасс",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Всегда известно направление на север и примерное положение уже посещённых мест."
+          },
+          "description": "Всегда известно направление на север и примерное положение уже посещённых мест.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Песнь Гусеничек",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При получении урона восстанавливает 1 Душу.",
+            "sourceAliases": [
+              "Награда Выжившего"
+            ],
+            "soulRestore": 1
+          },
+          "description": "При получении урона восстанавливает 1 Душу.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Беспечная Мелодия",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "После урона не от самого себя добавляет 3 кости к запасу амулета. При получении урона можно бросить накопленные кости, уменьшив урон на успехи; другие триггеры получения урона сохраняются.",
+            "sourceAliases": [
+              "Воля Выжившего"
+            ],
+            "dicePerExternalDamage": 3
+          },
+          "description": "После урона не от самого себя добавляет 3 кости к запасу амулета. При получении урона можно бросить накопленные кости, уменьшив урон на успехи; другие триггеры получения урона сохраняются.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Песнь Ткача",
+        "system": {
+          "rarity": "rare",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "При Отдыхе появляются 3 паука, по одному действию каждого за ход носителя в пределах 4 клеток. Каждый переносит Вес 1; вместе больше. Ближняя атака 3 костями, впитываемый урон по числу атакующих до 2; все три дают +1 к броску. В лагере +1 переброс всех действий. Площадной урон по носителю убивает пауков, если они не потратили действие на укрытие.",
+            "summons": 3,
+            "range": 4,
+            "actionsPerTurn": 1,
+            "carryEach": 1,
+            "attackDice": 3,
+            "maxDamage": 2,
+            "allThreeAttackBonus": 1,
+            "campRerolls": 1
+          },
+          "description": "При Отдыхе появляются 3 паука, по одному действию каждого за ход носителя в пределах 4 клеток. Каждый переносит Вес 1; вместе больше. Ближняя атака 3 костями, впитываемый урон по числу атакующих до 2; все три дают +1 к броску. В лагере +1 переброс всех действий. Площадной урон по носителю убивает пауков, если они не потратили действие на укрытие.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Колючки Страданий",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Получив урон, делает ближнюю атаку всех соседних клеток с 1 успехом и уроном 1.",
+            "fixedSuccesses": 1,
+            "damage": 1,
+            "radius": 1
+          },
+          "description": "Получив урон, делает ближнюю атаку всех соседних клеток с 1 успехом и уроном 1.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Наметанный Глаз",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "После атаки, эффекта или постепенного урона, причинённого носителю жуком, носитель до конца сцены получает +1 кость парирования и уклонения против этого атакующего.",
+            "defenseDiceBonus": 1,
+            "duration": "scene"
+          },
+          "description": "После атаки, эффекта или постепенного урона, причинённого носителю жуком, носитель до конца сцены получает +1 кость парирования и уклонения против этого атакующего.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Искажённые Песочные Часы",
+        "system": {
+          "rarity": "unique",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Постепенный урон носителя, обычно срабатывающий в начале его хода, переносится на конец."
+          },
+          "description": "Постепенный урон носителя, обычно срабатывающий в начале его хода, переносится на конец.",
+          "sourceLocator": "RUS v1.8, с. 79, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Вращающаяся Шестерня",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Даёт 2 Припаса Славы, пополняемые Отдыхом; если запаса не было, можно использовать их для рецептов от Черт.",
+            "gloryResource": "supplies",
+            "gloryAmount": 2,
+            "recovery": "rest"
+          },
+          "description": "Даёт 2 Припаса Славы, пополняемые Отдыхом; если запаса не было, можно использовать их для рецептов от Черт.",
+          "sourceLocator": "RUS v1.8, с. 80, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Метка Хищника",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Жуть носителя увеличивается на 1.",
+            "frightBonus": 1
+          },
+          "description": "Жуть носителя увеличивается на 1.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Выпирающая Мощь",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "При Запугивании можно заменить Жуть третью текущей Сытости.",
+            "satietyDivisor": 3
+          },
+          "description": "При Запугивании можно заменить Жуть третью текущей Сытости.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Язык Темного Охотника",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Первый Обман конкретного жука получает +1 к броску, все последующие против него −1.",
+            "firstDeceiveBonus": 1,
+            "laterDeceivePenalty": -1
+          },
+          "description": "Первый Обман конкретного жука получает +1 к броску, все последующие против него −1.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Дубовый Лотос",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Привлекательность увеличивается на 1.",
+            "appealBonus": 1
+          },
+          "description": "Привлекательность увеличивается на 1.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Мрачное Око",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Невидимая атака по носителю получает штраф к атаке, равный его Жути."
+          },
+          "description": "Невидимая атака по носителю получает штраф к атаке, равный его Жути.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Поцелуй Паразита",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Поцелуй согласного жука может причинить ему 2 магического урона и восстановить носителю 2 Сердца.",
+            "magicDamage": 2,
+            "heartRestore": 2,
+            "willingTarget": true
+          },
+          "description": "Поцелуй согласного жука может причинить ему 2 магического урона и восстановить носителю 2 Сердца.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Грация Лепестка",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "При перемещении вследствие уклонения можно использовать Привлекательность вместо Грации."
+          },
+          "description": "При перемещении вследствие уклонения можно использовать Привлекательность вместо Грации.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Взор Славы",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "Фокусировка для выступления: если в конце есть впечатлённый свидетель, носитель выбирает 1 Выносливость Славы или 1 переброс продолжающегося выступления. Не более 1 Выносливости Славы от этого амулета одновременно.",
+            "gloryAmount": 1,
+            "performanceRerolls": 1,
+            "gloryCap": 1
+          },
+          "description": "Фокусировка для выступления: если в конце есть впечатлённый свидетель, носитель выбирает 1 Выносливость Славы или 1 переброс продолжающегося выступления. Не более 1 Выносливости Славы от этого амулета одновременно.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ржавая Корона",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "При спасброске для наложения эффекта заклинания можно использовать Жуть вместо Проницательности."
+          },
+          "description": "При спасброске для наложения эффекта заклинания можно использовать Жуть вместо Проницательности.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Общая Душа",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "При настройке разделяется на две половины. Второй жук надевает половину без расхода Меток; в пределах дистанции, равной Привлекательности основного носителя, они Родственные Души.",
+            "secondaryMarks": 0
+          },
+          "description": "При настройке разделяется на две половины. Второй жук надевает половину без расхода Меток; в пределах дистанции, равной Привлекательности основного носителя, они Родственные Души.",
+          "sourceLocator": "RUS v1.8, с. 81, Амулеты Общения",
+          "effects": []
+        }
+      },
       "Крадущийся Паук",
       "Внимание Дуэлянта",
       "Древняя Сила",
@@ -4396,7 +5572,95 @@
       "Струны Недуга",
       "Обдирание Души",
       "Порыв Души",
-      "Носитель Души"
+      "Носитель Души",
+      {
+        "name": "Благословение Императора",
+        "system": {
+          "rarity": "unique",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Удваивает максимум Выносливости, но каждый ход восстанавливается только 1 Выносливость вместо всего запаса.",
+            "staminaMaxMultiplier": 2,
+            "turnStaminaRestore": 1
+          },
+          "description": "Удваивает максимум Выносливости, но каждый ход восстанавливается только 1 Выносливость вместо всего запаса.",
+          "sourceLocator": "RUS v1.8, с. 75, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Благословение Еретика",
+        "system": {
+          "rarity": "unique",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Запас Сердец увеличивается в 1,5 раза и превращается в Сердца Живокрови; восстановление при Отдыхе. Округление в строке не задано.",
+            "heartMultiplier": 1.5,
+            "convertsToLifeblood": true,
+            "recovery": "rest"
+          },
+          "description": "Запас Сердец увеличивается в 1,5 раза и превращается в Сердца Живокрови; восстановление при Отдыхе. Округление в строке не задано.",
+          "sourceLocator": "RUS v1.8, с. 77, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Быстрая Фокусировка",
+        "system": {
+          "rarity": "unique",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "general",
+            "effect": "Первую Фокусировку в своём ходу нельзя прервать; она завершается в конце хода.",
+            "uninterruptibleFocusPerTurn": 1
+          },
+          "description": "Первую Фокусировку в своём ходу нельзя прервать; она завершается в конце хода.",
+          "sourceLocator": "RUS v1.8, с. 78, Общие Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Око Искателя Королей",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "social",
+            "effect": "При осмотре жука определяет его Пути Ранга 3, навыки уровня мастерства и характеристики от 5.",
+            "rankThreshold": 3,
+            "statThreshold": 5
+          },
+          "description": "При осмотре жука определяет его Пути Ранга 3, навыки уровня мастерства и характеристики от 5.",
+          "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      }
     ]
   }
 }

@@ -387,7 +387,12 @@
       "fragile": false,
       "cursed": false,
       "effects": [],
-      "notes": ""
+      "notes": "",
+      "price": null,
+      "priceMode": "",
+      "manualResolution": false,
+      "charmRules": {},
+      "sourceLocator": ""
     },
     "consumable": {
       "description": "",
