@@ -852,6 +852,103 @@
         "preparedArchive": "MP09A_approved_P1B.zip",
         "preparedArchiveFileId": "file_000000006e1c82469602d92a8d46301f",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "Z1-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+        "generationId": "43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b",
+        "sourceFile": "a_clean_png_style_illustration_sheet_a_3x3_grid_o.png",
+        "sourceSha256": "ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc",
+        "entries": [
+          {
+            "contentId": "consumable-0010",
+            "name": "Экстракт семянки",
+            "preparedFile": "consumable-0010.webp",
+            "sha256": "b8b72aa4c7b1b08b4834dabe680adc5f96e826926c4f3ccc8f5e8a9e23f55098",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0011",
+            "name": "Священная вода",
+            "preparedFile": "consumable-0011.webp",
+            "sha256": "ec555e115552de581f48deb83ddb4eda808281990ae672842392b721c19baeec",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0012",
+            "name": "Фильтрованный сок",
+            "preparedFile": "consumable-0012.webp",
+            "sha256": "c2b2c5d1efbb448b90a8fb323bdf727aaa2526c7b699f5336cae58e8c53bd1fa",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0013",
+            "name": "Ветряная мята",
+            "preparedFile": "consumable-0013.webp",
+            "sha256": "ada05824fc35da140569fea6c4575dc7043617178ef8d54f89b368a8e3f87f29",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0014",
+            "name": "Октопамин",
+            "preparedFile": "consumable-0014.webp",
+            "sha256": "9272991d2c7589acee6df1f2706e8631bbe81725c914d4b8ee4968a78fcc1e87",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0015",
+            "name": "Паучий укус",
+            "preparedFile": "consumable-0015.webp",
+            "sha256": "43483ed19d626df1ea5d472ee9c5bbd9a06a65c846cc69c044bdcc434de7cd70",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0016",
+            "name": "Порошок из корней Айсвейн",
+            "preparedFile": "consumable-0016.webp",
+            "sha256": "c77228099199e1cb62c5f83113cf4ffe2a70d21dac36b6d0bac00f1a57bdd6a6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0017",
+            "name": "Гигажук",
+            "preparedFile": "consumable-0017.webp",
+            "sha256": "d00505c24a3f308007a9042241c3a9007d0da36fa9f45774ae08805441f4bcde",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0018",
+            "name": "Кровяная соль",
+            "preparedFile": "consumable-0018.webp",
+            "sha256": "effe09feaa7b67705cd4179a8e7246bad1b21bcad3d3fb13fa149a05266c6d2c",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_Z1A.zip",
+        "preparedArchiveFileId": "file_00000000ff24824687d88a94382356be",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
