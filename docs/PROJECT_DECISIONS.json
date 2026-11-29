@@ -809,6 +809,49 @@
         "preparedArchive": "MP09A_approved_P1A.zip",
         "preparedArchiveFileId": "file_00000000977c8246bc1fb35cf38fb1ac",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "P1-B-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил P1-B, лист из трёх ядов.",
+        "generationId": "e6798617-459f-48a4-88e4-83f8438e92ac",
+        "sourceFile": "a_clean_illustrative_product_asset_style_image_on.png",
+        "sourceSha256": "8efc4291724dc903ceac6131f695bd89aa36208f73dd54e9eb9a96f56844821e",
+        "entries": [
+          {
+            "contentId": "consumable-0053",
+            "name": "Яд орхидеи",
+            "preparedFile": "consumable-0053.webp",
+            "sha256": "9ed5e46de1b225584c8b342b1e4a5b2f611385cf524d27f0f69d9a1c1348575e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0054",
+            "name": "Метка смерти",
+            "preparedFile": "consumable-0054.webp",
+            "sha256": "48ecef639bc5445b348613084ce062753275ddc48166178291fd10c8c9752551",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0055",
+            "name": "Крах",
+            "preparedFile": "consumable-0055.webp",
+            "sha256": "45056d278f5c48c25a65404242989f1dc543a88113b84ee7fe2315dc9d0d8867",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_P1B.zip",
+        "preparedArchiveFileId": "file_000000006e1c82469602d92a8d46301f",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
