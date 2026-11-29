@@ -1,0 +1,49 @@
+{
+  "source": "core-rus",
+  "combinations": [
+    {
+      "id": "charm-combination-0001",
+      "requires": [
+        "charm-0035",
+        "charm-0018"
+      ],
+      "effect": "При попадании или нанесении урона дальнобойной атакой носитель получает 1 Душу.",
+      "sourceLocator": "RUS v1.8, с. 86, Сочетание Амулетов",
+      "manualResolution": true,
+      "example": true
+    },
+    {
+      "id": "charm-combination-0002",
+      "requires": [
+        "charm-0062",
+        "charm-0060"
+      ],
+      "effect": "При одном Сердце носитель может выпускать снаряды Храброго Гвоздя без штрафа к урону.",
+      "sourceLocator": "RUS v1.8, с. 86, Сочетание Амулетов",
+      "manualResolution": true,
+      "example": true
+    },
+    {
+      "id": "charm-combination-0003",
+      "requires": [
+        "charm-0015",
+        "charm-0001"
+      ],
+      "effect": "После получения природного урона следующая попавшая по носителю атака наносит на 4 урона меньше.",
+      "sourceLocator": "RUS v1.8, с. 86, Сочетание Амулетов",
+      "manualResolution": true,
+      "example": true
+    },
+    {
+      "id": "charm-combination-0004",
+      "requires": [
+        "charm-0109",
+        "charm-0026"
+      ],
+      "effect": "Срабатывание Крови Улья восстанавливает 1 Сердце Живокрови.",
+      "sourceLocator": "RUS v1.8, с. 86, Сочетание Амулетов",
+      "manualResolution": true,
+      "example": true
+    }
+  ]
+}

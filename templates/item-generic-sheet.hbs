@@ -125,13 +125,20 @@
   {{#if isCharm}}
   <section class="box">
     <h3>{{localize "HKRPG.Charm"}}</h3>
+    {{#if system.charmRules.example}}
+    <div class="row"><label>{{localize "HKRPG.Rarity"}}</label><span>Не указана в источнике</span></div>
+    {{else}}
     <div class="row"><label>{{localize "HKRPG.Rarity"}}</label><input name="system.rarity" value="{{system.rarity}}"/></div>
+    {{/if}}
     <div class="row"><label>{{localize "HKRPG.Marks"}}</label><input type="number" name="system.marks" value="{{system.marks}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Equipped"}}</label><input type="checkbox" name="system.equipped" {{checked system.equipped}}/></div>
     <div class="row"><label>{{localize "HKRPG.Fragile"}}</label><input type="checkbox" name="system.fragile" {{checked system.fragile}}/></div>
     <div class="row"><label>{{localize "HKRPG.Cursed"}}</label><input type="checkbox" name="system.cursed" {{checked system.cursed}}/></div>
     {{#if system.charmRules.effect}}
-    <div class="row"><label>Базовая цена (Гео)</label><span>{{system.price}}</span></div>
+    <div class="row"><label>Базовая цена (Гео)</label><span>{{#if system.charmRules.example}}Не указана{{else}}{{system.price}}{{/if}}</span></div>
+    {{#if system.charmRules.requirementLabel}}<p><b>Требования:</b> {{system.charmRules.requirementLabel}}</p>{{/if}}
+    {{#if system.charmRules.sourceName}}<p><b>Название в книге:</b> {{system.charmRules.sourceName}}</p>{{/if}}
+    {{#if system.charmRules.example}}<p>Пример Амулета Смерти. Выдаётся по решению Мастера, не входит в обычные покупки; редкость и цена не заданы.</p>{{/if}}
     {{#if system.charmRules.sourceAliases.length}}<p><b>Другое название:</b> {{#each system.charmRules.sourceAliases}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
     <p>Редкие и уникальные амулеты обычно не продаются без решения Мастера. Проклятый или хрупкий вариант получает скидку 100 Гео (минимум 50); хрупкость доступна только до редкой редкости включительно. Варианты и скидки не применяются автоматически.</p>
     <p><b>Правило:</b> {{system.charmRules.effect}}</p>

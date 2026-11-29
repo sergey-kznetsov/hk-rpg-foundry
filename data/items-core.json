@@ -5522,57 +5522,1371 @@
           "effects": []
         }
       },
-      "Крадущийся Паук",
-      "Внимание Дуэлянта",
-      "Древняя Сила",
-      "Ярость Павшего",
-      "Тяжёлый Выпад",
-      "Элегия Куколки",
-      "Слава Охотника",
-      "Радость Мясника",
-      "Отдача",
-      "Доблесть Дикаря",
-      "Теневой Гвоздь",
-      "Дань Убийце",
-      "Метка Гордости",
-      "Длинный Гвоздь",
-      "Быстрый Удар",
-      "Удар Души",
-      "Шквал Дикаря",
-      "Защита Тирана",
-      "Прыгающий Конь",
-      "Тянущая Душа",
-      "Ореол Мастера",
-      "Шаманский Камень",
-      "Ловец Душ",
-      "Дух Мастера",
-      "Пожиратель Душ",
-      "Фокусировка Мастера",
-      "Термогнездо",
-      "Сифон Души",
-      "Пробужденный Гвоздь",
-      "Выжигание Души",
-      "Тлеющая Хватка",
-      "Искатель Душ",
-      "Щит Грез",
-      "Искажатель Заклинаний",
-      "Мелодия Грез",
-      "Клинок Души",
-      "Повелитель Грез",
-      "Жестокое Восстановление",
-      "Отпечаток Плоти",
-      "Массовое Исцеление",
-      "Шипы Садовника",
-      "Знак Тирана",
-      "Дар Святого",
-      "Сокрытое Пламя",
-      "Долг Слуги",
-      "Обещание Охотника",
-      "Острая Тень",
-      "Струны Недуга",
-      "Обдирание Души",
-      "Порыв Души",
-      "Носитель Души",
+      {
+        "name": "Крадущийся Паук",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Парирование может использовать Грацию вместо Мощи. Первая атака в свой ход получает по 1 добавочной кости за каждую попытку такого парирования с хотя бы одним успехом; счётчик сбрасывается в конце хода.",
+            "parryStat": "grace",
+            "dicePerSuccessfulParry": 1
+          },
+          "description": "Парирование может использовать Грацию вместо Мощи. Первая атака в свой ход получает по 1 добавочной кости за каждую попытку такого парирования с хотя бы одним успехом; счётчик сбрасывается в конце хода.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Внимание Дуэлянта",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Если вокруг носителя нет других жуков, кроме одного противника, боевые действия и реакции против него получают +1 кость.",
+            "diceBonus": 1
+          },
+          "description": "Если вокруг носителя нет других жуков, кроме одного противника, боевые действия и реакции против него получают +1 кость.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Древняя Сила",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Природное оружие получает выбранную при создании персонажа или Мастером модификацию; нельзя дважды наложить одну модификацию. Сбалансированный действует только на природные снаряды.",
+            "modificationsGranted": 1,
+            "choiceRequired": true
+          },
+          "description": "Природное оружие получает выбранную при создании персонажа или Мастером модификацию; нельзя дважды наложить одну модификацию. Сбалансированный действует только на природные снаряды.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ярость Павшего",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При запасе Сердец не более 1 физический урон увеличивается на 1; заклинания могут получить 1 добавочный успех для урона.",
+            "heartMaxForTrigger": 1,
+            "physicalDamageBonus": 1,
+            "spellDamageSuccessBonus": 1
+          },
+          "description": "При запасе Сердец не более 1 физический урон увеличивается на 1; заклинания могут получить 1 добавочный успех для урона.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Тяжёлый Выпад",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При попадании с дополнительной Выносливостью цель отбрасывается на число клеток, равное добавочному расходу.",
+            "pushPerExtraStamina": 1
+          },
+          "description": "При попадании с дополнительной Выносливостью цель отбрасывается на число клеток, равное добавочному расходу.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Элегия Куколки",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При полном запасе Сердец рукопашное оружие может выпускать огненные снаряды с использованием Мощи на 4 клетки; их урон на 1 меньше урона оружия.",
+            "sourceAliases": [
+              "Храбрый Гвоздь"
+            ],
+            "range": 4,
+            "damageModifier": -1,
+            "attackStat": "pow",
+            "requiresFullHearts": true
+          },
+          "description": "При полном запасе Сердец рукопашное оружие может выпускать огненные снаряды с использованием Мощи на 4 клетки; их урон на 1 меньше урона оружия.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Слава Охотника",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Выбранный Мастером или при создании персонажа вид добычи получает бонус к атакам против него: от 1 до 3 костей по конкретности цели. Примеры: жесткокрылые +1; скорпионы, практикующие Пыль, +3.",
+            "minAttackDice": 1,
+            "maxAttackDice": 3,
+            "choiceRequired": true
+          },
+          "description": "Выбранный Мастером или при создании персонажа вид добычи получает бонус к атакам против него: от 1 до 3 костей по конкретности цели. Примеры: жесткокрылые +1; скорпионы, практикующие Пыль, +3.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Радость Мясника",
+        "system": {
+          "rarity": "rare",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При убийстве или отправлении к Вратам Смерти способного сражаться и угрожающего врага восполняется 1 Выносливость.",
+            "staminaRestore": 1
+          },
+          "description": "При убийстве или отправлении к Вратам Смерти способного сражаться и угрожающего врага восполняется 1 Выносливость.",
+          "sourceLocator": "RUS v1.8, с. 81, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Отдача",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "После принудительного перемещения цели носитель может переместиться на 1 клетку в любом направлении без провокации атак.",
+            "moveCells": 1
+          },
+          "description": "После принудительного перемещения цели носитель может переместиться на 1 клетку в любом направлении без провокации атак.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Доблесть Дикаря",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Импровизированное оружие не получает штрафа к костям и даёт +1 кость атаки. Носитель может разрушить его при атаке, чтобы добавить 2 урона.",
+            "negatesImprovisedPenalty": true,
+            "attackDiceBonus": 1,
+            "breakDamageBonus": 2
+          },
+          "description": "Импровизированное оружие не получает штрафа к костям и даёт +1 кость атаки. Носитель может разрушить его при атаке, чтобы добавить 2 урона.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Теневой Гвоздь",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Теневая рука немедленно атакует врукопашную Мощью или Грацией на 1 урон; вторая за ход атака бесплатна. Мастер или создатель персонажа выбирает один либо два типа оружия, кроме пращи.",
+            "attackStats": [
+              "pow",
+              "grace"
+            ],
+            "damage": 1,
+            "freeAttackOrdinal": 2,
+            "maxWeaponTypes": 2,
+            "excludedWeaponTypes": [
+              "Праща"
+            ],
+            "choiceRequired": true
+          },
+          "description": "Теневая рука немедленно атакует врукопашную Мощью или Грацией на 1 урон; вторая за ход атака бесплатна. Мастер или создатель персонажа выбирает один либо два типа оружия, кроме пращи.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Дань Убийце",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Можно пожертвовать 1 максимумом Выносливости до конца сцены ради двух успехов атаки. При снижении максимума до 0 Сердца падают до 0 и носитель теряет сознание; максимум восстанавливается после Отдыха или этого обморока.",
+            "staminaMaxCost": 1,
+            "attackSuccesses": 2
+          },
+          "description": "Можно пожертвовать 1 максимумом Выносливости до конца сцены ради двух успехов атаки. При снижении максимума до 0 Сердца падают до 0 и носитель теряет сознание; максимум восстанавливается после Отдыха или этого обморока.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Метка Гордости",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Любое рукопашное оружие атакует на 1 клетку дальше.",
+            "sourceAliases": [
+              "Доблесть Улана"
+            ],
+            "meleeRangeBonus": 1
+          },
+          "description": "Любое рукопашное оружие атакует на 1 клетку дальше.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Длинный Гвоздь",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Любое используемое оружие приобретает Досягаемость.",
+            "grantsReach": true
+          },
+          "description": "Любое используемое оружие приобретает Досягаемость.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Быстрый Удар",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Штрафной расход Выносливости за вторую атаку в свой ход снижается на 1.",
+            "attackOrdinal": 2,
+            "extraStaminaReduction": 1
+          },
+          "description": "Штрафной расход Выносливости за вторую атаку в свой ход снижается на 1.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Удар Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Количество Души, потраченное за ход, до 2, добавляется к следующей атаке выбранным оружием в пределах 4 клеток.",
+            "maxSpentSoul": 2,
+            "range": 4,
+            "choiceRequired": true
+          },
+          "description": "Количество Души, потраченное за ход, до 2, добавляется к следующей атаке выбранным оружием в пределах 4 клеток.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Шквал Дикаря",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При завершении своего хода без Выносливости можно мгновенно совершить одну бесплатную атаку.",
+            "staminaThreshold": 0,
+            "freeAttacks": 1
+          },
+          "description": "При завершении своего хода без Выносливости можно мгновенно совершить одну бесплатную атаку.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Защита Тирана",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "При полном запасе Сердец носителя число успехов Впитывания его атак уменьшается на 1.",
+            "requiresFullHearts": true,
+            "soakSuccessReduction": 1
+          },
+          "description": "При полном запасе Сердец носителя число успехов Впитывания его атак уменьшается на 1.",
+          "sourceLocator": "RUS v1.8, с. 82, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Прыгающий Конь",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "combat",
+            "effect": "Уклонение может использовать Мощь вместо Грации. После уклонения доступен бесплатный Рывок или Прыжок без провокации атак. Если при уклонении Мощью получен хотя бы 1 успех, атакующий получает Дисбаланс.",
+            "dodgeStat": "pow",
+            "freeMoveAfterDodge": true,
+            "minDodgeSuccesses": 1
+          },
+          "description": "Уклонение может использовать Мощь вместо Грации. После уклонения доступен бесплатный Рывок или Прыжок без провокации атак. Если при уклонении Мощью получен хотя бы 1 успех, атакующий получает Дисбаланс.",
+          "sourceLocator": "RUS v1.8, с. 83, Боевые Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Тянущая Душа",
+        "system": {
+          "rarity": "unique",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "После нанесения урона боевым заклинанием носитель может восстановить Сердца в размере половины урона одной цели с округлением вниз.",
+            "healDamageFraction": 0.5,
+            "rounding": "floor"
+          },
+          "description": "После нанесения урона боевым заклинанием носитель может восстановить Сердца в размере половины урона одной цели с округлением вниз.",
+          "sourceLocator": "RUS v1.8, с. 83, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ореол Мастера",
+        "system": {
+          "rarity": "unique",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "mastery",
+            "effect": "Владение Орудием расходует на 1 Выносливость меньше, минимум 1.",
+            "staminaReduction": 1,
+            "minStamina": 1
+          },
+          "description": "Владение Орудием расходует на 1 Выносливость меньше, минимум 1.",
+          "sourceLocator": "RUS v1.8, с. 83, Амулеты Владения Орудием",
+          "effects": []
+        }
+      },
+      {
+        "name": "Шаманский Камень",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Заклинание или Искусство, на которое потрачено не менее 2 Душ, получает +1 кость атаки.",
+            "minSoulSpent": 2,
+            "attackDiceBonus": 1
+          },
+          "description": "Заклинание или Искусство, на которое потрачено не менее 2 Душ, получает +1 кость атаки.",
+          "sourceLocator": "RUS v1.8, с. 83, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ловец Душ",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "При ранении противника атакой оружием, способной дать Душу, бросок одной кости при успехе даёт 1 дополнительную Душу.",
+            "bonusDice": 1,
+            "bonusSoul": 1
+          },
+          "description": "При ранении противника атакой оружием, способной дать Душу, бросок одной кости при успехе даёт 1 дополнительную Душу.",
+          "sourceLocator": "RUS v1.8, с. 83, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Дух Мастера",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "mastery",
+            "effect": "Владение Орудием оплачивается Душой вместо Выносливости и при таком использовании не запускает сбор Души.",
+            "costResource": "soul",
+            "disablesSoulCollection": true
+          },
+          "description": "Владение Орудием оплачивается Душой вместо Выносливости и при таком использовании не запускает сбор Души.",
+          "sourceLocator": "RUS v1.8, с. 83, Амулеты Владения Орудием",
+          "effects": []
+        }
+      },
+      {
+        "name": "Пожиратель Душ",
+        "system": {
+          "rarity": "unique",
+          "marks": 4,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Попадание оружием даёт 1 Душу, независимо от обычного получения Души за нанесённый урон.",
+            "soulOnHit": 1
+          },
+          "description": "Попадание оружием даёт 1 Душу, независимо от обычного получения Души за нанесённый урон.",
+          "sourceLocator": "RUS v1.8, с. 83, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Фокусировка Мастера",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "mastery",
+            "effect": "Действие Фокусировки снижает затраты Выносливости следующего Владения Орудием на 4.",
+            "staminaReduction": 4,
+            "requiresFocus": true
+          },
+          "description": "Действие Фокусировки снижает затраты Выносливости следующего Владения Орудием на 4.",
+          "sourceLocator": "RUS v1.8, с. 83, Амулеты Владения Орудием",
+          "effects": []
+        }
+      },
+      {
+        "name": "Термогнездо",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Неплощадное заклинание Ближней дальности становится Коротким Конусом; за каждый уровень дальности сверх Ближней Конус увеличивается. Повышенная цена площадных заклинаний урона и лечения сохраняется.",
+            "sourceAliases": [
+              "Призма Души"
+            ],
+            "baseCone": "short",
+            "keepsAreaSurcharge": true
+          },
+          "description": "Неплощадное заклинание Ближней дальности становится Коротким Конусом; за каждый уровень дальности сверх Ближней Конус увеличивается. Повышенная цена площадных заклинаний урона и лечения сохраняется.",
+          "sourceLocator": "RUS v1.8, с. 83, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сифон Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "При создании Души способностью Пути носитель получает на 1 Душу больше.",
+            "soulBonus": 1
+          },
+          "description": "При создании Души способностью Пути носитель получает на 1 Душу больше.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Пробужденный Гвоздь",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "При получении Души атакой Гвоздя Грёз разрешены Души Славы сверх максимума, не более 2.",
+            "glorySoulCap": 2,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Грез"
+          },
+          "description": "При получении Души атакой Гвоздя Грёз разрешены Души Славы сверх максимума, не более 2.",
+          "sourceLocator": "RUS v1.8, с. 84, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Выжигание Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "При попадании рукопашной магической фокусировкой или Гвоздём Грёз можно потратить 1 Душу, чтобы нанести 1 магический урон.",
+            "soulCost": 1,
+            "magicDamage": 1
+          },
+          "description": "При попадании рукопашной магической фокусировкой или Гвоздём Грёз можно потратить 1 Душу, чтобы нанести 1 магический урон.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Тлеющая Хватка",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "При наличии хотя бы 1 Сущности может создавать искры, зажигающие небольшой огонь.",
+            "minEssence": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров"
+          },
+          "description": "При наличии хотя бы 1 Сущности может создавать искры, зажигающие небольшой огонь.",
+          "sourceLocator": "RUS v1.8, с. 84, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Искатель Душ",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Неплощадное дальнобойное заклинание вместо дальности получает равную ей Скорость. При попадании в клетку жука бросает атаку; при промахе или полном блокировании может расходовать остаток Скорости на другую цель. Нельзя атаковать одного жука дважды.",
+            "homing": true,
+            "noRepeatTarget": true
+          },
+          "description": "Неплощадное дальнобойное заклинание вместо дальности получает равную ей Скорость. При попадании в клетку жука бросает атаку; при промахе или полном блокировании может расходовать остаток Скорости на другую цель. Нельзя атаковать одного жука дважды.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Щит Грез",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Даёт невесомый щит с Качеством по Рангу Грёз, без штрафа дистанционного парирования. Может парировать заклинания и использовать Проницательность вместо Мощи. После парирования рукопашной атаки ломается, восстанавливается Фокусировкой.",
+            "qualityFromPathRank": true,
+            "parryStat": "insight",
+            "canParrySpells": true,
+            "weightless": true,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Грез"
+          },
+          "description": "Даёт невесомый щит с Качеством по Рангу Грёз, без штрафа дистанционного парирования. Может парировать заклинания и использовать Проницательность вместо Мощи. После парирования рукопашной атаки ломается, восстанавливается Фокусировкой.",
+          "sourceLocator": "RUS v1.8, с. 84, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Искажатель Заклинаний",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Настраивает Тайну как заклинание в ячейку Техники, повышая один аспект на 1 и понижая другой на 1: урон, значения эффектов, дальность или уровень длительности.",
+            "aspectIncrease": 1,
+            "aspectDecrease": 1,
+            "choiceRequired": true
+          },
+          "description": "Настраивает Тайну как заклинание в ячейку Техники, повышая один аспект на 1 и понижая другой на 1: урон, значения эффектов, дальность или уровень длительности.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Мелодия Грез",
+        "system": {
+          "rarity": "common",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Слышит индивидуальные мелодии соседних жуков. Поиск врагов получает +2 кости, Чувство вибрации не штрафуется против летающих целей.",
+            "searchDiceBonus": 2,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Грез"
+          },
+          "description": "Слышит индивидуальные мелодии соседних жуков. Поиск врагов получает +2 кости, Чувство вибрации не штрафуется против летающих целей.",
+          "sourceLocator": "RUS v1.8, с. 84, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Клинок Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "При чередовании попадания оружием и заклинания (в любом порядке) второе действие получает +1 кость попадания или преодоления сопротивления.",
+            "diceBonus": 1,
+            "sourceName": "Клинок Души",
+            "distinctVariant": "magic"
+          },
+          "description": "При чередовании попадания оружием и заклинания (в любом порядке) второе действие получает +1 кость попадания или преодоления сопротивления.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Повелитель Грез",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Гвоздь Грёз может Касаться каждой цели на один раз больше до требуемого Отдыха; второе Касание причиняет 1 магический урон.",
+            "extraTouches": 1,
+            "secondTouchMagicDamage": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Грез"
+          },
+          "description": "Гвоздь Грёз может Касаться каждой цели на один раз больше до требуемого Отдыха; второе Касание причиняет 1 магический урон.",
+          "sourceLocator": "RUS v1.8, с. 84, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Жестокое Восстановление",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "magic",
+            "effect": "Убийство врага заклинанием восстанавливает 2 Сердца, не чаще раза за ход.",
+            "heartRestore": 2,
+            "maxUsesPerTurn": 1
+          },
+          "description": "Убийство врага заклинанием восстанавливает 2 Сердца, не чаще раза за ход.",
+          "sourceLocator": "RUS v1.8, с. 84, Магические Амулеты",
+          "effects": []
+        }
+      },
+      {
+        "name": "Отпечаток Плоти",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "За 1 Сердце носителя или согласного жука получает 1 Сущность. Сущность можно Фокусировать как Душу, получая Душу вместо Сердец.",
+            "heartCost": 1,
+            "essenceGain": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров"
+          },
+          "description": "За 1 Сердце носителя или согласного жука получает 1 Сущность. Сущность можно Фокусировать как Душу, получая Душу вместо Сердец.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Массовое Исцеление",
+        "system": {
+          "rarity": "rare",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Фокусировка Души может исцелить двух союзников в пределах 4 клеток друг от друга; только один обязан находиться в дальности Фокусировки. Каждый получает на 2 Сердца меньше, минимум 1.",
+            "targets": 2,
+            "maxTargetSeparation": 4,
+            "healReduction": 2,
+            "minHeal": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Цветения",
+                  "contentId": "path-0013"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Цветения"
+          },
+          "description": "Фокусировка Души может исцелить двух союзников в пределах 4 клеток друг от друга; только один обязан находиться в дальности Фокусировки. Каждый получает на 2 Сердца меньше, минимум 1.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Шипы Садовника",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Призванные Дружочки-Бутончики получают Черту Шипастый, но по-прежнему не атакуют.",
+            "grantedTrait": "Шипастый",
+            "cannotAttack": true,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Цветения",
+                  "contentId": "path-0013"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Цветения"
+          },
+          "description": "Призванные Дружочки-Бутончики получают Черту Шипастый, но по-прежнему не атакуют.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Знак Тирана",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "При наличии не менее двух собственных Оболочек в пределах 10 клеток заклинания получают +1 кость атаки и преодоления сопротивления.",
+            "minShells": 2,
+            "range": 10,
+            "diceBonus": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Пыли",
+                  "contentId": "path-0015"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Пыли"
+          },
+          "description": "При наличии не менее двух собственных Оболочек в пределах 10 клеток заклинания получают +1 кость атаки и преодоления сопротивления.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Дар Святого",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "При исцелении союзника восстанавливается на половину больше Сердец с округлением вниз.",
+            "healMultiplier": 1.5,
+            "rounding": "floor",
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Исцеления",
+                  "contentId": null
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Исцеления"
+          },
+          "description": "При исцелении союзника восстанавливается на половину больше Сердец с округлением вниз.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Сокрытое Пламя",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "За 1 Сущность касанием создаёт ловушку в объекте до размера 1 клетки, как сделанную Припасами. Касание причиняет 2 природного урона огнём и 1 природный урон огнём в конце хода. Каждый жук запускает её один раз; сохраняется число раундов по Рангу Кошмаров.",
+            "essenceCost": 1,
+            "maxObjectCells": 1,
+            "fireDamage": 2,
+            "turnEndFireDamage": 1,
+            "durationFromPathRank": true,
+            "oncePerTarget": true,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров"
+          },
+          "description": "За 1 Сущность касанием создаёт ловушку в объекте до размера 1 клетки, как сделанную Припасами. Касание причиняет 2 природного урона огнём и 1 природный урон огнём в конце хода. Каждый жук запускает её один раз; сохраняется число раундов по Рангу Кошмаров.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Долг Слуги",
+        "system": {
+          "rarity": "unique",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 400,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Если успешная атака направлена на носителя, он за 1 Выносливость может поменяться местами с соседней Оболочкой без провокации атак. Оболочка получает весь предназначавшийся носителю урон.",
+            "staminaCost": 1,
+            "adjacentShellRequired": true,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Пыли",
+                  "contentId": "path-0015"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Пыли"
+          },
+          "description": "Если успешная атака направлена на носителя, он за 1 Выносливость может поменяться местами с соседней Оболочкой без провокации атак. Оболочка получает весь предназначавшийся носителю урон.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Обещание Охотника",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Победа над врагом в бою даёт 1 Припас.",
+            "suppliesGain": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Крюка",
+                  "contentId": "path-0004"
+                },
+                {
+                  "label": "Склянки",
+                  "contentId": "path-0008"
+                },
+                {
+                  "label": "Колючки",
+                  "contentId": null
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Крюка или Склянки или Колючки"
+          },
+          "description": "Победа над врагом в бою даёт 1 Припас.",
+          "sourceLocator": "RUS v1.8, с. 85, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Острая Тень",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Раз в ход при проходе сквозь другое существо, завершении Рывка рядом с ним или движении после уклонения можно нанести ему 2 урона атакой с одним требуемым успехом.",
+            "maxUsesPerTurn": 1,
+            "damage": 2,
+            "requiredSuccesses": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Плаща",
+                  "contentId": "path-0010"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Плаща"
+          },
+          "description": "Раз в ход при проходе сквозь другое существо, завершении Рывка рядом с ним или движении после уклонения можно нанести ему 2 урона атакой с одним требуемым успехом.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Струны Недуга",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Труп становится подконтрольной Оболочкой, пока носитель к нему прикасается; это одноручная хватка.",
+            "hands": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Пыли",
+                  "contentId": "path-0015"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Пыли"
+          },
+          "description": "Труп становится подконтрольной Оболочкой, пока носитель к нему прикасается; это одноручная хватка.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Обдирание Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "При нанесении урона противнику можно уменьшить его на 1 и получить 1 Сущность.",
+            "damageReduction": 1,
+            "essenceGain": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                },
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров или Грез"
+          },
+          "description": "При нанесении урона противнику можно уменьшить его на 1 и получить 1 Сущность.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Порыв Души",
+        "system": {
+          "rarity": "uncommon",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 200,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Тратя Сущность, можно определить следующее действие цели и получить +1 кость атак и защиты против неё до конца следующего своего хода. Число единиц Сущности в этой записи не указано.",
+            "essenceCost": null,
+            "diceBonus": 1,
+            "duration": "next-own-turn-end",
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                },
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров или Грез"
+          },
+          "description": "Тратя Сущность, можно определить следующее действие цели и получить +1 кость атак и защиты против неё до конца следующего своего хода. Число единиц Сущности в этой записи не указано.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Носитель Души",
+        "system": {
+          "rarity": "common",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 100,
+          "priceMode": "regular",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "Хранит 1 Сущность носителя, повышая максимум Сущности до 6.",
+            "essenceStorage": 1,
+            "essenceMax": 6,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                },
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров или Грез"
+          },
+          "description": "Хранит 1 Сущность носителя, повышая максимум Сущности до 6.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
       {
         "name": "Благословение Императора",
         "system": {
@@ -5658,6 +6972,135 @@
           },
           "description": "При осмотре жука определяет его Пути Ранга 3, навыки уровня мастерства и характеристики от 5.",
           "sourceLocator": "RUS v1.8, с. 80, Амулеты Общения",
+          "effects": []
+        }
+      },
+      {
+        "name": "Клинок Души (Амулет Путей)",
+        "system": {
+          "rarity": "rare",
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": 300,
+          "priceMode": "gm-only",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "path",
+            "effect": "За 1 Сущность атака оружием может нанести на 1 урон больше.",
+            "sourceName": "Клинок Души",
+            "distinctVariant": "path",
+            "essenceCost": 1,
+            "damageBonus": 1,
+            "requirements": {
+              "mode": "any",
+              "minRank": 1,
+              "paths": [
+                {
+                  "label": "Кошмаров",
+                  "contentId": "path-0012"
+                },
+                {
+                  "label": "Грез",
+                  "contentId": "path-0011"
+                }
+              ]
+            },
+            "requirementLabel": "1 Ранг Кошмаров или Грез"
+          },
+          "description": "За 1 Сущность атака оружием может нанести на 1 урон больше.",
+          "sourceLocator": "RUS v1.8, с. 86, Амулеты Путей",
+          "effects": []
+        }
+      },
+      {
+        "name": "Ржавые Клинки",
+        "system": {
+          "rarity": null,
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": null,
+          "priceMode": "unspecified",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "death",
+            "effect": "Металлическое оружие наносит носителю на 1 урон меньше.",
+            "metalWeaponDamageReduction": 1,
+            "example": true
+          },
+          "description": "Металлическое оружие наносит носителю на 1 урон меньше.",
+          "sourceLocator": "RUS v1.8, с. 74, Амулеты Смерти (примеры)",
+          "effects": []
+        }
+      },
+      {
+        "name": "Колокольный Звон",
+        "system": {
+          "rarity": null,
+          "marks": 2,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": null,
+          "priceMode": "unspecified",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "death",
+            "effect": "За 1 Душу выбирается клетка в пределах дистанции Далеко, где звучит пронзительный колокол.",
+            "soulCost": 1,
+            "rangeBand": "Далеко",
+            "example": true
+          },
+          "description": "За 1 Душу выбирается клетка в пределах дистанции Далеко, где звучит пронзительный колокол.",
+          "sourceLocator": "RUS v1.8, с. 74, Амулеты Смерти (примеры)",
+          "effects": []
+        }
+      },
+      {
+        "name": "Маска Пощады",
+        "system": {
+          "rarity": null,
+          "marks": 3,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": null,
+          "priceMode": "unspecified",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "death",
+            "effect": "При смерти носителя тело и экипировка исчезают, а затем появляются вместе с живым владельцем в последнем безопасном посещённом месте. Амулет после применения обращается в пыль. Пример для согласованного Мастером исключения, не общее воскрешение.",
+            "singleUse": true,
+            "deathTrigger": true,
+            "example": true
+          },
+          "description": "При смерти носителя тело и экипировка исчезают, а затем появляются вместе с живым владельцем в последнем безопасном посещённом месте. Амулет после применения обращается в пыль. Пример для согласованного Мастером исключения, не общее воскрешение.",
+          "sourceLocator": "RUS v1.8, с. 74, Амулеты Смерти (примеры)",
+          "effects": []
+        }
+      },
+      {
+        "name": "Безмолвное Бремя",
+        "system": {
+          "rarity": null,
+          "marks": 1,
+          "equipped": false,
+          "fragile": false,
+          "cursed": false,
+          "price": null,
+          "priceMode": "unspecified",
+          "manualResolution": true,
+          "charmRules": {
+            "category": "death",
+            "effect": "Нагрузка носителя повышается на 2.",
+            "loadBonus": 2,
+            "example": true
+          },
+          "description": "Нагрузка носителя повышается на 2.",
+          "sourceLocator": "RUS v1.8, с. 74, Амулеты Смерти (примеры)",
           "effects": []
         }
       }

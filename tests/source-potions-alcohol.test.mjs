@@ -110,15 +110,15 @@ test("new documented entries preserve all existing content IDs and register PART
    assert.equal(row.seed,"items-core",row.id);
  }
 });
-test("current registry audited coverage is 41 ready, 304 partial, 209 index, none DONE",()=>{
- assert.equal(registry.records.length,554);
+test("current registry audited coverage is 41 ready, 360 partial, 158 index, none DONE",()=>{
+ assert.equal(registry.records.length,559);
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,304);
- assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,209);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,360);
+ assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,158);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
  const items=[...Object.values(data.items).flat(),...Object.values(load("rules-core").items).flat()];
- assert.equal(items.filter(x=>typeof x==="object").length,305);
- assert.equal(items.filter(x=>typeof x==="string").length,51);
+ assert.equal(items.filter(x=>typeof x==="object").length,361);
+ assert.equal(items.filter(x=>typeof x==="string").length,0);
 });
 test("potion sheet shows source effect/overdose and warns that use is GM-only",()=>{
  const template=readFileSync(new URL("../templates/item-generic-sheet.hbs",import.meta.url),"utf8");
