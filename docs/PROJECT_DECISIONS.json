@@ -1502,7 +1502,91 @@
         "preparedArchiveFileId": "file_000000006dc48246971e4f83b502b1a2",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
-    ]
+    ],
+    "currentReviewCheckpoint": {
+      "asOf": "2026-11-29",
+      "totalPlannedNewIcons": 240,
+      "approvedPreparedUnpublished": 118,
+      "remainingUnapproved": 122,
+      "shownAwaitingApproval": {
+        "batch": "G4-A-v1",
+        "visualReviewStatus": "PENDING",
+        "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
+        "sourceFile": "a_clean_high_resolution_illustrated_icon_sheet_on.png",
+        "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
+        "archivePath": "pending/G4-A-v1.png",
+        "contentIds": [
+          "gear-0032",
+          "gear-0033",
+          "gear-0034",
+          "gear-0035",
+          "gear-0036",
+          "gear-0037"
+        ],
+        "layout": "3 columns × 2 rows, row-major"
+      },
+      "charmReviewBatches": [
+        {
+          "batch": "C1",
+          "firstContentId": "charm-0001",
+          "lastContentId": "charm-0030",
+          "count": 30,
+          "sheetCounts": [
+            10,
+            10,
+            10
+          ],
+          "visualReviewStatus": "NOT_GENERATED"
+        },
+        {
+          "batch": "C2",
+          "firstContentId": "charm-0031",
+          "lastContentId": "charm-0060",
+          "count": 30,
+          "sheetCounts": [
+            10,
+            10,
+            10
+          ],
+          "visualReviewStatus": "NOT_GENERATED"
+        },
+        {
+          "batch": "C3",
+          "firstContentId": "charm-0061",
+          "lastContentId": "charm-0090",
+          "count": 30,
+          "sheetCounts": [
+            10,
+            10,
+            10
+          ],
+          "visualReviewStatus": "NOT_GENERATED"
+        },
+        {
+          "batch": "C4",
+          "firstContentId": "charm-0091",
+          "lastContentId": "charm-0116",
+          "count": 26,
+          "sheetCounts": [
+            10,
+            10,
+            6
+          ],
+          "visualReviewStatus": "NOT_GENERATED"
+        }
+      ],
+      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED.",
+      "handoffArchive": {
+        "file": "Farlum_MP09A_handoff_2026-11-29.zip",
+        "sha256": "6c135be7605023e330e4f8e46f3142840cc2ed2b8bd6d061f74ce0a0f72eed6d",
+        "bytes": 8660613,
+        "approvedFiles": 118,
+        "manifestSetSha256": "089fe962cdfd7d879a4a198a880618f6dae71b94a02a6b16e1b7abe6fe42c7af",
+        "publicationStatus": "NOT_IN_GIT",
+        "note": "Архив для передачи владельцем в новый чат. Содержит точные WebP, исходные манифесты и отдельный несогласованный лист G4-A. Доступ в новом чате проверять; при отсутствии попросить приложить архив. Перед загрузкой сверить каждый SHA256 с pendingApprovedBatches."
+      },
+      "document": "docs/extensions/MP-09A-handoff-2026-11-29.md"
+    }
   },
   "currentConflictsAndResolutions": [
     {
