@@ -1001,6 +1001,94 @@
         "preparedArchive": "MP09A_approved_Z1B.zip",
         "preparedArchiveFileId": "file_00000000182c8246afddd878ec11ab4b",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "A1-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+        "generationId": "1041b96d-2e0a-447e-b4d0-47babf571a51",
+        "sourceFile": "a_clean_png_sprite_sheet_icon_set_on_a_transpare.png",
+        "sourceSha256": "618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc",
+        "entries": [
+          {
+            "contentId": "consumable-0023",
+            "name": "Брага",
+            "preparedFile": "consumable-0023.webp",
+            "sha256": "a2d1872d907978df64f17fd6134bbc2e1aeaa3932d11e4ea473e453aaca94f91",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0024",
+            "name": "Травяное вино",
+            "preparedFile": "consumable-0024.webp",
+            "sha256": "e213bc210592fa643fe9be751cb0090a6bda13a740e43062e0ad36383c55c7de",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0025",
+            "name": "Жучье пиво",
+            "preparedFile": "consumable-0025.webp",
+            "sha256": "f3577e6b550604323909054a61c7181ce051e09f4a963ae36584ba0d49f202d0",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0026",
+            "name": "Грибной эль",
+            "preparedFile": "consumable-0026.webp",
+            "sha256": "e36eea8aae83ad8fad21fddf6ddb6b7326b08b21e72ce5453c6ce7dde95a6f1a",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0027",
+            "name": "Золотой виски",
+            "preparedFile": "consumable-0027.webp",
+            "sha256": "b0747427b83d7c6c318b81cf6259eb40e9270eda76aefea845d4e11efbffa412",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0028",
+            "name": "Медовуха",
+            "preparedFile": "consumable-0028.webp",
+            "sha256": "8963ed3026230f785e0e9982697a19855c6e050efbcc8d74cb084066184a23d9",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0029",
+            "name": "Янтарный бренди",
+            "preparedFile": "consumable-0029.webp",
+            "sha256": "9403e61e403bb404e3e1e550624616f6faa6a604628363e22898c6f1348d158e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "consumable-0030",
+            "name": "Солнечный сидр",
+            "preparedFile": "consumable-0030.webp",
+            "sha256": "02a6ff427b70f0fafff0e05d8198f14b049dc2ba740e5edb968dcfd410323f30",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_A1.zip",
+        "preparedArchiveFileId": "file_000000006da882469db93424b40fc513",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
