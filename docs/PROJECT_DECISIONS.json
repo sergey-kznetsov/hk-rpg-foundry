@@ -1536,7 +1536,40 @@
             10,
             10
           ],
-          "visualReviewStatus": "NOT_GENERATED"
+          "visualReviewStatus": "DRAFT",
+          "draftSheets": [
+            {
+              "sheet": "C1-A-v1",
+              "generationId": "33f1a016-4600-41a1-9ad9-25cddcd28ea4",
+              "sourceFile": "draft/C1-A-v1.png",
+              "sourceSha256": "71d009199dbff2a6018a5daabbfa1aa07bd65b7565fe3b995f99e264aeb9e338",
+              "width": 1774,
+              "height": 887,
+              "mode": "RGBA",
+              "layout": "5 columns × 2 rows, row-major",
+              "contentIds": [
+                "charm-0001",
+                "charm-0002",
+                "charm-0003",
+                "charm-0004",
+                "charm-0005",
+                "charm-0006",
+                "charm-0007",
+                "charm-0008",
+                "charm-0009",
+                "charm-0010"
+              ],
+              "visualReviewStatus": "DRAFT",
+              "archive": "Farlum_C1_partial_draft_2026-11-29.zip",
+              "archiveSha256": "b5cf4f32af17e4a950ba1d30bd8e2ed78db267ca18c5b4e98ecadf0a57a41b61"
+            }
+          ],
+          "remainingSheets": [
+            "C1-B: charm-0011…0020",
+            "C1-C: charm-0021…0030"
+          ],
+          "reviewCondition": "Не запрашивать отдельное согласование C1-A. Предъявить все три корректных листа вместе; 10 из 30 подготовлены как DRAFT, 0 APPROVED.",
+          "document": "docs/extensions/MP-09A-C1-draft-2026-11-29.md"
         },
         {
           "batch": "C2",
