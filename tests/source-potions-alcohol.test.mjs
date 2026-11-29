@@ -53,7 +53,7 @@ test("nine page-101 potions have exact documented strength and Geo price",()=>{
   ["Светопыль",1,50],
   ["Тараканье молочко",1,100],
   ["Мутаген",2,100],
-  ["Объятья вдовы",2,107]
+  ["Объятья вдовы",2,150]
  ];
  for(const [name,strength,price]of values){
    const x=lookup(name).system;
