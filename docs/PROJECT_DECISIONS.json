@@ -1195,6 +1195,102 @@
         "preparedArchive": "MP09A_approved_G1.zip",
         "preparedArchiveFileId": "file_0000000077c08246b57741297280fc2d",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "G2-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+        "generationId": "bd6d3400-bfd9-475e-b8cb-0a2b35d799d4",
+        "sourceFile": "a_clean_transparent_background_png_icon_sheet_no.png",
+        "sourceSha256": "1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b",
+        "entries": [
+          {
+            "contentId": "gear-0011",
+            "name": "Патронташ",
+            "preparedFile": "gear-0011.webp",
+            "sha256": "44c4d61689cbc78ace59f7ad11bcb7e0fa6786f616ea9d82ccf05d0c1e318b7f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0012",
+            "name": "Нарядная одежда",
+            "preparedFile": "gear-0012.webp",
+            "sha256": "fd194ce8f5a086038d65d8dd1a9dd112996d313781cca00d0f38f17049a4216f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0013",
+            "name": "Сухая соломинка",
+            "preparedFile": "gear-0013.webp",
+            "sha256": "1e5012092a7e12bf92c4335738f0a1aa74636104842b3936bcdff266ecf56775",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0014",
+            "name": "1 клетка нитки",
+            "preparedFile": "gear-0014.webp",
+            "sha256": "0cb29535c2935a2e24ea523d6f3fa724f1eacaa603b2c13af9c27bb10fbe09c7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0015",
+            "name": "1 клетка лески",
+            "preparedFile": "gear-0015.webp",
+            "sha256": "a791f3a1f15db4f0755dec3a935c88dd188cc73c05cbafea99c14b496db57549",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0016",
+            "name": "1 клетка запала для склянки",
+            "preparedFile": "gear-0016.webp",
+            "sha256": "df660bd389d67d0d4bb1f0f02cb6a4b554d6434c57b97e07c495c4db79628aa9",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0017",
+            "name": "Спичка",
+            "preparedFile": "gear-0017.webp",
+            "sha256": "e9b1b4c9850f2af9b7387ffe3c631f24f0979b2d04c1e94e04f4d5b53ac1d3b4",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0018",
+            "name": "Лист осиной бумаги",
+            "preparedFile": "gear-0018.webp",
+            "sha256": "90fee5713dde01923e231dc1ae4b8435c985f358542bda8db1eaba62b7427ca7",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "gear-0019",
+            "name": "Флакон чернил",
+            "preparedFile": "gear-0019.webp",
+            "sha256": "b5694f3ae81d60af86c1fc0eb2a3a93b9768a3951ac131379a30638bec5f4046",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "MP09A_approved_G2A.zip",
+        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
       }
     ]
   },
