@@ -6,10 +6,10 @@ const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
 const index=read("data/trait-source-index.json"),rules=read("data/rules-core.json"),registry=read("data/content-registry.json");
 const norm=s=>s.toLowerCase().replaceAll("ё","е").trim();
 const byName=n=>index.entries.find(e=>e.name===n);
-test("printed trait inventory tracks all eight sections and existing source IDs",()=>{
+test("printed trait inventory tracks all nine sections and existing source IDs",()=>{
  assert.equal(index.count,index.entries.length);
  assert.equal(index.count,131);
- assert.equal(index.sections.length,8);
+ assert.equal(index.sections.length,9);
  assert.equal(index.sections.reduce((n,s)=>n+s.total,0),index.count);
  const known=index.entries.filter(e=>e.status==="EXISTING_PARTIAL");
  const missing=index.entries.filter(e=>e.status==="SOURCE_INDEXED_NOT_IMPORTED");
