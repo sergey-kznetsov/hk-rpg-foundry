@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.58: восстановление описаний и всех документно подтверждённых полей 361 существующего предмета с резервным копированием и защитой пользовательских правок.",
-  "version": "0.4.58",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.59: полный согласованный комплект из 281 активной иконки, включая 56 амулетов C3 и C4, и их карточки.",
+  "version": "0.4.59",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.58.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.59.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",

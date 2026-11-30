@@ -238,8 +238,10 @@ test("release restores source fields for all 361 source-backed Item types",async
  assert.equal(selected.approved,281);
  assert.equal(selected.targets.size,361);
  assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,361);
- assert.equal(c.releaseVersion,"0.4.58");
- assert.equal(json("system.json").version,c.releaseVersion);
+ const manifest=json("system.json");
+ assert.equal(manifest.version,c.releaseVersion);
+ assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
+ assert(manifest.download.endsWith("/dist/hk-rpg-"+manifest.version+".zip"));
 });
 
 test("C3 61-64 final approved sheet is published with exact icons, all book-backed fields and no placeholders",()=>{
