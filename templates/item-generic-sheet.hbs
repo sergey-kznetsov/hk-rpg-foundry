@@ -109,11 +109,11 @@
     <h3>{{localize "HKRPG.Art"}}</h3>
     <div class="row"><label>{{localize "HKRPG.Path"}}</label><input name="system.path" value="{{system.path}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Rank"}}</label><input type="number" name="system.rank" value="{{system.rank}}"/></div>
-    <div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>
+    {{#if isStandaloneTechnique}}<div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>{{/if}}
     <div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
-    <p class="hk-muted">Классификация: {{system.techniqueKind}}. Способности Пути/НИПа не занимают ячейки техник.</p>
+    <p class="hk-muted">Категория: {{techniqueKindLabel}}. {{#unless isStandaloneTechnique}}Не занимает ячейку техники.{{/unless}}</p>
     {{#if system.manualResolution}}<p class="hk-muted">Ручное разрешение Мастером; кнопка применения не списывает ресурсы.</p>{{/if}}
   </section>
   {{/if}}
@@ -123,11 +123,11 @@
     <h3>{{localize "HKRPG.Spell"}}</h3>
     <div class="row"><label>{{localize "HKRPG.Mystery"}}</label><input name="system.mystery" value="{{system.mystery}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Rank"}}</label><input type="number" name="system.rank" value="{{system.rank}}"/></div>
-    <div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>
+    {{#if isStandaloneTechnique}}<div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>{{/if}}
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
-    <p class="hk-muted">Классификация: {{system.techniqueKind}}. Способности Пути/НИПа не занимают ячейки техник.</p>
+    <p class="hk-muted">Категория: {{techniqueKindLabel}}. {{#unless isStandaloneTechnique}}Не занимает ячейку техники.{{/unless}}</p>
     {{#if system.manualResolution}}<p class="hk-muted">Ручное разрешение Мастером; кнопка применения не списывает ресурсы.</p>{{/if}}
   </section>
   {{/if}}

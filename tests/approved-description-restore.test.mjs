@@ -230,3 +230,23 @@ test("illustrated common/1-mark placeholders are corrected from source fields",(
    assert.equal(plan.operations[0].patch["system.marks"],t.system.marks);
  }
 });
+
+test("new trait and technique metadata repairs proven older copies without changing personal state",()=>{
+ const all=sourceDescriptionTargets(registry,seeds);
+ const get=name=>{const [key,t]=[...all.targets.entries()].find(([,v])=>v.name===name);return {key,...t};};
+ const slam=old(get("Удар"));slam.system.hunger=5;delete slam.system.traitRuleKey;
+ const path=old(get("Боевая стойка"));path.system.prepared=true;delete path.system.techniqueKind;
+ const custom=old(get("Подлый"));custom.system.traitRuleKey="custom-rule";
+ const unproven=old(get("Цивилизованный"));unproven.flags={};
+ const before=JSON.stringify([slam,path,custom,unproven]);
+ const plan=planning({items:[slam,path,custom,unproven],actors:[]});
+ const p=id=>plan.operations.find(x=>x.documentId===id)?.patch??{};
+ assert.equal(p(slam._id)["system.traitRuleKey"],"size-slam");
+ assert.equal(p(slam._id)["system.hunger"],undefined);
+ assert.equal(p(path._id)["system.techniqueKind"],"pathAbility");
+ assert.equal(p(path._id)["system.prepared"],undefined);
+ assert.equal(p(custom._id)["system.traitRuleKey"],undefined);
+ assert.ok(plan.conflicts.some(x=>x.documentId===custom._id&&x.path==="system.traitRuleKey"));
+ assert.deepEqual(p(unproven._id),{});
+ assert.equal(JSON.stringify([slam,path,custom,unproven]),before);
+});

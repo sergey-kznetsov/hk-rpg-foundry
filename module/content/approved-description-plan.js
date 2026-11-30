@@ -88,6 +88,11 @@ export function planApprovedDescriptionRestore(registry,seeds,world,{templates=n
     const fallback=Object.fromEntries(
       Object.entries(flatten({system:defaults})).filter(([path])=>!protectedPath(path))
     );
+    // New reference metadata may be absent from older raw documents. A schema
+    // default is not evidence that the field ever existed. A real sync baseline
+    // still wins, including when a user intentionally removed a previous value.
+    for(const path of ["system.traitRuleKey","system.techniqueKind"])
+      if(!readPath(raw,path).exists)delete fallback[path];
     // Source-backed fields are reference data; equip state, notes and current
     // resource values are expressly excluded by managedFields()/protectedPath().
     const result=planMerge(raw,{system:target.system},baseline,

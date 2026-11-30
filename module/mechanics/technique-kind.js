@@ -8,3 +8,8 @@ export function isStandaloneTechnique(item){
 export function preparedTechniques(items){
   return Array.from(items??[]).filter(i=>isStandaloneTechnique(i)&&i.system?.prepared===true);
 }
+export function techniqueKindLabel(item){
+  if(item?.system?.techniqueKind==="pathAbility")return "Способность Пути";
+  if(item?.system?.techniqueKind==="npcAbility")return "Способность НИПа";
+  return item?.type==="spell"?"Тайна":"Искусство";
+}

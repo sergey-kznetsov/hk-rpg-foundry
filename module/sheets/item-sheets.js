@@ -9,6 +9,7 @@ import {modificationOptions,validateEquipmentModifications,equipmentModification
 import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,weaponModificationCost,weaponUpgradeCost,validateWeaponModifiers,effectiveWeaponStats} from "../mechanics/weapon-modifications.js";
 import {previewOwnedWeaponUpgrade,purchaseWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {focusUpgradeQuote} from "../mechanics/focus-rules.js";
+import {isStandaloneTechnique,techniqueKindLabel} from "../mechanics/technique-kind.js";
 
 class HKBaseItemSheet extends ItemSheet {
   getData(options) {
@@ -22,6 +23,8 @@ class HKBaseItemSheet extends ItemSheet {
     data.isPath = this.item.type === "path";
     data.isArt = this.item.type === "art";
     data.isSpell = this.item.type === "spell";
+    data.isStandaloneTechnique=isStandaloneTechnique(this.item);
+    data.techniqueKindLabel=techniqueKindLabel(this.item);
     data.isCharm = this.item.type === "charm";
     data.isConsumable = this.item.type === "consumable";
     data.isGear = this.item.type === "gear";
@@ -40,7 +43,7 @@ class HKBaseItemSheet extends ItemSheet {
       data.focusUpgradeQuote=next.ok?next:null;
       const owner=this.item.actor??this.item.parent;
       data.focusKnownTechniques=Array.from(owner?.items??[])
-        .filter(i=>["art","spell"].includes(i.type))
+        .filter(isStandaloneTechnique)
         .map(i=>({id:i.id,name:i.name,type:i.type==="spell"?"Тайна":"Искусство"}));
       data.focusCanAttune=data.focusKnownTechniques.some(t=>
         t.name===String(this.item.system?.storedTechnique??"").trim());
