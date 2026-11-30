@@ -53,7 +53,7 @@ assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,361);
-assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,255);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,265);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
 assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
 assert(existsSync(new URL("../scripts/audit_all_item_fields.mjs",import.meta.url)));
@@ -139,7 +139,7 @@ assert.equal(style.technicalPublishedAssetCount,registry.assets.length);
 assert.equal(registry.assets.length,active.length+revoked.length);
 assert.equal(revoked.length,4);
 const frozen=Object.entries(style.frozenApprovedReferences);
-assert.equal(frozen.length,71);
+assert.equal(frozen.length,81);
 for(const [path,sha256] of frozen){
  assert.equal(active.find(a=>a.path===path)?.sha256,sha256,"original style reference hash changed: "+path);
  const bytes=readFileSync(new URL("../"+path,import.meta.url));

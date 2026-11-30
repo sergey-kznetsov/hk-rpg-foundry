@@ -206,8 +206,8 @@
         "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 259,
-    "currentlyApprovedStyleCount": 255,
+    "technicalPublishedAssetCount": 269,
+    "currentlyApprovedStyleCount": 265,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -279,7 +279,17 @@
       "assets/items/charms/charm-0087.webp": "6d65c5ab6f683bdf65bff86996cdfa4d4f25efb3e3e0ae6b572b3b6f15f7bbfa",
       "assets/items/charms/charm-0088.webp": "a57708fc001aa39d53713916d71737316ce55d91eb6726c355110ccf1eee0cc4",
       "assets/items/charms/charm-0089.webp": "6889861e523203d0441c7bc5dbf0fc527e441ee816f63a5f75a8efa3171c3cdb",
-      "assets/items/charms/charm-0090.webp": "3c92e333edd2a718e517df2c7ce55225d56e707826f7819df57deb662b30ee43"
+      "assets/items/charms/charm-0090.webp": "3c92e333edd2a718e517df2c7ce55225d56e707826f7819df57deb662b30ee43",
+      "assets/items/charms/charm-0091.webp": "374193cefe90e5979bf5d6a1e24eb8cd1faff790b504ff9ea690226c7fe9b433",
+      "assets/items/charms/charm-0092.webp": "f9df954d29e633759c08c7f0421e330ae1daf20be89ad638e6929409a730612d",
+      "assets/items/charms/charm-0093.webp": "c10e87c980ba94a2fa4aa1bd26283671fb2153d03e7e8405518dadbb8ced3dde",
+      "assets/items/charms/charm-0094.webp": "1a3ae48a51e62f7e1b4893c4d9cd874c07c319630971425cfa5d1a85f1de7608",
+      "assets/items/charms/charm-0095.webp": "0f4139a942960f42a30e6096ac81b63c4deffb45ce0262cb96d87f5f495df0e4",
+      "assets/items/charms/charm-0096.webp": "122b35c25bc1260ef0f89367c88a6987b794585b46c254904bbf2b4e20004819",
+      "assets/items/charms/charm-0097.webp": "5af451caa1f2f69f6210dc63ab8b39dfb358f686ef543248c8b09c473844d688",
+      "assets/items/charms/charm-0098.webp": "2e2c18bf915b6f3bc5c95a170baeed67233981c971c9732c9d2d68c4c678cea9",
+      "assets/items/charms/charm-0099.webp": "d1e14f203738ecb2ea19990ca02057c63a499d4026594efdf3dfd1090ab7e323",
+      "assets/items/charms/charm-0100.webp": "b4591b878ab4ffcf76bee79a91a91d5cf09b68f6faf57f737144c16f0a2d3625"
     },
     "frozenReferencesRule": "Не менять байты 41 старых утверждённых иконок без отдельного прямого решения владельца и обновления эталонной контрольной суммы",
     "pendingApprovedBatches": [
@@ -3292,13 +3302,149 @@
         "linked": true,
         "verifiedInRuntime": false,
         "note": "Заключительные восемь амулетов C3. Карточки сверены с RUS v1.8, с. 83–84."
+      },
+      {
+        "batch": "C4-91-100-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал весь показанный лист C4 №91–100.",
+        "generationId": "d297cf58-c6ab-47e8-af48-e2b7b7b4ea38",
+        "sourceFile": "docs/art-sources/C4-91-100-approved-sheet-v1.png",
+        "sourceSha256": "2a7cbba4f2e99e700c056af691a6236a98b93d7ef510bafb2dc63ec32cc8ec33",
+        "sourceGitBlob": "e80392a0ba9089afde2af0674ab7abad2c0d88d6",
+        "layout": "5×2, слева направо по строкам",
+        "entries": [
+          {
+            "name": "Мелодия Грез",
+            "sha256": "374193cefe90e5979bf5d6a1e24eb8cd1faff790b504ff9ea690226c7fe9b433",
+            "gitBlob": "84a61f122bac554e03806bbb22c6a0f5ffbeabe8",
+            "bytes": 42868,
+            "preparedFile": "charm-0091.webp",
+            "path": "assets/items/charms/charm-0091.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0091"
+          },
+          {
+            "name": "Клинок Души",
+            "sha256": "f9df954d29e633759c08c7f0421e330ae1daf20be89ad638e6929409a730612d",
+            "gitBlob": "92ac9e7503088c87e2a8310efdb46778c5733bc1",
+            "bytes": 38540,
+            "preparedFile": "charm-0092.webp",
+            "path": "assets/items/charms/charm-0092.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0092"
+          },
+          {
+            "name": "Повелитель Грез",
+            "sha256": "c10e87c980ba94a2fa4aa1bd26283671fb2153d03e7e8405518dadbb8ced3dde",
+            "gitBlob": "9599fa4e7108056ec2d082c22f17835abf5199c3",
+            "bytes": 49344,
+            "preparedFile": "charm-0093.webp",
+            "path": "assets/items/charms/charm-0093.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0093"
+          },
+          {
+            "name": "Жестокое Восстановление",
+            "sha256": "1a3ae48a51e62f7e1b4893c4d9cd874c07c319630971425cfa5d1a85f1de7608",
+            "gitBlob": "0e2aaa59e9196df3a2d2340247ae0e341a38e673",
+            "bytes": 43512,
+            "preparedFile": "charm-0094.webp",
+            "path": "assets/items/charms/charm-0094.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0094"
+          },
+          {
+            "name": "Отпечаток Плоти",
+            "sha256": "0f4139a942960f42a30e6096ac81b63c4deffb45ce0262cb96d87f5f495df0e4",
+            "gitBlob": "e8a163e98bb2aef9b7e0de12f97b47d5b8b1b530",
+            "bytes": 52834,
+            "preparedFile": "charm-0095.webp",
+            "path": "assets/items/charms/charm-0095.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0095"
+          },
+          {
+            "name": "Массовое Исцеление",
+            "sha256": "122b35c25bc1260ef0f89367c88a6987b794585b46c254904bbf2b4e20004819",
+            "gitBlob": "55bfc2ad8340c20562b84835c1248376fb674cde",
+            "bytes": 42360,
+            "preparedFile": "charm-0096.webp",
+            "path": "assets/items/charms/charm-0096.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0096"
+          },
+          {
+            "name": "Шипы Садовника",
+            "sha256": "5af451caa1f2f69f6210dc63ab8b39dfb358f686ef543248c8b09c473844d688",
+            "gitBlob": "eb756f69b5264ba74fd14c01c33c8ba82abc1f0d",
+            "bytes": 30900,
+            "preparedFile": "charm-0097.webp",
+            "path": "assets/items/charms/charm-0097.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0097"
+          },
+          {
+            "name": "Знак Тирана",
+            "sha256": "2e2c18bf915b6f3bc5c95a170baeed67233981c971c9732c9d2d68c4c678cea9",
+            "gitBlob": "1dc8d475233def8589973e13b8519ad8c16afed9",
+            "bytes": 52412,
+            "preparedFile": "charm-0098.webp",
+            "path": "assets/items/charms/charm-0098.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0098"
+          },
+          {
+            "name": "Дар Святого",
+            "sha256": "d1e14f203738ecb2ea19990ca02057c63a499d4026594efdf3dfd1090ab7e323",
+            "gitBlob": "f3960c1d6076f0e70599b08310a790fa3b510d78",
+            "bytes": 38118,
+            "preparedFile": "charm-0099.webp",
+            "path": "assets/items/charms/charm-0099.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0099"
+          },
+          {
+            "name": "Сокрытое Пламя",
+            "sha256": "b4591b878ab4ffcf76bee79a91a91d5cf09b68f6faf57f737144c16f0a2d3625",
+            "gitBlob": "64a4f74b7657bccf59bb6b91b3ee00129f6f3fe5",
+            "bytes": 49516,
+            "preparedFile": "charm-0100.webp",
+            "path": "assets/items/charms/charm-0100.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0100"
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "note": "Первый лист C4 в согласованной стилистике C3. Игровые поля сверены с RUS v1.8, с. 84–85."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 0,
-      "remainingUnapproved": 26,
+      "remainingUnapproved": 16,
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -3383,8 +3529,17 @@
           "firstContentId": "charm-0091",
           "lastContentId": "charm-0116",
           "count": 26,
-          "visualReviewStatus": "NOT_GENERATED",
-          "presentation": "FLEXIBLE; approval per actually shown set"
+          "visualReviewStatus": "IN_PROGRESS",
+          "presentation": "FLEXIBLE; approval per actually shown set",
+          "approvedCount": 10,
+          "linkedCount": 10,
+          "remainingCount": 16,
+          "approvedSheets": [
+            "C4-91-100-v1"
+          ],
+          "approvedPublicationStatus": "LINKED",
+          "nextContentId": "charm-0101",
+          "approval": "2026-11-30: владелец явно согласовал весь показанный лист C4 №91–100."
         }
       ],
       "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование. 2026-11-30: № 51–54 C2 явно согласованы, точный источник сохранять; подготовка WebP и публикация отдельно. 2026-11-30: №55–58 C2 явно согласованы и связаны в main; продолжить с №59–60 после проверки коммита. 2026-11-30: отменён размер обязательного единого согласования 30 амулетов; ассистент выбирает удобную группу изображений; «согласовано» → немедленная публикация, без лишних вопросов.",
@@ -3447,12 +3602,12 @@
           "publicationStatus": "COMMITTED"
         }
       ],
-      "approvedTotal": 214,
+      "approvedTotal": 224,
       "approvedAwaitingBinaryPreparation": 0,
       "approvedAwaitingAssetPreparation": [],
-      "currentlyInGit": 214,
+      "currentlyInGit": 224,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 214,
+      "newIconsLinkedInSeeds": 224,
       "newIconsVerifiedInFoundry": 0,
       "g4a": {
         "batch": "G4-A-v1",
@@ -3501,9 +3656,9 @@
         "supersededBy": "C2-59-60-v2",
         "approvedSourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d"
       },
-      "nextReviewContentId": "charm-0091",
+      "nextReviewContentId": "charm-0101",
       "nextReviewBatch": "C4",
-      "lastTechnicalSync": "2026-11-30: C3 закрыта 30/30. №83–90, лист 4×2 и восемь WebP связаны, поля по с. 83–84. Очередь C4 начинается №91, Foundry 13 E2E не проводился."
+      "lastTechnicalSync": "2026-11-30: C4 №91–100, первый лист согласован и связан; правила по с. 84–85. Следующий №101. Foundry 13 E2E не проводился."
     },
     "duplicatePrevention": {
       "required": true,
@@ -3518,7 +3673,7 @@
       "legacyException": "Исторический REWORK сохраняется отдельным путём для совместимости; не активировать, не создавать второй действующий icon.",
       "check": "scripts/check_project_contract.mjs -> scripts/item-art-uniqueness.mjs",
       "document": "docs/extensions/MP-09A-unique-art-publication-2026-11-30.md",
-      "verifiedAt": "2026-11-30 C3-83-90-v1",
+      "verifiedAt": "2026-11-30 C4-91-100-v1",
       "lastC3Sha256": [
         "ff17c2fdd599cbd22160aab6baba62d9258984336fd2c3d5abe5f02fce25b98f",
         "5054c30ceb89d903cf174cb6e1743ec49976a4155fa98a43bc2246fd26e4a820",
@@ -3528,6 +3683,18 @@
         "a57708fc001aa39d53713916d71737316ce55d91eb6726c355110ccf1eee0cc4",
         "6889861e523203d0441c7bc5dbf0fc527e441ee816f63a5f75a8efa3171c3cdb",
         "3c92e333edd2a718e517df2c7ce55225d56e707826f7819df57deb662b30ee43"
+      ],
+      "lastC4Sha256": [
+        "374193cefe90e5979bf5d6a1e24eb8cd1faff790b504ff9ea690226c7fe9b433",
+        "f9df954d29e633759c08c7f0421e330ae1daf20be89ad638e6929409a730612d",
+        "c10e87c980ba94a2fa4aa1bd26283671fb2153d03e7e8405518dadbb8ced3dde",
+        "1a3ae48a51e62f7e1b4893c4d9cd874c07c319630971425cfa5d1a85f1de7608",
+        "0f4139a942960f42a30e6096ac81b63c4deffb45ce0262cb96d87f5f495df0e4",
+        "122b35c25bc1260ef0f89367c88a6987b794585b46c254904bbf2b4e20004819",
+        "5af451caa1f2f69f6210dc63ab8b39dfb358f686ef543248c8b09c473844d688",
+        "2e2c18bf915b6f3bc5c95a170baeed67233981c971c9732c9d2d68c4c678cea9",
+        "d1e14f203738ecb2ea19990ca02057c63a499d4026594efdf3dfd1090ab7e323",
+        "b4591b878ab4ffcf76bee79a91a91d5cf09b68f6faf57f737144c16f0a2d3625"
       ]
     },
     "immediatePublication": {
@@ -3683,10 +3850,10 @@
     "githubActionsAllowed": true,
     "verifiedGitSeedState": {
       "asOf": "2026-11-30",
-      "activeApprovedAssets": 255,
-      "withSourceBackedDescriptions": 255,
-      "approvedCharms": 90,
-      "charmDescriptionsAndRulesPresent": 90,
+      "activeApprovedAssets": 265,
+      "withSourceBackedDescriptions": 265,
+      "approvedCharms": 100,
+      "charmDescriptionsAndRulesPresent": 100,
       "verifiedInLiveFoundry": false
     },
     "legacyFoundryDescriptionState": "FIX_AVAILABLE_IN_0.4.58_ZIP; actual world upgrade not yet observed; E2E blocked",
@@ -3815,7 +3982,7 @@
         "asOf": "2026-11-30",
         "documentedItems": 361,
         "sourceBackedDescriptionsPresent": 361,
-        "approvedIllustratedItems": 255,
+        "approvedIllustratedItems": 265,
         "dataReady": 41,
         "partial": 320,
         "missingPreciseSourceLocators": 65,
