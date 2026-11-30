@@ -29,8 +29,16 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"bb5cf0c32c3309f549868c9d6eb394471c9f0c5a","owner-approved MP-09 publication addendum must be pinned");
-assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-09");
+assert.equal(c.masterPlan.gitBlobSha,"93747a58fa429862c470bd1476e2df4d58be3a56","owner-approved master plan, including explicit canonical-repository clarification, must be pinned");
+assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
+assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
+assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
+assert.equal(c.repositoryAccess?.branch,"main");
+assert.equal(c.repositoryAccess?.supersededIncorrectRepository,"sergey-kznetsov/hollow-knight-rpg");
+assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-09"),"previous MP-09 amendment must remain in history");
+assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-00");
+for(const p of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
+ assert(text(p).includes(c.repositoryAccess.canonicalUrl),"canonical repository URL missing in "+p);
 assert.match(text("MASTER_PLAN.md"),/Немедленная публикация после согласования/);
 const immediate=c.visualStyle.immediatePublication;
 assert.equal(immediate?.required,true);

@@ -8,16 +8,25 @@
   "releaseVersion": "0.4.57",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a",
+    "gitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-11-30",
-      "ownerDecision": "Проверь репозиторий и дополни мастер план и агент что картинки обновлять сразу после согласования",
-      "section": "MP-09",
-      "scope": "Немедленная публикация и привязка одобренного арта в GitHub main до следующей генерации",
-      "previousGitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7"
-    }
+      "ownerDecision": "запиши этот репозиторий в документ который читает новый чат и добавь в мастер план",
+      "section": "MP-00",
+      "scope": "Уточнение канонического GitHub URL проекта и обязательной проверки живого main в каждом новом чате; механика и фундамент MP-1.0 не меняются",
+      "previousGitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a"
+    },
+    "amendmentHistory": [
+      {
+        "date": "2026-11-30",
+        "ownerDecision": "Проверь репозиторий и дополни мастер план и агент что картинки обновлять сразу после согласования",
+        "section": "MP-09",
+        "scope": "Немедленная публикация и привязка одобренного арта в GitHub main до следующей генерации",
+        "previousGitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7"
+      }
+    ]
   },
   "priorityOrder": [
     "MASTER_PLAN.md (неизменяемые нормы MP-00—MP-11)",
@@ -3020,5 +3029,22 @@
       "Проверить CI и версионированный ZIP прежде чем объявить релиз завершённым",
       "Явное одобрение рисунка: до следующей генерации в той же итерации сохранить оригинал, опубликовать точные бинарные файлы в main, привязать img и реестр, проверить Git blob/SHA256 или зафиксировать конкретный BLOCKED с сохранённым источником"
     ]
+  },
+  "repositoryAccess": {
+    "canonicalRepository": "sergey-kznetsov/hk-rpg-foundry",
+    "canonicalUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry",
+    "cloneUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry.git",
+    "branch": "main",
+    "supersededIncorrectRepository": "sergey-kznetsov/hollow-knight-rpg",
+    "explicitlyConfirmedByOwnerOn": "2026-11-30",
+    "liveMainCheckedAtCommit": "24ee9f80c2b0a0731baea11c7f4c2d10830309b6",
+    "startupDocuments": [
+      "MASTER_PLAN.md",
+      "AGENTS.md",
+      "docs/PROJECT_BOOTSTRAP.md",
+      "docs/PROJECT_DECISIONS.json",
+      "docs/IMPLEMENTATION_STATUS.md"
+    ],
+    "instruction": "Всегда проверять и изменять только live main канонического репозитория; 404 ошибочного старого адреса не является доказательством недоступности проекта."
   }
 }

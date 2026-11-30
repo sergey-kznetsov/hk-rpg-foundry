@@ -11,9 +11,9 @@ const c=json("docs/PROJECT_DECISIONS.json");
 const registry=json("data/content-registry.json");
 const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
-test("MASTER_PLAN.md is the owner-approved MP-1.0 plus the explicit immediate-publication MP-09 amendment",()=>{
+test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"bb5cf0c32c3309f549868c9d6eb394471c9f0c5a");
+ assert.equal(hash,"93747a58fa429862c470bd1476e2df4d58be3a56");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -78,7 +78,8 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.immediatePublication.sameIteration,true);
  assert.equal(c.visualStyle.immediatePublication.beforeNextArtBatch,true);
  assert.equal(c.visualStyle.immediatePublication.ownerManualUploadRequired,false);
- assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-09");
+ assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-00");
+ assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09"),"preserve immediate-publication amendment");
  for(const path of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/extensions/MP-09-asset-approval.md"]){
   const s=text(path);
   assert.match(s,/немедленн|Немедленн/);
@@ -99,4 +100,16 @@ test("both release workflows enforce the same project contract before packaging"
   assert(workflow.includes("scripts/check_project_contract.mjs"));
   assert.match(workflow,/branches: \[main\]/);
  }
+});
+
+test("canonical GitHub repo is pinned in the master plan and new-chat entrypoints",()=>{
+ const url="https://github.com/sergey-kznetsov/hk-rpg-foundry";
+ assert.equal(c.repository,"sergey-kznetsov/hk-rpg-foundry");
+ assert.equal(c.repositoryAccess.canonicalRepository,c.repository);
+ assert.equal(c.repositoryAccess.canonicalUrl,url);
+ assert.equal(c.repositoryAccess.cloneUrl,url+".git");
+ assert.equal(c.repositoryAccess.branch,"main");
+ assert.equal(c.repositoryAccess.supersededIncorrectRepository,"sergey-kznetsov/hollow-knight-rpg");
+ for(const path of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
+  assert(text(path).includes(url),"canonical URL missing from "+path);
 });
