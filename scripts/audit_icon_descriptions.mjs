@@ -51,8 +51,16 @@ for(const asset of registry.assets??[]){
    problems.push(label+": missing charmRules.effect");
   if(!Number.isInteger(seed.system.marks)||seed.system.marks<0)
    problems.push(label+": invalid charm marks");
-  if(!String(seed.system?.rarity??"").trim())
+  const system=seed.system;
+  const isDeathExample=record.source==="core-rus" &&
+   system?.charmRules?.category==="death" && system.charmRules.example===true &&
+   system.sourceLocator==="RUS v1.8, с. 74, Амулеты Смерти (примеры)";
+  if(isDeathExample){
+   if(system.rarity!==null||system.price!==null||system.priceMode!=="unspecified"||system.manualResolution!==true)
+    problems.push(label+": preserve unspecified rarity and price and manual adjudication for book death example");
+  }else if(!String(system?.rarity??"").trim()){
    problems.push(label+": missing rarity");
+  }
  }
 }
 for(const name of ["templates/item-generic-sheet.hbs","templates/item-weapon-sheet.hbs","templates/item-armor-sheet.hbs"]){

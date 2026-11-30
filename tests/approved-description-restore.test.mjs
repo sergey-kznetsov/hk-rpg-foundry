@@ -20,23 +20,23 @@ const old=t=>({
 });
 const type=t=>refs.find(x=>x.type===t);
 const pick=["charm","weapon","shield","armor","consumable","gear","focus"].map(type);
-test("all 275 approved image targets have exact Russian descriptions",()=>{
+test("all 281 approved image targets have exact Russian descriptions",()=>{
  assert.deepEqual(chosen.errors,[]);
- assert.equal(chosen.approved,275);assert.equal(chosen.targets.size,275);
+ assert.equal(chosen.approved,281);assert.equal(chosen.targets.size,281);
  for(const t of refs)assert(t.description.trim()&&t.img.includes("systems/hk-rpg/assets/"));
 });
 test("all 361 existing book-backed Item seeds, including unillustrated records, have complete source fields",()=>{
  const all=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(all.errors,[]);
- assert.equal(all.approved,275);
+ assert.equal(all.approved,281);
  assert.equal(all.targets.size,361);
  const noArt=[...all.targets.entries()]
   .filter(([key])=>!chosen.targets.has(key)).map(([key,target])=>({key,...target}));
- assert.equal(noArt.length,86);
+ assert.equal(noArt.length,80);
  const plan=planning({items:noArt.map(old),actors:[]});
- assert.equal(plan.approved,275);
+ assert.equal(plan.approved,281);
  assert.equal(plan.eligible,361);
- assert.equal(plan.planned,86);
+ assert.equal(plan.planned,80);
  assert(plan.operations.every(op=>String(op.patch["system.description"]??"").trim()));
  assert(!plan.conflicts.some(v=>v.reason==="unproven-identity"));
 });
@@ -49,11 +49,11 @@ test("all 361 known system items are recoverable in the same migration",()=>{
  assert.equal(plan.conflicts.length,0);
  assert(plan.operations.every(op=>!Object.hasOwn(op.patch,"img")));
 });
-test("all 275 illustrated legacy world items can receive source-backed descriptions in one pass",()=>{
+test("all 281 illustrated legacy world items can receive source-backed descriptions in one pass",()=>{
  const items=refs.map(old),plan=planning({items,actors:[]});
- assert.equal(plan.approved,275);
- assert.equal(plan.inspected,275);
- assert.equal(plan.planned,275);
+ assert.equal(plan.approved,281);
+ assert.equal(plan.inspected,281);
+ assert.equal(plan.planned,281);
  assert(!plan.conflicts.some(c=>c.path==="system.description"));
  for(const op of plan.operations){
   assert(op.patch["system.description"].length>0);
