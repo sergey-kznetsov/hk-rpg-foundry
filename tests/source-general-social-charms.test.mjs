@@ -26,8 +26,11 @@ test("56 existing identities and 4 newly indexed charms, no duplicate aliases or
   assert(r,name);assert.equal(r.name,name);assert.equal(r.type,"charm");
   assert.equal(r.legacyKey,"charm:"+data.source+":"+name);
   assert.equal(r.state,"PARTIAL");assert.equal(r.source,"core-rus");
-  assert.deepEqual(r.assets,[]);assert(r.locator);
-  assert(!Object.hasOwn(charms.find(x=>x.name===name),"img"));
+  const linked=Number(id.slice(6))<=54;
+  assert.deepEqual(r.assets,linked?[id+"-icon"]:[]);assert(r.locator);
+  const seed=charms.find(x=>x.name===name);
+  assert.equal(Object.hasOwn(seed,"img"),linked);
+  if(linked)assert.equal(seed.img,"systems/hk-rpg/assets/items/charms/"+id+".webp");
  }
  assert.equal(new Set(registry.records.map(x=>x.id)).size,registry.records.length);
  assert.deepEqual(expected.filter(([id])=>Number(id.slice(6))>=108).map(x=>x[1]),["Благословение Императора","Благословение Еретика","Быстрая Фокусировка","Око Искателя Королей"]);

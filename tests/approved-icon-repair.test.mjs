@@ -76,7 +76,7 @@ test("shield and armor reference items inherit their approved icons",()=>{
 test("revoked F1 icons cannot re-enter approved targets or touch old user documents",()=>{
  const {targets,errors}=approvedIconTargets(registry,seeds);
  assert.deepEqual(errors,[]);
- assert.equal(targets.size,41);
+ assert.equal(targets.size,95);
  for(let i=1;i<=4;i++){
    const id="focus-"+String(i).padStart(4,"0"),r=registry.records.find(r=>r.id===id);
    assert(r);assert.equal(r.state,"PARTIAL");
