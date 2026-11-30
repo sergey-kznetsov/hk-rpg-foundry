@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Фарлум — действующие решения владельца и неизменяемые границы",
-  "updatedOn": "2026-11-29",
+  "updatedOn": "2026-11-30",
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
@@ -1501,13 +1501,379 @@
         "preparedArchive": "MP09A_approved_G4B.zip",
         "preparedArchiveFileId": "file_000000006dc48246971e4f83b502b1a2",
         "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+      },
+      {
+        "batch": "C1-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "33f1a016-4600-41a1-9ad9-25cddcd28ea4",
+        "sourceFile": "sources/C1-A-v1.png",
+        "sourceSha256": "71d009199dbff2a6018a5daabbfa1aa07bd65b7565fe3b995f99e264aeb9e338",
+        "entries": [
+          {
+            "contentId": "charm-0001",
+            "name": "Дыхание Ночи",
+            "preparedFile": "charm-0001.webp",
+            "sha256": "19dde27b07c0f61b486bb7525b3798e19ed5590a4644df2d235adaa207d032bf",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0002",
+            "name": "Ловкий Инстинкт",
+            "preparedFile": "charm-0002.webp",
+            "sha256": "0652c96160a067645d843a50da8aeeffe9be67cbb7dfd8849656010bd9f75906",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0003",
+            "name": "Трюкач",
+            "preparedFile": "charm-0003.webp",
+            "sha256": "3a0f52b489b70d95a0127ad1d5d5352fb9696781bcbdbe4ed2f7198a85800485",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0004",
+            "name": "Янтарная Чаша",
+            "preparedFile": "charm-0004.webp",
+            "sha256": "cfb9edaae293229f948b57aa4e393731ac7677a6bf86ca660c0f4e2d1e2f7e49",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0005",
+            "name": "Снайперский Прием",
+            "preparedFile": "charm-0005.webp",
+            "sha256": "96c56c527acb0251a1bb9b18d98848013d4d1ce03890a08b0415380269aa5e2b",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0006",
+            "name": "Глубокая Фокусировка",
+            "preparedFile": "charm-0006.webp",
+            "sha256": "410606cc93eea3c021412b9ee50947136cd29fef17c55b6e0b599f1039fd203d",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0007",
+            "name": "Сияющая Душа",
+            "preparedFile": "charm-0007.webp",
+            "sha256": "a2d606c95dcd4f7d02f54d6da66805c22c7998494de8e20d717a26c7c59c4aa4",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0008",
+            "name": "Панцирь Бальдра",
+            "preparedFile": "charm-0008.webp",
+            "sha256": "f19c9438c5cfd5fd843a725365ef9f8cba97221af346b00498247d29bbc9e1b2",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0009",
+            "name": "Отнятое Сердце",
+            "preparedFile": "charm-0009.webp",
+            "sha256": "7c4c999975c32946e65806c6b9243be44193c266fba788367335bb61356d99b8",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0010",
+            "name": "Павший Защитник",
+            "preparedFile": "charm-0010.webp",
+            "sha256": "f8292b642deaa50e03393970c3dee010089c79087c826f5ad7d4f9487e9528f9",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C1-11-14-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "8e4b104f-409c-43c8-802b-fafe52f229b5",
+        "sourceFile": "sources/C1-11-14-v1.png",
+        "sourceSha256": "1430af6002d8e365fa5beb3dde978ac8f83a38e5a64c37c05763830d82ce767a",
+        "entries": [
+          {
+            "contentId": "charm-0011",
+            "name": "Блестящая Душа",
+            "preparedFile": "charm-0011.webp",
+            "sha256": "5469dda70619d0eb3e37654bb43fad1c605ba65eee4e618e940e852946585e74",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0012",
+            "name": "Ядро Славы",
+            "preparedFile": "charm-0012.webp",
+            "sha256": "0e91ba86e5103c21cf21c58787e5e22aad35c65ce72bfdc700c7b5779cdd39c5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0013",
+            "name": "Первый Камень",
+            "preparedFile": "charm-0013.webp",
+            "sha256": "d515b61434d20f4df7f3db58488b239c011b73d0f797bc1cefdd0bceeff079bc",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0014",
+            "name": "Сердце Славы",
+            "preparedFile": "charm-0014.webp",
+            "sha256": "c9c101857f43d0ecb6c6bd2ccf04f712bc69c7a862f423aadbf8bdcdd798f39f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C1-15-18-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "f10c51f8-07d7-4b61-836a-07aa6a08bc58",
+        "sourceFile": "sources/C1-15-18-v1.png",
+        "sourceSha256": "20ed0e1f4b59c1dc7fa14014325bcaeab78ee966191b7a7874c6ee07ff43486b",
+        "entries": [
+          {
+            "contentId": "charm-0015",
+            "name": "Сердце Очага",
+            "preparedFile": "charm-0015.webp",
+            "sha256": "21fab73f7ca9706e2a80bae4fe9704e05da21bf18c5871abf8b40172ea5b473e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0016",
+            "name": "Пылающее Чрево",
+            "preparedFile": "charm-0016.webp",
+            "sha256": "66d6d75eed434ccaa2925935392323f81a8f7f657e148e40011e265a12dd323a",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0017",
+            "name": "Великая Жадность",
+            "preparedFile": "charm-0017.webp",
+            "sha256": "0cd0b414ce080d3dcc84c49817b6dbf60251730b03656ba98760a8efcaf55b4e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0018",
+            "name": "Загребущий Рой",
+            "preparedFile": "charm-0018.webp",
+            "sha256": "5b768f56d08344dd55a10702c4c12cd091f5c9f6d993dd0adb7ef79da46f30f0",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C1-19-22-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "f88cef13-687a-49f5-8529-dba88ed4ba02",
+        "sourceFile": "sources/C1-19-22-v1.png",
+        "sourceSha256": "1c235338ca911b2114b67dea910c3ec2baca1ef3dce4a02e83d12dcfe968cb5b",
+        "entries": [
+          {
+            "contentId": "charm-0019",
+            "name": "Великое Сердце",
+            "preparedFile": "charm-0019.webp",
+            "sha256": "40e7da3ffdcbfee95a79018c7784a6645227b1528f07d67a0570b9930d0f8227",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0020",
+            "name": "Великая Сила",
+            "preparedFile": "charm-0020.webp",
+            "sha256": "f695ceae8d1836987005a5f38c57b74e56fbd3d9fbe581cffc905d885bb01717",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0021",
+            "name": "Ядро Живокрови",
+            "preparedFile": "charm-0021.webp",
+            "sha256": "8019ccc6ec0ec786c189949c189bf23502296bb6c9b6616fd72c97abc6560218",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0022",
+            "name": "Сердце Живокрови",
+            "preparedFile": "charm-0022.webp",
+            "sha256": "16d8572643e4b6d21bb170094c3fe6157ff7b83b9e63d49ab331c9144be740be",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C1-23-26-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "e5a18c43-7921-4393-b7b7-189623cdb1ae",
+        "sourceFile": "sources/C1-23-26-v1.png",
+        "sourceSha256": "8a782d4c4a0da96536c074becfd02c667631de0f8c1341507cdec81a8e8dca98",
+        "entries": [
+          {
+            "contentId": "charm-0023",
+            "name": "Лёгкий Шаг",
+            "preparedFile": "charm-0023.webp",
+            "sha256": "0ed5154652a95948103bdfe5637eb8777bafde5a344a782f5cb50c5a139fd54d",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0024",
+            "name": "Широкие Карманы",
+            "preparedFile": "charm-0024.webp",
+            "sha256": "e71948989857037cdab50610a28d6c4ca7ca174ef15b41b3c5d32ede20c7fe01",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0025",
+            "name": "Спрятанная Стрекоза",
+            "preparedFile": "charm-0025.webp",
+            "sha256": "399c59b98e327a8e507c82da64acc8b49df85cb8297c7027b4688958eeb2375e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0026",
+            "name": "Кровь Улья",
+            "preparedFile": "charm-0026.webp",
+            "sha256": "17a6e14105247cc98aa9fd18f1fa388040a3eebd6ed2cf1bc08255cb7f76f0d6",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C1-27-30-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+        "generationId": "b2316e54-5c8f-4d5b-b8ce-b3807822e0d7",
+        "sourceFile": "sources/C1-27-30-v1.png",
+        "sourceSha256": "bd46520de4214436a67320e7bd2c853a11548a386ba63dabd61d755da73caf80",
+        "entries": [
+          {
+            "contentId": "charm-0027",
+            "name": "Метка Союзника",
+            "preparedFile": "charm-0027.webp",
+            "sha256": "2c37629b82362e20d7254610e0fe374aa3ad90dba959d02c1ab5d2d3cf9b75f5",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0028",
+            "name": "Терпение Охотника",
+            "preparedFile": "charm-0028.webp",
+            "sha256": "465256d9602c7e1001397d3a482445338de8444159929f576a38b9394dfc7a9a",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0029",
+            "name": "Облик Унн",
+            "preparedFile": "charm-0029.webp",
+            "sha256": "dbc130d8959de4b6f1ed76d8c4e8df6cf8c3e4d561d35816ec0cb6ea282d8019",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0030",
+            "name": "Вооружение Духа",
+            "preparedFile": "charm-0030.webp",
+            "sha256": "4f6ec29b7acbb1b797223b4072746930998992a6a48517862370054ac87823ce",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
+        "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
       }
     ],
     "currentReviewCheckpoint": {
-      "asOf": "2026-11-29",
+      "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
-      "approvedPreparedUnpublished": 118,
-      "remainingUnapproved": 122,
+      "approvedPreparedUnpublished": 148,
+      "remainingUnapproved": 92,
       "shownAwaitingApproval": {
         "batch": "G4-A-v1",
         "visualReviewStatus": "PENDING",
@@ -1533,43 +1899,24 @@
           "count": 30,
           "sheetCounts": [
             10,
-            10,
-            10
+            4,
+            4,
+            4,
+            4,
+            4
           ],
-          "visualReviewStatus": "DRAFT",
-          "draftSheets": [
-            {
-              "sheet": "C1-A-v1",
-              "generationId": "33f1a016-4600-41a1-9ad9-25cddcd28ea4",
-              "sourceFile": "draft/C1-A-v1.png",
-              "sourceSha256": "71d009199dbff2a6018a5daabbfa1aa07bd65b7565fe3b995f99e264aeb9e338",
-              "width": 1774,
-              "height": 887,
-              "mode": "RGBA",
-              "layout": "5 columns × 2 rows, row-major",
-              "contentIds": [
-                "charm-0001",
-                "charm-0002",
-                "charm-0003",
-                "charm-0004",
-                "charm-0005",
-                "charm-0006",
-                "charm-0007",
-                "charm-0008",
-                "charm-0009",
-                "charm-0010"
-              ],
-              "visualReviewStatus": "DRAFT",
-              "archive": "Farlum_C1_partial_draft_2026-11-29.zip",
-              "archiveSha256": "b5cf4f32af17e4a950ba1d30bd8e2ed78db267ca18c5b4e98ecadf0a57a41b61"
-            }
-          ],
-          "remainingSheets": [
-            "C1-B: charm-0011…0020",
-            "C1-C: charm-0021…0030"
-          ],
-          "reviewCondition": "Не запрашивать отдельное согласование C1-A. Предъявить все три корректных листа вместе; 10 из 30 подготовлены как DRAFT, 0 APPROVED.",
-          "document": "docs/extensions/MP-09A-C1-draft-2026-11-29.md"
+          "visualReviewStatus": "APPROVED",
+          "document": "docs/extensions/MP-09A-approved-C1-2026-11-30.md",
+          "approval": "2026-11-30: Согласовано",
+          "publicationStatus": "BLOCKED",
+          "approvedSheets": [
+            "C1-A-v1",
+            "C1-11-14-v1",
+            "C1-15-18-v1",
+            "C1-19-22-v1",
+            "C1-23-26-v1",
+            "C1-27-30-v1"
+          ]
         },
         {
           "batch": "C2",
@@ -1608,7 +1955,7 @@
           "visualReviewStatus": "NOT_GENERATED"
         }
       ],
-      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED.",
+      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением.",
       "handoffArchive": {
         "file": "Farlum_MP09A_handoff_2026-11-29.zip",
         "sha256": "6c135be7605023e330e4f8e46f3142840cc2ed2b8bd6d061f74ce0a0f72eed6d",
@@ -1618,7 +1965,14 @@
         "publicationStatus": "NOT_IN_GIT",
         "note": "Архив для передачи владельцем в новый чат. Содержит точные WebP, исходные манифесты и отдельный несогласованный лист G4-A. Доступ в новом чате проверять; при отсутствии попросить приложить архив. Перед загрузкой сверить каждый SHA256 с pendingApprovedBatches."
       },
-      "document": "docs/extensions/MP-09A-handoff-2026-11-29.md"
+      "document": "docs/extensions/MP-09A-handoff-2026-11-29.md",
+      "c1Archive": {
+        "file": "Farlum_C1_approved_2026-11-30.zip",
+        "sha256": "15cb168922061be95ccfb02b4aca3ebf9bbce38cac78dcc4624f2b09dfd5d670",
+        "bytes": 10406871,
+        "approvedFiles": 30,
+        "publicationStatus": "NOT_IN_GIT"
+      }
     }
   },
   "currentConflictsAndResolutions": [
