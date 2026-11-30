@@ -3167,7 +3167,68 @@
       },
       "nextReviewContentId": "charm-0069",
       "nextReviewBatch": "C3",
-      "lastTechnicalSync": "2026-11-30: C3 65–68 approved, exact original and 4 WebP linked, source page 82; next 69–72; Foundry E2E pending."
+      "lastTechnicalSync": "2026-11-30: C3 65–68 approved, exact original and 4 WebP linked, source page 82; next 69–72; Foundry E2E pending.",
+      "nextAction": {
+        "asOf": "2026-11-30",
+        "batch": "C3-69-72-v1",
+        "state": "NOT_GENERATED",
+        "visualReviewStatus": "PENDING",
+        "publicationStatus": "NOT_COMMITTED",
+        "generationId": null,
+        "sourceFile": null,
+        "entries": [
+          {
+            "contentId": "charm-0069",
+            "name": "Метка Гордости",
+            "rarity": "rare",
+            "marks": 3,
+            "position": "верхний левый",
+            "concept": "Геральдическая подвеска из слоновой кости с вытянутым остриём и бронзовой оправой"
+          },
+          {
+            "contentId": "charm-0070",
+            "name": "Длинный Гвоздь",
+            "rarity": "uncommon",
+            "marks": 2,
+            "position": "верхний правый",
+            "concept": "Узкий длинный гвоздь из тёмного металла с небольшим костяным креплением"
+          },
+          {
+            "contentId": "charm-0071",
+            "name": "Быстрый Удар",
+            "rarity": "rare",
+            "marks": 3,
+            "position": "нижний левый",
+            "concept": "Две тонкие перекрещённые хитиновые пластинки-лезвия с бронзовым узлом"
+          },
+          {
+            "contentId": "charm-0072",
+            "name": "Удар Души",
+            "rarity": "uncommon",
+            "marks": 2,
+            "position": "нижний правый",
+            "concept": "Матовый светлый сердечник души в тёмной хитиновой оправе, без внешнего свечения"
+          }
+        ],
+        "layout": "2×2, слева направо по строкам, один изолированный предмет на квадрант, прозрачный фон, без текста и рамок",
+        "source": "RUS v1.8, с. 82, Боевые Амулеты",
+        "referencePaths": [
+          "assets/items/weapons/weapon-0001.webp",
+          "assets/items/weapons/weapon-0012.webp",
+          "assets/items/weapons/weapon-0018.webp",
+          "assets/items/weapons/weapon-0024.webp",
+          "assets/items/weapons/weapon-0032.webp",
+          "assets/items/shields/shield-0002.webp",
+          "assets/items/shields/shield-0004.webp",
+          "assets/items/armor/armor-0001.webp",
+          "assets/items/armor/armor-0003.webp"
+        ],
+        "previousPublishedCommit": "f8a8e5d1563e7929e05e72031994b77d10192f82",
+        "previousPublishedBatch": "C3-65-68-v1",
+        "generatorFailure": "UNCONFIRMED: в предыдущих ответах сообщалось о технической ошибке без подтверждённого вызова/результата генератора. Не считать это действующим блокером.",
+        "instruction": "После обязательной краткой проверки актуального main и эталонных WebP непосредственно вызвать генератор изображений, показать лист. Не заменять вызов описанием или повторным сообщением о неподтверждённой ошибке. Если вызов действительно не выполнен или возвращает ошибку, сообщить только подтверждённый результат. Не спрашивать дополнительные предпочтения. Публиковать только после явного согласования точного листа, немедленно по установленному протоколу.",
+        "document": "docs/extensions/MP-09A-C3-69-72-resume-2026-11-30.md"
+      }
     },
     "duplicatePrevention": {
       "required": true,
