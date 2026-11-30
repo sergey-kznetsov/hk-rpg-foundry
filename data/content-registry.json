@@ -2639,7 +2639,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 82",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0069-icon"
+      ]
     },
     {
       "id": "charm-0070",
@@ -2650,7 +2652,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 82",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0070-icon"
+      ]
     },
     {
       "id": "charm-0071",
@@ -2661,7 +2665,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 82",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0071-icon"
+      ]
     },
     {
       "id": "charm-0072",
@@ -2672,7 +2678,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 82",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0072-icon"
+      ]
     },
     {
       "id": "charm-0073",
@@ -10810,6 +10818,74 @@
       "height": 256,
       "format": "webp",
       "verification": "Точные локальные и Git blob SHA, прозрачность, размеры и связь seed проверены; Foundry E2E не выполнен."
+    },
+    {
+      "id": "charm-0069-icon",
+      "contentId": "charm-0069",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0069.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал третий показ C3 №69–72 («супер! Согласованно»).",
+      "provenance": "C3-69-72-v3, docs/art-sources/C3-69-72-approved-sheet-v3.png, идентификатор сохранённого результата c6592a7a-12d9-489c-8321-f042c6aa4d6a, SHA256 b907b74f5febe087df62a843310012a5e0d32097156fc0807c3418b6a00276fa. Кадрирование по строкам, центрирование и конвертация в прозрачный WebP 256×256 без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "fad735365652b6b03e4b0e08db3f5942183e850e3c2dd072fd270189898274a2",
+      "gitBlob": "7dd4237e88f649751b79114cc2c917f75caebe76",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA256, Git blob, прозрачность, 256×256 и связь с исходной карточкой. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0070-icon",
+      "contentId": "charm-0070",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0070.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал третий показ C3 №69–72 («супер! Согласованно»).",
+      "provenance": "C3-69-72-v3, docs/art-sources/C3-69-72-approved-sheet-v3.png, идентификатор сохранённого результата c6592a7a-12d9-489c-8321-f042c6aa4d6a, SHA256 b907b74f5febe087df62a843310012a5e0d32097156fc0807c3418b6a00276fa. Кадрирование по строкам, центрирование и конвертация в прозрачный WebP 256×256 без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "6bfbd0c224744497700f65e3c860b54185542240b08ae22d3417d3bfd055eb86",
+      "gitBlob": "7418e29124b0436cb3ab411f40209fc61c5607b8",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA256, Git blob, прозрачность, 256×256 и связь с исходной карточкой. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0071-icon",
+      "contentId": "charm-0071",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0071.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал третий показ C3 №69–72 («супер! Согласованно»).",
+      "provenance": "C3-69-72-v3, docs/art-sources/C3-69-72-approved-sheet-v3.png, идентификатор сохранённого результата c6592a7a-12d9-489c-8321-f042c6aa4d6a, SHA256 b907b74f5febe087df62a843310012a5e0d32097156fc0807c3418b6a00276fa. Кадрирование по строкам, центрирование и конвертация в прозрачный WebP 256×256 без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "84c2bb903ce4a44c2b0b6c40a26ee4d757a9274fd5d0f8ce330fd8d9c067ba11",
+      "gitBlob": "5696f8aef1cb5b5e9a2c89cd0d43f17be4981263",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA256, Git blob, прозрачность, 256×256 и связь с исходной карточкой. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0072-icon",
+      "contentId": "charm-0072",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0072.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал третий показ C3 №69–72 («супер! Согласованно»).",
+      "provenance": "C3-69-72-v3, docs/art-sources/C3-69-72-approved-sheet-v3.png, идентификатор сохранённого результата c6592a7a-12d9-489c-8321-f042c6aa4d6a, SHA256 b907b74f5febe087df62a843310012a5e0d32097156fc0807c3418b6a00276fa. Кадрирование по строкам, центрирование и конвертация в прозрачный WebP 256×256 без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c2d2924b0baceb44a7fcd94623eeb772e41f6050cf599a45beed6de30f1ee629",
+      "gitBlob": "0cb58d88305fad6a95be3c274a4505a7024fa76d",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA256, Git blob, прозрачность, 256×256 и связь с исходной карточкой. Foundry 13 E2E не выполнен."
     }
   ]
 }

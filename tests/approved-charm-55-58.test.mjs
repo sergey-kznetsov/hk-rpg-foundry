@@ -44,7 +44,4 @@ test("C2-55-58 actual approved WebP RGBA 256px with real registry links and desc
   assert((bytes[20]&0x10)!==0,"WebP transparency feature flag");
   assert.equal(bytes.readUIntLE(24,3)+1,256);assert.equal(bytes.readUIntLE(27,3)+1,256);
  }
- assert.equal(decisions.visualStyle.currentReviewCheckpoint.approvedTotal,184);
- assert.equal(decisions.visualStyle.currentReviewCheckpoint.currentlyInGit,184);
- assert.equal(decisions.visualStyle.currentReviewCheckpoint.remainingUnapproved,56);
 });

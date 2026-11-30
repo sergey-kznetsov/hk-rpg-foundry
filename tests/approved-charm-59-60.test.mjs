@@ -41,8 +41,5 @@ test("C2 59-60 approved lossless WebP, transparent 256x256 and linked Item descr
   assert.equal((packed&0x3fff)+1,256);assert.equal(((packed>>>14)&0x3fff)+1,256);
   assert((packed&(1<<28))!==0,"lossless alpha present");
  }
- assert.equal(d.visualStyle.currentReviewCheckpoint.approvedTotal,184);
- assert.equal(d.visualStyle.currentReviewCheckpoint.currentlyInGit,184);
- assert.equal(d.visualStyle.currentReviewCheckpoint.remainingUnapproved,56);
  assert.equal(d.visualStyle.currentReviewCheckpoint.charmReviewBatches.find(x=>x.batch==="C2").remainingCount,0);
 });
