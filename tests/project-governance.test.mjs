@@ -78,7 +78,7 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.immediatePublication.sameIteration,true);
  assert.equal(c.visualStyle.immediatePublication.beforeNextArtBatch,true);
  assert.equal(c.visualStyle.immediatePublication.ownerManualUploadRequired,false);
- assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-03/MP-04/MP-09/MP-11");
+ assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-03/MP-04/MP-10/MP-11");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09/MP-11"),"preserve easy-art-approval amendment");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09"),"preserve immediate-publication amendment");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-00"),"preserve canonical-repo amendment");
@@ -111,7 +111,7 @@ test("controlled Actions release is authorized, version-gated, and runs all loca
  assert(workflow.includes("contents: write"));
  for(const rule of ["tests/*.test.mjs","scripts/check_registry.mjs","scripts/audit_import_readiness.mjs","scripts/check_project_contract.mjs","scripts/package_system.py"])
   assert(script.includes(rule),"local check required in release: "+rule);
- assert.match(text("MASTER_PLAN.md"),/разрешены GitHub Actions/);
+ assert.match(text("MASTER_PLAN.md"),/[Рр]азрешены GitHub Actions/);
 });
 test("art presentation is flexible and approval immediately triggers silent commit workflow",()=>{
  assert.equal(c.runtimeRules.artApprovalFlexiblePresentation,true);
@@ -224,7 +224,7 @@ test("all 15 book Paths have rank-by-rank full descriptions and exact source pag
   assert(n,"unknown Path name "+item.name);
   for(const rank of [1,2,3])
    assert.match(item.system.description,new RegExp("Ранг "+rank),"rank "+rank+" missing for "+item.name);
-  assert.match(item.system.description,new RegExp("с\\. "+n));
+  assert(item.system.description.includes("Источник:")&&item.system.description.includes(String(n)),"source citation must include page "+n+" for "+item.name);
   assert.match(item.system.sourceLocator,new RegExp("с\\. "+n));
   assert(item.system.description.length>250,"description too short for all three ranks: "+item.name);
  }

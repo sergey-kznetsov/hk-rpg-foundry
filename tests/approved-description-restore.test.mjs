@@ -140,7 +140,9 @@ function collection(docs){
 function environment({items=[],actors=[],failBackup=false}={}){
  const previous={game:globalThis.game,fetch:globalThis.fetch,ui:globalThis.ui};
  const worldItems=collection(items);
- const worldActors=actors.map(a=>({...a,items:collection(a.items)}));
+ const worldActors=actors.map(a=>({...a,items:collection(a.items),
+  toObject(){return {...a,items:this.items.map(doc=>doc.toObject(true))};}
+ }));
  worldActors.get=id=>worldActors.find(a=>a._id===id);
  const storage=new Map(),settingsWrites=[];
  const user={isGM:true,id:"gm"};

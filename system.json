@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Private HK RPG system for Foundry VTT 13",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.58 восстанавливает подтверждённые описания и свойства всех 361 существующих предметов, сохраняя пользовательские правки.",
   "version": "0.4.58",
   "compatibility": {
     "minimum": 13,
