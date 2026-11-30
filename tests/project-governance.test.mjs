@@ -49,11 +49,11 @@ test("source, gameplay, release state and live Foundry blocker stay honest",()=>
 test("historic F1 binaries stay unselected while approved replacements are eligible",()=>{
  const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
  const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
- assert.equal(active.length,265);assert.equal(f1.length,4);
- assert.equal(registry.assets.length,269);
+ assert.equal(active.length,275);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,279);
  assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
  const {targets,errors}=approvedIconTargets(registry,seeds);
- assert.deepEqual(errors,[]);assert.equal(targets.size,265);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,275);
  for(const a of f1){
   const r=registry.records.find(r=>r.id===a.contentId);
   assert.equal(targets.get(r.legacyKey).assetId,r.id+"-v2-icon");
@@ -93,7 +93,7 @@ test("owner decision mandates immediate publication and no next art batch before
   assert.equal(batch.publicationStatus,"LINKED");
   assert.equal(batch.linked,true);
  }
- assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,224);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,234);
  assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
 });
 
@@ -145,11 +145,11 @@ test("approved item artwork must always have source-backed descriptions in impor
  assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
  assert.equal(c.itemDescriptionContract.togetherWithArt,true);
  assert.equal(c.itemDescriptionContract.githubActionsAllowed,true);
- assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,265);
+ assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,275);
  const out=execFileSync(process.execPath,["scripts/audit_icon_descriptions.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(out,/Approved icon descriptions: 265\/265/);
+ assert.match(out,/Approved icon descriptions: 275\/275/);
  assert.match(text("MASTER_PLAN.md"),/Описание и полнота карточки/);
  assert.match(text("AGENTS.md"),/system\.description/);
  assert.match(text("scripts/verify_local.sh"),/audit_icon_descriptions\.mjs/);
@@ -162,7 +162,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  assert.equal(rule.noInventedFields,true);
  assert.equal(rule.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
  assert.equal(rule.checkpoints.documentedItems,361);
- assert.equal(rule.checkpoints.approvedIllustratedItems,265);
+ assert.equal(rule.checkpoints.approvedIllustratedItems,275);
  assert.equal(rule.checkpoints.dataReady,41);
  assert.equal(rule.checkpoints.partial,320);
  assert.equal(rule.checkpoints.foundryVerified,false);
@@ -172,7 +172,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
  assert.match(report,/"explicitCount":361/);
- assert.match(report,/"illustrated":265/);
+ assert.match(report,/"illustrated":275/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
  for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
@@ -235,7 +235,7 @@ test("release restores source fields for all 361 source-backed Item types",async
  const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
- assert.equal(selected.approved,265);
+ assert.equal(selected.approved,275);
  assert.equal(selected.targets.size,361);
  assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,361);
  assert.equal(c.releaseVersion,"0.4.58");
@@ -265,9 +265,9 @@ test("C3 61-64 final approved sheet is published with exact icons, all book-back
   assert.match(item.system.description,/Источник:.*RUS v1\.8.*81/);
   assert.equal(item.system.manualResolution,true);
  }
- assert.equal(c.visualStyle.currentReviewCheckpoint.approvedTotal,224);
- assert.equal(c.visualStyle.currentReviewCheckpoint.remainingUnapproved,16);
- assert.equal(c.visualStyle.currentReviewCheckpoint.nextReviewContentId,"charm-0101");
+ assert.equal(c.visualStyle.currentReviewCheckpoint.approvedTotal,234);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.remainingUnapproved,6);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.nextReviewContentId,"charm-0111");
  assert.equal(c.visualStyle.currentReviewCheckpoint.charmReviewBatches.find(x=>x.batch==="C3").linkedCount,30);
  assert.equal(c.visualStyle.pendingApprovedBatches.find(x=>x.batch==="C3-61-64-v2").sourceGitBlob,"218cb12f0a30126c453b0ee1393e29a390f57124");
 });
@@ -377,4 +377,28 @@ test("C4 91-100 publishes the exact first sheet and preserves the documented pat
  const gift = items.items.charm.find(x => x.name === "Дар Святого").system;
  assert.deepEqual(gift.charmRules.requirements.paths, [{ label: "Исцеления", contentId: null }]);
  assert.match(gift.description, /1 Ранг Исцеления.*проверяет Мастер/);
+});
+
+test("C4 101-110 links the exact second sheet and keeps unspecified costs unresolved", () => {
+ const batch = c.visualStyle.pendingApprovedBatches.find(x => x.batch === "C4-101-110-v1");
+ assert.equal(batch.sourceGitBlob, "56fc3fa5e02e88da13e641a34ed3b2c74188cb55");
+ assert.equal(execFileSync("git", ["hash-object", batch.sourceFile], { encoding: "utf8" }).trim(), batch.sourceGitBlob);
+ assert.equal(batch.visualReviewStatus, "APPROVED");
+ assert.equal(batch.publicationStatus, "LINKED");
+ assert.deepEqual(batch.entries.map(x => x.contentId),
+  Array.from({ length: 10 }, (_, index) => "charm-" + String(101 + index).padStart(4, "0")));
+ const pages = [85, 85, 86, 86, 86, 86, 86, 75, 77, 78];
+ for (const [index, entry] of batch.entries.entries()) {
+  const row = registry.records.find(x => x.id === entry.contentId);
+  const item = items.items.charm.find(x => x.name === entry.name);
+  assert.equal(row.name, entry.name);
+  assert.deepEqual(row.assets, [entry.contentId + "-icon"]);
+  assert.equal(row.state, "PARTIAL");
+  assert.equal(item.img, "systems/hk-rpg/" + entry.path);
+  assert.equal(item.system.manualResolution, true);
+  assert.match(item.system.description, new RegExp("Источник: RUS v1\\.8, с\\. " + pages[index]));
+ }
+ const impulse = items.items.charm.find(x => x.name === "Порыв Души").system;
+ assert.equal(impulse.charmRules.essenceCost, null);
+ assert.match(impulse.description, /Сущности в записи не указано/);
 });
