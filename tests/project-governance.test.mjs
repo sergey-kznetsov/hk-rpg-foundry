@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"6ffd2b3cd7a8c728d1c348158a5e3ba0f6ff9bba");
+ assert.equal(hash,"5aa84ccdcd099fcc15051ca1b48f60644bf866fb");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -149,4 +149,45 @@ test("approved item artwork must always have source-backed descriptions in impor
  assert.match(text("AGENTS.md"),/system\.description/);
  assert.match(text("scripts/verify_local.sh"),/audit_icon_descriptions\.mjs/);
  assert.equal(c.itemDescriptionContract.verifiedGitSeedState.verifiedInLiveFoundry,false);
+});
+
+test("book-based fields are mandatory for all documented Items, not only illustrated ones",()=>{
+ const rule=c.itemDescriptionContract.allItemFields;
+ assert.equal(rule.allItemsNotOnlyIllustrated,true);
+ assert.equal(rule.noInventedFields,true);
+ assert.equal(rule.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
+ assert.equal(rule.checkpoints.documentedItems,361);
+ assert.equal(rule.checkpoints.approvedIllustratedItems,225);
+ assert.equal(rule.checkpoints.dataReady,41);
+ assert.equal(rule.checkpoints.partial,320);
+ assert.equal(rule.checkpoints.foundryVerified,false);
+ assert.equal(c.runtimeRules.allBookApplicableItemFieldsRequired,true);
+ assert.equal(c.runtimeRules.explicitBookPageCheckRequired,true);
+ const report=execFileSync(process.execPath,["scripts/audit_all_item_fields.mjs"],{
+  cwd:new URL("../",import.meta.url),encoding:"utf8"
+ });
+ assert.match(report,/"explicitCount":361/);
+ assert.match(report,/"illustrated":225/);
+ assert.match(report,/"errors":0/);
+ assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
+ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
+  assert.match(text(p),/audit_all_item_fields\.mjs/);
+ assert.match(text("scripts/verify_local.sh"),/audit_all_item_fields\.mjs/);
+});
+test("three screenshot charms retain the verified rules and book-expanded Russian descriptions",()=>{
+ const expected={
+  "Великая Жадность":{rarity:"uncommon",marks:2,price:200,words:/50 за каждый Ранг/},
+  "Великое Сердце":{rarity:"uncommon",marks:2,price:200,words:/максимум Сердец/},
+  "Вращающаяся Шестерня":{rarity:"common",marks:2,price:100,words:/2 Припаса Славы/}
+ };
+ for(const [name,v] of Object.entries(expected)){
+  const item=items.items.charm.find(x=>x.name===name);
+  assert(item,"missing source-verified charm "+name);
+  assert.equal(item.system.rarity,v.rarity);
+  assert.equal(item.system.marks,v.marks);
+  assert.equal(item.system.price,v.price);
+  assert.match(item.system.description,v.words);
+  assert.match(item.system.description,/Источник: The Unofficial Hollow Knight RPG/);
+  assert(item.system.charmRules.effect.length>5);
+ }
 });

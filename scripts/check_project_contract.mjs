@@ -29,7 +29,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"6ffd2b3cd7a8c728d1c348158a5e3ba0f6ff9bba","owner-approved master plan, description-with-art policy must be pinned");
+assert.equal(c.masterPlan.gitBlobSha,"5aa84ccdcd099fcc15051ca1b48f60644bf866fb","owner-approved master plan, all book-backed Item fields policy must be pinned");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
@@ -44,6 +44,22 @@ assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
 assert.equal(c.itemDescriptionContract?.togetherWithArt,true);
 assert.equal(c.itemDescriptionContract?.githubActionsAllowed,false);
 assert.equal(c.itemDescriptionContract?.staticAudit,"scripts/audit_icon_descriptions.mjs");
+assert.equal(c.runtimeRules.allBookApplicableItemFieldsRequired,true);
+assert.equal(c.runtimeRules.allItemTypesIncludedEvenWithoutArt,true);
+assert.equal(c.runtimeRules.explicitBookPageCheckRequired,true);
+assert.equal(c.runtimeRules.noAssumedValuesForMissingBookFacts,true);
+assert.equal(c.itemDescriptionContract?.allItemFields?.allItemsNotOnlyIllustrated,true);
+assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
+assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
+assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,361);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,225);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
+assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
+assert(existsSync(new URL("../scripts/audit_all_item_fields.mjs",import.meta.url)));
+assert(text("scripts/verify_local.sh").includes("scripts/audit_all_item_fields.mjs"),"local verification MUST audit all Item fields");
+for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
+ assert(text(p).includes("scripts/audit_all_item_fields.mjs"),"all-fields rule absent in "+p);
 assert.match(text("MASTER_PLAN.md"),/Описание и полнота карточки/);
 for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
  assert(text(p).includes("system.description"),"description rule missing from "+p);
