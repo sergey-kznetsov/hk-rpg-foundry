@@ -2457,7 +2457,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0055-icon"
+      ]
     },
     {
       "id": "charm-0056",
@@ -2468,7 +2470,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0056-icon"
+      ]
     },
     {
       "id": "charm-0057",
@@ -2479,7 +2483,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0057-icon"
+      ]
     },
     {
       "id": "charm-0058",
@@ -2490,7 +2496,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0058-icon"
+      ]
     },
     {
       "id": "charm-0059",
@@ -10544,6 +10552,74 @@
       "height": 256,
       "format": "webp",
       "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0055-icon",
+      "contentId": "charm-0055",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0055.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: пользователь явно написал «№55–58 согласовано».",
+      "provenance": "Оригинальная ИИ-графика проекта, C2-55-58-v1, generation ID 92a0bc36-1429-4ca9-9887-ae98b930db32; одобренный исходный лист docs/art-sources/C2-55-58-v1.png, SHA-256 afd06336c4de1ac3f8e6b57316dc48762fbe53f3a45e2761c2c6854b2b82608e. Crop, центрирование, WebP без изменения утверждённого рисунка.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "19b0fa3d4b8f7ebc294645e1cd6c64162571d58468af32919156047f23307101",
+      "gitBlob": "4598d894c2fed879ca18597801ab820a5f17e449",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены Git blob/SHA256 и путь в seed; живой Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0056-icon",
+      "contentId": "charm-0056",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0056.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: пользователь явно написал «№55–58 согласовано».",
+      "provenance": "Оригинальная ИИ-графика проекта, C2-55-58-v1, generation ID 92a0bc36-1429-4ca9-9887-ae98b930db32; одобренный исходный лист docs/art-sources/C2-55-58-v1.png, SHA-256 afd06336c4de1ac3f8e6b57316dc48762fbe53f3a45e2761c2c6854b2b82608e. Crop, центрирование, WebP без изменения утверждённого рисунка.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1c30232a5547348ae94f23b1f03956b8bf310d8090d15c3e0129b46c70186ac9",
+      "gitBlob": "689a622ce981256b07b91ab172ecb46d5e7f8190",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены Git blob/SHA256 и путь в seed; живой Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0057-icon",
+      "contentId": "charm-0057",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0057.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: пользователь явно написал «№55–58 согласовано».",
+      "provenance": "Оригинальная ИИ-графика проекта, C2-55-58-v1, generation ID 92a0bc36-1429-4ca9-9887-ae98b930db32; одобренный исходный лист docs/art-sources/C2-55-58-v1.png, SHA-256 afd06336c4de1ac3f8e6b57316dc48762fbe53f3a45e2761c2c6854b2b82608e. Crop, центрирование, WebP без изменения утверждённого рисунка.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1811c827922087ab4276e30ab25a06adc120cb09dedc03539cc7aad546637c7f",
+      "gitBlob": "1a308c8404be34aba29be2a003d6876451a68172",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены Git blob/SHA256 и путь в seed; живой Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0058-icon",
+      "contentId": "charm-0058",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0058.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: пользователь явно написал «№55–58 согласовано».",
+      "provenance": "Оригинальная ИИ-графика проекта, C2-55-58-v1, generation ID 92a0bc36-1429-4ca9-9887-ae98b930db32; одобренный исходный лист docs/art-sources/C2-55-58-v1.png, SHA-256 afd06336c4de1ac3f8e6b57316dc48762fbe53f3a45e2761c2c6854b2b82608e. Crop, центрирование, WebP без изменения утверждённого рисунка.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c9dd289e8771a525aee442f8c262e4e7407cfaa5afd87143c9d387542330d2c1",
+      "gitBlob": "f255ab5057b53f1de798b85a73bb78a80203f738",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены Git blob/SHA256 и путь в seed; живой Foundry 13 E2E не выполнен."
     }
   ]
 }

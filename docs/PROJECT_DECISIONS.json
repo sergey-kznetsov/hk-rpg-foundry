@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.55",
+  "releaseVersion": "0.4.56",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a",
@@ -133,8 +133,8 @@
         "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 223,
-    "currentlyApprovedStyleCount": 219,
+    "technicalPublishedAssetCount": 227,
+    "currentlyApprovedStyleCount": 223,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -2643,13 +2643,75 @@
         "publicationStatus": "LINKED",
         "linked": true,
         "verifiedInRuntime": false
+      },
+      {
+        "batch": "C2-55-58-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: пользователь явно написал «№55–58 согласовано».",
+        "generationId": "92a0bc36-1429-4ca9-9887-ae98b930db32",
+        "sourceFile": "docs/art-sources/C2-55-58-v1.png",
+        "sourceSha256": "afd06336c4de1ac3f8e6b57316dc48762fbe53f3a45e2761c2c6854b2b82608e",
+        "sourceGitBlob": "57679130a7c046cd19f216d9220f5ae27641fde6",
+        "layout": "2 columns × 2 rows, row-major",
+        "entries": [
+          {
+            "contentId": "charm-0055",
+            "name": "Ржавая Корона",
+            "preparedFile": "charm-0055.webp",
+            "sha256": "19b0fa3d4b8f7ebc294645e1cd6c64162571d58468af32919156047f23307101",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "gitBlob": "4598d894c2fed879ca18597801ab820a5f17e449",
+            "path": "assets/items/charms/charm-0055.webp"
+          },
+          {
+            "contentId": "charm-0056",
+            "name": "Общая Душа",
+            "preparedFile": "charm-0056.webp",
+            "sha256": "1c30232a5547348ae94f23b1f03956b8bf310d8090d15c3e0129b46c70186ac9",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "gitBlob": "689a622ce981256b07b91ab172ecb46d5e7f8190",
+            "path": "assets/items/charms/charm-0056.webp"
+          },
+          {
+            "contentId": "charm-0057",
+            "name": "Крадущийся Паук",
+            "preparedFile": "charm-0057.webp",
+            "sha256": "1811c827922087ab4276e30ab25a06adc120cb09dedc03539cc7aad546637c7f",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "gitBlob": "1a308c8404be34aba29be2a003d6876451a68172",
+            "path": "assets/items/charms/charm-0057.webp"
+          },
+          {
+            "contentId": "charm-0058",
+            "name": "Внимание Дуэлянта",
+            "preparedFile": "charm-0058.webp",
+            "sha256": "c9dd289e8771a525aee442f8c262e4e7407cfaa5afd87143c9d387542330d2c1",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "gitBlob": "f255ab5057b53f1de798b85a73bb78a80203f738",
+            "path": "assets/items/charms/charm-0058.webp"
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2_55-58_APPROVED_2026-11-30.zip",
+        "preparedArchiveSha256": "954d0cae33a2daa95a5c97d1171e0fec7f393c9ae761d7e6062e3f482507a4bd",
+        "note": "Иконки 256×256 WebP с прозрачностью; оригинал сохранён в docs/art-sources и дополнительной копии на Google Drive. Реальный Foundry 13 E2E ещё не выполнен."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 0,
-      "remainingUnapproved": 62,
+      "remainingUnapproved": 58,
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -2694,17 +2756,18 @@
             2
           ],
           "visualReviewStatus": "PARTIAL_APPROVAL",
-          "approvedCount": 24,
+          "approvedCount": 28,
           "approvedSheets": [
             "C2-31-34-v1",
             "C2-35-38-v1",
             "C2-39-42-v2",
             "C2-43-46-v1",
             "C2-47-50-v1",
-            "C2-51-54-v1"
+            "C2-51-54-v1",
+            "C2-55-58-v1"
           ],
-          "remainingCount": 6,
-          "nextContentId": "charm-0055",
+          "remainingCount": 2,
+          "nextContentId": "charm-0059",
           "document": "docs/extensions/MP-09A-54-charm-binaries-in-main-2026-11-30.md",
           "approvedPublicationStatus": "LINKED"
         },
@@ -2733,7 +2796,7 @@
           "visualReviewStatus": "NOT_GENERATED"
         }
       ],
-      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование. 2026-11-30: № 51–54 C2 явно согласованы, точный источник сохранять; подготовка WebP и публикация отдельно.",
+      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование. 2026-11-30: № 51–54 C2 явно согласованы, точный источник сохранять; подготовка WebP и публикация отдельно. 2026-11-30: №55–58 C2 явно согласованы и связаны в main; продолжить с №59–60 после проверки коммита.",
       "handoffArchive": {
         "file": "Farlum_MP09A_handoff_2026-11-29.zip",
         "sha256": "6c135be7605023e330e4f8e46f3142840cc2ed2b8bd6d061f74ce0a0f72eed6d",
@@ -2793,12 +2856,12 @@
           "publicationStatus": "COMMITTED"
         }
       ],
-      "approvedTotal": 178,
+      "approvedTotal": 182,
       "approvedAwaitingBinaryPreparation": 0,
       "approvedAwaitingAssetPreparation": [],
-      "currentlyInGit": 178,
+      "currentlyInGit": 182,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 178,
+      "newIconsLinkedInSeeds": 182,
       "newIconsVerifiedInFoundry": 0,
       "g4a": {
         "batch": "G4-A-v1",

@@ -19,7 +19,7 @@ test("54 owner-approved charm icon binaries actually exist with exact SHA256",()
  const linkedCharmEntries=decisions.visualStyle.pendingApprovedBatches
    .filter(b=>b.publicationStatus==="LINKED").flatMap(b=>b.entries)
    .filter(e=>e.contentId.startsWith("charm-"));
- assert.equal(linkedCharmEntries.length,54);
+ assert.equal(linkedCharmEntries.length,58);
  for(const e of rows){
   const r=registry.records.find(r=>r.id===e.contentId);
   const asset=registry.assets.find(a=>a.id===e.contentId+"-icon");

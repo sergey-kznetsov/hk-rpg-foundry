@@ -232,3 +232,6 @@ Copyright © 2026 Sergey Kuznetsov. Все права защищены.
 `Based on software originally developed by Sergey Kuznetsov. Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry`
 
 Одного указания авторства недостаточно для получения разрешения на использование.
+
+
+**Графика C2 55–58 (0.4.56):** ещё 4 согласованных амулета и исходный лист опубликованы с точными SHA256 и связями в Foundry. Теперь 182 из 240 иконок художественно согласованы и загружены, 58 ожидают решения. [Текущий отчёт](docs/extensions/MP-09A-C2-55-58-approved-published-2026-11-30.md).
