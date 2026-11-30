@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.56",
+  "releaseVersion": "0.4.57",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a",
@@ -133,8 +133,8 @@
         "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 227,
-    "currentlyApprovedStyleCount": 223,
+    "technicalPublishedAssetCount": 229,
+    "currentlyApprovedStyleCount": 225,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -2705,13 +2705,55 @@
         "preparedArchive": "Farlum_C2_55-58_APPROVED_2026-11-30.zip",
         "preparedArchiveSha256": "954d0cae33a2daa95a5c97d1171e0fec7f393c9ae761d7e6062e3f482507a4bd",
         "note": "Иконки 256×256 WebP с прозрачностью; оригинал сохранён в docs/art-sources и дополнительной копии на Google Drive. Реальный Foundry 13 E2E ещё не выполнен."
+      },
+      {
+        "batch": "C2-59-60-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно написал «согласовано 59–60» после последнего листа с костяным когтем и треснувшим сердцем.",
+        "generationId": "c215d63a-173f-4a38-bb5a-08441bb1b7ea",
+        "sourceFile": "docs/art-sources/C2-59-60-v2.png",
+        "sourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d",
+        "sourceGitBlob": "ef87656c35856c2cc003f7f624271c60844830b6",
+        "layout": "2 columns × 1 row, left-to-right",
+        "entries": [
+          {
+            "id": "charm-0059",
+            "name": "Древняя Сила",
+            "sha256": "58d1a72aad9b4eee820fd2886b8306871edbb1c403299d94829a46fbf8bb179d",
+            "gitBlob": "e6a5c728422af008eaa5833424653dd5f4934104",
+            "bytes": 41908,
+            "preparedFile": "charm-0059.webp",
+            "path": "assets/items/charms/charm-0059",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "id": "charm-0060",
+            "name": "Ярость Павшего",
+            "sha256": "7893758db154f740a8a406ba973c6a4a2a0814f94277598b5bbd2ebcaf4e2d89",
+            "gitBlob": "ea7d8e4d37a189f11179e109470d68a78da50ef2",
+            "bytes": 50334,
+            "preparedFile": "charm-0060.webp",
+            "path": "assets/items/charms/charm-0060",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2_59-60_APPROVED_2026-11-30.zip",
+        "preparedArchiveSha256": "132736d8ef32632b8f967116ccb8d6fe3f155cb35cead0673d512aeb32631ad3",
+        "note": "Exact latest approved source saved in Git and Google Drive. Earlier C2-59-60-v1 DRAFT in Drive remains historical; do not replace approved v2. Source screenshot with bomb/web is invalid. Foundry E2E not run."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 0,
-      "remainingUnapproved": 58,
+      "remainingUnapproved": 56,
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -2755,8 +2797,8 @@
             4,
             2
           ],
-          "visualReviewStatus": "PARTIAL_APPROVAL",
-          "approvedCount": 28,
+          "visualReviewStatus": "APPROVED",
+          "approvedCount": 30,
           "approvedSheets": [
             "C2-31-34-v1",
             "C2-35-38-v1",
@@ -2764,10 +2806,10 @@
             "C2-43-46-v1",
             "C2-47-50-v1",
             "C2-51-54-v1",
-            "C2-55-58-v1"
+            "C2-55-58-v1",
+            "C2-59-60-v2"
           ],
-          "remainingCount": 2,
-          "nextContentId": "charm-0059",
+          "remainingCount": 0,
           "document": "docs/extensions/MP-09A-54-charm-binaries-in-main-2026-11-30.md",
           "approvedPublicationStatus": "LINKED"
         },
@@ -2856,12 +2898,12 @@
           "publicationStatus": "COMMITTED"
         }
       ],
-      "approvedTotal": 182,
+      "approvedTotal": 184,
       "approvedAwaitingBinaryPreparation": 0,
       "approvedAwaitingAssetPreparation": [],
-      "currentlyInGit": 182,
+      "currentlyInGit": 184,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 182,
+      "newIconsLinkedInSeeds": 184,
       "newIconsVerifiedInFoundry": 0,
       "g4a": {
         "batch": "G4-A-v1",
@@ -2887,7 +2929,7 @@
       "publicationDocument": "docs/extensions/MP-09A-handoff-linked-2026-11-30.md",
       "currentArtDraft": {
         "batch": "C2-59-60-v1",
-        "state": "AWAITING_APPROVAL",
+        "state": "SUPERSEDED_BY_APPROVED_C2_59_60_V2",
         "generationId": "53796c4a-5edb-4f1d-9f52-2f97c3b2d9eb",
         "contentIds": [
           "charm-0059",
@@ -2906,8 +2948,12 @@
           "charm-0059-DRAFT.png",
           "charm-0060-DRAFT.png"
         ],
-        "note": "Source RGB had baked checkerboard; exact design preserved with extracted RGBA. A later incorrect generation depicting bomb and spiderweb must NOT be used. No approval or publication of 59-60 yet."
-      }
+        "note": "v1 was a draft with checkerboard; the latest user-approved sheet is v2. Binary and Item links published; no reapproval needed.",
+        "supersededBy": "C2-59-60-v2",
+        "approvedSourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d"
+      },
+      "nextReviewContentId": "charm-0061",
+      "nextReviewBatch": "C3"
     },
     "duplicatePrevention": {
       "required": true,

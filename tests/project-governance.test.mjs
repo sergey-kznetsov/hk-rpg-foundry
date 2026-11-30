@@ -49,11 +49,11 @@ test("source, gameplay, release state and live Foundry blocker stay honest",()=>
 test("historic F1 binaries stay unselected while approved replacements are eligible",()=>{
  const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
  const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
- assert.equal(active.length,223);assert.equal(f1.length,4);
- assert.equal(registry.assets.length,227);
+ assert.equal(active.length,225);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,229);
  assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
  const {targets,errors}=approvedIconTargets(registry,seeds);
- assert.deepEqual(errors,[]);assert.equal(targets.size,223);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,225);
  for(const a of f1){
   const r=registry.records.find(r=>r.id===a.contentId);
   assert.equal(targets.get(r.legacyKey).assetId,r.id+"-v2-icon");
@@ -89,7 +89,7 @@ test("owner decision mandates immediate publication and no next art batch before
   assert.equal(batch.publicationStatus,"LINKED");
   assert.equal(batch.linked,true);
  }
- assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,182);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,184);
  assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
 });
 

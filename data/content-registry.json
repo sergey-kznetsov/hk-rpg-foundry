@@ -2509,7 +2509,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0059-icon"
+      ]
     },
     {
       "id": "charm-0060",
@@ -2520,7 +2522,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0060-icon"
+      ]
     },
     {
       "id": "charm-0061",
@@ -10620,6 +10624,40 @@
       "height": 256,
       "format": "webp",
       "verification": "Сверены Git blob/SHA256 и путь в seed; живой Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "charm-0059-icon",
+      "contentId": "charm-0059",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0059.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «согласовано 59–60» по последнему показанному листу с когтем и сердцем.",
+      "provenance": "C2-59-60-v2, оригинал docs/art-sources/C2-59-60-v2.png (GenID c215d63a-173f-4a38-bb5a-08441bb1b7ea, SHA256 d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d). Из исходного PNG выделена и уменьшена иконка с исходной прозрачностью без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "58d1a72aad9b4eee820fd2886b8306871edbb1c403299d94829a46fbf8bb179d",
+      "gitBlob": "e6a5c728422af008eaa5833424653dd5f4934104",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/SHA256 и локальные ссылки сопоставлены с согласованным исходником; Foundry VTT 13 E2E ещё не выполнен."
+    },
+    {
+      "id": "charm-0060-icon",
+      "contentId": "charm-0060",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0060.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «согласовано 59–60» по последнему показанному листу с когтем и сердцем.",
+      "provenance": "C2-59-60-v2, оригинал docs/art-sources/C2-59-60-v2.png (GenID c215d63a-173f-4a38-bb5a-08441bb1b7ea, SHA256 d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d). Из исходного PNG выделена и уменьшена иконка с исходной прозрачностью без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7893758db154f740a8a406ba973c6a4a2a0814f94277598b5bbd2ebcaf4e2d89",
+      "gitBlob": "ea7d8e4d37a189f11179e109470d68a78da50ef2",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/SHA256 и локальные ссылки сопоставлены с согласованным исходником; Foundry VTT 13 E2E ещё не выполнен."
     }
   ]
 }

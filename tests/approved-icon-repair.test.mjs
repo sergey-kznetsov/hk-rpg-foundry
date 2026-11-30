@@ -13,7 +13,7 @@ const source=(t=target,img="icons/svg/item-bag.svg",extra={})=>({
 });
 test("all approved icon paths exactly match listed local image seeds",()=>{
   const {targets,errors}=approvedIconTargets(registry,seeds);
-  assert.deepEqual(errors,[]);assert.equal(targets.size,223);
+  assert.deepEqual(errors,[]);assert.equal(targets.size,225);
   assert.equal(targets.get(target.legacyKey).img,icon);
 });
 test("previously imported generic weapon art receives approved icon and baseline",()=>{
@@ -76,7 +76,7 @@ test("shield and armor reference items inherit their approved icons",()=>{
 test("F1-v2 is the target for imported defaults and legacy F1 artwork is preserved",()=>{
  const {targets,errors}=approvedIconTargets(registry,seeds);
  assert.deepEqual(errors,[]);
- assert.equal(targets.size,223);
+ assert.equal(targets.size,225);
  for(let i=1;i<=4;i++){
    const id="focus-"+String(i).padStart(4,"0"),r=registry.records.find(r=>r.id===id);
    assert(r);assert.equal(r.state,"PARTIAL");
