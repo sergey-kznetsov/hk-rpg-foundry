@@ -14,6 +14,7 @@ import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrap
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
+import { inspectTraitSelections } from "./mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "./mechanics/technique-kind.js";
 import {previewFoodUse,foodUseInActiveCombat} from "./mechanics/source-consumables.js";
 import {previewFocusAttunement} from "./mechanics/focus-rules.js";
@@ -136,6 +137,7 @@ export const HK = {
   },
 
   async syncActorMaximums(actor) {
+    if(!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: определите Голод всех черт, прежде чем синхронизировать запасы.");
     const heartMax = HK.effectivePoolMax(actor, "heart");
     const soulMax = HK.effectivePoolMax(actor, "soul");
     const stamMax = HK.effectivePoolMax(actor, "stam");
@@ -778,6 +780,7 @@ export const HK = {
 
   async rest(actor, { long = false, sleepActions = null } = {}) {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Продолжительный отдых разрешите вручную или заполните варианты черт.");
     if(sleepActions===null){
       let choice=null;
       await Dialog.prompt({title:long?"Продолжительный отдых":"Перерыв",
@@ -802,6 +805,7 @@ export const HK = {
   async useConsumable(item, actor = item?.actor) {
     if(!item||!actor||!actor.isOwner)
       return ui.notifications.warn("HKRPG: нельзя использовать чужой предмет.");
+    if(!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Приём пищи разрешите вручную или заполните варианты черт.");
     const key=item.uuid??actor.uuid+":"+item.id;
     if(foodUsesInFlight.has(key))
       return ui.notifications.warn("HKRPG: применение этой порции уже выполняется.");

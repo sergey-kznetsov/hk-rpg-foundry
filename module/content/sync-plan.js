@@ -38,7 +38,7 @@ export function parseBaseline(value){
 }
 export function protectedPath(path){
   return /^(system\.(pools\.[^.]+\.value|meta\.marks\.value|meta\.notes|combat|effective|derived|builder|token|profile\.(appearance|history|backstory|drive|helps|hinders)))(\.|$)/.test(path)
-    || /^(system\.(quantity|equipped|attuned|prepared|stacks|duration|notes|defense\.durability\.value))(\.|$)/.test(path);
+    || /^(system\.(quantity|equipped|attuned|prepared|traitSelection|stacks|duration|notes|defense\.durability\.value))(\.|$)/.test(path);
 }
 export function managedFields(seed){
   const payload={};

@@ -7,6 +7,7 @@
 import { HK } from "../hk.js";
 import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
 import { preparedTechniques } from "../mechanics/technique-kind.js";
+import { traitSelectionWarnings } from "../mechanics/trait-selection.js";
 import { carriedItemWeight } from "../mechanics/equipment.js";
 import {validateActorUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
 
@@ -15,10 +16,6 @@ import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js
 function n(value, fallback = 0) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
-}
-
-function bool(value) {
-  return value === true || value === "true" || value === 1 || value === "1";
 }
 
 function sizeKey(system) {
@@ -88,8 +85,8 @@ export class HKActor extends Actor {
     // The effects engine already includes condition speedDelta.
     s.derived.speed = Math.max(0, baseSpeed);
 
-    const traits = this.items.filter(i => i.type === "trait");
-    const mainTraits = traits.filter(i => !bool(i.system?.isSubtrait));
+    const selection=s.effective.traitSelections;
+    const mainCount=selection.mainCount;
     const pathRanks = this.items.filter(i => i.type === "path").reduce((total, path) => total + Math.max(0, n(path.system?.rank, 0)), 0);
     const martialRanks = this.items.filter(i => i.type === "path" && i.system?.category === "martial").reduce((total, path) => total + Math.max(0, n(path.system?.rank, 0)), 0);
     const mysticRanks = this.items.filter(i => i.type === "path" && i.system?.category === "mystic").reduce((total, path) => total + Math.max(0, n(path.system?.rank, 0)), 0);
@@ -110,17 +107,19 @@ export class HKActor extends Actor {
     const hunger = n(s.effective?.meta?.hunger ?? s.meta?.hunger, 0);
     const hungerMax = n(template?.meta?.hungerMax, 20);
     const hungerStart = n(template?.meta?.hungerStart, 4);
-    const {max:satietyMax,loss:satietyLoss}=satietyRules(hunger,restFoodMinimum(this.items));
+    const foodRules=satietyRules(hunger,restFoodMinimum(this.items));
+    const satietyMax=selection.hungerComplete?foodRules.max:s.effective.pools.satiety.max;
+    const satietyLoss=selection.hungerComplete?foodRules.loss:null;
     s.derived.hungerState=hungerState(s.pools?.satiety?.value);
 
     s.builder ??= {};
     s.derived.character = {
       sizeKey: key,
       sizeLabel: template?.label ?? "Средний",
-      traitCount: mainTraits.length,
-      subtraitCount: traits.length - mainTraits.length,
+      traitCount: mainCount,
+      subtraitCount: selection.subCount,
       traitLimit: 7,
-      traitSlotsFree: Math.max(0, 7 - mainTraits.length),
+      traitSlotsFree: Math.max(0, 7 - mainCount),
       pathRanks,
       martialRanks,
       mysticRanks,
@@ -135,6 +134,7 @@ export class HKActor extends Actor {
       encumbrancePenalty,
       staminaSurcharge,
       hunger,
+      hungerComplete:selection.hungerComplete,
       hungerMax,
       hungerStart,
       satietyMax,
@@ -142,7 +142,7 @@ export class HKActor extends Actor {
       marksUsed: equippedMarks,
       marksMax,
       marksFree: Math.max(0, marksMax - equippedMarks),
-      warnings: buildWarnings({ system: s, traitCount: mainTraits.length, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance })
+      warnings: [...buildWarnings({ system: s, traitCount: mainCount, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance }),...traitSelectionWarnings(selection)]
     };
 
     s.derived.encumbrancePenalty = encumbrancePenalty;

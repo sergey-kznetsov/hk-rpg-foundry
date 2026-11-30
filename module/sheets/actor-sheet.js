@@ -5,7 +5,7 @@
  */
 // module/sheets/actor-sheet.js
 import { HK } from "../hk.js";
-import { traitHunger } from "../mechanics/trait-rules.js";
+import { inspectTraitSelections } from "../mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 
@@ -30,7 +30,8 @@ export class HKBugSheet extends ActorSheet {
     data.weapons = byType("weapon");
     data.armors = byType("armor");
     data.conditions = byType("condition");
-    data.traits = byType("trait").map(i=>({_id:i.id??i._id,name:i.name,hunger:traitHunger(i,this.actor.system)}));
+    const selection=inspectTraitSelections(this.actor);
+    data.traits=selection.rows.map(r=>({_id:r.id,name:r.name,hunger:r.hunger===null?"не определён":r.hunger,subtrait:r.subtrait}));
     data.paths = byType("path");
     data.arts = byType("art").filter(isStandaloneTechnique);
     data.spells = byType("spell").filter(isStandaloneTechnique);

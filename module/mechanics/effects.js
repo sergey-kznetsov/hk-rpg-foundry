@@ -7,6 +7,7 @@
 
 import { hungerState, satietyRules } from "./rest.js";
 import { traitHunger, traitCombatModifiers } from "./trait-rules.js";
+import { inspectTraitSelections } from "./trait-selection.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -57,15 +58,16 @@ function normalizeEffect(item, effect) {
   };
 }
 
-function legacyEffects(item, actorSystem) {
+function legacyEffects(item, actorSystem, selection) {
   const effects = [];
   const system = item.system ?? {};
 
   if (item.type === "trait") {
-    const hunger=traitHunger(item,actorSystem);
-    if (hunger !== 0) effects.push({ key: "meta.hunger", mode: "add", value: hunger, label: `${item.name}: Голод` });
-    if (n(system.fright) !== 0) effects.push({ key: "meta.fright", mode: "add", value: n(system.fright), label: `${item.name}: Жуть` });
-    if (n(system.appeal) !== 0) effects.push({ key: "meta.appeal", mode: "add", value: n(system.appeal), label: `${item.name}: Привлекательность` });
+    const hunger=selection?selection.hunger:traitHunger(item,actorSystem);
+    const fright=selection?selection.fright:n(system.fright),appeal=selection?selection.appeal:n(system.appeal);
+    if (hunger !== null && hunger !== 0) effects.push({ key: "meta.hunger", mode: "add", value: hunger, label: `${item.name}: Голод` });
+    if (fright !== 0) effects.push({ key: "meta.fright", mode: "add", value: fright, label: `${item.name}: Жуть` });
+    if (appeal !== 0) effects.push({ key: "meta.appeal", mode: "add", value: appeal, label: `${item.name}: Привлекательность` });
   }
 
   if (item.type === "path") {
@@ -83,13 +85,15 @@ function legacyEffects(item, actorSystem) {
   return effects;
 }
 
-export function collectItemEffects(actor) {
+export function collectItemEffects(actor,traitSelections=inspectTraitSelections(actor)) {
   const collected = [];
+  let traitIndex=0;
 
   for (const item of actor?.items ?? []) {
     if (!isItemEnabled(item)) continue;
 
-    for (const effect of legacyEffects(item, actor.system)) collected.push(effect);
+    const selection=item.type==="trait"?traitSelections.rows[traitIndex++]:null;
+    for (const effect of legacyEffects(item, actor.system,selection)) collected.push(effect);
 
     const explicit = Array.isArray(item.system?.effects) ? item.system.effects : [];
     for (const raw of explicit) {
@@ -146,7 +150,8 @@ export function damageAfterAbsorption(damage, absorption) {
 
 export function calculateEffectiveSystem(actor) {
   const system = actor.system ?? {};
-  const effects = collectItemEffects(actor);
+  const traitSelections=inspectTraitSelections(actor);
+  const effects = collectItemEffects(actor,traitSelections);
   const hunger = hungerState(system.pools?.satiety?.value);
   if(hunger.statPenalty)for(const key of STAT_KEYS)effects.push({key:`stats.${key}.value`,mode:"add",value:hunger.statPenalty,label:"Голод",sourceType:"hunger"});
   const effective = {
@@ -154,6 +159,7 @@ export function calculateEffectiveSystem(actor) {
     skills: {},
     pools: {},
     meta: {},
+    traitSelections,
     effects
   };
 
@@ -187,9 +193,15 @@ export function calculateEffectiveSystem(actor) {
     effective.meta[key] = applyNumberEffects(n(system.meta?.[key]), effects, `meta.${key}`);
   }
 
-  const satietyMax = satietyRules(effective.meta.hunger).max;
-  effective.pools.satiety.max = satietyMax;
-  effective.pools.satiety.value = Math.min(n(system.pools?.satiety?.value),satietyMax);
+  if(traitSelections.hungerComplete){
+    const satietyMax = satietyRules(effective.meta.hunger).max;
+    effective.pools.satiety.max = satietyMax;
+    effective.pools.satiety.value = Math.min(n(system.pools?.satiety?.value),satietyMax);
+  }else{
+    // Never use an incomplete sum to clamp or consume an existing resource.
+    effective.pools.satiety.max=n(system.pools?.satiety?.max);
+    effective.pools.satiety.value=n(system.pools?.satiety?.value);
+  }
 
   const marks = system.meta?.marks ?? {};
   effective.meta.marks = {

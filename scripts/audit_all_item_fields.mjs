@@ -77,6 +77,8 @@ for(const record of registry.records??[]){
    errors.push(id+": approved WebP is missing");
  }
  const sys=item.system;
+ if(record.type==="trait"&&sys.traitSpec?.costMode==="unprinted")
+  warnings.push(id+": separate base Hunger is not printed; master confirmation required");
  if(record.type==="charm"){
   if(sys.rarity===null&&sys.priceMode==="unspecified"&&record.state==="PARTIAL")
    warnings.push(id+": rarity not specified in source; keep PARTIAL (do not guess)");
