@@ -25,27 +25,27 @@ test("all 281 approved image targets have exact Russian descriptions",()=>{
  assert.equal(chosen.approved,281);assert.equal(chosen.targets.size,281);
  for(const t of refs)assert(t.description.trim()&&t.img.includes("systems/hk-rpg/assets/"));
 });
-test("all 361 existing book-backed Item seeds, including unillustrated records, have complete source fields",()=>{
+test("all 374 existing book-backed Item seeds, including unillustrated records, have complete source fields",()=>{
  const all=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(all.errors,[]);
  assert.equal(all.approved,281);
- assert.equal(all.targets.size,361);
+ assert.equal(all.targets.size,374);
  const noArt=[...all.targets.entries()]
   .filter(([key])=>!chosen.targets.has(key)).map(([key,target])=>({key,...target}));
- assert.equal(noArt.length,80);
+ assert.equal(noArt.length,93);
  const plan=planning({items:noArt.map(old),actors:[]});
  assert.equal(plan.approved,281);
- assert.equal(plan.eligible,361);
- assert.equal(plan.planned,80);
+ assert.equal(plan.eligible,374);
+ assert.equal(plan.planned,93);
  assert(plan.operations.every(op=>String(op.patch["system.description"]??"").trim()));
  assert(!plan.conflicts.some(v=>v.reason==="unproven-identity"));
 });
-test("all 361 known system items are recoverable in the same migration",()=>{
+test("all 374 known system items are recoverable in the same migration",()=>{
  const all=sourceDescriptionTargets(registry,seeds);
  const items=[...all.targets.entries()].map(([key,target])=>old({key,...target}));
  const plan=planning({items,actors:[]});
- assert.equal(plan.inspected,361);
- assert.equal(plan.planned,361);
+ assert.equal(plan.inspected,374);
+ assert.equal(plan.planned,374);
  assert.equal(plan.conflicts.length,0);
  assert(plan.operations.every(op=>!Object.hasOwn(op.patch,"img")));
 });

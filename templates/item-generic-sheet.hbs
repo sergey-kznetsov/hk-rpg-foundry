@@ -87,10 +87,22 @@
   <section class="box">
     <h3>{{localize "HKRPG.Trait"}}</h3>
     <div class="row"><label>{{localize "HKRPG.Source"}}</label><input name="system.source" value="{{system.source}}"/></div>
-    <div class="row"><label>{{localize "HKRPG.Hunger"}}</label><input type="number" name="system.hunger" value="{{system.hunger}}"/></div>
+    <div class="row"><label>{{localize "HKRPG.Hunger"}}</label><input type="text" inputmode="numeric" name="system.hunger" value="{{system.hunger}}" placeholder="Не определён"/></div>
     <div class="row"><label>{{localize "HKRPG.Fright"}}</label><input type="number" step="0.5" name="system.fright" value="{{system.fright}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Appeal"}}</label><input type="number" step="0.5" name="system.appeal" value="{{system.appeal}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Subtrait"}}</label><input type="checkbox" name="system.isSubtrait" {{checked system.isSubtrait}}/></div>
+    {{#if hasTraitSpec}}
+      {{#if traitVariant}}<p class="hk-muted">Голод рассчитывается по выбранному варианту и родителю.</p>{{/if}}
+      {{#if traitUnprinted}}<p class="hk-muted">Источник не печатает отдельную базовую цену. Укажите базу (без дополнительных надбавок) только после решения Мастера.</p><div class="row"><label>Базовый Голод подтверждён</label><input type="checkbox" name="system.traitSelection.hungerConfirmed" {{checked system.traitSelection.hungerConfirmed}}/></div>{{/if}}
+      {{#if traitHasParent}}
+        <p class="hk-muted">Родитель: {{system.traitSpec.parentLabels}} {{system.traitSpec.parentRule}} {{system.traitSpec.optionalParentRule}}</p>
+        <div class="row"><label>Экземпляр родительской черты</label><select name="system.traitSelection.parentId"><option value="">Автоматически, если единственный</option>{{#each traitParentOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+        {{#if traitCanConfirmParent}}<div class="row"><label>Мастер подтвердил допустимость выбранного родителя</label><input type="checkbox" name="system.traitSelection.parentConfirmed" {{checked system.traitSelection.parentConfirmed}}/></div>{{/if}}
+      {{/if}}
+      {{#if traitVariantOptions.length}}<div class="row"><label>Вариант</label><select name="system.traitSelection.variant"><option value="">Не выбран</option>{{#each traitVariantOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>{{/if}}
+      {{#if system.traitSpec.choiceLabel}}<div class="row"><label>{{system.traitSpec.choiceLabel}}</label><input name="system.traitSelection.choice" value="{{system.traitSelection.choice}}"/></div>{{/if}}
+      {{#if system.traitSpec.socialChoice}}<div class="row"><label>Выбор социального бонуса</label><select name="system.traitSelection.social"><option value="">Не выбран / вручную</option>{{#each traitSocialOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div><p class="hk-muted">При вручную заполненных Жути/Привлекательности бонус не дублируется.</p>{{/if}}
+    {{/if}}
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
   {{/if}}

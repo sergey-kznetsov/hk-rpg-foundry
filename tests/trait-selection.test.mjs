@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {inspectTraitSelections} from "../module/mechanics/trait-selection.js";
+import {calculateEffectiveSystem} from "../module/mechanics/effects.js";
+import {protectedPath,planMerge} from "../module/content/sync-plan.js";
 const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
 const seeds=read("data/rules-core.json").items.trait,registry=read("data/content-registry.json");
 const make=(name,id,selection={},extra={})=>{const s=structuredClone(seeds.find(r=>r.name===name));return {id,name,type:"trait",system:{...s.system,...extra,traitSelection:selection}};};
@@ -56,4 +58,25 @@ test("repeat limits, self-subtrait and incompatible poisons warn without mutatio
  assert.equal(p.subCount,1);assert(warning(p,"repeat-limit"));assert.equal(JSON.stringify(input),before);
  a.system.isSubtrait=true;a.system.traitSelection={parentId:"b"};p=inspectTraitSelections(actor([a,b]));assert(warning(p,"invalid-parent-chain"));assert.equal(p.subCount,0);
  p=inspectTraitSelections(actor([make("Жало","s"),make("Экзотический Яд","e",{parentId:"s",variant:"Обычный яд"}),make("Парализующий Яд","p",{parentId:"s"})]));assert(warning(p,"incompatible"));
+});
+
+test("unknown Hunger leaves satiety unchanged and the input documents intact",()=>{
+ const a=actor([make("Природный Снаряд","a"),make("Калечащий Выстрел","p",{parentId:"a",choice:"Мощь"})]);
+ const before=JSON.stringify(a),e=calculateEffectiveSystem(a);
+ assert.equal(e.traitSelections.hungerComplete,false);assert.equal(e.meta.hunger,8);
+ assert.deepEqual(e.pools.satiety,{value:17,max:20});assert.equal(JSON.stringify(a),before);
+ a.items[1].system.hunger=0;a.items[1].system.traitSelection.hungerConfirmed=true;
+ assert.equal(calculateEffectiveSystem(a).pools.satiety.max,10);
+});
+test("player selection fields are protected from source sync",()=>{
+ assert(protectedPath("system.traitSelection.parentId"));assert(protectedPath("system.traitSelection.hungerConfirmed"));
+ const p=planMerge({system:{traitSelection:{choice:"Своё"}}},{system:{traitSelection:{choice:"Источник"}}});
+ assert.deepEqual(p.patch,{});
+});
+test("runtime guards incomplete Hunger before resource spending",()=>{
+ const code=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
+ for(const [a,b] of [["async syncActorMaximums(","const updates"],["async rest(","const p=planRest"],["async useConsumable(","previewFoodUse("]]){
+  const start=code.indexOf(a),end=code.indexOf(b,start);
+  assert.match(code.slice(start,end),/inspectTraitSelections\(actor\)\.hungerComplete/);
+ }
 });

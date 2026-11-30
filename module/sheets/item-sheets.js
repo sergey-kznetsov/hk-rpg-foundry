@@ -20,6 +20,18 @@ class HKBaseItemSheet extends ItemSheet {
     data.type = this.item.type;
     data.isCondition = this.item.type === "condition";
     data.isTrait = this.item.type === "trait";
+    if(data.isTrait){
+      const spec=this.item.system?.traitSpec??{},selection=this.item.system?.traitSelection??{},owner=this.item.actor??this.item.parent;
+      data.hasTraitSpec=!!spec.sourceId;
+      data.traitUnprinted=spec.costMode==="unprinted";
+      data.traitVariant=spec.costMode==="variant";
+      data.traitVariantOptions=(spec.variants??[]).map(v=>({value:v.name,label:v.name+(Number.isFinite(v.hunger)?" ("+v.hunger+" Голода)":Number.isFinite(v.additionalHunger)?" (+"+v.additionalHunger+" к базе)":""),selected:v.name===selection.variant}));
+      data.traitSocialOptions=[{value:"fright",label:"Жуть +0,5"},{value:"appeal",label:"Привлекательность +0,5"},...(spec.socialChoice==="bothAllowed"?[{value:"both",label:"Оба +0,5"}]:[])].map(v=>({...v,selected:v.value===selection.social}));
+      data.traitHasParent=!!(spec.requiresParent||spec.selfSubtrait||spec.optionalParentRule||spec.optionalParentIds?.length);
+      data.traitCanConfirmParent=!!(spec.parentRule||spec.optionalParentRule);
+      data.traitParentOptions=Array.from(owner?.items??[]).filter(i=>i.type==="trait"&&i.id!==this.item.id).map(i=>({value:i.id,label:i.name+" ["+i.id+"]",selected:i.id===selection.parentId}));
+      if(selection.parentId&&!data.traitParentOptions.some(p=>p.value===selection.parentId))data.traitParentOptions.push({value:selection.parentId,label:"Недоступный экземпляр ["+selection.parentId+"]",selected:true});
+    }
     data.isPath = this.item.type === "path";
     data.isArt = this.item.type === "art";
     data.isSpell = this.item.type === "spell";
@@ -101,6 +113,12 @@ class HKBaseItemSheet extends ItemSheet {
   }
 
   async _updateObject(event, formData) {
+    if(this.item.type==="trait"&&Object.hasOwn(formData,"system.hunger")){
+      const raw=formData["system.hunger"];
+      const value=raw===null||String(raw).trim()===""?null:Number(raw);
+      if(value!==null&&!Number.isSafeInteger(value)){ui.notifications.warn("Голод должен быть целым числом или оставаться неопределённым.");return false;}
+      formData["system.hunger"]=value;
+    }
     const effectsJson = formData["system.effectsJson"];
     if (effectsJson !== undefined) {
       delete formData["system.effectsJson"];
