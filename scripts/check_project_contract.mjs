@@ -23,12 +23,33 @@ for(const k of ["allWorkOnMain","noBranches","noPR","noForcePush","largeIteratio
  "explicitOwnerArtApprovalBeforePublishing","noInventedGameStats",
  "preserveExistingWorldDataAndUserEdits","previewAndBackupBeforeRiskyMigration",
  "noFoundryE2EClaimsWithoutLiveWorld","noDONEWithoutVerifiedEndToEnd",
- "noUnlicensedThirdPartyArtOrLongSourceText"])
+ "noUnlicensedThirdPartyArtOrLongSourceText","publishApprovedArtImmediately"])
  assert.equal(c.runtimeRules[k],true,"contract must retain "+k);
 for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
+assert.equal(c.masterPlan.gitBlobSha,"bb5cf0c32c3309f549868c9d6eb394471c9f0c5a","owner-approved MP-09 publication addendum must be pinned");
+assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-09");
+assert.match(text("MASTER_PLAN.md"),/Немедленная публикация после согласования/);
+const immediate=c.visualStyle.immediatePublication;
+assert.equal(immediate?.required,true);
+assert.equal(immediate?.sameIteration,true);
+assert.equal(immediate?.beforeNextArtBatch,true);
+assert.equal(immediate?.doNotDelayUntilReleaseZip,true);
+assert.equal(immediate?.ownerManualUploadRequired,false);
+for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt","docs/extensions/MP-09-asset-approval.md"]){
+ const rule=text(p);
+ assert.match(rule,/2026-11-30/);
+ assert.match(rule,/согласован|утвержден|утверждён/);
+ assert.match(rule,/main/);
+ assert.match(rule,/SHA256/);
+}
+for(const batch of c.visualStyle.pendingApprovedBatches){
+ if(batch.visualReviewStatus!=="APPROVED")continue;
+ assert.equal(batch.publicationStatus,"LINKED","approved artwork must not remain in main without binary publication: "+batch.batch);
+ assert.equal(batch.linked,true,"approved artwork must be linked in same iteration: "+batch.batch);
+}
 const bootstrap=text("docs/PROJECT_BOOTSTRAP.md"),instructions=text("docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"),
  agents=text("AGENTS.md");
 for(const doc of [bootstrap,instructions,agents]){

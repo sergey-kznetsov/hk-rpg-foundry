@@ -11,9 +11,9 @@ const c=json("docs/PROJECT_DECISIONS.json");
 const registry=json("data/content-registry.json");
 const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
-test("MASTER_PLAN.md remains exactly the preserved owner-approved MP-1.0",()=>{
+test("MASTER_PLAN.md is the owner-approved MP-1.0 plus the explicit immediate-publication MP-09 amendment",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7");
+ assert.equal(hash,"bb5cf0c32c3309f549868c9d6eb394471c9f0c5a");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -72,6 +72,27 @@ test("a future chat cannot silently restore F1 artistic approval in registry",()
  assert.equal(c.visualStyle.historicIcons.F1.currentVisualDecision,"REWORK");
  assert.equal(c.visualStyle.historicIcons.F2.currentVisualDecision,"REWORK");
 });
+test("owner decision mandates immediate publication and no next art batch before Git upload",()=>{
+ assert.equal(c.runtimeRules.publishApprovedArtImmediately,true);
+ assert.equal(c.visualStyle.immediatePublication.required,true);
+ assert.equal(c.visualStyle.immediatePublication.sameIteration,true);
+ assert.equal(c.visualStyle.immediatePublication.beforeNextArtBatch,true);
+ assert.equal(c.visualStyle.immediatePublication.ownerManualUploadRequired,false);
+ assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-09");
+ for(const path of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/extensions/MP-09-asset-approval.md"]){
+  const s=text(path);
+  assert.match(s,/немедленн|Немедленн/);
+  assert.match(s,/main/);
+  assert.match(s,/SHA256/);
+ }
+ for(const batch of c.visualStyle.pendingApprovedBatches.filter(b=>b.visualReviewStatus==="APPROVED")){
+  assert.equal(batch.publicationStatus,"LINKED");
+  assert.equal(batch.linked,true);
+ }
+ assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,178);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
+});
+
 test("both release workflows enforce the same project contract before packaging",()=>{
  for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"]){
   const workflow=text(p);
