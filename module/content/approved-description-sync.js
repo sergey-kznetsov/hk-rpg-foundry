@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-/* GM-only, backup-first description restoration for approved illustrated items.
+/* GM-only, backup-first source field restoration for all 361 existing Items.
  * Never writes a world's descriptions based on names or temporary image URLs.
  */
 import {planApprovedDescriptionRestore} from "./approved-description-plan.js";
@@ -60,7 +60,8 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
     console.log("HKRPG | approved descriptions preview",report);
     // If canonical seeds or registry disagree, never apply a partial restoration.
     if(plan.conflicts.some(c=>["missing-approved-description",
-      "approved-icon-seed-mismatch","duplicate-approved-target"].includes(c.reason))){
+      "approved-icon-seed-mismatch","duplicate-approved-target",
+      "missing-source-description","source-item-seed-mismatch"].includes(c.reason))){
       report.skipped="invalid-approved-source";
       if(apply)throw Error("HKRPG: реестр одобренных изображений и описание не совпадают.");
       return report;
@@ -101,7 +102,7 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
       }
     }
     console.log("HKRPG | approved descriptions result",report);
-    if(report.updated)ui.notifications.info("HKRPG: восстановлены описания: "+report.updated+
+    if(report.updated)ui.notifications.info("HKRPG: восстановлены описания и поля: "+report.updated+
       " предметов. Редкость, Метки и другие подтверждённые поля сверены; пользовательские правки сохранены.");
     if(report.conflicts.length&&!auto)
       ui.notifications.warn("HKRPG: некоторые описания защищены или конфликтуют; подробности в консоли.");

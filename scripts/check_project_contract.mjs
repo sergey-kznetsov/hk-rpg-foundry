@@ -29,20 +29,20 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"5aa84ccdcd099fcc15051ca1b48f60644bf866fb","owner-approved master plan, all book-backed Item fields policy must be pinned");
+assert.equal(c.masterPlan.gitBlobSha,"1da18db68d86953d0d1f17f72147d9989db36a24","owner-approved 361 existing Item repair and controlled Actions release");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
 assert.equal(c.repositoryAccess?.branch,"main");
 assert.equal(c.repositoryAccess?.supersededIncorrectRepository,"sergey-kznetsov/hollow-knight-rpg");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-09"),"previous MP-09 amendment must remain in history");
-assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-03/MP-04/MP-09/MP-11");
+assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-03/MP-04/MP-10/MP-11");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-09/MP-11"),"preserve easy art approval decision");
 assert.equal(c.runtimeRules.itemDescriptionRequiredWithArt,true);
 assert.equal(c.runtimeRules.sourceBackedCompleteItemCard,true);
 assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
 assert.equal(c.itemDescriptionContract?.togetherWithArt,true);
-assert.equal(c.itemDescriptionContract?.githubActionsAllowed,false);
+assert.equal(c.itemDescriptionContract?.githubActionsAllowed,true);
 assert.equal(c.itemDescriptionContract?.staticAudit,"scripts/audit_icon_descriptions.mjs");
 assert.equal(c.runtimeRules.allBookApplicableItemFieldsRequired,true);
 assert.equal(c.runtimeRules.allItemTypesIncludedEvenWithoutArt,true);
@@ -66,15 +66,20 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIO
 assert(text("scripts/verify_local.sh").includes("scripts/audit_icon_descriptions.mjs"),"local checks must include approved Item descriptions");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-00"),"canonical repository amendment must remain");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-03/MP-10/MP-11"),"no GitHub Actions amendment must remain");
-assert.equal(c.runtimeRules.noGithubActions,true);
+assert.equal(c.runtimeRules.noGithubActions,false);
+assert.equal(c.runtimeRules.controlledReleaseGitHubActionsAllowed,true);
+assert.equal(c.runtimeRules.runCIOnlyOnSystemVersionChange,true);
 assert.equal(c.runtimeRules.localValidationRequired,true);
 assert.equal(c.runtimeRules.artApprovalFlexiblePresentation,true);
 assert.equal(c.runtimeRules.noIntermediateArtTechnicalApprovals,true);
-assert.equal(c.buildAndValidation.mode,"LOCAL_ONLY");
-assert.equal(c.buildAndValidation.githubActionsAllowed,false);
-assert.deepEqual(c.buildAndValidation.activeWorkflowPaths,[]);
+assert.equal(c.buildAndValidation.mode,"ONE_RELEASE_WORKFLOW_ON_VERSION_CHANGE");
+assert.equal(c.buildAndValidation.githubActionsAllowed,true);
+assert.deepEqual(c.buildAndValidation.activeWorkflowPaths,[".github/workflows/release.yml"]);
+assert(existsSync(new URL("../.github/workflows/release.yml",import.meta.url)));
+assert(text(".github/workflows/release.yml").includes("system.json"),"only release version changes trigger Actions");
 for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"])
- assert(!existsSync(new URL("../"+p,import.meta.url)),"GitHub Actions workflow must be disabled: "+p);
+ assert(!existsSync(new URL("../"+p,import.meta.url)),"legacy broad Actions workflow must stay disabled: "+p);
+assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,361);
 assert(existsSync(new URL("../scripts/verify_local.sh",import.meta.url)));
 assert.equal(c.visualStyle.quickApprovalWorkflow.noExtraApprovalForTechnicalPublication,true);
 assert.equal(c.visualStyle.quickApprovalWorkflow.briefChat,true);
@@ -82,7 +87,7 @@ assert.equal(c.visualStyle.quickApprovalWorkflow.approvalNeededBeforePublish,tru
 assert.match(c.visualStyle.quickApprovalWorkflow.rule,/Показал.*согласовано.*сохранил/i);
 for(const p of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"]){
  assert(text(p).includes(c.repositoryAccess.canonicalUrl),"canonical repository URL missing in "+p);
- assert(text(p).includes("GitHub Actions"),"no-actions policy missing from "+p);
+ assert(text(p).includes("GitHub Actions"),"updated Actions policy missing from "+p);
 }
 assert.match(text("MASTER_PLAN.md"),/Быстрый цикл графики/);
 assert.match(text("docs/extensions/MP-09-asset-approval.md"),/три действия/);

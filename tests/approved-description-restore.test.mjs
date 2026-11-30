@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {approvedDescriptionTargets,planApprovedDescriptionRestore} from "../module/content/approved-description-plan.js";
+import {approvedDescriptionTargets,sourceDescriptionTargets,planApprovedDescriptionRestore} from "../module/content/approved-description-plan.js";
 import {syncApprovedDescriptions,registerApprovedDescriptionBackups} from "../module/content/approved-description-sync.js";
 const load=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
 const registry=load("content-registry");
@@ -24,6 +24,30 @@ test("all 225 approved image targets have exact Russian descriptions",()=>{
  assert.deepEqual(chosen.errors,[]);
  assert.equal(chosen.approved,225);assert.equal(chosen.targets.size,225);
  for(const t of refs)assert(t.description.trim()&&t.img.includes("systems/hk-rpg/assets/"));
+});
+test("all 361 existing book-backed Item seeds, including unillustrated records, have complete source fields",()=>{
+ const all=sourceDescriptionTargets(registry,seeds);
+ assert.deepEqual(all.errors,[]);
+ assert.equal(all.approved,225);
+ assert.equal(all.targets.size,361);
+ const noArt=[...all.targets.entries()]
+  .filter(([key])=>!chosen.targets.has(key)).map(([key,target])=>({key,...target}));
+ assert.equal(noArt.length,136);
+ const plan=planning({items:noArt.map(old),actors:[]});
+ assert.equal(plan.approved,225);
+ assert.equal(plan.eligible,361);
+ assert.equal(plan.planned,136);
+ assert(plan.operations.every(op=>String(op.patch["system.description"]??"").trim()));
+ assert(!plan.conflicts.some(v=>v.reason==="unproven-identity"));
+});
+test("all 361 known system items are recoverable in the same migration",()=>{
+ const all=sourceDescriptionTargets(registry,seeds);
+ const items=[...all.targets.entries()].map(([key,target])=>old({key,...target}));
+ const plan=planning({items,actors:[]});
+ assert.equal(plan.inspected,361);
+ assert.equal(plan.planned,361);
+ assert.equal(plan.conflicts.length,0);
+ assert(plan.operations.every(op=>!Object.hasOwn(op.patch,"img")));
 });
 test("all 225 illustrated legacy world items can receive source-backed descriptions in one pass",()=>{
  const items=refs.map(old),plan=planning({items,actors:[]});

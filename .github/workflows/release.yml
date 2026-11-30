@@ -1,0 +1,45 @@
+name: HKRPG controlled release
+on:
+  push:
+    branches: [main]
+    paths:
+      - system.json
+permissions:
+  contents: write
+concurrency:
+  group: hkrpg-controlled-release
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test every existing Item, source fields, world migrations and package
+        run: bash scripts/verify_local.sh --build
+      - name: Commit verified ZIP in main (no force push)
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c 'import json;print(json.load(open("system.json"))["version"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "dist/hk-rpg-${VERSION}.zip"
+          if git diff --cached --quiet; then
+            echo "ZIP already current"
+            exit 0
+          fi
+          git commit -m "build: HKRPG ${VERSION} verified release [skip ci]"
+          git fetch origin main
+          if ! git merge-base --is-ancestor HEAD^ origin/main; then
+            echo "::error::main advanced; refusing to publish stale ZIP"
+            exit 1
+          fi
+          git push origin HEAD:main

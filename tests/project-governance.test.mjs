@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"5aa84ccdcd099fcc15051ca1b48f60644bf866fb");
+ assert.equal(hash,"1da18db68d86953d0d1f17f72147d9989db36a24");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -97,16 +97,21 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
 });
 
-test("no paid GitHub Actions workflows; mandatory offline validation remains",()=>{
- assert.equal(c.runtimeRules.noGithubActions,true);
- assert.equal(c.buildAndValidation.mode,"LOCAL_ONLY");
- assert.equal(c.buildAndValidation.githubActionsAllowed,false);
+test("controlled Actions release is authorized, version-gated, and runs all local checks",()=>{
+ assert.equal(c.runtimeRules.noGithubActions,false);
+ assert.equal(c.runtimeRules.controlledReleaseGitHubActionsAllowed,true);
+ assert.equal(c.runtimeRules.runCIOnlyOnSystemVersionChange,true);
+ assert.equal(c.buildAndValidation.mode,"ONE_RELEASE_WORKFLOW_ON_VERSION_CHANGE");
+ assert.equal(c.buildAndValidation.githubActionsAllowed,true);
+ assert.deepEqual(c.buildAndValidation.activeWorkflowPaths,[".github/workflows/release.yml"]);
  for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"])
-  assert(!existsSync(new URL("../"+p,import.meta.url)),"no active GitHub Actions: "+p);
- const script=text("scripts/verify_local.sh");
+  assert(!existsSync(new URL("../"+p,import.meta.url)),"legacy broad workflow remains inactive");
+ const workflow=text(".github/workflows/release.yml"),script=text("scripts/verify_local.sh");
+ assert(workflow.includes("system.json")&&workflow.includes("scripts/verify_local.sh --build"));
+ assert(workflow.includes("contents: write"));
  for(const rule of ["tests/*.test.mjs","scripts/check_registry.mjs","scripts/audit_import_readiness.mjs","scripts/check_project_contract.mjs","scripts/package_system.py"])
-  assert(script.includes(rule),"missing local check "+rule);
- assert.match(text("MASTER_PLAN.md"),/GitHub Actions запрещено использовать/);
+  assert(script.includes(rule),"local check required in release: "+rule);
+ assert.match(text("MASTER_PLAN.md"),/разрешены GitHub Actions/);
 });
 test("art presentation is flexible and approval immediately triggers silent commit workflow",()=>{
  assert.equal(c.runtimeRules.artApprovalFlexiblePresentation,true);
@@ -139,7 +144,7 @@ test("approved item artwork must always have source-backed descriptions in impor
  assert.equal(c.runtimeRules.sourceBackedCompleteItemCard,true);
  assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
  assert.equal(c.itemDescriptionContract.togetherWithArt,true);
- assert.equal(c.itemDescriptionContract.githubActionsAllowed,false);
+ assert.equal(c.itemDescriptionContract.githubActionsAllowed,true);
  assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,225);
  const out=execFileSync(process.execPath,["scripts/audit_icon_descriptions.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
@@ -224,4 +229,15 @@ test("all 15 book Paths have rank-by-rank full descriptions and exact source pag
   assert(item.system.description.length>250,"description too short for all three ranks: "+item.name);
  }
  assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.foundryVerified,false);
+});
+
+test("release restores source fields for all 361 source-backed Item types",async()=>{
+ const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
+ const selected=sourceDescriptionTargets(registry,seeds);
+ assert.deepEqual(selected.errors,[]);
+ assert.equal(selected.approved,225);
+ assert.equal(selected.targets.size,361);
+ assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,361);
+ assert.equal(c.releaseVersion,"0.4.58");
+ assert.equal(json("system.json").version,c.releaseVersion);
 });

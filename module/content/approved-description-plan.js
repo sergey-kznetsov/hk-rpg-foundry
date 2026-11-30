@@ -23,8 +23,33 @@ export function approvedDescriptionTargets(registry,seeds){
   return {targets,errors,approved:approved.targets.size};
 }
 
+// Extend repair to ALL book-backed Item seeds, including those still awaiting
+// artist approval. No image changes are performed here.
+export function sourceDescriptionTargets(registry,seeds){
+  const approved=approvedDescriptionTargets(registry,seeds);
+  const items=collectExplicitItems(seeds);
+  const targets=new Map(approved.targets),errors=[...approved.errors];
+  const relevant=new Set(["weapon","shield","armor","focus","charm","consumable","gear",
+    "path","condition","trait","art","spell"]);
+  for(const record of registry.records??[]){
+    if(!relevant.has(record.type))continue;
+    const item=items.get(record.legacyKey);
+    if(!item||item.name!==record.name||item.type!==record.type){
+      errors.push({id:record.id,reason:"source-item-seed-mismatch"});continue;
+    }
+    const description=item.system?.description;
+    if(typeof description!=="string"||!description.trim()){
+      errors.push({id:record.id,reason:"missing-source-description"});continue;
+    }
+    if(!targets.has(record.legacyKey))
+      targets.set(record.legacyKey,{id:record.id,name:record.name,type:record.type,
+        description,system:item.system,img:item.img??null});
+  }
+  return {targets,errors,approved:approved.approved};
+}
+
 export function planApprovedDescriptionRestore(registry,seeds,world,{templates=null}={}){
-  const selected=approvedDescriptionTargets(registry,seeds);
+  const selected=sourceDescriptionTargets(registry,seeds);
   const operations=[],conflicts=[...selected.errors],counts=new Map();
   const root=world.items??[],actors=world.actors??[];
   let inspected=0,alreadyCurrent=0,protectedDescriptions=0;
