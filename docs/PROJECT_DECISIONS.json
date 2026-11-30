@@ -2073,13 +2073,65 @@
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2-43-46-v1_approved_2026-11-30.zip",
         "blocker": "Файлы WebP подготовлены локально и проверены, но точные бинарные байты ещё не загружены в GitHub main."
+      },
+      {
+        "batch": "C2-47-50-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно сообщил «Согласовано № 47–50» в ответ на показанный лист 2×2.",
+        "generationId": "b94792fd-50ed-4f11-aa84-457d528485a2",
+        "sourceFile": "sources/C2-47-50-v1.png",
+        "sourceSha256": "25196a2eb5517483d1bd2622393dad29610cb277745360f50b2e838da7f66a6e",
+        "entries": [
+          {
+            "contentId": "charm-0047",
+            "name": "Метка Хищника",
+            "preparedFile": "charm-0047.webp",
+            "sha256": "711ca27b7e13157348dab36ca7ecfa5e25360080ea8e9b26e8df474eecc42bef",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0048",
+            "name": "Выпирающая Мощь",
+            "preparedFile": "charm-0048.webp",
+            "sha256": "45d4ce39b11ce7be9278fe15447aac50feff1dc3696bf7603165c8e996266335",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0049",
+            "name": "Язык Тёмного Охотника",
+            "preparedFile": "charm-0049.webp",
+            "sha256": "5f665f7625e913c00c339d8db8b83d230b82bc8ee4205209e41e52aa593b2458",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0050",
+            "name": "Дубовый Лотос",
+            "preparedFile": "charm-0050.webp",
+            "sha256": "a5f08d06e8f4d4e7740b33a453c7771172dfa2eb0568292e54d31156ce6ab5ec",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2-47-50-v1_approved_2026-11-30.zip",
+        "preparedArchiveSha256": "0ae0f9e618cfd45a9781df3138c0ce145b5c37ee93a20b19fe44d5bfe9c974c0",
+        "blocker": "Согласованные бинарные WebP не опубликованы в main; runtime и импорт не привязаны. Точные исходники и SHA256 сохранены в архиве."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
-      "approvedPreparedUnpublished": 164,
-      "remainingUnapproved": 76,
+      "approvedPreparedUnpublished": 168,
+      "remainingUnapproved": 72,
       "shownAwaitingApproval": {
         "batch": "G4-A-v1",
         "visualReviewStatus": "PENDING",
@@ -2140,33 +2192,17 @@
             2
           ],
           "visualReviewStatus": "PARTIAL_APPROVAL",
-          "approvedCount": 16,
+          "approvedCount": 20,
           "approvedSheets": [
             "C2-31-34-v1",
             "C2-35-38-v1",
             "C2-39-42-v2",
-            "C2-43-46-v1"
+            "C2-43-46-v1",
+            "C2-47-50-v1"
           ],
-          "remainingCount": 14,
-          "nextContentId": "charm-0047",
-          "document": "docs/extensions/MP-09A-C2-approved-39-46-draft-47-50-2026-11-30.md",
-          "currentDraftSheet": {
-            "batch": "C2-47-50-v1",
-            "visualReviewStatus": "AWAITING_APPROVAL",
-            "generationId": "b94792fd-50ed-4f11-aa84-457d528485a2",
-            "sourceFile": "sources/C2-47-50-v1.png",
-            "sourceSha256": "25196a2eb5517483d1bd2622393dad29610cb277745360f50b2e838da7f66a6e",
-            "draftArchive": "Farlum_C2-47-50-v1_awaiting_approval_2026-11-30.zip",
-            "draftArchiveSha256": "22833b2c1d85cab9711c08aeafd7e04a27df8382441b6a330fcfad157fc35cc2",
-            "contentIds": [
-              "charm-0047",
-              "charm-0048",
-              "charm-0049",
-              "charm-0050"
-            ],
-            "layout": "2x2",
-            "note": "Показанный вариант только на согласовании, не в APPROVED."
-          }
+          "remainingCount": 10,
+          "nextContentId": "charm-0051",
+          "document": "docs/extensions/MP-09A-approved-C2-47-50-2026-11-30.md"
         },
         {
           "batch": "C3",
@@ -2237,31 +2273,18 @@
           "sha256": "a2d8d81a2c239ccd60796f66ea322235c6b34fe6f5e821ad1e945dfffa5ded11",
           "approvedFiles": 4,
           "publicationStatus": "NOT_IN_GIT"
+        },
+        {
+          "file": "Farlum_C2-47-50-v1_approved_2026-11-30.zip",
+          "sha256": "0ae0f9e618cfd45a9781df3138c0ce145b5c37ee93a20b19fe44d5bfe9c974c0",
+          "bytes": 1938781,
+          "approvedFiles": 4,
+          "publicationStatus": "NOT_IN_GIT"
         }
       ],
-      "approvedTotal": 160,
-      "approvedAwaitingBinaryPreparation": 4,
-      "approvedAwaitingAssetPreparation": [
-        {
-          "batch": "C2-39-42-v2",
-          "visualReviewStatus": "APPROVED",
-          "approval": "2026-11-30: владелец явно согласовал 39–42, второй из двух показанных вариантов.",
-          "generationId": "e6047454-c504-415d-8b42-a1623b230392",
-          "sourceFile": "a_clean_high_detail_vector_like_illustration_in_t.png",
-          "sourceSha256": "db26958f5f1b52153822c6b549b7bb0fabfbbd72fdabd6af5bdebf206b10135b",
-          "archive": "Farlum_C2_39-42_approved_source_2026-11-30.zip",
-          "archiveSha256": "8abebc1197ff85a527ab74e7d64953265ca722914d0f56337b359e5fcd664010",
-          "contentIds": [
-            "charm-0039",
-            "charm-0040",
-            "charm-0041",
-            "charm-0042"
-          ],
-          "publicationStatus": "NOT_IN_GIT",
-          "preparationStatus": "SOURCE_SAVED_WEBP_NOT_PREPARED",
-          "blocker": "Одобренный исходник RGB содержит нарисованную шахматную подложку; для прозрачных WebP нужна техническая очистка и сверка внешнего вида. Не объявлять подготовленными/опубликованными."
-        }
-      ]
+      "approvedTotal": 168,
+      "approvedAwaitingBinaryPreparation": 0,
+      "approvedAwaitingAssetPreparation": []
     }
   },
   "currentConflictsAndResolutions": [
