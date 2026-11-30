@@ -70,6 +70,9 @@
   {{#if isCondition}}
   <section class="box">
     <h3>{{localize "HKRPG.Condition"}}</h3>
+    {{#if system.sourceLocator}}
+    <div class="row"><label>{{localize "HKRPG.Source"}}</label><span>{{system.sourceLocator}}</span></div>
+    {{/if}}
     <div class="row"><label>{{localize "HKRPG.Stackable"}}</label><input type="checkbox" name="system.stackable" {{checked system.stackable}}/></div>
     <div class="row"><label>{{localize "HKRPG.Stacks"}}</label><input type="number" name="system.stacks.value" value="{{system.stacks.value}}"/> / <input type="number" name="system.stacks.max" value="{{system.stacks.max}}"/></div>
     <div class="row"><label>{{localize "HKRPG.DurationType"}}</label><input name="system.duration.type" value="{{system.duration.type}}"/></div>

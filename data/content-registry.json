@@ -3309,7 +3309,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Дисбаланс",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Глава 10, Дисбаланс, с. 119–120",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3320,7 +3320,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Кровотечение",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Глава 10, Отложенный урон, с. 120",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3331,7 +3331,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Парализующий яд",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Парализующий Яд, с. 13",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3364,7 +3364,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Захват",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Глава 10, Захват, с. 117",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3386,7 +3386,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Удушье",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Глава 10, Удушение, с. 120",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3408,7 +3408,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Врата Смерти",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Сердце, с. 9; Врата Смерти, с. 120",
       "state": "PARTIAL",
       "assets": []
     },

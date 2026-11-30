@@ -321,6 +321,7 @@
     },
     "condition": {
       "description": "",
+      "sourceLocator": "",
       "stackable": true,
       "stacks": {
         "value": 0,
