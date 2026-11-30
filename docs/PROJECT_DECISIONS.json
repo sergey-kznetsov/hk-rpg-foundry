@@ -2983,7 +2983,8 @@
         "approvedSourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d"
       },
       "nextReviewContentId": "charm-0061",
-      "nextReviewBatch": "C3"
+      "nextReviewBatch": "C3",
+      "lastTechnicalSync": "2026-11-30: реализован безопасный автосинк описаний и source rules для всех 225 Illustrated Item targets; реальные миры не обновлены до установки новой системы"
     },
     "duplicatePrevention": {
       "required": true,
@@ -3132,8 +3133,40 @@
       "charmDescriptionsAndRulesPresent": 60,
       "verifiedInLiveFoundry": false
     },
-    "legacyFoundryDescriptionState": "REPORTED_MISSING_BY_OWNER; ROOT_CAUSE_UNCONFIRMED; LIVE_E2E_BLOCKED",
-    "openTask": "Разработать, проверить и опубликовать безопасную миграцию пустых описаний в ранее импортированных PARTIAL Item и проверить в Foundry 13 на копии мира; не считать задачей выполненной по одному статическому аудиту",
-    "document": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md"
+    "legacyFoundryDescriptionState": "RESTORATION_CODE_IN_MAIN; CURRENT_DISTRIBUTION_NOT_UPDATED; ACTUAL_WORLD_NOT_MIGRATED; FOUNDRY_E2E_BLOCKED",
+    "openTask": "Локально собрать release ZIP новой версии без GitHub Actions, обновить system.json и dist в main, проверить Node тесты и Foundry 13 на копии мира; только после этого подтверждать восстановление карточек у пользователя",
+    "document": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
+    "restorationImplementation": {
+      "status": "IMPLEMENTED_IN_MAIN_PENDING_LOCAL_RELEASE_PACKAGE_AND_LIVE_FOUNDRY_QA",
+      "asOf": "2026-11-30",
+      "sourceBackedTargets": 225,
+      "affectedItemTypes": [
+        "charm",
+        "weapon",
+        "shield",
+        "armor",
+        "consumable",
+        "gear",
+        "focus"
+      ],
+      "alsoRepairsApprovedLegacyFields": true,
+      "scope": "Все 225 утверждённых иконок с точной связью на seed: исходное русское описание, эффекты и документные системные поля, включая старые PARTIAL амулеты; копии Actor Item",
+      "modulePlan": "module/content/approved-description-plan.js",
+      "moduleSync": "module/content/approved-description-sync.js",
+      "moduleHook": "module/hk.js → ready → syncApprovedDescriptions({apply:true,auto:true})",
+      "manualApi": "game.hk.syncApprovedDescriptions({apply:false|true})",
+      "safeguards": [
+        "только sourceKey/contentId proven imports и строгое имя/тип",
+        "не трогать пользовательские описания и настройки предметов, включая намеренное стирание, через 3-way baseline",
+        "fallback только на исходные defaults template.json при подтвержденном импорте",
+        "dry-run, стабильные IDs, дедупликация, field-level backup в settings до первой записи",
+        "защита от изменения карточки между snapshot и применением",
+        "идемпотентность, учет конфликтов, не менять custom art, equipped, notes, ресурсы"
+      ],
+      "testFile": "tests/approved-description-restore.test.mjs",
+      "verification": "V8 evaluation of actual source-backed planner with 225/225 approved targets, all 225 expected updates, 0 planner conflicts in template-default fixtures; custom source description preserved. FULL NODE TESTS NOT RUN; FOUNDRY E2E NOT RUN",
+      "version": "0.4.57",
+      "caveat": "В главной ветке JS исправлен, но опубликованный dist/hk-rpg-0.4.57.zip содержит прежний JS: для автоматического получения системой требуется новая локальная сборка ZIP и изменение версии, без GitHub Actions."
+    }
   }
 }

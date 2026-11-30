@@ -22,6 +22,7 @@ import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter } from "./content/importer.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
+import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
 import { registerWorldContentBackups } from "./content/library-sync-backup.js";
 import { registerManualActorBackups } from "./content/manual-actor-backup.js";
@@ -939,6 +940,7 @@ function exposeHKApi() {
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
     syncApprovedIcons: options => syncApprovedIcons(options),
+    syncApprovedDescriptions: options => syncApprovedDescriptions(options),
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
@@ -964,6 +966,7 @@ function exposeHKApi() {
 Hooks.once("init", () => {
   console.log("HK-RPG | init");
   registerApprovedIconBackups();
+  registerApprovedDescriptionBackups();
   registerDocumentedEquipmentBackups();
   registerWorldContentBackups();
   registerManualActorBackups();
@@ -994,6 +997,14 @@ Hooks.once("ready", () => {
     } catch (error) {
       console.error("HKRPG | automatic documented equipment upgrade failed",error);
       ui.notifications.error("HKRPG: автоматическое обновление описаний и механик не удалось; резервная копия и изменения проверяются отдельно.");
+    }
+    try {
+      // All approved illustrated items (including PARTIAL charms), not only equipment.
+      // Backup-first, sourceKey/contentId-verified, preserves custom descriptions.
+      await syncApprovedDescriptions({apply:true,auto:true});
+    } catch (error) {
+      console.error("HKRPG | automatic approved Item description repair failed",error);
+      ui.notifications.error("HKRPG: восстановление пустых описаний не удалось; пользовательские правки не затронуты.");
     }
   })();
 });
