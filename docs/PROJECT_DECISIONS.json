@@ -3128,7 +3128,27 @@
     "versionTriggerOnly": true,
     "approvalToEnableActionsDate": "2026-11-30",
     "ownerDecision": "Использовать GitHub Actions для единой проверки и упаковки существующих предметов при смене версии; не расходовать минуты на рутинные push.",
-    "workflowsEnabledOnlyForControlledRelease": true
+    "workflowsEnabledOnlyForControlledRelease": true,
+    "lastControlledRelease": {
+      "version": "0.4.58",
+      "workflow": "HKRPG controlled release",
+      "runId": 46433500822,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46433500822",
+      "status": "SUCCESS",
+      "testsPassed": 409,
+      "testsFailed": 0,
+      "itemFieldAudit": {
+        "documented": 361,
+        "illustrated": 225,
+        "errors": 0,
+        "warnings": 73
+      },
+      "zipPath": "dist/hk-rpg-0.4.58.zip",
+      "zipBytes": 10799651,
+      "zipBlobSha": "61696626b461229f5295fd2dfc791c178b4e4310",
+      "sourceFilesInZip": 282,
+      "releaseCommit": "8648ad437de0c477a75ec2facaa20c9852a6537f"
+    }
   },
   "itemDescriptionContract": {
     "ownerDecisionDate": "2026-11-30",
@@ -3160,11 +3180,11 @@
       "charmDescriptionsAndRulesPresent": 60,
       "verifiedInLiveFoundry": false
     },
-    "legacyFoundryDescriptionState": "RESTORATION_CODE_IN_MAIN; CURRENT_DISTRIBUTION_NOT_UPDATED; ACTUAL_WORLD_NOT_MIGRATED; FOUNDRY_E2E_BLOCKED",
+    "legacyFoundryDescriptionState": "FIX_AVAILABLE_IN_0.4.58_ZIP; actual world upgrade not yet observed; E2E blocked",
     "openTask": "Локально собрать release ZIP новой версии без GitHub Actions, обновить system.json и dist в main, проверить Node тесты и Foundry 13 на копии мира; только после этого подтверждать восстановление карточек у пользователя",
     "document": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
     "restorationImplementation": {
-      "status": "SOURCE_FIX_IMPLEMENTED_PENDING_CI_RELEASE_AND_FOUNDRY_QA",
+      "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
       "sourceBackedTargets": 361,
       "affectedItemTypes": [
@@ -3191,9 +3211,9 @@
         "идемпотентность, учет конфликтов, не менять custom art, equipped, notes, ресурсы"
       ],
       "testFile": "tests/approved-description-restore.test.mjs",
-      "verification": "Source-backed repair extended from 225 illustrated Item types to all 361 existing Item types; final GitHub Actions and real-world Foundry verification pending.",
+      "verification": "GitHub Actions run 46433500822: 409/409 regression tests, registry/content/item audits, ZIP 282 files verified byte-for-byte, ZIP in main. Actual Foundry VTT 13 world not verified.",
       "version": "0.4.58",
-      "caveat": "New ZIP must be built and committed by controlled release workflow; real Foundry world must then be updated and checked. Source-level existence is not world migration.",
+      "caveat": "Install 0.4.58 in Foundry VTT 13, back up world and verify migrated Item sheets, world library and Actor inventory. 320 PARTIAL Item types still require complete semantic source/automation review.",
       "notes": "Automatic migration for 225 approved-image Items remains pending new ZIP; expanded per-book field audit covers all 361 explicit Item seeds."
     },
     "allItemFields": {
@@ -3321,7 +3341,7 @@
         ],
         "bookVerifiedPathRankDescriptions": 45
       },
-      "stagingStatus": "SOURCE_DATA_ENRICHMENT_COMMITTED; 361 item audit passes with open PARTIAL review; 0.4.57 dist still old",
+      "stagingStatus": "RELEASE_0.4.58_SUCCESS_409_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_BLOCKED",
       "releaseBlockedUntil": "one controlled Actions release checks+ZIP then actual Foundry VTT 13 verification; source PARTIAL decisions remain until book-backed",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
       "openWork": "Остались сверка 320 PARTIAL записей, 65 пропущенных локаторов и 4 упрощенных описаний; текущий ZIP 0.4.57 со старым runtime, живой Foundry E2E не проводился."
