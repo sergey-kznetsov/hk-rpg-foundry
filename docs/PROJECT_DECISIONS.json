@@ -8,15 +8,15 @@
   "releaseVersion": "0.4.57",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56",
+    "gitBlobSha": "dc90cf5991322067519e6d3152a284032b091042",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-11-30",
-      "ownerDecision": "запиши этот репозиторий в документ который читает новый чат и добавь в мастер план",
-      "section": "MP-00",
-      "scope": "Уточнение канонического GitHub URL проекта и обязательной проверки живого main в каждом новом чате; механика и фундамент MP-1.0 не меняются",
-      "previousGitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a"
+      "ownerDecision": "готовишь картинку, я согласовываю, ты сохраняешь — без лишней воды и бюрократии",
+      "section": "MP-09/MP-11",
+      "scope": "Быстрый цикл графики, согласование показанных маленьких партий, немедленное сохранение в main и краткий итог",
+      "previousGitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56"
     },
     "amendmentHistory": [
       {
@@ -25,6 +25,20 @@
         "section": "MP-09",
         "scope": "Немедленная публикация и привязка одобренного арта в GitHub main до следующей генерации",
         "previousGitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7"
+      },
+      {
+        "date": "2026-11-30",
+        "ownerDecision": "запиши этот репозиторий в документ который читает новый чат и добавь в мастер план",
+        "section": "MP-00",
+        "scope": "Уточнение канонического GitHub URL проекта и обязательной проверки живого main в каждом новом чате; механика и фундамент MP-1.0 не меняются",
+        "previousGitBlobSha": "bb5cf0c32c3309f549868c9d6eb394471c9f0c5a"
+      },
+      {
+        "date": "2026-11-30",
+        "ownerDecision": "не используй гитхаб экшен потому что там лимиты небольшие",
+        "section": "MP-03/MP-10/MP-11",
+        "scope": "Запрет GitHub Actions, локальные тесты и ZIP",
+        "previousGitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56"
       }
     ]
   },
@@ -50,7 +64,12 @@
     "noDONEWithoutVerifiedEndToEnd": true,
     "noUnlicensedThirdPartyArtOrLongSourceText": true,
     "noDuplicateItemArt": true,
-    "publishApprovedArtImmediately": true
+    "publishApprovedArtImmediately": true,
+    "noGithubActions": true,
+    "localValidationRequired": true,
+    "localVersionedZipRequired": true,
+    "artApprovalFlexiblePresentation": true,
+    "noIntermediateArtTechnicalApprovals": true
   },
   "sources": [
     "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
@@ -2827,27 +2846,19 @@
           "firstContentId": "charm-0061",
           "lastContentId": "charm-0090",
           "count": 30,
-          "sheetCounts": [
-            10,
-            10,
-            10
-          ],
-          "visualReviewStatus": "NOT_GENERATED"
+          "visualReviewStatus": "NOT_GENERATED",
+          "presentation": "FLEXIBLE; approval per actually shown set"
         },
         {
           "batch": "C4",
           "firstContentId": "charm-0091",
           "lastContentId": "charm-0116",
           "count": 26,
-          "sheetCounts": [
-            10,
-            10,
-            6
-          ],
-          "visualReviewStatus": "NOT_GENERATED"
+          "visualReviewStatus": "NOT_GENERATED",
+          "presentation": "FLEXIBLE; approval per actually shown set"
         }
       ],
-      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование. 2026-11-30: № 51–54 C2 явно согласованы, точный источник сохранять; подготовка WebP и публикация отдельно. 2026-11-30: №55–58 C2 явно согласованы и связаны в main; продолжить с №59–60 после проверки коммита.",
+      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование. 2026-11-30: № 51–54 C2 явно согласованы, точный источник сохранять; подготовка WebP и публикация отдельно. 2026-11-30: №55–58 C2 явно согласованы и связаны в main; продолжить с №59–60 после проверки коммита. 2026-11-30: отменён размер обязательного единого согласования 30 амулетов; ассистент выбирает удобную группу изображений; «согласовано» → немедленная публикация, без лишних вопросов.",
       "handoffArchive": {
         "file": "Farlum_MP09A_handoff_2026-11-29.zip",
         "sha256": "6c135be7605023e330e4f8e46f3142840cc2ed2b8bd6d061f74ce0a0f72eed6d",
@@ -2989,13 +3000,26 @@
         "Подготовить бинарный WebP/PNG, проверить прозрачность, размеры и права",
         "Проверить contentId, пути без учёта регистра, SHA256 и отсутствие дублей",
         "Немедленно коммитить реальные бинарные файлы в GitHub main, затем связать img/token/scene и реестр",
-        "Перечитать GitHub Git blobs и SHA256, запустить тесты/CI, записать commit SHA и достоверные статусы"
+        "Перечитать GitHub Git blobs и SHA256, запустить доступные локальные тесты (не GitHub Actions), записать commit SHA и достоверные статусы"
       ],
       "doNotDelayUntilReleaseZip": true,
       "unavailable": "До новой генерации зафиксировать BLOCKED и надёжно сохранить доступный оригинал; не заявлять о публикации и не требовать повторного согласования",
       "ownerManualUploadRequired": false,
       "statusDistinction": "APPROVED не означает COMMITTED, LINKED или VERIFIED",
       "reference": "MASTER_PLAN.md MP-09; AGENTS.md; docs/extensions/MP-09-asset-approval.md"
+    },
+    "quickApprovalWorkflow": {
+      "ownerDecisionDate": "2026-11-30",
+      "rule": "Показал → согласовано → сразу сохранил",
+      "presentationSize": "Выбирает ассистент; обычно 1–4, нет обязательства 30 сразу",
+      "approvalScope": "Одно явное «согласовано» относится ко всем изображениям последнего показанного листа кроме исключённых",
+      "approvalNeededBeforePublish": true,
+      "noExtraApprovalForTechnicalPublication": true,
+      "briefChat": true,
+      "minimumPostPublicationMessage": "Сохранено: №…, коммит …",
+      "internallyRequired": "Оригинал, WebP, права, прозрачность, contentId, SHA256, дедупликация, Git blob, Item.img, реестр, локальная проверка где доступна; без GitHub Actions",
+      "blockedHandling": "При невозможности публикации сообщить BLOCKED, сохранить исходник, не перерисовывать одобренное",
+      "reference": "MASTER_PLAN.md MP-09/MP-11; docs/extensions/MP-09-asset-approval.md"
     }
   },
   "currentConflictsAndResolutions": [
@@ -3019,14 +3043,14 @@
     "beforeWork": [
       "Прочитать MASTER_PLAN.md, AGENTS.md, docs/PROJECT_BOOTSTRAP.md и docs/PROJECT_DECISIONS.json из main",
       "Прочитать docs/IMPLEMENTATION_STATUS.md, последнее решение по затронутой теме и нужный исходный PDF/DOCX",
-      "Проверить реальную версию system.json, статус CI/ZIP и файлы (не доверять старой памяти)",
+      "Проверить реальную версию system.json, доступность локальных тестов и актуальность ZIP (не GitHub Actions) и файлы (не доверять старой памяти)",
       "Если инструкции расходятся с новой датой решения владельца — зафиксировать конфликт, не продолжать спорную часть"
     ],
     "afterOwnerDecision": [
       "Оперативно обновить этот журнал/регулирующий документ и тесты ДО реализации, если решение меняет поведение",
       "Не трактовать молчание или команду «продолжай» как одобрение конкретного искусства",
-      "Обновить docs/IMPLEMENTATION_STATUS.md и тесты/QA в той же крупной итерации",
-      "Проверить CI и версионированный ZIP прежде чем объявить релиз завершённым",
+      "Обновить docs/IMPLEMENTATION_STATUS.md и локальные тесты/QA в той же крупной итерации",
+      "Проверить доступные локальные тесты и ZIP перед заявлением о релизе; GitHub Actions запрещены",
       "Явное одобрение рисунка: до следующей генерации в той же итерации сохранить оригинал, опубликовать точные бинарные файлы в main, привязать img и реестр, проверить Git blob/SHA256 или зафиксировать конкретный BLOCKED с сохранённым источником"
     ]
   },
@@ -3046,5 +3070,26 @@
       "docs/IMPLEMENTATION_STATUS.md"
     ],
     "instruction": "Всегда проверять и изменять только live main канонического репозитория; 404 ошибочного старого адреса не является доказательством недоступности проекта."
+  },
+  "buildAndValidation": {
+    "mode": "LOCAL_ONLY",
+    "ownerDecisionDate": "2026-11-30",
+    "githubActionsAllowed": false,
+    "automaticWorkflowsAllowed": false,
+    "manualWorkflowRunsAllowed": false,
+    "rerunsAllowed": false,
+    "activeWorkflowPaths": [],
+    "removedWorkflowPaths": [
+      ".github/workflows/test.yml",
+      ".github/workflows/package.yml"
+    ],
+    "localScript": "scripts/verify_local.sh",
+    "localExistingZipCommand": "bash scripts/verify_local.sh",
+    "localBuildCommand": "bash scripts/verify_local.sh --build",
+    "packageScript": "scripts/package_system.py",
+    "sourceDocument": "docs/extensions/MP-03-local-build-no-actions-2026-11-30.md",
+    "statusWhenUnavailable": "LOCAL_BLOCKED; no CI success claim",
+    "foundryE2E": "BLOCKED",
+    "note": "GitHub is storage, not computation; historical Actions runs only."
   }
 }

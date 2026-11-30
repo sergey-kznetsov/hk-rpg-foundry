@@ -1,7 +1,7 @@
 /* Continuity must not depend on hidden memory or an older answer in a chat. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {validateRegistry} from "../module/content/registry.js";
 import {approvedIconTargets,planApprovedIconRepair} from "../module/content/approved-icon-plan.js";
@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"93747a58fa429862c470bd1476e2df4d58be3a56");
+ assert.equal(hash,"dc90cf5991322067519e6d3152a284032b091042");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -78,8 +78,10 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.immediatePublication.sameIteration,true);
  assert.equal(c.visualStyle.immediatePublication.beforeNextArtBatch,true);
  assert.equal(c.visualStyle.immediatePublication.ownerManualUploadRequired,false);
- assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-00");
+ assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-09/MP-11");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09"),"preserve immediate-publication amendment");
+ assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-00"),"preserve canonical-repo amendment");
+ assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-03/MP-10/MP-11"),"preserve no-actions amendment");
  for(const path of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/extensions/MP-09-asset-approval.md"]){
   const s=text(path);
   assert.match(s,/немедленн|Немедленн/);
@@ -94,12 +96,29 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
 });
 
-test("both release workflows enforce the same project contract before packaging",()=>{
- for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"]){
-  const workflow=text(p);
-  assert(workflow.includes("scripts/check_project_contract.mjs"));
-  assert.match(workflow,/branches: \[main\]/);
+test("no paid GitHub Actions workflows; mandatory offline validation remains",()=>{
+ assert.equal(c.runtimeRules.noGithubActions,true);
+ assert.equal(c.buildAndValidation.mode,"LOCAL_ONLY");
+ assert.equal(c.buildAndValidation.githubActionsAllowed,false);
+ for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"])
+  assert(!existsSync(new URL("../"+p,import.meta.url)),"no active GitHub Actions: "+p);
+ const script=text("scripts/verify_local.sh");
+ for(const rule of ["tests/*.test.mjs","scripts/check_registry.mjs","scripts/audit_import_readiness.mjs","scripts/check_project_contract.mjs","scripts/package_system.py"])
+  assert(script.includes(rule),"missing local check "+rule);
+ assert.match(text("MASTER_PLAN.md"),/GitHub Actions запрещено использовать/);
+});
+test("art presentation is flexible and approval immediately triggers silent commit workflow",()=>{
+ assert.equal(c.runtimeRules.artApprovalFlexiblePresentation,true);
+ assert.equal(c.runtimeRules.noIntermediateArtTechnicalApprovals,true);
+ assert.equal(c.visualStyle.quickApprovalWorkflow.approvalNeededBeforePublish,true);
+ assert.equal(c.visualStyle.quickApprovalWorkflow.noExtraApprovalForTechnicalPublication,true);
+ assert.equal(c.visualStyle.quickApprovalWorkflow.briefChat,true);
+ for(const b of c.visualStyle.currentReviewCheckpoint.charmReviewBatches.filter(b=>["C3","C4"].includes(b.batch))){
+  assert.equal(b.presentation.startsWith("FLEXIBLE"),true);
+  assert.equal(b.sheetCounts,undefined);
  }
+ assert.match(text("AGENTS.md"),/ПОКАЗАЛ/);
+ assert.match(text("docs/extensions/MP-09-asset-approval.md"),/три действия/);
 });
 
 test("canonical GitHub repo is pinned in the master plan and new-chat entrypoints",()=>{
