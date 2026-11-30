@@ -1867,13 +1867,65 @@
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
         "blocker": "Прямая передача бинарных файлов недоступна: git ls-remote не разрешает github.com; текущий create_blob не принимает локальные файлы."
+      },
+      {
+        "batch": "C2-31-34-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "Владелец явно согласовал показанный лист 31–34 и потребовал после каждого листа указывать названия и остаток на согласование.",
+        "generationId": "f5ee2271-328d-4938-ad98-e337f338f97b",
+        "sourceFile": "sources/C2-31-34-v1.png",
+        "sourceSha256": "abf67406c966161d0db26b9ab299b776c452284d05fff1629bba6acbbe342bf3",
+        "entries": [
+          {
+            "contentId": "charm-0031",
+            "name": "Быстрые Чары",
+            "preparedFile": "charm-0031.webp",
+            "sha256": "a1c81f55123e58f39939964efc4c5987a810e617837e2fe2d5e30eeb9b82c45e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0032",
+            "name": "Споровый Гриб",
+            "preparedFile": "charm-0032.webp",
+            "sha256": "10c7c4fa60c02607b0c02d0280835035892c9f659d57d67911ee661e36c0c940",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0033",
+            "name": "Ловкач",
+            "preparedFile": "charm-0033.webp",
+            "sha256": "a7438c00b12edb6b38d416c8fb0e6fda58e25215bc4355032d78ca124c8e1a8e",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0034",
+            "name": "Крепкий Панцирь",
+            "preparedFile": "charm-0034.webp",
+            "sha256": "2ad9afa996c4cdd2bb06cf581140f7fea0129d3eb29c57197933132274122811",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2_31-34_approved_2026-11-30.zip",
+        "preparedArchiveFileId": "file_00000000267881f6a9cb67f8a9d35d93",
+        "blocker": "Бинарная публикация пока не выполнена; сохранены точные исходник и WebP."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
-      "approvedPreparedUnpublished": 148,
-      "remainingUnapproved": 92,
+      "approvedPreparedUnpublished": 152,
+      "remainingUnapproved": 88,
       "shownAwaitingApproval": {
         "batch": "G4-A-v1",
         "visualReviewStatus": "PENDING",
@@ -1924,11 +1976,23 @@
           "lastContentId": "charm-0060",
           "count": 30,
           "sheetCounts": [
-            10,
-            10,
-            10
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2
           ],
-          "visualReviewStatus": "NOT_GENERATED"
+          "visualReviewStatus": "PARTIAL_APPROVAL",
+          "approvedCount": 4,
+          "approvedSheets": [
+            "C2-31-34-v1"
+          ],
+          "remainingCount": 26,
+          "nextContentId": "charm-0035",
+          "document": "docs/extensions/MP-09A-approved-C2-31-34-2026-11-30.md"
         },
         {
           "batch": "C3",
@@ -1955,7 +2019,7 @@
           "visualReviewStatus": "NOT_GENERATED"
         }
       ],
-      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением.",
+      "explicitOwnerDecision": "2026-11-29: согласовывать амулеты по 30 за один раз. Три листа по 10; последняя партия 10+10+6. Можно указать отдельные номера на доработку; «продолжай» не означает APPROVED. 2026-11-30: «сделай как тебе удолбно» — разрешено генерировать меньшими группами (по четыре), сохранять единое согласование партии. C1 согласована одним сообщением. Последующее решение: допускается согласование небольшими листами; после каждого показа обязательно текстом перечислять номера и названия по порядку, остаток партии и общий остаток на согласование.",
       "handoffArchive": {
         "file": "Farlum_MP09A_handoff_2026-11-29.zip",
         "sha256": "6c135be7605023e330e4f8e46f3142840cc2ed2b8bd6d061f74ce0a0f72eed6d",
@@ -1972,7 +2036,16 @@
         "bytes": 10406871,
         "approvedFiles": 30,
         "publicationStatus": "NOT_IN_GIT"
-      }
+      },
+      "c2Archives": [
+        {
+          "file": "Farlum_C2_31-34_approved_2026-11-30.zip",
+          "sha256": "cb5405618d7c9a18e7526a922af1e26dae83fd12edff9794b6ee7ac3344f2ee3",
+          "bytes": 1564022,
+          "approvedFiles": 4,
+          "publicationStatus": "NOT_IN_GIT"
+        }
+      ]
     }
   },
   "currentConflictsAndResolutions": [
