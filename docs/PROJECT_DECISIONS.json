@@ -4043,32 +4043,24 @@
     "ownerDecision": "Использовать GitHub Actions для единой проверки и упаковки существующих предметов при смене версии; не расходовать минуты на рутинные push.",
     "workflowsEnabledOnlyForControlledRelease": true,
     "lastControlledRelease": {
-      "version": "0.4.61",
+      "version": "0.4.62",
       "workflow": "HKRPG controlled release",
-      "runId": 46482111953,
-      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46482111953",
+      "runId": 46486609819,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46486609819",
       "status": "SUCCESS",
-      "testsPassed": 430,
+      "testsPassed": 442,
       "testsFailed": 0,
       "itemFieldAudit": {
-        "documented": 361,
+        "documented": 374,
         "illustrated": 281,
         "errors": 0,
-        "warnings": 5
+        "warnings": 12
       },
-      "zipPath": "dist/hk-rpg-0.4.61.zip",
-      "zipBytes": 13286370,
-      "zipBlobSha": "7457699815be575a512787e683eca5ac9b239d1a",
-      "sourceFilesInZip": 340,
-      "releaseCommit": "7ce74ebd88aaf4bf76d99eb96ff9de93342862cf"
-    },
-    "pendingControlledRelease": {
-      "version": "0.4.62",
-      "status": "REQUESTED_NOT_VERIFIED",
-      "sourceCommit": "427a0a2658fc3a2171d03f21cfc34896181ea51d",
-      "previousVerifiedVersion": "0.4.61",
       "zipPath": "dist/hk-rpg-0.4.62.zip",
-      "foundryVerified": false
+      "zipBytes": 13428804,
+      "zipBlobSha": "85c18cce5cf6a49d4d2602b93b5fa3fbcbd7188f",
+      "sourceFilesInZip": 342,
+      "releaseCommit": "42562dc4aef73ce1bf2dcba0f8293273f385e191"
     }
   },
   "itemDescriptionContract": {
@@ -4266,10 +4258,10 @@
         "bookVerifiedPathRankDescriptions": 45,
         "unprintedTraitBaseHunger": 7
       },
-      "stagingStatus": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
+      "stagingStatus": "RELEASE_0.4.62_SUCCESS_442_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Исходники после 0.4.61: 46/131 черта, добавлены 13 природных карточек; 85 отсутствуют. Модель родительских экземпляров, варианты/социальный выбор, проверка конфликтов и неизвестного Голода подключены. 374 Item / 333 PARTIAL; полный Node-прогон не выполнен, ZIP 0.4.61 неизменён. Далее 12 черт характеристик/разума, остальные группы и согласование новых иконок.",
+      "openWork": "ZIP 0.4.62 подтверждён: 442/442 тестов, 374 Item, 281 утверждённая иконка, 333 PARTIAL, 0 структурных ошибок, 12 предупреждений (7 неопределённых базовых цен Голода, 1 отсутствующий точный локатор, 4 неизвестных редкости). 46/131 черт, природные 26/26, 85 отсутствуют. Далее 12 черт характеристик/разума (8+4), новые условные эффекты и остальные группы; 13 новых природных карточек ждут согласования иконок. Живая проверка мира и обновление Foundry — владелец.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4360,11 +4352,11 @@
           }
         ],
         "importedNew": 13,
-        "status": "NATURAL_TRAITS_SOURCE_STAGED",
+        "status": "NATURAL_TRAITS_PARTIAL_SEEDS_RELEASED",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
-        "status": "RELEASE_0.4.62_REQUESTED_NOT_VERIFIED",
+        "status": "RELEASE_0.4.62_SUCCESS_442_TESTS_ZIP_PUBLISHED",
         "asOf": "2026-11-30",
         "module": "module/mechanics/trait-selection.js",
         "newTraitIds": [
@@ -4386,7 +4378,9 @@
         "foundryVerified": false,
         "selectionProtected": true,
         "unknownHungerPolicy": "explicit null / master-confirmed base; block automatic food, long rest and maximum sync while incomplete",
-        "manualNaturalAttacks": true
+        "manualNaturalAttacks": true,
+        "zipVersion": "0.4.62",
+        "testsPassed": 442
       }
     }
   }
