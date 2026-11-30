@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.61",
+  "releaseVersion": "0.4.62",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "5494894268899960487aa2f9d871f6ab336df945",
@@ -4061,6 +4061,14 @@
       "zipBlobSha": "7457699815be575a512787e683eca5ac9b239d1a",
       "sourceFilesInZip": 340,
       "releaseCommit": "7ce74ebd88aaf4bf76d99eb96ff9de93342862cf"
+    },
+    "pendingControlledRelease": {
+      "version": "0.4.62",
+      "status": "REQUESTED_NOT_VERIFIED",
+      "sourceCommit": "427a0a2658fc3a2171d03f21cfc34896181ea51d",
+      "previousVerifiedVersion": "0.4.61",
+      "zipPath": "dist/hk-rpg-0.4.62.zip",
+      "foundryVerified": false
     }
   },
   "itemDescriptionContract": {
@@ -4356,7 +4364,7 @@
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
-        "status": "SOURCE_STAGED_UNVERIFIED",
+        "status": "RELEASE_0.4.62_REQUESTED_NOT_VERIFIED",
         "asOf": "2026-11-30",
         "module": "module/mechanics/trait-selection.js",
         "newTraitIds": [
