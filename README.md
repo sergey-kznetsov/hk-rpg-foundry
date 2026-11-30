@@ -1,5 +1,7 @@
 # Unofficial Hollow Knight RPG — Foundry VTT System
 
+**Актуальный подтверждённый релиз 0.4.60 (30.11.2026):** [ZIP](https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.60.zip) опубликован в [da580ac](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/da580aca3d47d7b5bca8db810ef9909d19f38ea2), [Actions SUCCESS](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46480355651), 424/424 тестов, 361 карточка, 281 активная иконка, 0 структурных ошибок и 5 предупреждений. Владелец обновляет Foundry самостоятельно. Далее MP-04: условные черты, размерный Голод «Удара», типы способностей/техник и полная инвентаризация источников. Все 320 PARTIAL сохранены; Foundry E2E не проведён.
+
 **Новому чату проекта:** перед любыми действиями прочитать [MASTER_PLAN.md](MASTER_PLAN.md), [AGENTS.md](AGENTS.md), [обязательную точку входа PROJECT_BOOTSTRAP](docs/PROJECT_BOOTSTRAP.md) и [действующие решения владельца PROJECT_DECISIONS.json](docs/PROJECT_DECISIONS.json) из свежего `main`. Исторические ответы и память ChatGPT не заменяют эти документы. Для включения одинакового поведения во всех чатах [скопируйте готовые инструкции в настройки ChatGPT Project](docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt). CI проверяет неизменность основы, актуальный статус графики и выпуск пакета.
 
 
