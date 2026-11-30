@@ -22,7 +22,11 @@ test("stable prior IDs, five new source entries, no fake duplicate names",()=>{
  for(const [id,name] of expected){
   const r=registry.records.find(x=>x.id===id);
   assert(r,name);assert.equal(r.name,name);assert.equal(r.legacyKey,"charm:"+data.source+":"+name);assert.equal(r.state,"PARTIAL");
-  assert.deepEqual(r.assets,[]);assert(r.locator);
+  const linked=Number(id.slice(6))<=58;
+  assert.deepEqual(r.assets,linked?[id+"-icon"]:[]);assert(r.locator);
+  const item=charms.find(x=>x.name===name);
+  if(linked)assert.equal(item.img,"systems/hk-rpg/assets/items/charms/"+id+".webp");
+  else assert(!Object.hasOwn(item,"img"));
  }
  assert.equal(new Set(charms.map(x=>x.name)).size,116);
  assert.equal(lookup("Клинок Души").charmRules.distinctVariant,"magic");
