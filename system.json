@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.60: сверка 65 карточек правил по источникам, уточнение затрат техник, ручное разрешение способностей Путей, сохранены 281 утверждённая иконка.",
-  "version": "0.4.60",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.61: размерный Голод Удара, условные эффекты Цивилизованного и Подлого, отдельные способности Путей и НИПов, безопасное обновление карточек.",
+  "version": "0.4.61",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.60.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.61.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
