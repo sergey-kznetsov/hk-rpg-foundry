@@ -2717,7 +2717,6 @@
         "layout": "2 columns × 1 row, left-to-right",
         "entries": [
           {
-            "id": "charm-0059",
             "name": "Древняя Сила",
             "sha256": "58d1a72aad9b4eee820fd2886b8306871edbb1c403299d94829a46fbf8bb179d",
             "gitBlob": "e6a5c728422af008eaa5833424653dd5f4934104",
@@ -2726,10 +2725,10 @@
             "path": "assets/items/charms/charm-0059",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "contentId": "charm-0059"
           },
           {
-            "id": "charm-0060",
             "name": "Ярость Павшего",
             "sha256": "7893758db154f740a8a406ba973c6a4a2a0814f94277598b5bbd2ebcaf4e2d89",
             "gitBlob": "ea7d8e4d37a189f11179e109470d68a78da50ef2",
@@ -2738,7 +2737,8 @@
             "path": "assets/items/charms/charm-0060",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "contentId": "charm-0060"
           }
         ],
         "publicationStatus": "LINKED",
