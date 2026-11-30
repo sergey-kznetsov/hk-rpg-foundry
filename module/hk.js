@@ -856,6 +856,7 @@ export const HK = {
 
   async useTechnique(item, actor = item?.actor) {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
+    if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
     const soulCost = n(item.system?.cost?.soul);
     const stamCost = n(item.system?.cost?.stam);
     if (n(actor.system?.pools?.soul?.value) < soulCost) return ui.notifications.warn("Недостаточно Души.");

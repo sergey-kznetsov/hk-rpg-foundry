@@ -91,6 +91,7 @@
     <div class="row"><label>{{localize "HKRPG.Fright"}}</label><input type="number" step="0.5" name="system.fright" value="{{system.fright}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Appeal"}}</label><input type="number" step="0.5" name="system.appeal" value="{{system.appeal}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Subtrait"}}</label><input type="checkbox" name="system.isSubtrait" {{checked system.isSubtrait}}/></div>
+    {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
   {{/if}}
 
@@ -112,6 +113,7 @@
     <div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
+    {{#if system.manualResolution}}<p class="hk-muted">Ручное разрешение Мастером; кнопка применения не списывает ресурсы.</p>{{/if}}
   </section>
   {{/if}}
 
@@ -124,6 +126,7 @@
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
+    {{#if system.manualResolution}}<p class="hk-muted">Ручное разрешение Мастером; кнопка применения не списывает ресурсы.</p>{{/if}}
   </section>
   {{/if}}
 

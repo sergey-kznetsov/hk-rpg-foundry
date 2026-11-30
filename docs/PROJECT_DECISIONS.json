@@ -4222,10 +4222,10 @@
         "approvedIllustratedItems": 281,
         "dataReady": 41,
         "partial": 320,
-        "missingPreciseSourceLocators": 52,
+        "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
-        "unresolvedAuditWarnings": 56,
+        "unresolvedAuditWarnings": 5,
         "structuralErrors": 0,
         "bookVerifiedDetailedCorrections": [
           "Великая Жадность",
@@ -4233,7 +4233,8 @@
           "Вращающаяся Шестерня",
           "15 Путей — локаторы страниц по оглавлению RUS v1.8",
           "6 состояний — Дисбаланс, Кровотечение, Парализующий яд, Захват, Удушье и Врата Смерти",
-          "7 карточек — 3 состояния, 2 Искусства Пращи, 2 Тайны Цветения; структурная выборочная сверка, полный Node-аудит не запущен"
+          "7 карточек — 3 состояния, 2 Искусства Пращи, 2 Тайны Цветения; структурная выборочная сверка, полный Node-аудит не запущен",
+          "52 карточки: 33 черты, 9 способностей Военных Путей, 8 карточек магических техник, 2 состояния. Для Сбит с ног нет общего правила; 51 новый локатор. Ручная защита для исторических карточек техник. Полный Node-прогон не выполнен."
         ],
         "foundryVerified": false,
         "bookVerifiedPathLocators": 15,
@@ -4259,7 +4260,7 @@
       "stagingStatus": "RELEASE_0.4.59_SUCCESS_417_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Остались 320 PARTIAL записей; по статической сверке 52 без точного локатора, три прежних черновых описания устранены. Полный аудит и Node-тесты очередной партии LOCAL_BLOCKED, ZIP 0.4.59 не изменён. Установку и живую проверку выполняет владелец."
+      "openWork": "320 PARTIAL, один отсутствующий точный локатор — Сбит с ног, четыре неопределённые редкости. Источники 51 карточки уточнены; смешение Путей и техник сохранено как совместимые ручные карточки. Дальше: устранить несовместимости модели, размерный Голод Удара, автоматизация/Foundry QA и полная инвентаризация книги. ZIP 0.4.59 неизменён; полный Node-аудит/сборка не выполнены."
     }
   }
 }

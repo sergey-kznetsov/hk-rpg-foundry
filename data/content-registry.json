@@ -3419,7 +3419,7 @@
       "legacyKey": "condition:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Пыльное проклятие",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 70, Голодное безумие",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3430,7 +3430,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Могучий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Могучий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3441,7 +3441,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Грациозный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Грациозный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3452,7 +3452,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Крепкий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Крепкий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3463,7 +3463,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Проницательный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Проницательный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3474,7 +3474,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Слабый",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 17, Черты — Слабый",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3485,7 +3485,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Неуклюжий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 15, Черты — Неуклюжий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3496,7 +3496,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Хрупкий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Хрупкий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3507,7 +3507,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Тупой",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Тупой",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3518,7 +3518,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Быстрый",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Быстрый",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3529,7 +3529,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Медленный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Медленный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3540,7 +3540,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Сердечный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Сердечный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3551,7 +3551,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Немощный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Немощный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3562,7 +3562,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Ослепительный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Ослепительный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3573,7 +3573,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Жуткий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 16, Черты — Жуткий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3584,7 +3584,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Коллективный разум",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 18, Черты — Коллективный разум",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3595,7 +3595,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Отважный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 18, Черты — Отважный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3606,7 +3606,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Талант",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 18, Черты — Талант",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3617,7 +3617,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Дикий",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 17, Черты — Дикий",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3628,7 +3628,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Цивилизованный",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 17, Черты — Цивилизованный",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3639,7 +3639,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Подлый",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 17, Черты — Подлый",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3650,7 +3650,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Дробящие Челюсти",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 11, Черты — Дробящие Челюсти",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3661,7 +3661,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Огромные Челюсти",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 11, Черты — Огромные Челюсти",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3672,7 +3672,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Рог",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 11, Черты — Рог",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3683,7 +3683,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Природный Снаряд",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 12, Черты — Природный Снаряд",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3694,7 +3694,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Клешни",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 13–14, Черты — Клешни",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3705,7 +3705,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Руки-Косы",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14, Черты — Руки-Косы",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3716,7 +3716,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Острые Когти",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14, Черты — Острые Когти",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3727,7 +3727,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Острый Хоботок",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14, Черты — Острый Хоботок",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3738,7 +3738,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Удар",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14, Черты — Удар",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3749,7 +3749,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Шипастый",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14, Черты — Шипастый",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3760,7 +3760,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Жало",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 14–15, Черты — Жало",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3771,7 +3771,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Щупальце",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 15, Черты — Щупальце",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3782,7 +3782,7 @@
       "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Ядовитый Укус",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 15, Черты — Ядовитый Укус",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3815,7 +3815,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Пробитие защиты",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 29, Военные Пути — Пробитие защиты",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3826,7 +3826,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Боевая стойка",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 29, Военные Пути — Боевая стойка",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3837,7 +3837,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Быстрые удары",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 30, Военные Пути — Быстрые удары",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3848,7 +3848,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Резкий выпад",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 30, Военные Пути — Резкий выпад",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3859,7 +3859,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Силовая атака",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 31, Военные Пути — Силовая атака",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3870,7 +3870,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Скользящие удары",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 34, Военные Пути — Скользящие удары",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3881,7 +3881,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Бдительный глаз",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 34, Военные Пути — Бдительный глаз",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3892,7 +3892,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Лёгкий бросок",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 36, Военные Пути — Лёгкий бросок",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3903,7 +3903,7 @@
       "legacyKey": "art:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Химическая война",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 36, Военные Пути — Химическая война",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3936,7 +3936,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Заряд",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 57–58, 67, Тайна Цветения; Журнал Скальда, Мшистые колоссы",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3947,7 +3947,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Гвоздь Грёз",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 39, Путь Грёз",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3958,7 +3958,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Направить грёзы",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 39, Гвоздь грёз; Записки Дуэлянта, Термит-хранитель",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3969,7 +3969,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Направленный удар",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Записки Дуэлянта, Улитка-шаман, Ранг 1 — Посвящённый шпиля; RUS v1.8, с. 37 (отличающийся основной Путь)",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3980,7 +3980,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Выжигание души",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "Записки Дуэлянта, Улитка-шаман, Ранг 1 — Посвящённый шпиля; RUS v1.8, с. 37, 83–84 (различие Путей и одноимённого амулета)",
       "state": "PARTIAL",
       "assets": []
     },
@@ -3991,7 +3991,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Наскок",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 38, Путь Плаща",
       "state": "PARTIAL",
       "assets": []
     },
@@ -4002,7 +4002,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Отравленные клинки",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 42, Путь Шипа",
       "state": "PARTIAL",
       "assets": []
     },
@@ -4013,7 +4013,7 @@
       "legacyKey": "spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Полость",
       "source": "core-rus",
       "seed": "rules-core",
-      "locator": null,
+      "locator": "RUS v1.8, с. 43–44, Опустошение и Оболочки; Записки Дуэлянта, Полость",
       "state": "PARTIAL",
       "assets": []
     },
