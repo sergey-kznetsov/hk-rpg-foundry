@@ -8,15 +8,15 @@
   "releaseVersion": "0.4.58",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "389d1b78c695e7518a0950aea6b81dc946b108e4",
+    "gitBlobSha": "5494894268899960487aa2f9d871f6ab336df945",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-11-30",
-      "ownerDecision": "«№61–64 согласовано», затем «Согласовано» по последнему показанному листу C3-v2",
+      "ownerDecision": "«мулеты №65–68 согласовано»",
       "section": "MP-09",
-      "scope": "Сохраняется актуальная точка утверждённых и опубликованных иконок C3-61–64, без изменения игровых правил MP-1.0; следующий набор 65–68.",
-      "previousGitBlobSha": "1da18db68d86953d0d1f17f72147d9989db36a24"
+      "scope": "Обновлена фактическая контрольная точка утверждённой графики, без изменения основы MP-1.0.",
+      "previousGitBlobSha": "389d1b78c695e7518a0950aea6b81dc946b108e4"
     },
     "amendmentHistory": [
       {
@@ -67,6 +67,13 @@
         "section": "MP-03/MP-04/MP-10/MP-11",
         "scope": "Новое разрешение GitHub Actions для одного контролируемого запуска полного тестирования и сборки релизного ZIP. Приоритет — безопасная миграция всех 361 уже существующих Item вместо дальнейшей генерации арта.",
         "previousGitBlobSha": "5aa84ccdcd099fcc15051ca1b48f60644bf866fb"
+      },
+      {
+        "date": "2026-11-30",
+        "ownerDecision": "«№61–64 согласовано», затем «Согласовано» по последнему показанному листу C3-v2",
+        "section": "MP-09",
+        "scope": "Сохраняется актуальная точка утверждённых и опубликованных иконок C3-61–64, без изменения игровых правил MP-1.0; следующий набор 65–68.",
+        "previousGitBlobSha": "1da18db68d86953d0d1f17f72147d9989db36a24"
       }
     ]
   },
@@ -199,8 +206,8 @@
         "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 233,
-    "currentlyApprovedStyleCount": 229,
+    "technicalPublishedAssetCount": 237,
+    "currentlyApprovedStyleCount": 233,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -246,7 +253,11 @@
       "assets/items/charms/charm-0061.webp": "929e5c55fc52f056a16e9d175f692fd2c6e41d7d887acf896306408642863b5d",
       "assets/items/charms/charm-0062.webp": "273bcd3599ce2ec4d7c94df0d9968e0b7df0dd2eb83622540b719834b2930bb0",
       "assets/items/charms/charm-0063.webp": "86a71734ed1d9668971a2fe902c4ecd381c29362dde8d4c03fb51a4ac00d2e9f",
-      "assets/items/charms/charm-0064.webp": "1fc6bbef7d88ea43cc0b772eda9d8d1ef3a58b29dcc608bdc7ef2a69e8f362dd"
+      "assets/items/charms/charm-0064.webp": "1fc6bbef7d88ea43cc0b772eda9d8d1ef3a58b29dcc608bdc7ef2a69e8f362dd",
+      "assets/items/charms/charm-0065.webp": "7e7152b36f7a18c6975442675b8e3fbd7f247c3b232f27e70f9440ada2c44145",
+      "assets/items/charms/charm-0066.webp": "9f2cb8030f28b809793f688e1a290f7e554f91677249ea420537a52678f73d96",
+      "assets/items/charms/charm-0067.webp": "2f1b68d86d90f3fc24ebcc5f55fbbbeab6c73622e8c080b927e63260ee09d069",
+      "assets/items/charms/charm-0068.webp": "dc6ea425e214e4685d6559d9c5c0c469bd1b4eec3a0d88a600663618c65d3223"
     },
     "frozenReferencesRule": "Не менять байты 41 старых утверждённых иконок без отдельного прямого решения владельца и обновления эталонной контрольной суммы",
     "pendingApprovedBatches": [
@@ -2882,13 +2893,78 @@
         "verifiedInRuntime": false,
         "sourceBackupDrive": "https://drive.google.com/file/d/1srLrbYtBJrtq0t7sXqqddhRjYu6DPba1/view",
         "note": "Latest v2 approved sheet original PNG and four WebP binaries committed; four Item.img links and complete RUS v1.8 page 81 descriptions recorded; current ZIP 0.4.58 predates this art commit; new release required for installation."
+      },
+      {
+        "batch": "C3-65-68-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал показанный лист амулетов №65–68.",
+        "generationId": "1024fd7d-7211-4893-8bff-77b4570f3112",
+        "sourceFile": "docs/art-sources/C3-65-68-approved-sheet-v1.png",
+        "sourceSha256": "296fe646989c0a77636f180458438977a4e51b8749b8377dec041d55f0e6482d",
+        "sourceGitBlob": "5fb1f56a9927e1a3452e54857178b6ebfc3d761c",
+        "layout": "2×2, по строкам",
+        "entries": [
+          {
+            "name": "Отдача",
+            "sha256": "7e7152b36f7a18c6975442675b8e3fbd7f247c3b232f27e70f9440ada2c44145",
+            "gitBlob": "2e6b0be7753b2e585c0d4f83bf2ec7d85f0fc1c3",
+            "bytes": 54074,
+            "preparedFile": "charm-0065.webp",
+            "path": "assets/items/charms/charm-0065.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0065"
+          },
+          {
+            "name": "Доблесть Дикаря",
+            "sha256": "9f2cb8030f28b809793f688e1a290f7e554f91677249ea420537a52678f73d96",
+            "gitBlob": "a202dc5c75c0fa6b8dd5599a6942e877e25f1191",
+            "bytes": 42754,
+            "preparedFile": "charm-0066.webp",
+            "path": "assets/items/charms/charm-0066.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0066"
+          },
+          {
+            "name": "Теневой Гвоздь",
+            "sha256": "2f1b68d86d90f3fc24ebcc5f55fbbbeab6c73622e8c080b927e63260ee09d069",
+            "gitBlob": "5e265a2bc86a82be09ac469f857b51997571f805",
+            "bytes": 33910,
+            "preparedFile": "charm-0067.webp",
+            "path": "assets/items/charms/charm-0067.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0067"
+          },
+          {
+            "name": "Дань Убийце",
+            "sha256": "dc6ea425e214e4685d6559d9c5c0c469bd1b4eec3a0d88a600663618c65d3223",
+            "gitBlob": "1d9ec568101c33ecffc957483abe12c1569df824",
+            "bytes": 45700,
+            "preparedFile": "charm-0068.webp",
+            "path": "assets/items/charms/charm-0068.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0068"
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "sourceBackupDrive": "https://drive.google.com/file/d/1mMnn9Gy-XXduPfSh4qPjha75Z3di7T6C/view",
+        "note": "Оригинал и четыре WebP в main; подробные описания RUS v1.8 с. 82. ZIP 0.4.58 предшествует C3."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 0,
-      "remainingUnapproved": 52,
+      "remainingUnapproved": 48,
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -2955,15 +3031,16 @@
           "count": 30,
           "visualReviewStatus": "IN_PROGRESS",
           "presentation": "FLEXIBLE; approval per actually shown set",
-          "approvedCount": 4,
-          "linkedCount": 4,
-          "remainingCount": 26,
+          "approvedCount": 8,
+          "linkedCount": 8,
+          "remainingCount": 22,
           "approvedSheets": [
-            "C3-61-64-v2"
+            "C3-61-64-v2",
+            "C3-65-68-v1"
           ],
           "approvedPublicationStatus": "LINKED",
-          "nextContentId": "charm-0065",
-          "approval": "2026-11-30: «Согласовано» после показа последнего листа v2 №61–64."
+          "nextContentId": "charm-0069",
+          "approval": "2026-11-30: владелец явно согласовал показанный лист амулетов №65–68."
         },
         {
           "batch": "C4",
@@ -3034,12 +3111,12 @@
           "publicationStatus": "COMMITTED"
         }
       ],
-      "approvedTotal": 188,
+      "approvedTotal": 192,
       "approvedAwaitingBinaryPreparation": 0,
       "approvedAwaitingAssetPreparation": [],
-      "currentlyInGit": 188,
+      "currentlyInGit": 192,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 188,
+      "newIconsLinkedInSeeds": 192,
       "newIconsVerifiedInFoundry": 0,
       "g4a": {
         "batch": "G4-A-v1",
@@ -3088,9 +3165,9 @@
         "supersededBy": "C2-59-60-v2",
         "approvedSourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d"
       },
-      "nextReviewContentId": "charm-0065",
+      "nextReviewContentId": "charm-0069",
       "nextReviewBatch": "C3",
-      "lastTechnicalSync": "2026-11-30: C3 61–64 exact second approved sheet original and 4 WebP in main; 4 Item.img plus fully elaborated Russian descriptions tied to RUS v1.8 p.81; Foundry E2E and next ZIP pending."
+      "lastTechnicalSync": "2026-11-30: C3 65–68 approved, exact original and 4 WebP linked, source page 82; next 69–72; Foundry E2E pending."
     },
     "duplicatePrevention": {
       "required": true,
@@ -3105,12 +3182,12 @@
       "legacyException": "Исторический REWORK сохраняется отдельным путём для совместимости; не активировать, не создавать второй действующий icon.",
       "check": "scripts/check_project_contract.mjs -> scripts/item-art-uniqueness.mjs",
       "document": "docs/extensions/MP-09A-unique-art-publication-2026-11-30.md",
-      "verifiedAt": "2026-11-30 C3-61-64-v2",
+      "verifiedAt": "2026-11-30 C3-65-68-v1",
       "lastC3Sha256": [
-        "929e5c55fc52f056a16e9d175f692fd2c6e41d7d887acf896306408642863b5d",
-        "273bcd3599ce2ec4d7c94df0d9968e0b7df0dd2eb83622540b719834b2930bb0",
-        "86a71734ed1d9668971a2fe902c4ecd381c29362dde8d4c03fb51a4ac00d2e9f",
-        "1fc6bbef7d88ea43cc0b772eda9d8d1ef3a58b29dcc608bdc7ef2a69e8f362dd"
+        "7e7152b36f7a18c6975442675b8e3fbd7f247c3b232f27e70f9440ada2c44145",
+        "9f2cb8030f28b809793f688e1a290f7e554f91677249ea420537a52678f73d96",
+        "2f1b68d86d90f3fc24ebcc5f55fbbbeab6c73622e8c080b927e63260ee09d069",
+        "dc6ea425e214e4685d6559d9c5c0c469bd1b4eec3a0d88a600663618c65d3223"
       ]
     },
     "immediatePublication": {
@@ -3266,10 +3343,10 @@
     "githubActionsAllowed": true,
     "verifiedGitSeedState": {
       "asOf": "2026-11-30",
-      "activeApprovedAssets": 229,
-      "withSourceBackedDescriptions": 229,
-      "approvedCharms": 64,
-      "charmDescriptionsAndRulesPresent": 64,
+      "activeApprovedAssets": 233,
+      "withSourceBackedDescriptions": 233,
+      "approvedCharms": 68,
+      "charmDescriptionsAndRulesPresent": 68,
       "verifiedInLiveFoundry": false
     },
     "legacyFoundryDescriptionState": "FIX_AVAILABLE_IN_0.4.58_ZIP; actual world upgrade not yet observed; E2E blocked",
@@ -3398,7 +3475,7 @@
         "asOf": "2026-11-30",
         "documentedItems": 361,
         "sourceBackedDescriptionsPresent": 361,
-        "approvedIllustratedItems": 229,
+        "approvedIllustratedItems": 233,
         "dataReady": 41,
         "partial": 320,
         "missingPreciseSourceLocators": 65,

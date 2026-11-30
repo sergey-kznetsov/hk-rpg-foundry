@@ -42,7 +42,7 @@ test("four historically published F1 binaries remain intact but their visual app
 test("approved F1-v2 sync updates default artwork while keeping previously selected images",()=>{
  const seeds={"items-core":items,"rules-core":rules},a=approvedIconTargets(registry,seeds);
  assert.deepEqual(a.errors,[]);
- assert.equal(a.targets.size,229);
+ assert.equal(a.targets.size,233);
  for(const [id]of pair){
   const row=registry.records.find(r=>r.id===id);
   assert.equal(a.targets.get(row.legacyKey).assetId,id+"-v2-icon");
@@ -67,7 +67,7 @@ test("approved consumables each have one verified file and the exact seed image"
   assert.equal(asset.sha256,hash(readFileSync(new URL("../"+asset.path,import.meta.url)),"sha256"));
   assert.equal(items.items.consumable.find(i=>i.name===r.name).img,"systems/hk-rpg/"+asset.path);
  }
- assert.equal(registry.assets.length,233,"four revoked files remain for legacy worlds");
- assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,229);
+ assert.equal(registry.assets.length,237,"four revoked files remain for legacy worlds");
+ assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,233);
  assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="REWORK").length,4);
 });

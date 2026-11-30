@@ -29,14 +29,14 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"389d1b78c695e7518a0950aea6b81dc946b108e4","owner-approved 361 existing Item repair and controlled Actions release");
+assert.equal(c.masterPlan.gitBlobSha,"5494894268899960487aa2f9d871f6ab336df945","owner-approved 361 existing Item repair and controlled Actions release");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
 assert.equal(c.repositoryAccess?.branch,"main");
 assert.equal(c.repositoryAccess?.supersededIncorrectRepository,"sergey-kznetsov/hollow-knight-rpg");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-09"),"previous MP-09 amendment must remain in history");
-assert.equal(c.masterPlan.lastExplicitAmendment?.section,"MP-03/MP-04/MP-10/MP-11");
+assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-03/MP-04/MP-10/MP-11"),"controlled release owner amendment preserved");
 assert(c.masterPlan.amendmentHistory?.some(x=>x.section==="MP-09/MP-11"),"preserve easy art approval decision");
 assert.equal(c.runtimeRules.itemDescriptionRequiredWithArt,true);
 assert.equal(c.runtimeRules.sourceBackedCompleteItemCard,true);
@@ -53,7 +53,7 @@ assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,361);
-assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,229);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,233);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
 assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
 assert(existsSync(new URL("../scripts/audit_all_item_fields.mjs",import.meta.url)));
@@ -139,7 +139,7 @@ assert.equal(style.technicalPublishedAssetCount,registry.assets.length);
 assert.equal(registry.assets.length,active.length+revoked.length);
 assert.equal(revoked.length,4);
 const frozen=Object.entries(style.frozenApprovedReferences);
-assert.equal(frozen.length,41);
+assert.equal(frozen.length,49);
 for(const [path,sha256] of frozen){
  assert.equal(active.find(a=>a.path===path)?.sha256,sha256,"original style reference hash changed: "+path);
  const bytes=readFileSync(new URL("../"+path,import.meta.url));
