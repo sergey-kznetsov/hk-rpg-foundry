@@ -366,7 +366,8 @@
         "soul": 0
       },
       "effects": [],
-      "notes": ""
+      "notes": "",
+      "sourceLocator": ""
     },
     "spell": {
       "description": "",
@@ -378,7 +379,8 @@
       },
       "range": "touch",
       "effects": [],
-      "notes": ""
+      "notes": "",
+      "sourceLocator": ""
     },
     "charm": {
       "description": "",

@@ -4222,17 +4222,18 @@
         "approvedIllustratedItems": 281,
         "dataReady": 41,
         "partial": 320,
-        "missingPreciseSourceLocators": 59,
-        "descriptionsRequiringExplicitFurtherBookVerification": 3,
+        "missingPreciseSourceLocators": 52,
+        "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
-        "unresolvedAuditWarnings": 66,
+        "unresolvedAuditWarnings": 56,
         "structuralErrors": 0,
         "bookVerifiedDetailedCorrections": [
           "Великая Жадность",
           "Великое Сердце",
           "Вращающаяся Шестерня",
           "15 Путей — локаторы страниц по оглавлению RUS v1.8",
-          "6 состояний — Дисбаланс, Кровотечение, Парализующий яд, Захват, Удушье и Врата Смерти"
+          "6 состояний — Дисбаланс, Кровотечение, Парализующий яд, Захват, Удушье и Врата Смерти",
+          "7 карточек — 3 состояния, 2 Искусства Пращи, 2 Тайны Цветения; структурная выборочная сверка, полный Node-аудит не запущен"
         ],
         "foundryVerified": false,
         "bookVerifiedPathLocators": 15,
@@ -4258,7 +4259,7 @@
       "stagingStatus": "RELEASE_0.4.59_SUCCESS_417_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Остались 320 PARTIAL записей, включая 59 без точного локатора и 3 черновых описания. ZIP 0.4.59 опубликован, текущее уточнение состояний сделано после выпуска. Установку и живую проверку выполняет владелец."
+      "openWork": "Остались 320 PARTIAL записей; по статической сверке 52 без точного локатора, три прежних черновых описания устранены. Полный аудит и Node-тесты очередной партии LOCAL_BLOCKED, ZIP 0.4.59 не изменён. Установку и живую проверку выполняет владелец."
     }
   }
 }

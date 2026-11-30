@@ -111,6 +111,7 @@
     <div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>
     <div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
+    {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
   {{/if}}
 
@@ -122,6 +123,7 @@
     <div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Range"}}</label><input name="system.range" value="{{system.range}}"/></div>
+    {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
   </section>
   {{/if}}
 
