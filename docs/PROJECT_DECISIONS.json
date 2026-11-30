@@ -2884,7 +2884,30 @@
           "gear-0037"
         ]
       },
-      "publicationDocument": "docs/extensions/MP-09A-handoff-linked-2026-11-30.md"
+      "publicationDocument": "docs/extensions/MP-09A-handoff-linked-2026-11-30.md",
+      "currentArtDraft": {
+        "batch": "C2-59-60-v1",
+        "state": "AWAITING_APPROVAL",
+        "generationId": "53796c4a-5edb-4f1d-9f52-2f97c3b2d9eb",
+        "contentIds": [
+          "charm-0059",
+          "charm-0060"
+        ],
+        "names": [
+          "Древняя Сила",
+          "Ярость Павшего"
+        ],
+        "originalRgbSourceSha256": "43f800b7482c2610e0cb47f209abd753539e4f5d9ea5051aa856cb629d851959",
+        "transparentDraftSourceSha256": "168abbb27afba0570aeef5d1646604dfd11c66047ce2cf84f69149ffb29e4764",
+        "storage": "Google Drive /НРИ/Фарлум/MP-09A-drafts",
+        "fileNames": [
+          "C2-59-60-v1-checkerboard-draft.png",
+          "C2-59-60-v1-transparent-DRAFT.png",
+          "charm-0059-DRAFT.png",
+          "charm-0060-DRAFT.png"
+        ],
+        "note": "Source RGB had baked checkerboard; exact design preserved with extracted RGBA. A later incorrect generation depicting bomb and spiderweb must NOT be used. No approval or publication of 59-60 yet."
+      }
     },
     "duplicatePrevention": {
       "required": true,
