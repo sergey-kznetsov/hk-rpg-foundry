@@ -2,6 +2,7 @@
 /* Canonical, fail-closed cross-chat governance (MP-00, MP-03, MP-09-A).
  * This checks repo files, not private conversation history or ChatGPT memory. */
 import assert from "node:assert/strict";
+import {itemArtErrors} from "./item-art-uniqueness.mjs";
 import {readFileSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
@@ -85,4 +86,8 @@ for(const a of active){
  assert(a.contentId.startsWith("weapon-")||a.contentId.startsWith("shield-")||a.contentId.startsWith("armor-"),
    "new published icon requires explicit update of cross-chat contract and tests");
 }
+assert.equal(c.runtimeRules.noDuplicateItemArt,true);
+assert.equal(c.visualStyle.duplicatePrevention.required,true);
+const trackedItemArt=execFileSync("git",["ls-files","-z","--","assets/items/"],{encoding:"utf8"}).split("\0").filter(Boolean);
+assert.deepEqual(itemArtErrors(registry,c.visualStyle.pendingApprovedBatches,trackedItemArt,p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex")),[],"duplicate or unaccounted item artwork");
 console.log("Project contract valid: immutable master plan, 41 current artistic approvals, 4 blocked legacy F1 icons, 9 unpublished F2 icons, correct release state.");
