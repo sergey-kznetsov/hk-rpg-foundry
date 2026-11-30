@@ -342,7 +342,30 @@
               "label": "Могучий"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Могучий"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Могучий",
+          "traitSpec": {
+            "sourceId": "trait-src-041",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -359,7 +382,30 @@
               "label": "Грациозный"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Грациозный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Грациозный",
+          "traitSpec": {
+            "sourceId": "trait-src-036",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -375,7 +421,30 @@
               "label": "Крепкий"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Крепкий"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Крепкий",
+          "traitSpec": {
+            "sourceId": "trait-src-046",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -391,7 +460,30 @@
               "label": "Проницательный"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Проницательный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Проницательный",
+          "traitSpec": {
+            "sourceId": "trait-src-039",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -408,7 +500,30 @@
               "label": "Слабый"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 17, Черты — Слабый"
+          "sourceLocator": "RUS v1.8, с. 17, Черты — Слабый",
+          "traitSpec": {
+            "sourceId": "trait-src-048",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -425,7 +540,30 @@
               "label": "Неуклюжий"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 15, Черты — Неуклюжий"
+          "sourceLocator": "RUS v1.8, с. 15, Черты — Неуклюжий",
+          "traitSpec": {
+            "sourceId": "trait-src-030",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -441,7 +579,30 @@
               "label": "Хрупкий"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Хрупкий"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Хрупкий",
+          "traitSpec": {
+            "sourceId": "trait-src-035",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -457,7 +618,30 @@
               "label": "Тупой"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Тупой"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Тупой",
+          "traitSpec": {
+            "sourceId": "trait-src-034",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -473,7 +657,30 @@
               "label": "Быстрый"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Быстрый"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Быстрый",
+          "traitSpec": {
+            "sourceId": "trait-src-047",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -489,7 +696,30 @@
               "label": "Медленный"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Медленный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Медленный",
+          "traitSpec": {
+            "sourceId": "trait-src-043",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -505,7 +735,30 @@
               "label": "Сердечный"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Сердечный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Сердечный",
+          "traitSpec": {
+            "sourceId": "trait-src-037",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -521,7 +774,30 @@
               "label": "Немощный"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Немощный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Немощный",
+          "traitSpec": {
+            "sourceId": "trait-src-038",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -530,7 +806,30 @@
           "hunger": 1,
           "appeal": 1,
           "description": "Приятный для окружающих жук: +1 Голод и +1 Привлекательность. Черту можно взять дважды. Источник: RUS v1.8, с. 16, Черты — Ослепительный.",
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Ослепительный"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Ослепительный",
+          "traitSpec": {
+            "sourceId": "trait-src-033",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -539,7 +838,30 @@
           "hunger": 1,
           "fright": 1,
           "description": "Пугающий окружающих жук: +1 Голод и +1 Жуть. Черту можно взять дважды. Источник: RUS v1.8, с. 16, Черты — Жуткий.",
-          "sourceLocator": "RUS v1.8, с. 16, Черты — Жуткий"
+          "sourceLocator": "RUS v1.8, с. 16, Черты — Жуткий",
+          "traitSpec": {
+            "sourceId": "trait-src-045",
+            "section": "attributes",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": 2,
+            "repeatMode": "limited",
+            "selfSubtrait": true,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -547,7 +869,30 @@
         "system": {
           "hunger": 2,
           "description": "+2 Голода; при выборе черты +0,5 Жути либо Привлекательности, не оба бонуса. При атаке цели, поражённой союзником после прошлого хода этого жука, добавляется 1 кубик. Совместное выполнение одинаковой профессиональной задачи даёт +1 переброс к соответствующим проверкам. Выбор социального бонуса и ситуационные эффекты пока вручную. Источник: RUS v1.8, с. 18, Черты — Коллективный разум.",
-          "sourceLocator": "RUS v1.8, с. 18, Черты — Коллективный разум"
+          "sourceLocator": "RUS v1.8, с. 18, Черты — Коллективный разум",
+          "traitSpec": {
+            "sourceId": "trait-src-054",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -556,7 +901,30 @@
           "hunger": 3,
           "appeal": 0.5,
           "description": "+3 Голода и +0,5 Привлекательности. Запас Отваги начинается с 3; очки позволяют перебросить кубик даже после броска. Максимум увеличивается на 1 за каждые два открытых слота черт; запас полностью восстанавливается после Отдыха при Сытости не ниже 0. Отдельный ресурс и перебросы пока отслеживает Мастер. Источник: RUS v1.8, с. 18, Черты — Отважный.",
-          "sourceLocator": "RUS v1.8, с. 18, Черты — Отважный"
+          "sourceLocator": "RUS v1.8, с. 18, Черты — Отважный",
+          "traitSpec": {
+            "sourceId": "trait-src-057",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -564,7 +932,30 @@
         "system": {
           "hunger": 2,
           "description": "+2 Голода. Выберите конкретный навык: когда он добавляет кубики к проверке, один из этих кубиков сразу считается успешным и не бросается. Можно взять несколько раз, но только один раз для каждого навыка. Навык и автоматический успех пока выбираются вручную. Источник: RUS v1.8, с. 18, Черты — Талант.",
-          "sourceLocator": "RUS v1.8, с. 18, Черты — Талант"
+          "sourceLocator": "RUS v1.8, с. 18, Черты — Талант",
+          "traitSpec": {
+            "sourceId": "trait-src-058",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Навык",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "distinctChoice",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -586,7 +977,30 @@
               "label": "Дикий"
             }
           ],
-          "sourceLocator": "RUS v1.8, с. 17, Черты — Дикий"
+          "sourceLocator": "RUS v1.8, с. 17, Черты — Дикий",
+          "traitSpec": {
+            "sourceId": "trait-src-052",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -596,7 +1010,30 @@
           "appeal": 1,
           "description": "−5 Голода и +1 Привлекательность. Если Сердца не полны, штраф −1 кубик ко всем атакам и проверкам Характеристик. Минимальная потеря Сытости при Отдыхе 5 вместо 10. В поддерживаемых бросках система учитывает условный штраф один раз, не уменьшая саму Характеристику; прочие действия разрешает Мастер. Источник: RUS v1.8, с. 17, Черты — Цивилизованный.",
           "sourceLocator": "RUS v1.8, с. 17, Черты — Цивилизованный",
-          "traitRuleKey": "civilized"
+          "traitRuleKey": "civilized",
+          "traitSpec": {
+            "sourceId": "trait-src-049",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -606,7 +1043,30 @@
           "appeal": -0.5,
           "description": "+3 Голода, −0,5 Привлекательности. При 1 Сердце или меньше Скорость увеличивается на 2, а проверки Впитывания получают +2 кубика. При большем запасе бонусов нет. Система учитывает прибавку к Скорости и кубикам Впитывания; Поглощение не меняется. Источник: RUS v1.8, с. 17, Черты — Подлый.",
           "sourceLocator": "RUS v1.8, с. 17, Черты — Подлый",
-          "traitRuleKey": "desperate"
+          "traitRuleKey": "desperate",
+          "traitSpec": {
+            "sourceId": "trait-src-050",
+            "section": "mind",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -615,7 +1075,30 @@
           "hunger": 1,
           "fright": 0.5,
           "description": "+1 Голод, +0,5 Жути. Природный укус наносит 2 базового урона; челюстями можно захватывать, как конечностью. Базовое Качество природного оружия 1, Вес лёгкий, если не указано иное. Источник: RUS v1.8, с. 11, Черты — Дробящие Челюсти.",
-          "sourceLocator": "RUS v1.8, с. 11, Черты — Дробящие Челюсти"
+          "sourceLocator": "RUS v1.8, с. 11, Черты — Дробящие Челюсти",
+          "traitSpec": {
+            "sourceId": "trait-src-001",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -626,7 +1109,32 @@
           "appeal": -0.5,
           "isSubtrait": true,
           "description": "Подчерта Дробящих Челюстей: +2 Голода, +0,5 Жути, −0,5 Привлекательности. Укус наносит 3 вместо 2 урона; проверки захвата или удержания получают +2. Вес 1. Требует основную черту. Источник: RUS v1.8, с. 11, Черты — Огромные Челюсти.",
-          "sourceLocator": "RUS v1.8, с. 11, Черты — Огромные Челюсти"
+          "sourceLocator": "RUS v1.8, с. 11, Черты — Огромные Челюсти",
+          "traitSpec": {
+            "sourceId": "trait-src-002",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-001"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Дробящие Челюсти",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -634,7 +1142,30 @@
         "system": {
           "hunger": 2,
           "description": "+2 Голода. Природное оружие с 2 базового урона. Первое попадание рогом за каждый раунд накладывает 1 Дисбаланс; последующие не добавляют его по этой способности. Источник: RUS v1.8, с. 11, Черты — Рог.",
-          "sourceLocator": "RUS v1.8, с. 11, Черты — Рог"
+          "sourceLocator": "RUS v1.8, с. 11, Черты — Рог",
+          "traitSpec": {
+            "sourceId": "trait-src-004",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -642,7 +1173,30 @@
         "system": {
           "hunger": 4,
           "description": "Базовая черта: +4 Голода, природное оружие типа Праща, урон 2, дальность 4 клетки. Для каждой копии выбирается подчерта; несколько подчерточных вариантов совместимы лишь там, где это прямо разрешено. Калечащий выстрел заменяет урон ослаблением выбранной характеристики, Запаса или Скорости (2 успеха Панциря для сопротивления; запас эффекта равен несостоявшемуся урону, усиление на 1 за каждые 2 очка). Жидкости: обычный эффект Склянки либо необычный за +2 Голода, соответствующий рецепт, изготовление при наличии Припасов; собственная клетка исключена из площадного эффекта по выбору. Тяжёлый выстрел: +1 урон, тяжёлое оружие; сочетается с Калечащим, Ослепляющим и Спреем. Ослепляющий: вместо урона лишает выбранного чувства на запас несостоявшегося урона. Спрей: выбранный размер конуса, +1 Выносливость за применение, в том числе Искусствами; сочетание с Калечащим, Ослепляющим или Жидкостями стоит +2 Голода. Варианты и эффекты пока выбирает Мастер. Источник: RUS v1.8, с. 12, Черты — Природный Снаряд.",
-          "sourceLocator": "RUS v1.8, с. 12, Черты — Природный Снаряд"
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Природный Снаряд",
+          "traitSpec": {
+            "sourceId": "trait-src-006",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "projectile",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -651,7 +1205,30 @@
           "hunger": 1,
           "fright": 0.5,
           "description": "+1 Голод и +0,5 Жути. Пара природных клешней наносит 1 урон, имеет +2 переброса к захватам и наносит 2 урона уже схваченным ими жукам; применима в рукопашном бою. Подчерта Огромные Клешни: +5 Голода, −0,5 Привлекательности, +0,5 Жути; одна или обе клешни наносят 3 вместо 1 и 4 схваченным целям, Вес 1, тип Клык, не позволяют эффективно пользоваться оружием, щитом или выполнять тонкие задачи. Источник: RUS v1.8, с. 13–14, Черты — Клешни.",
-          "sourceLocator": "RUS v1.8, с. 13–14, Черты — Клешни"
+          "sourceLocator": "RUS v1.8, с. 13–14, Черты — Клешни",
+          "traitSpec": {
+            "sourceId": "trait-src-016",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -660,7 +1237,30 @@
           "hunger": 0,
           "fright": 0.5,
           "description": "+0,5 Жути, без дополнительного Голода. Две руки-косы наносят 2 урона и могут образовывать пару между собой; способны хватать предметы, но не выполнять тонкие действия или эффективно владеть оружием/щитом. При создании выбирается тип оружия для Искусств и один начальный модификатор; ещё один за повышение Характеристики не приобретается. Источник: RUS v1.8, с. 14, Черты — Руки-Косы.",
-          "sourceLocator": "RUS v1.8, с. 14, Черты — Руки-Косы"
+          "sourceLocator": "RUS v1.8, с. 14, Черты — Руки-Косы",
+          "traitSpec": {
+            "sourceId": "trait-src-018",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "Тип оружия и начальный модификатор",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -668,7 +1268,30 @@
         "system": {
           "hunger": 1,
           "description": "+1 Голод. Природное оружие с уроном 1, сочетается с любым оружием; для удара требуется свободная рука. При парном ударе базовый урон когтя возрастает на 1. Манипуляции предметами и ловкие задачи без штрафа. Источник: RUS v1.8, с. 14, Черты — Острые Когти.",
-          "sourceLocator": "RUS v1.8, с. 14, Черты — Острые Когти"
+          "sourceLocator": "RUS v1.8, с. 14, Черты — Острые Когти",
+          "traitSpec": {
+            "sourceId": "trait-src-019",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -676,7 +1299,30 @@
         "system": {
           "hunger": 1,
           "description": "+1 Голод. Игольчатый рот наносит 1 урон, обходит ПУ брони, а проверка Впитывания против него получает −2 кубика. При наличии черты Кровосос через хоботок поглощается полное значение Сытости. Источник: RUS v1.8, с. 14, Черты — Острый Хоботок.",
-          "sourceLocator": "RUS v1.8, с. 14, Черты — Острый Хоботок"
+          "sourceLocator": "RUS v1.8, с. 14, Черты — Острый Хоботок",
+          "traitSpec": {
+            "sourceId": "trait-src-020",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -685,7 +1331,30 @@
           "hunger": 2,
           "description": "Голод зависит от размера: +1 у Маленького, +2 у Среднего, +3 у Большого. После перемещения минимум на 1 клетку к цели или прыжка можно совершить одиночную атаку корпусом: соответственно 2, 3 или 4 базового урона. Парирование получает −2 кубика. Средний Удар имеет Вес 1, Большой считается тяжёлым оружием. Для стандартного поля Голода (+2) система рассчитывает вклад по механическому размеру. Изменённый вручную Голод сохраняется; природная атака и её условия пока разрешаются Мастером. Источник: RUS v1.8, с. 14, Черты — Удар.",
           "sourceLocator": "RUS v1.8, с. 14, Черты — Удар",
-          "traitRuleKey": "size-slam"
+          "traitRuleKey": "size-slam",
+          "traitSpec": {
+            "sourceId": "trait-src-021",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "size",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -694,7 +1363,30 @@
           "hunger": 3,
           "fright": 0.5,
           "description": "+3 Голода и +0,5 Жути. Шипы — природное оружие с уроном 2. При захвате или атаке природным оружием, когда шипы поражают либо парируют нападающего, тот получает впитываемый урон по потраченной на атаку Выносливости; при захвате учитываются также затраты на перемещение или препятствие шипастому жуку. В начале своего хода каждый схвативший его либо схваченный им жук получает 1 впитываемый урон. Условия и начисление разрешает Мастер. Источник: RUS v1.8, с. 14, Черты — Шипастый.",
-          "sourceLocator": "RUS v1.8, с. 14, Черты — Шипастый"
+          "sourceLocator": "RUS v1.8, с. 14, Черты — Шипастый",
+          "traitSpec": {
+            "sourceId": "trait-src-022",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -703,7 +1395,30 @@
           "hunger": 3,
           "fright": 0.5,
           "description": "+3 Голода, +0,5 Жути. Выдвижное жало наносит 3 ОУ, имеет Вес 1 и штраф −2 к попаданию, кроме атак в полёте или по цели в захвате. Подчерта Цепкий Хвост: +2 Голода и +0,5 Жути; жало на хвосте не имеет этого штрафа. Источник: RUS v1.8, с. 14–15, Черты — Жало.",
-          "sourceLocator": "RUS v1.8, с. 14–15, Черты — Жало"
+          "sourceLocator": "RUS v1.8, с. 14–15, Черты — Жало",
+          "traitSpec": {
+            "sourceId": "trait-src-023",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -712,7 +1427,30 @@
           "hunger": 3,
           "fright": 0.5,
           "description": "+3 Голода и +0,5 Жути за черту. Цепкое щупальце удерживает предметы, но не экипирует их; природное оружие с досягаемостью и уроном 1, применимо для безоружных Искусств. Для захвата на расстоянии Мощь считается равной 3; каждое дополнительное щупальце после первого, участвующее в таком захвате, добавляет +1 к проверке Мощи. Можно брать несколько раз. Источник: RUS v1.8, с. 15, Черты — Щупальце.",
-          "sourceLocator": "RUS v1.8, с. 15, Черты — Щупальце"
+          "sourceLocator": "RUS v1.8, с. 15, Черты — Щупальце",
+          "traitSpec": {
+            "sourceId": "trait-src-025",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "unlimited",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
         }
       },
       {
@@ -720,7 +1458,540 @@
         "system": {
           "hunger": 3,
           "description": "+3 Голода и +0,5 Жути либо Привлекательности по выбору. Природный укус наносит 1 обычного и 2 отложенного урона. При наличии другого укуса можно вместо этого добавить 2 ОУ к нему за 1 Выносливость; эти ОУ не складываются с другими ОУ той же атаки. Ядовитый укус не образует парное оружие. Социальный бонус выбирается вручную. Источник: RUS v1.8, с. 15, Черты — Ядовитый Укус.",
-          "sourceLocator": "RUS v1.8, с. 15, Черты — Ядовитый Укус"
+          "sourceLocator": "RUS v1.8, с. 15, Черты — Ядовитый Укус",
+          "traitSpec": {
+            "sourceId": "trait-src-026",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "Другая атака укусом",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          }
+        }
+      },
+      {
+        "name": "Экзотический Яд",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта способности, накладывающей ОУ в виде Эффекта Статуса. Обычный яд: +0 Голода, необычный: +2; для Жала уменьшить стоимость на 2. Заменяет постепенный урон эффектом яда или Склянки, например замедляющим клеем. Даёт рецепт, изготовление возможно с доступом к Припасам без Пути Припасов. Несовместима с Парализующим Ядом. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 11, Черты — Экзотический Яд.",
+          "sourceLocator": "RUS v1.8, с. 11, Черты — Экзотический Яд",
+          "traitSpec": {
+            "sourceId": "trait-src-003",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "Подчерта любой черты, накладывающей ОУ как Эффект Статуса",
+            "optionalParentRule": "",
+            "excludesIds": [
+              "trait-src-015"
+            ],
+            "parentLabels": "",
+            "variants": [
+              {
+                "name": "Обычный яд",
+                "hunger": 0
+              },
+              {
+                "name": "Необычный яд",
+                "hunger": 2
+              }
+            ],
+            "costMode": "variant",
+            "choiceLabel": "Яд или эффект Склянки / рецепт",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [
+              "trait-src-023",
+              "trait-src-026"
+            ],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": {
+              "sourceId": "trait-src-023",
+              "delta": -2
+            }
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Раздражающие Щетинки",
+        "system": {
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0.5,
+          "isSubtrait": false,
+          "description": "+3 Голода, +0,5 Привлекательности. При попадании по обладателю жук в пределах 3 клеток получает 3 очка Эффекта Статуса: −1 кубик ко всем броскам, кроме проверок Панциря, за каждые 3 очка. Проверка Панциря уменьшает статус на 1 за каждый успех. Щетинки могут атаковать вблизи или до 3 клеток, нанося только статус. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Раздражающие Щетинки.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Раздражающие Щетинки",
+          "traitSpec": {
+            "sourceId": "trait-src-005",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Калечащий Выстрел",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта Природного Снаряда. При выборе указать Главную Характеристику, Запас или Скорость. Попадание вместо урона накладывает ослабление: снижение на 1, если цель не получит 2 успеха Панциря. Запас ослабления равен несостоявшемуся урону, каждые 2 очка Запаса увеличивают эффект на 1. Отдельная цена Голода не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Калечащий Выстрел.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Калечащий Выстрел",
+          "traitSpec": {
+            "sourceId": "trait-src-007",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-006"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природный Снаряд",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "Характеристика, Запас или Скорость",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Жидкости",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта Природного Снаряда. Выбирается обычный эффект Склянки или необычный за дополнительные +2 Голода; обычный урон заменён этим эффектом. При площадном эффекте собственная клетка исключена, если жук не решит иначе. Жук знает рецепт и может изготовлять смесь с любыми доступными Припасами даже без нужного Пути. Отдельная базовая цена Голода не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Жидкости.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Жидкости",
+          "traitSpec": {
+            "sourceId": "trait-src-008",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-006"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природный Снаряд",
+            "variants": [
+              {
+                "name": "Обычный эффект",
+                "hunger": null
+              },
+              {
+                "name": "Необычный эффект",
+                "additionalHunger": 2
+              }
+            ],
+            "costMode": "unprinted",
+            "choiceLabel": "Рецепт Склянки",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Тяжелый выстрел",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта Природного Снаряда: урон +1, оружие считается тяжёлым. Допускаются сочетания с Калечащим Выстрелом, Ослепляющим выстрелом или Спреем. Отдельная цена Голода не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Тяжелый выстрел.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Тяжелый выстрел",
+          "traitSpec": {
+            "sourceId": "trait-src-009",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-006"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природный Снаряд",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [
+              "trait-src-007",
+              "trait-src-010",
+              "trait-src-011"
+            ],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Ослепляющий выстрел",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта Природного Снаряда: вместо обычного урона цель лишается чувства, выбранного при атаке. Запас ослабления равен несостоявшемуся урону. Отдельная цена Голода не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Ослепляющий выстрел.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Ослепляющий выстрел",
+          "traitSpec": {
+            "sourceId": "trait-src-010",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-006"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природный Снаряд",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Спрей",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта Природного Снаряда. Выбрать короткий, длинный или широкий конус. Атака имеет Область Действия и требует дополнительную 1 Выносливость, включая оружейные Искусства. Допускается сочетание с Калечащим Выстрелом, Ослепляющим выстрелом или Жидкостями за +2 Голода. Базовая цена отдельно не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12, Черты — Спрей.",
+          "sourceLocator": "RUS v1.8, с. 12, Черты — Спрей",
+          "traitSpec": {
+            "sourceId": "trait-src-011",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-006"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природный Снаряд",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "Короткий, длинный или широкий конус",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [
+              "trait-src-007",
+              "trait-src-010",
+              "trait-src-008"
+            ],
+            "combinationHunger": 2,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Природные Выделения",
+        "system": {
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "description": "+3 Голода и +0,5 Жути либо Привлекательности. Выбрать обычную или необычную Склянку. В свой ход потратить Выносливость по её стоимости в Припасах и получить статус на 2 очка. При Восстановлении или Окружении+ можно применить Направленный/Проглоченный эффект на себя или на свою клетку и немедленно закончить статус. Иначе вещество действует на жуков в захвате и контактирующих природным оружием; Окружение действует на собственную клетку. При получении урона Окружение затрагивает соседние клетки (уклонение 1 успех). Восстановление — один раз на каждого жука за применение; эффект Склянки срабатывает один раз атакой или захватом. Обладатель иммунен к вреду своих выделений. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 12–13, Черты — Природные Выделения.",
+          "sourceLocator": "RUS v1.8, с. 12–13, Черты — Природные Выделения",
+          "traitSpec": {
+            "sourceId": "trait-src-012",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Склянка",
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "След Выделений",
+        "system": {
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "+3 Голода, подчерта Природных Выделений. За Выносливость по стоимости Склянки вместо обычных выделений оставляет вещество в каждой клетке пути до конца следующего хода. Точечный эффект при первом пересечении за ход или начале хода в следе. При Окружении+ можно отложить эффекты до взрыва в конце своего хода: след исчезает, все его клетки получают площадной эффект с 1 успехом. Омоложение — один раз на жука за применение. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 13, Черты — След Выделений.",
+          "sourceLocator": "RUS v1.8, с. 13, Черты — След Выделений",
+          "traitSpec": {
+            "sourceId": "trait-src-013",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-012"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Природные Выделения",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Природный инструмент",
+        "system": {
+          "hunger": 1,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "description": "+1 Голод. Выбрать часть тела или придаток как инструмент Качества 1, но не как Оружие Инструмента. Повышение Качества за Малое Продвижение; специализированный инструмент может иметь большее Качество. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 13, Черты — Природный инструмент.",
+          "sourceLocator": "RUS v1.8, с. 13, Черты — Природный инструмент",
+          "traitSpec": {
+            "sourceId": "trait-src-014",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Инструмент",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Парализующий Яд",
+        "system": {
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "Подчерта способности, наносящей ОУ в виде статуса. Вместо ОУ накладывает вдвое больше стаков Парализующего яда, можно меньше. При 1 стаке −1 Выносливость, при 5 −1 кубик атаки и защиты, при 10 длительность Сцена вместо Раунда и нельзя снять Выносливостью, при 15 потеря сознания до уменьшения ниже 15, при 20+ смерть от отказа органов. Несовместима с Экзотическим Ядом. Отдельная цена Голода не напечатана. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 13, Черты — Парализующий Яд.",
+          "sourceLocator": "RUS v1.8, с. 13, Черты — Парализующий Яд",
+          "traitSpec": {
+            "sourceId": "trait-src-015",
+            "section": "natural",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "Подчерта черты, наносящей ОУ как Эффект Статуса",
+            "optionalParentRule": "",
+            "excludesIds": [
+              "trait-src-003"
+            ],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [
+              "trait-src-023",
+              "trait-src-026"
+            ],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Огромные Клешни",
+        "system": {
+          "hunger": 5,
+          "fright": 0.5,
+          "appeal": -0.5,
+          "isSubtrait": true,
+          "description": "+5 Голода, −0,5 Привлекательности, +0,5 Жути; подчерта Клешней. Выбрать одну или обе клешни: урон 3 вместо 1, урон 4 по уже удерживаемой ими цели. Вес 1, тип Клык. Огромные клешни непригодны для эффективного удержания оружия/щитов и тонких действий, требующих пальцев. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 13–14, Черты — Огромные Клешни.",
+          "sourceLocator": "RUS v1.8, с. 13–14, Черты — Огромные Клешни",
+          "traitSpec": {
+            "sourceId": "trait-src-017",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-016"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Клешни",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Одна или обе клешни",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Цепкий Хвост",
+        "system": {
+          "hunger": 2,
+          "fright": 0.5,
+          "appeal": 0,
+          "isSubtrait": true,
+          "description": "+2 Голода, +0,5 Жути; подчерта Жала. Жало переносится на конец хвоста и больше не получает штраф попадания. Эффекты природного оружия и статусов разрешаются вручную. Источник: RUS v1.8, с. 15, Черты — Цепкий Хвост.",
+          "sourceLocator": "RUS v1.8, с. 15, Черты — Цепкий Хвост",
+          "traitSpec": {
+            "sourceId": "trait-src-024",
+            "section": "natural",
+            "parentIds": [
+              "trait-src-023"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Жало",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "effects": []
         }
       }
     ],

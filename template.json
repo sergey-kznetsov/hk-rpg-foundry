@@ -148,7 +148,8 @@
           "marksUsed": 0,
           "marksMax": 3,
           "marksFree": 3,
-          "warnings": []
+          "warnings": [],
+          "hungerComplete": true
         }
       },
       "combat": {
@@ -348,7 +349,38 @@
       "effects": [],
       "notes": "",
       "sourceLocator": "",
-      "traitRuleKey": ""
+      "traitRuleKey": "",
+      "traitSpec": {
+        "sourceId": "",
+        "section": "",
+        "parentIds": [],
+        "ancestorIds": [],
+        "optionalParentIds": [],
+        "requiresParent": false,
+        "parentRule": "",
+        "optionalParentRule": "",
+        "excludesIds": [],
+        "parentLabels": "",
+        "variants": [],
+        "costMode": "",
+        "choiceLabel": "",
+        "socialChoice": "",
+        "maxCopies": null,
+        "repeatMode": "",
+        "selfSubtrait": false,
+        "allowedParentIds": [],
+        "compatibleIds": [],
+        "combinationHunger": 0,
+        "hungerAdjustment": null
+      },
+      "traitSelection": {
+        "parentId": "",
+        "variant": "",
+        "choice": "",
+        "social": "",
+        "hungerConfirmed": false,
+        "parentConfirmed": false
+      }
     },
     "path": {
       "description": "",

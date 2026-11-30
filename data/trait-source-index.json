@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
   "printedPages": "11–27",
-  "purpose": "MP-04 source inventory; staged records are NOT Foundry Items, do not import automatically",
+  "purpose": "MP-04 source inventory; entries with contentId have source-backed PARTIAL Item seeds; remaining staged records are NOT imported",
   "rules": {
     "mainTraitLimit": 7,
     "subtraitLimitExempt": true,
@@ -11,15 +11,15 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 33,
-  "missing": 98,
+  "existing": 46,
+  "missing": 85,
   "sections": [
     {
       "id": "natural",
       "label": "Природное оружие",
       "total": 26,
-      "existing": 13,
-      "missing": 13
+      "existing": 26,
+      "missing": 0
     },
     {
       "id": "attributes",
@@ -132,8 +132,9 @@
         "parent": "Жало",
         "delta": -2
       },
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0034",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Экзотический Яд"
     },
     {
       "indexId": "trait-src-004",
@@ -154,8 +155,9 @@
       "hunger": 3,
       "summary": "При попадании по обладателю с расстояния до 3 клеток атакующий получает 3 очка статуса; −1 кубик за каждые 3 очка кроме проверок Панциря. Успех Панциря снимает 1 очко. Можно атаковать щетинками на расстоянии 3 или вблизи, без обычного урона.",
       "appeal": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0035",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Раздражающие Щетинки"
     },
     {
       "indexId": "trait-src-006",
@@ -180,8 +182,9 @@
         "Природный Снаряд"
       ],
       "choice": "Характеристика, Запас или Скорость",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0036",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Калечащий Выстрел"
     },
     {
       "indexId": "trait-src-008",
@@ -204,8 +207,9 @@
         }
       ],
       "choice": "Рецепт Склянки",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0037",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Жидкости"
     },
     {
       "indexId": "trait-src-009",
@@ -222,8 +226,9 @@
         "Ослепляющий выстрел",
         "Спрей"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0038",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Тяжелый выстрел"
     },
     {
       "indexId": "trait-src-010",
@@ -235,9 +240,10 @@
       "parent": [
         "Природный Снаряд"
       ],
-      "choice": "Чувство",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "choice": "Чувство при атаке (не выбор при создании)",
+      "contentId": "trait-0039",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Ослепляющий выстрел"
     },
     {
       "indexId": "trait-src-011",
@@ -256,8 +262,9 @@
         "Жидкости"
       ],
       "combinationHunger": 2,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0040",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Спрей"
     },
     {
       "indexId": "trait-src-012",
@@ -268,8 +275,9 @@
       "summary": "Выбрать обычную/необычную Склянку. За Выносливость по её стоимости в Припасах жук получает 2 очка статуса, наносит её точечный эффект при захвате/природной атаке либо эффект окружения на свою клетку и при ранении на соседние; иммунен к собственным выделениям. Восстановление — один раз на цель за применение; отдельное использование восстановления или Окружения+ завершает статус.",
       "socialChoice": "Жуть или Привлекательность +0,5",
       "choice": "Склянка",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0041",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Природные Выделения"
     },
     {
       "indexId": "trait-src-013",
@@ -281,8 +289,9 @@
       "parent": [
         "Природные Выделения"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0042",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "След Выделений"
     },
     {
       "indexId": "trait-src-014",
@@ -292,8 +301,9 @@
       "hunger": 1,
       "summary": "Выбранный инструмент с Качеством 1; не Оружие Инструмента. Качество повышается Малым Продвижением; специальные инструменты могут иметь более высокое Качество.",
       "choice": "Инструмент",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0043",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Природный инструмент"
     },
     {
       "indexId": "trait-src-015",
@@ -307,8 +317,9 @@
         "Экзотический Яд"
       ],
       "relatedCondition": "condition-0003",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0044",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Парализующий Яд"
     },
     {
       "indexId": "trait-src-016",
@@ -335,8 +346,9 @@
       "fright": 0.5,
       "appeal": -0.5,
       "choice": "Одна или обе клешни",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0045",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Огромные Клешни"
     },
     {
       "indexId": "trait-src-018",
@@ -438,8 +450,9 @@
         "Жало"
       ],
       "fright": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0046",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Цепкий Хвост"
     },
     {
       "indexId": "trait-src-025",

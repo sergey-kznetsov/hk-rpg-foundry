@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 559,
+      "records": 572,
       "dataReady": 41,
-      "partial": 360,
+      "partial": 373,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 361,
+      "sourceBackedTargets": 374,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4110,7 +4110,7 @@
         "focus"
       ],
       "alsoRepairsApprovedLegacyFields": true,
-      "scope": "All 361 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
+      "scope": "All 374 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
       "modulePlan": "module/content/approved-description-plan.js",
       "moduleSync": "module/content/approved-description-sync.js",
       "moduleHook": "module/hk.js → ready → syncApprovedDescriptions({apply:true,auto:true})",
@@ -4217,11 +4217,11 @@
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
         "asOf": "2026-11-30",
-        "documentedItems": 361,
-        "sourceBackedDescriptionsPresent": 361,
+        "documentedItems": 374,
+        "sourceBackedDescriptionsPresent": 374,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 320,
+        "partial": 333,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
@@ -4255,12 +4255,13 @@
           "Шип",
           "Пыль"
         ],
-        "bookVerifiedPathRankDescriptions": 45
+        "bookVerifiedPathRankDescriptions": 45,
+        "unprintedTraitBaseHunger": 7
       },
       "stagingStatus": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "ZIP 0.4.61 подтверждён, 430/430 тестов. Инвентаризация Черты с. 11–27: 131 заголовков, 33 существующих, 98 отсутствующих; каталог staged, не импортируется. Далее модель вариантов/зависимостей и интеграция природных черт с. 11–15; затем характеристики/разум и остальные группы. 320 PARTIAL Item; Foundry E2E открыта.",
+      "openWork": "Исходники после 0.4.61: 46/131 черта, добавлены 13 природных карточек; 85 отсутствуют. Чистая модель выбора/зависимостей написана; интеграция в расчёты, UI, синхронизацию, обновление тестовых счётчиков и полный прогон ещё не завершены. ZIP 0.4.61 неизменён.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4283,15 +4284,15 @@
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 33,
-        "missing": 98,
+        "existing": 46,
+        "missing": 85,
         "sections": [
           {
             "id": "natural",
             "label": "Природное оружие",
             "total": 26,
-            "existing": 13,
-            "missing": 13
+            "existing": 26,
+            "missing": 0
           },
           {
             "id": "attributes",
@@ -4350,8 +4351,30 @@
             "missing": 11
           }
         ],
-        "importedNew": 0,
-        "status": "SOURCE_INVENTORY_STAGED",
+        "importedNew": 13,
+        "status": "NATURAL_TRAITS_SOURCE_STAGED",
+        "foundryVerified": false
+      },
+      "traitSelectionImplementation": {
+        "status": "SOURCE_MODEL_STAGED_RUNTIME_NOT_CONNECTED",
+        "asOf": "2026-11-30",
+        "module": "module/mechanics/trait-selection.js",
+        "newTraitIds": [
+          "trait-0034",
+          "trait-0035",
+          "trait-0036",
+          "trait-0037",
+          "trait-0038",
+          "trait-0039",
+          "trait-0040",
+          "trait-0041",
+          "trait-0042",
+          "trait-0043",
+          "trait-0044",
+          "trait-0045",
+          "trait-0046"
+        ],
+        "taggedTraits": 46,
         "foundryVerified": false
       }
     }
