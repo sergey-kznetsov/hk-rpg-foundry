@@ -191,3 +191,19 @@ test("three screenshot charms retain the verified rules and book-expanded Russia
   assert(item.system.charmRules.effect.length>5);
  }
 });
+
+test("book-verified Path rank 1–3 descriptions contain the real source rules",()=>{
+ const paths=rules.items.path;
+ const cases=[
+  ["Гвоздь",/Ранг 1.*Пробитие защиты.*Ранг 2.*Боевая стойка.*Ранг 3.*Военный мастер/s,29],
+  ["Игла",/Ранг 1.*Быстрые удары.*Ранг 2.*Боевой танец.*Ранг 3.*Неприкасаемый/s,30],
+  ["Клык",/Ранг 1.*Силовая атака.*Ранг 2.*Второе дыхание.*Ранг 3.*Контролируемая сила/s,31]
+ ];
+ for(const [name,pattern,page] of cases){
+  const item=paths.find(x=>x.name===name);
+  assert(item,"missing Path "+name);
+  assert.match(item.system.description,pattern);
+  assert.match(item.system.sourceLocator,new RegExp("с\\. "+page));
+  assert.equal(item.system.rank,1);
+ }
+});
