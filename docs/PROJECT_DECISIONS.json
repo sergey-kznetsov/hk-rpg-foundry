@@ -206,8 +206,8 @@
         "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 241,
-    "currentlyApprovedStyleCount": 237,
+    "technicalPublishedAssetCount": 251,
+    "currentlyApprovedStyleCount": 247,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -261,7 +261,17 @@
       "assets/items/charms/charm-0069.webp": "fad735365652b6b03e4b0e08db3f5942183e850e3c2dd072fd270189898274a2",
       "assets/items/charms/charm-0070.webp": "6bfbd0c224744497700f65e3c860b54185542240b08ae22d3417d3bfd055eb86",
       "assets/items/charms/charm-0071.webp": "84c2bb903ce4a44c2b0b6c40a26ee4d757a9274fd5d0f8ce330fd8d9c067ba11",
-      "assets/items/charms/charm-0072.webp": "c2d2924b0baceb44a7fcd94623eeb772e41f6050cf599a45beed6de30f1ee629"
+      "assets/items/charms/charm-0072.webp": "c2d2924b0baceb44a7fcd94623eeb772e41f6050cf599a45beed6de30f1ee629",
+      "assets/items/charms/charm-0073.webp": "090527938cac6ba6b9840564331478daf773ec03516182c25907335cf440cf49",
+      "assets/items/charms/charm-0074.webp": "1ba21db111f5a68ae5e868a78636e888bede8475c5df3b24464ea6c6069ba45d",
+      "assets/items/charms/charm-0075.webp": "f41de3ebe5e8379e564b8d7b73ff44fb23a3444b0fb5a21b17ea8e3f563386c0",
+      "assets/items/charms/charm-0076.webp": "0ab1061d1428e7994d4645ed15c0ac4e172fddfbded559f980a8eb3d1ddd699d",
+      "assets/items/charms/charm-0077.webp": "84d3a63977736d20838515585ebe9503edacd5870d15231a7d47b6ffee1b08e9",
+      "assets/items/charms/charm-0078.webp": "cfaf4e6c86d1c872a5b849000f44fe1535c78c5f0fa402c229e7eb43d1b0021f",
+      "assets/items/charms/charm-0079.webp": "dcda2eddeb623ea2afb9b1fcd40d8638f6593a8a4a41d5c5b97e5d88738cae24",
+      "assets/items/charms/charm-0080.webp": "ce67fabfa196668ef6a0aafaa8dbd92c48b355f4c0196a78635d1c1c888934ce",
+      "assets/items/charms/charm-0081.webp": "68418e7ee8bb04e6d98040cf96f0dc7a70910214eee83b0bf5f4cc6e1d227eb7",
+      "assets/items/charms/charm-0082.webp": "316b62dd10eb6b2b14c0a4e4b4a6d138d3b5bd9d4c5005940b7be5ff2f2d8dd3"
     },
     "frozenReferencesRule": "Не менять байты 41 старых утверждённых иконок без отдельного прямого решения владельца и обновления эталонной контрольной суммы",
     "pendingApprovedBatches": [
@@ -3026,13 +3036,149 @@
         "linked": true,
         "verifiedInRuntime": false,
         "note": "Третий показ после уточнения владельца о стилистике №61–68. Оригинал и четыре WebP связаны с карточками по RUS v1.8, с. 82. ZIP 0.4.58 предшествует C3."
+      },
+      {
+        "batch": "C3-73-82-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: владелец явно согласовал весь показанный лист C3 №73–82.",
+        "generationId": "a5bf590d-fd1e-4b82-9012-f30f2d3e5ef4",
+        "sourceFile": "docs/art-sources/C3-73-82-approved-sheet-v1.png",
+        "sourceSha256": "2c81dc9f17053b3dcee52537b92907530ee86afe1b631175b3394ba2b8f35a66",
+        "sourceGitBlob": "580b6ab7d48b4507fc11ab0be96b30be55a38b93",
+        "layout": "5×2, слева направо по строкам",
+        "entries": [
+          {
+            "name": "Шквал Дикаря",
+            "sha256": "090527938cac6ba6b9840564331478daf773ec03516182c25907335cf440cf49",
+            "gitBlob": "8a8ca2b4517eb5df03dcda99bc2494843725a4cf",
+            "bytes": 43946,
+            "preparedFile": "charm-0073.webp",
+            "path": "assets/items/charms/charm-0073.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0073"
+          },
+          {
+            "name": "Защита Тирана",
+            "sha256": "1ba21db111f5a68ae5e868a78636e888bede8475c5df3b24464ea6c6069ba45d",
+            "gitBlob": "42ceae629ce06cc8d2f87187a5b89cde93de879e",
+            "bytes": 50436,
+            "preparedFile": "charm-0074.webp",
+            "path": "assets/items/charms/charm-0074.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0074"
+          },
+          {
+            "name": "Прыгающий Конь",
+            "sha256": "f41de3ebe5e8379e564b8d7b73ff44fb23a3444b0fb5a21b17ea8e3f563386c0",
+            "gitBlob": "56115c6ae54651e63592a0024bb28822575b8f3e",
+            "bytes": 41514,
+            "preparedFile": "charm-0075.webp",
+            "path": "assets/items/charms/charm-0075.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0075"
+          },
+          {
+            "name": "Тянущая Душа",
+            "sha256": "0ab1061d1428e7994d4645ed15c0ac4e172fddfbded559f980a8eb3d1ddd699d",
+            "gitBlob": "d0f0c09c82847343a6b68ebc5a65cb9107543208",
+            "bytes": 28688,
+            "preparedFile": "charm-0076.webp",
+            "path": "assets/items/charms/charm-0076.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0076"
+          },
+          {
+            "name": "Ореол Мастера",
+            "sha256": "84d3a63977736d20838515585ebe9503edacd5870d15231a7d47b6ffee1b08e9",
+            "gitBlob": "7946a5e1a71d7b93aa657ded050e35c0c0893a15",
+            "bytes": 51584,
+            "preparedFile": "charm-0077.webp",
+            "path": "assets/items/charms/charm-0077.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0077"
+          },
+          {
+            "name": "Шаманский Камень",
+            "sha256": "cfaf4e6c86d1c872a5b849000f44fe1535c78c5f0fa402c229e7eb43d1b0021f",
+            "gitBlob": "b6cfeacbd35cdf3b78c180b14e50ed03c08d4723",
+            "bytes": 51216,
+            "preparedFile": "charm-0078.webp",
+            "path": "assets/items/charms/charm-0078.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0078"
+          },
+          {
+            "name": "Ловец Душ",
+            "sha256": "dcda2eddeb623ea2afb9b1fcd40d8638f6593a8a4a41d5c5b97e5d88738cae24",
+            "gitBlob": "596eb9feadd25d3831eaa0869a115f1e25e71d2e",
+            "bytes": 35382,
+            "preparedFile": "charm-0079.webp",
+            "path": "assets/items/charms/charm-0079.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0079"
+          },
+          {
+            "name": "Дух Мастера",
+            "sha256": "ce67fabfa196668ef6a0aafaa8dbd92c48b355f4c0196a78635d1c1c888934ce",
+            "gitBlob": "0abe552ffd2a6b52fc8e45716aa7d20d8520181a",
+            "bytes": 35058,
+            "preparedFile": "charm-0080.webp",
+            "path": "assets/items/charms/charm-0080.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0080"
+          },
+          {
+            "name": "Пожиратель Душ",
+            "sha256": "68418e7ee8bb04e6d98040cf96f0dc7a70910214eee83b0bf5f4cc6e1d227eb7",
+            "gitBlob": "8f16f04b348b2a3a44c345e8874610b22427d76d",
+            "bytes": 54730,
+            "preparedFile": "charm-0081.webp",
+            "path": "assets/items/charms/charm-0081.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0081"
+          },
+          {
+            "name": "Фокусировка Мастера",
+            "sha256": "316b62dd10eb6b2b14c0a4e4b4a6d138d3b5bd9d4c5005940b7be5ff2f2d8dd3",
+            "gitBlob": "bd7339a881a460a8203058a6e72144fa315703e0",
+            "bytes": 41882,
+            "preparedFile": "charm-0082.webp",
+            "path": "assets/items/charms/charm-0082.webp",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "contentId": "charm-0082"
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "note": "Владелец запросил показ по десять. Карточки сверены с RUS v1.8, с. 82–83."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 0,
-      "remainingUnapproved": 44,
+      "remainingUnapproved": 34,
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -3099,17 +3245,18 @@
           "count": 30,
           "visualReviewStatus": "IN_PROGRESS",
           "presentation": "FLEXIBLE; approval per actually shown set",
-          "approvedCount": 12,
-          "linkedCount": 12,
-          "remainingCount": 18,
+          "approvedCount": 22,
+          "linkedCount": 22,
+          "remainingCount": 8,
           "approvedSheets": [
             "C3-61-64-v2",
             "C3-65-68-v1",
-            "C3-69-72-v3"
+            "C3-69-72-v3",
+            "C3-73-82-v1"
           ],
           "approvedPublicationStatus": "LINKED",
-          "nextContentId": "charm-0073",
-          "approval": "2026-11-30: владелец явно согласовал третий показ C3 №69–72 («супер! Согласованно»)."
+          "nextContentId": "charm-0083",
+          "approval": "2026-11-30: владелец явно согласовал весь показанный лист C3 №73–82."
         },
         {
           "batch": "C4",
@@ -3180,12 +3327,12 @@
           "publicationStatus": "COMMITTED"
         }
       ],
-      "approvedTotal": 196,
+      "approvedTotal": 206,
       "approvedAwaitingBinaryPreparation": 0,
       "approvedAwaitingAssetPreparation": [],
-      "currentlyInGit": 196,
+      "currentlyInGit": 206,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 196,
+      "newIconsLinkedInSeeds": 206,
       "newIconsVerifiedInFoundry": 0,
       "g4a": {
         "batch": "G4-A-v1",
@@ -3234,9 +3381,9 @@
         "supersededBy": "C2-59-60-v2",
         "approvedSourceSha256": "d8eb2cc6b9507c69f97f36cb9a7fc5852b755733107c7ee7e3ea1b04d9a9381d"
       },
-      "nextReviewContentId": "charm-0073",
+      "nextReviewContentId": "charm-0083",
       "nextReviewBatch": "C3",
-      "lastTechnicalSync": "2026-11-30: C3 №69–72, третий показ согласован; точный исходник и четыре WebP связаны с карточками по с. 82. Следующий №73, Foundry 13 E2E не проводился."
+      "lastTechnicalSync": "2026-11-30: C3 №73–82, один лист 5×2 согласован; PNG и десять WebP связаны, данные по с. 82–83. Следующий лист №83–90, Foundry 13 E2E не проводился."
     },
     "duplicatePrevention": {
       "required": true,
@@ -3251,12 +3398,18 @@
       "legacyException": "Исторический REWORK сохраняется отдельным путём для совместимости; не активировать, не создавать второй действующий icon.",
       "check": "scripts/check_project_contract.mjs -> scripts/item-art-uniqueness.mjs",
       "document": "docs/extensions/MP-09A-unique-art-publication-2026-11-30.md",
-      "verifiedAt": "2026-11-30 C3-69-72-v3",
+      "verifiedAt": "2026-11-30 C3-73-82-v1",
       "lastC3Sha256": [
-        "fad735365652b6b03e4b0e08db3f5942183e850e3c2dd072fd270189898274a2",
-        "6bfbd0c224744497700f65e3c860b54185542240b08ae22d3417d3bfd055eb86",
-        "84c2bb903ce4a44c2b0b6c40a26ee4d757a9274fd5d0f8ce330fd8d9c067ba11",
-        "c2d2924b0baceb44a7fcd94623eeb772e41f6050cf599a45beed6de30f1ee629"
+        "090527938cac6ba6b9840564331478daf773ec03516182c25907335cf440cf49",
+        "1ba21db111f5a68ae5e868a78636e888bede8475c5df3b24464ea6c6069ba45d",
+        "f41de3ebe5e8379e564b8d7b73ff44fb23a3444b0fb5a21b17ea8e3f563386c0",
+        "0ab1061d1428e7994d4645ed15c0ac4e172fddfbded559f980a8eb3d1ddd699d",
+        "84d3a63977736d20838515585ebe9503edacd5870d15231a7d47b6ffee1b08e9",
+        "cfaf4e6c86d1c872a5b849000f44fe1535c78c5f0fa402c229e7eb43d1b0021f",
+        "dcda2eddeb623ea2afb9b1fcd40d8638f6593a8a4a41d5c5b97e5d88738cae24",
+        "ce67fabfa196668ef6a0aafaa8dbd92c48b355f4c0196a78635d1c1c888934ce",
+        "68418e7ee8bb04e6d98040cf96f0dc7a70910214eee83b0bf5f4cc6e1d227eb7",
+        "316b62dd10eb6b2b14c0a4e4b4a6d138d3b5bd9d4c5005940b7be5ff2f2d8dd3"
       ]
     },
     "immediatePublication": {
@@ -3281,7 +3434,7 @@
     "quickApprovalWorkflow": {
       "ownerDecisionDate": "2026-11-30",
       "rule": "Показал → согласовано → сразу сохранил",
-      "presentationSize": "Выбирает ассистент; обычно 1–4, нет обязательства 30 сразу",
+      "presentationSize": "Для оставшихся амулетов по запросу владельца — до десяти иконок одним листом на согласование. В конце партии допустим лист с остатком.",
       "approvalScope": "Одно явное «согласовано» относится ко всем изображениям последнего показанного листа кроме исключённых",
       "approvalNeededBeforePublish": true,
       "noExtraApprovalForTechnicalPublication": true,
@@ -3412,10 +3565,10 @@
     "githubActionsAllowed": true,
     "verifiedGitSeedState": {
       "asOf": "2026-11-30",
-      "activeApprovedAssets": 237,
-      "withSourceBackedDescriptions": 237,
-      "approvedCharms": 72,
-      "charmDescriptionsAndRulesPresent": 72,
+      "activeApprovedAssets": 247,
+      "withSourceBackedDescriptions": 247,
+      "approvedCharms": 82,
+      "charmDescriptionsAndRulesPresent": 82,
       "verifiedInLiveFoundry": false
     },
     "legacyFoundryDescriptionState": "FIX_AVAILABLE_IN_0.4.58_ZIP; actual world upgrade not yet observed; E2E blocked",
@@ -3544,7 +3697,7 @@
         "asOf": "2026-11-30",
         "documentedItems": 361,
         "sourceBackedDescriptionsPresent": 361,
-        "approvedIllustratedItems": 237,
+        "approvedIllustratedItems": 247,
         "dataReady": 41,
         "partial": 320,
         "missingPreciseSourceLocators": 65,
