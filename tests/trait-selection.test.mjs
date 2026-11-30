@@ -80,3 +80,10 @@ test("runtime guards incomplete Hunger before resource spending",()=>{
   assert.match(code.slice(start,end),/inspectTraitSelections\(actor\)\.hungerComplete/);
  }
 });
+
+test("repeated identical subtraits on a single parent warn; independent copies are separate",()=>{
+ const a=make("Дробящие Челюсти","a"),b=make("Дробящие Челюсти","b"),x=make("Огромные Челюсти","x",{parentId:"a"}),y=make("Огромные Челюсти","y",{parentId:"a"});
+ assert(warning(inspectTraitSelections(actor([a,b,x,y])),"duplicate-subtrait"));
+ y.system.traitSelection.parentId="b";
+ assert(!warning(inspectTraitSelections(actor([a,b,x,y])),"duplicate-subtrait"));
+});

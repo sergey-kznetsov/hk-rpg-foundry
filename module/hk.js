@@ -789,6 +789,7 @@ export const HK = {
       if(choice===null)return;
       sleepActions=choice;
     }
+    if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
     const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),
       heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul")});

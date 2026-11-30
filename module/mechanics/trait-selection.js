@@ -59,6 +59,12 @@ export function inspectTraitSelections(actor={}){
    }else if(list.length>1&&!s.repeatMode&&!s.requiresParent)
     warn(list[0],"repeat-review","Повторный выбор не подтверждён отдельным правилом источника.");
   }
+  const subtraitPairs=new Set();
+  for(const r of rows)if(r.parent&&r.spec.sourceId&&!r.spec.repeatMode){
+   const key=r.parent.id+"|"+r.spec.sourceId;
+   if(subtraitPairs.has(key))warn(r,"duplicate-subtrait","Повторная одинаковая подчерта на одном родителе требует проверки Мастера.");
+   subtraitPairs.add(key);
+  }
   const signature=new Map();
   for(const parent of bySource.get(projectile)??[]){
    const children=rows.filter(r=>r.parent===parent),keys=children.map(r=>r.spec.sourceId);

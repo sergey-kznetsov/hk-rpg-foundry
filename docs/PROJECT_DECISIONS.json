@@ -4225,7 +4225,7 @@
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
-        "unresolvedAuditWarnings": 5,
+        "unresolvedAuditWarnings": 12,
         "structuralErrors": 0,
         "bookVerifiedDetailedCorrections": [
           "Великая Жадность",
@@ -4261,7 +4261,7 @@
       "stagingStatus": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Исходники после 0.4.61: 46/131 черта, добавлены 13 природных карточек; 85 отсутствуют. Чистая модель выбора/зависимостей написана; интеграция в расчёты, UI, синхронизацию, обновление тестовых счётчиков и полный прогон ещё не завершены. ZIP 0.4.61 неизменён.",
+      "openWork": "Исходники после 0.4.61: 46/131 черта, добавлены 13 природных карточек; 85 отсутствуют. Модель родительских экземпляров, варианты/социальный выбор, проверка конфликтов и неизвестного Голода подключены. 374 Item / 333 PARTIAL; полный Node-прогон не выполнен, ZIP 0.4.61 неизменён. Далее 12 черт характеристик/разума, остальные группы и согласование новых иконок.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4356,7 +4356,7 @@
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
-        "status": "SOURCE_MODEL_STAGED_RUNTIME_NOT_CONNECTED",
+        "status": "SOURCE_STAGED_UNVERIFIED",
         "asOf": "2026-11-30",
         "module": "module/mechanics/trait-selection.js",
         "newTraitIds": [
@@ -4375,7 +4375,10 @@
           "trait-0046"
         ],
         "taggedTraits": 46,
-        "foundryVerified": false
+        "foundryVerified": false,
+        "selectionProtected": true,
+        "unknownHungerPolicy": "explicit null / master-confirmed base; block automatic food, long rest and maximum sync while incomplete",
+        "manualNaturalAttacks": true
       }
     }
   }
