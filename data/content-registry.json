@@ -2535,7 +2535,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0061-icon"
+      ]
     },
     {
       "id": "charm-0062",
@@ -2546,7 +2548,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0062-icon"
+      ]
     },
     {
       "id": "charm-0063",
@@ -2557,7 +2561,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0063-icon"
+      ]
     },
     {
       "id": "charm-0064",
@@ -2568,7 +2574,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Боевые Амулеты, с. 81",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0064-icon"
+      ]
     },
     {
       "id": "charm-0065",
@@ -10658,6 +10666,74 @@
       "height": 256,
       "format": "webp",
       "verification": "Git blob/SHA256 и локальные ссылки сопоставлены с согласованным исходником; Foundry VTT 13 E2E ещё не выполнен."
+    },
+    {
+      "id": "charm-0061-icon",
+      "contentId": "charm-0061",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0061.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «Согласовано» после показа последнего листа C3-61-64-v2; предшествующий C3-v1 заменён новым показанным листом.",
+      "provenance": "C3-61-64-v2, точный одобренный оригинал docs/art-sources/C3-61-64-approved-sheet-v2.png (GenID d237fe9a-a1b6-47a3-9f71-3b5d177b7217; SHA256 7d050e922870a5105d79e2688228d7b5c629237332dc40cd56ffa47a6cb7462b). Выделен соответствующий квадрант ROW-MAJOR, центрирование/уменьшение до 256x256 с alpha без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "929e5c55fc52f056a16e9d175f692fd2c6e41d7d887acf896306408642863b5d",
+      "gitBlob": "7794af6e9f1032c0a0ffceadc51e1c62b3adf5c0",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены оригинальный PNG, WebP 256x256 RGBA, SHA256, Git blob и путь к seed Item; E2E Foundry VTT 13 ещё не выполнен."
+    },
+    {
+      "id": "charm-0062-icon",
+      "contentId": "charm-0062",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0062.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «Согласовано» после показа последнего листа C3-61-64-v2; предшествующий C3-v1 заменён новым показанным листом.",
+      "provenance": "C3-61-64-v2, точный одобренный оригинал docs/art-sources/C3-61-64-approved-sheet-v2.png (GenID d237fe9a-a1b6-47a3-9f71-3b5d177b7217; SHA256 7d050e922870a5105d79e2688228d7b5c629237332dc40cd56ffa47a6cb7462b). Выделен соответствующий квадрант ROW-MAJOR, центрирование/уменьшение до 256x256 с alpha без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "273bcd3599ce2ec4d7c94df0d9968e0b7df0dd2eb83622540b719834b2930bb0",
+      "gitBlob": "32b521e9cae0648672c0adfdf0818f0bed9977a3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены оригинальный PNG, WebP 256x256 RGBA, SHA256, Git blob и путь к seed Item; E2E Foundry VTT 13 ещё не выполнен."
+    },
+    {
+      "id": "charm-0063-icon",
+      "contentId": "charm-0063",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0063.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «Согласовано» после показа последнего листа C3-61-64-v2; предшествующий C3-v1 заменён новым показанным листом.",
+      "provenance": "C3-61-64-v2, точный одобренный оригинал docs/art-sources/C3-61-64-approved-sheet-v2.png (GenID d237fe9a-a1b6-47a3-9f71-3b5d177b7217; SHA256 7d050e922870a5105d79e2688228d7b5c629237332dc40cd56ffa47a6cb7462b). Выделен соответствующий квадрант ROW-MAJOR, центрирование/уменьшение до 256x256 с alpha без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "86a71734ed1d9668971a2fe902c4ecd381c29362dde8d4c03fb51a4ac00d2e9f",
+      "gitBlob": "a48df86937777097f4f5e20d35508235d00a91d3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены оригинальный PNG, WebP 256x256 RGBA, SHA256, Git blob и путь к seed Item; E2E Foundry VTT 13 ещё не выполнен."
+    },
+    {
+      "id": "charm-0064-icon",
+      "contentId": "charm-0064",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0064.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно написал «Согласовано» после показа последнего листа C3-61-64-v2; предшествующий C3-v1 заменён новым показанным листом.",
+      "provenance": "C3-61-64-v2, точный одобренный оригинал docs/art-sources/C3-61-64-approved-sheet-v2.png (GenID d237fe9a-a1b6-47a3-9f71-3b5d177b7217; SHA256 7d050e922870a5105d79e2688228d7b5c629237332dc40cd56ffa47a6cb7462b). Выделен соответствующий квадрант ROW-MAJOR, центрирование/уменьшение до 256x256 с alpha без перерисовки.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1fc6bbef7d88ea43cc0b772eda9d8d1ef3a58b29dcc608bdc7ef2a69e8f362dd",
+      "gitBlob": "ba99f12759c3d377a39f2c4b1d5a3870f66ee57b",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Сверены оригинальный PNG, WebP 256x256 RGBA, SHA256, Git blob и путь к seed Item; E2E Foundry VTT 13 ещё не выполнен."
     }
   ]
 }

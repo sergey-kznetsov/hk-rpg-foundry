@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"1da18db68d86953d0d1f17f72147d9989db36a24");
+ assert.equal(hash,"389d1b78c695e7518a0950aea6b81dc946b108e4");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -49,11 +49,11 @@ test("source, gameplay, release state and live Foundry blocker stay honest",()=>
 test("historic F1 binaries stay unselected while approved replacements are eligible",()=>{
  const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
  const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
- assert.equal(active.length,225);assert.equal(f1.length,4);
- assert.equal(registry.assets.length,229);
+ assert.equal(active.length,229);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,233);
  assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
  const {targets,errors}=approvedIconTargets(registry,seeds);
- assert.deepEqual(errors,[]);assert.equal(targets.size,225);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,229);
  for(const a of f1){
   const r=registry.records.find(r=>r.id===a.contentId);
   assert.equal(targets.get(r.legacyKey).assetId,r.id+"-v2-icon");
@@ -93,7 +93,7 @@ test("owner decision mandates immediate publication and no next art batch before
   assert.equal(batch.publicationStatus,"LINKED");
   assert.equal(batch.linked,true);
  }
- assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,184);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.currentlyInGit,188);
  assert.equal(c.visualStyle.currentReviewCheckpoint.approvedPreparedUnpublished,0);
 });
 
@@ -145,11 +145,11 @@ test("approved item artwork must always have source-backed descriptions in impor
  assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
  assert.equal(c.itemDescriptionContract.togetherWithArt,true);
  assert.equal(c.itemDescriptionContract.githubActionsAllowed,true);
- assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,225);
+ assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,229);
  const out=execFileSync(process.execPath,["scripts/audit_icon_descriptions.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(out,/Approved icon descriptions: 225\/225/);
+ assert.match(out,/Approved icon descriptions: 229\/229/);
  assert.match(text("MASTER_PLAN.md"),/Описание и полнота карточки/);
  assert.match(text("AGENTS.md"),/system\.description/);
  assert.match(text("scripts/verify_local.sh"),/audit_icon_descriptions\.mjs/);
@@ -162,7 +162,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  assert.equal(rule.noInventedFields,true);
  assert.equal(rule.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
  assert.equal(rule.checkpoints.documentedItems,361);
- assert.equal(rule.checkpoints.approvedIllustratedItems,225);
+ assert.equal(rule.checkpoints.approvedIllustratedItems,229);
  assert.equal(rule.checkpoints.dataReady,41);
  assert.equal(rule.checkpoints.partial,320);
  assert.equal(rule.checkpoints.foundryVerified,false);
@@ -172,7 +172,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
  assert.match(report,/"explicitCount":361/);
- assert.match(report,/"illustrated":225/);
+ assert.match(report,/"illustrated":229/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
  for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
@@ -235,9 +235,39 @@ test("release restores source fields for all 361 source-backed Item types",async
  const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
- assert.equal(selected.approved,225);
+ assert.equal(selected.approved,229);
  assert.equal(selected.targets.size,361);
  assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,361);
  assert.equal(c.releaseVersion,"0.4.58");
  assert.equal(json("system.json").version,c.releaseVersion);
+});
+
+test("C3 61-64 final approved sheet is published with exact icons, all book-backed fields and no placeholders",()=>{
+ const expected=[
+  ["charm-0061","Тяжёлый Выпад","uncommon",1,"7794af6e9f1032c0a0ffceadc51e1c62b3adf5c0"],
+  ["charm-0062","Элегия Куколки","rare",3,"32b521e9cae0648672c0adfdf0818f0bed9977a3"],
+  ["charm-0063","Слава Охотника","common",2,"a48df86937777097f4f5e20d35508235d00a91d3"],
+  ["charm-0064","Радость Мясника","rare",4,"ba99f12759c3d377a39f2c4b1d5a3870f66ee57b"]
+ ];
+ for(const [id,name,rarity,marks,blob] of expected){
+  const entry=registry.records.find(x=>x.id===id);
+  const a=registry.assets.find(x=>x.contentId===id && x.visualReviewStatus==="APPROVED");
+  const item=items.items.charm.find(x=>x.name===name);
+  assert(entry&&a&&item,"missing C3 item "+id);
+  assert.deepEqual(entry.assets,[id+"-icon"]);
+  assert.equal(a.gitBlob,blob);
+  assert.equal(item.img,"systems/hk-rpg/"+a.path);
+  assert.equal(item.system.rarity,rarity);
+  assert.equal(item.system.marks,marks);
+  assert.equal(item.system.charmRules.category,"combat");
+  assert(item.system.charmRules.effect.length>20);
+  assert(item.system.description.length>400);
+  assert.match(item.system.description,/Источник:.*RUS v1\\.8.*81/);
+  assert.equal(item.system.manualResolution,true);
+ }
+ assert.equal(c.visualStyle.currentReviewCheckpoint.approvedTotal,188);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.remainingUnapproved,52);
+ assert.equal(c.visualStyle.currentReviewCheckpoint.nextReviewContentId,"charm-0065");
+ assert.equal(c.visualStyle.currentReviewCheckpoint.charmReviewBatches.find(x=>x.batch==="C3").linkedCount,4);
+ assert.equal(c.visualStyle.pendingApprovedBatches.find(x=>x.batch==="C3-61-64-v2").sourceGitBlob,"218cb12f0a30126c453b0ee1393e29a390f57124");
 });

@@ -29,7 +29,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"1da18db68d86953d0d1f17f72147d9989db36a24","owner-approved 361 existing Item repair and controlled Actions release");
+assert.equal(c.masterPlan.gitBlobSha,"389d1b78c695e7518a0950aea6b81dc946b108e4","owner-approved 361 existing Item repair and controlled Actions release");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
@@ -53,7 +53,7 @@ assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,361);
-assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,225);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,229);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
 assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
 assert(existsSync(new URL("../scripts/audit_all_item_fields.mjs",import.meta.url)));
