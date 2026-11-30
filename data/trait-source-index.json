@@ -1,0 +1,1716 @@
+{
+  "schemaVersion": 1,
+  "source": "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
+  "printedPages": "11–27",
+  "purpose": "MP-04 source inventory; staged records are NOT Foundry Items, do not import automatically",
+  "rules": {
+    "mainTraitLimit": 7,
+    "subtraitLimitExempt": true,
+    "subtraitLevel2RequiresAncestors": true,
+    "attributeRepeatMayBeSelfSubtrait": true,
+    "unknownHunger": null
+  },
+  "count": 131,
+  "existing": 33,
+  "missing": 98,
+  "sections": [
+    {
+      "id": "natural",
+      "label": "Природное оружие",
+      "total": 26,
+      "existing": 13,
+      "missing": 13
+    },
+    {
+      "id": "attributes",
+      "label": "Черты Характеристик",
+      "total": 22,
+      "existing": 14,
+      "missing": 8
+    },
+    {
+      "id": "mind",
+      "label": "Черты Разума",
+      "total": 10,
+      "existing": 6,
+      "missing": 4
+    },
+    {
+      "id": "physiology",
+      "label": "Физиологические Черты",
+      "total": 24,
+      "existing": 0,
+      "missing": 24
+    },
+    {
+      "id": "senses",
+      "label": "Черты Чувств",
+      "total": 6,
+      "existing": 0,
+      "missing": 6
+    },
+    {
+      "id": "mystic",
+      "label": "Мистические Черты",
+      "total": 4,
+      "existing": 0,
+      "missing": 4
+    },
+    {
+      "id": "body",
+      "label": "Черты Тела",
+      "total": 17,
+      "existing": 0,
+      "missing": 17
+    },
+    {
+      "id": "movement",
+      "label": "Черты Движения",
+      "total": 11,
+      "existing": 0,
+      "missing": 11
+    },
+    {
+      "id": "defense",
+      "label": "Черты Природной Защиты",
+      "total": 11,
+      "existing": 0,
+      "missing": 11
+    }
+  ],
+  "entries": [
+    {
+      "indexId": "trait-src-001",
+      "section": "natural",
+      "name": "Дробящие Челюсти",
+      "pages": "11",
+      "hunger": 1,
+      "summary": "Укус: 2 урона; подходит для захвата.",
+      "fright": 0.5,
+      "contentId": "trait-0021",
+      "seedName": "Дробящие Челюсти",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-002",
+      "section": "natural",
+      "name": "Огромные Челюсти",
+      "pages": "11",
+      "hunger": 2,
+      "summary": "Урон укуса 3; +2 к захвату/удержанию; Вес 1.",
+      "parent": [
+        "Дробящие Челюсти"
+      ],
+      "fright": 0.5,
+      "appeal": -0.5,
+      "contentId": "trait-0022",
+      "seedName": "Огромные Челюсти",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-003",
+      "section": "natural",
+      "name": "Экзотический Яд",
+      "pages": "11",
+      "hunger": null,
+      "summary": "Заменяет отложенный урон выбранным ядом или эффектом Склянки; даёт рецепт и возможность изготовления с Припасами. Для Жала цена снижается на 2.",
+      "parentRule": "Подчерта любой черты, накладывающей ОУ как Эффект Статуса",
+      "excludes": [
+        "Парализующий Яд"
+      ],
+      "variants": [
+        {
+          "name": "Обычный яд",
+          "hunger": 0
+        },
+        {
+          "name": "Необычный яд",
+          "hunger": 2
+        }
+      ],
+      "hungerAdjustment": {
+        "parent": "Жало",
+        "delta": -2
+      },
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-004",
+      "section": "natural",
+      "name": "Рог",
+      "pages": "11",
+      "hunger": 2,
+      "summary": "Урон 2; первое попадание за раунд добавляет 1 Дисбаланс.",
+      "contentId": "trait-0023",
+      "seedName": "Рог",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-005",
+      "section": "natural",
+      "name": "Раздражающие Щетинки",
+      "pages": "12",
+      "hunger": 3,
+      "summary": "При попадании по обладателю с расстояния до 3 клеток атакующий получает 3 очка статуса; −1 кубик за каждые 3 очка кроме проверок Панциря. Успех Панциря снимает 1 очко. Можно атаковать щетинками на расстоянии 3 или вблизи, без обычного урона.",
+      "appeal": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-006",
+      "section": "natural",
+      "name": "Природный Снаряд",
+      "pages": "12",
+      "hunger": 4,
+      "summary": "Природная Праща: урон 2, дальность 4; несколько экземпляров допустимы с различными подчертами.",
+      "repeat": "Разные подчерты на отдельных экземплярах; исключения сочетания ниже",
+      "contentId": "trait-0024",
+      "seedName": "Природный Снаряд",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-007",
+      "section": "natural",
+      "name": "Калечащий Выстрел",
+      "pages": "12",
+      "hunger": null,
+      "summary": "Вместо урона ослабляет выбранную Главную Характеристику, Запас или Скорость. Два успеха Панциря предотвращают снижение; запас эффекта равен несостоявшемуся урону, −1 за каждые 2 очка.",
+      "parent": [
+        "Природный Снаряд"
+      ],
+      "choice": "Характеристика, Запас или Скорость",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-008",
+      "section": "natural",
+      "name": "Жидкости",
+      "pages": "12",
+      "hunger": null,
+      "summary": "Заменяет урон эффектом выбранной Склянки, даёт её рецепт; Припасы нужны для производства. Собственная клетка исключена из площадного эффекта по выбору.",
+      "parent": [
+        "Природный Снаряд"
+      ],
+      "variants": [
+        {
+          "name": "Обычный эффект",
+          "hunger": null
+        },
+        {
+          "name": "Необычный эффект",
+          "additionalHunger": 2
+        }
+      ],
+      "choice": "Рецепт Склянки",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-009",
+      "section": "natural",
+      "name": "Тяжелый выстрел",
+      "pages": "12",
+      "hunger": null,
+      "summary": "Урон снаряда +1; тяжёлое оружие.",
+      "parent": [
+        "Природный Снаряд"
+      ],
+      "compatible": [
+        "Калечащий Выстрел",
+        "Ослепляющий выстрел",
+        "Спрей"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-010",
+      "section": "natural",
+      "name": "Ослепляющий выстрел",
+      "pages": "12",
+      "hunger": null,
+      "summary": "Вместо урона лишает выбранного чувства; запас ослабления равен несостоявшемуся урону.",
+      "parent": [
+        "Природный Снаряд"
+      ],
+      "choice": "Чувство",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-011",
+      "section": "natural",
+      "name": "Спрей",
+      "pages": "12",
+      "hunger": null,
+      "summary": "Снаряд поражает конус выбранного размера; дополнительная 1 Выносливость за применение, включая Искусства.",
+      "parent": [
+        "Природный Снаряд"
+      ],
+      "choice": "Короткий, длинный или широкий конус",
+      "compatible": [
+        "Калечащий Выстрел",
+        "Ослепляющий выстрел",
+        "Жидкости"
+      ],
+      "combinationHunger": 2,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-012",
+      "section": "natural",
+      "name": "Природные Выделения",
+      "pages": "12–13",
+      "hunger": 3,
+      "summary": "Выбрать обычную/необычную Склянку. За Выносливость по её стоимости в Припасах жук получает 2 очка статуса, наносит её точечный эффект при захвате/природной атаке либо эффект окружения на свою клетку и при ранении на соседние; иммунен к собственным выделениям. Восстановление — один раз на цель за применение; отдельное использование восстановления или Окружения+ завершает статус.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "choice": "Склянка",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-013",
+      "section": "natural",
+      "name": "След Выделений",
+      "pages": "13",
+      "hunger": 3,
+      "summary": "За Выносливость по стоимости Склянки покрывает клетки пути до конца следующего хода; эффект при первом пересечении за ход или начале хода в следе. Для Окружения+ возможен взрыв следа в конце хода с 1 успехом; восстановление ограничено одним применением на цель.",
+      "parent": [
+        "Природные Выделения"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-014",
+      "section": "natural",
+      "name": "Природный инструмент",
+      "pages": "13",
+      "hunger": 1,
+      "summary": "Выбранный инструмент с Качеством 1; не Оружие Инструмента. Качество повышается Малым Продвижением; специальные инструменты могут иметь более высокое Качество.",
+      "choice": "Инструмент",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-015",
+      "section": "natural",
+      "name": "Парализующий Яд",
+      "pages": "13",
+      "hunger": null,
+      "summary": "Заменяет ОУ удвоенным количеством стаков парализующего яда (можно меньше); пороги 1/5/10/15/20+ описаны состоянием Парализующий яд.",
+      "parentRule": "Подчерта черты, наносящей ОУ как Эффект Статуса",
+      "excludes": [
+        "Экзотический Яд"
+      ],
+      "relatedCondition": "condition-0003",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-016",
+      "section": "natural",
+      "name": "Клешни",
+      "pages": "13",
+      "hunger": 1,
+      "summary": "Две клешни, урон 1, +2 переброса захвата; 2 урона по удерживаемой цели.",
+      "fright": 0.5,
+      "contentId": "trait-0025",
+      "seedName": "Клешни",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-017",
+      "section": "natural",
+      "name": "Огромные Клешни",
+      "pages": "13–14",
+      "hunger": 5,
+      "summary": "Одна или обе клешни: урон 3/4 по удерживаемой цели; Вес 1, Клык; ограничение оружия, щитов и тонких манипуляций.",
+      "parent": [
+        "Клешни"
+      ],
+      "fright": 0.5,
+      "appeal": -0.5,
+      "choice": "Одна или обе клешни",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-018",
+      "section": "natural",
+      "name": "Руки-Косы",
+      "pages": "14",
+      "hunger": null,
+      "summary": "Две косы с уроном 2, образуют пару; ограничены тонкие манипуляции. Выбор типа оружия и одного модификатора при создании.",
+      "fright": 0.5,
+      "choice": "Тип оружия и начальный модификатор",
+      "contentId": "trait-0026",
+      "seedName": "Руки-Косы",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-019",
+      "section": "natural",
+      "name": "Острые Когти",
+      "pages": "14",
+      "hunger": 1,
+      "summary": "Урон 1, парный удар +1 базовый урон, требуется свободная рука; сочетается с любым оружием.",
+      "contentId": "trait-0027",
+      "seedName": "Острые Когти",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-020",
+      "section": "natural",
+      "name": "Острый Хоботок",
+      "pages": "14",
+      "hunger": 1,
+      "summary": "Урон 1, игнорирует ПУ брони, −2 кубика Впитывания цели. С Кровососом поглощает полную Сытость.",
+      "contentId": "trait-0028",
+      "seedName": "Острый Хоботок",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-021",
+      "section": "natural",
+      "name": "Удар",
+      "pages": "14",
+      "hunger": null,
+      "summary": "После движения к цели минимум на 1 клетку или прыжка — одиночная атака; парирование −2.",
+      "variants": [
+        {
+          "name": "Маленький",
+          "hunger": 1,
+          "damage": 2
+        },
+        {
+          "name": "Средний",
+          "hunger": 2,
+          "damage": 3,
+          "weight": 1
+        },
+        {
+          "name": "Большой",
+          "hunger": 3,
+          "damage": 4,
+          "heavy": true
+        }
+      ],
+      "contentId": "trait-0029",
+      "seedName": "Удар",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-022",
+      "section": "natural",
+      "name": "Шипастый",
+      "pages": "14",
+      "hunger": 3,
+      "summary": "Природный урон 2; контактная ответная способность по затраченной Выносливости; участники захвата получают 1 впитываемый урон в начале своего хода.",
+      "fright": 0.5,
+      "contentId": "trait-0030",
+      "seedName": "Шипастый",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-023",
+      "section": "natural",
+      "name": "Жало",
+      "pages": "14–15",
+      "hunger": 3,
+      "summary": "3 ОУ, Вес 1, −2 к попаданию кроме полёта или удержания цели.",
+      "fright": 0.5,
+      "contentId": "trait-0031",
+      "seedName": "Жало",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-024",
+      "section": "natural",
+      "name": "Цепкий Хвост",
+      "pages": "15",
+      "hunger": 2,
+      "summary": "Жало располагается на хвосте и теряет штраф попадания.",
+      "parent": [
+        "Жало"
+      ],
+      "fright": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-025",
+      "section": "natural",
+      "name": "Щупальце",
+      "pages": "15",
+      "hunger": 3,
+      "summary": "Досягаемость, урон 1; держит, но не экипирует предметы. При дальнем захвате Мощь 3, дополнительные щупальца дают +1.",
+      "fright": 0.5,
+      "repeat": "Можно брать несколько раз",
+      "contentId": "trait-0032",
+      "seedName": "Щупальце",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-026",
+      "section": "natural",
+      "name": "Ядовитый Укус",
+      "pages": "15",
+      "hunger": 3,
+      "summary": "Укус 1 урон и 2 ОУ; добавление к другому укусу за 1 Выносливость, без сложения ОУ; не парное оружие.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "optionalParentRule": "Другая атака укусом",
+      "contentId": "trait-0033",
+      "seedName": "Ядовитый Укус",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-027",
+      "section": "attributes",
+      "name": "Книжный Червь",
+      "pages": "15",
+      "hunger": 1,
+      "summary": "До других черт поднять Проницательность до 4, на величину прироста уменьшить Мощь или Панцирь.",
+      "choice": "Мощь или Панцирь",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-028",
+      "section": "attributes",
+      "name": "Жук-тягач",
+      "pages": "15",
+      "hunger": 1,
+      "summary": "Нагрузка +1 при каждом взятии; второй и третий экземпляры стоят +2 Голода.",
+      "maxCopies": 3,
+      "repeatHunger": 2,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-029",
+      "section": "attributes",
+      "name": "Тяжелый Панцирь",
+      "pages": "15",
+      "hunger": 1,
+      "summary": "До других черт поднять Панцирь до 4, вычесть прирост из Грации или Скорости; Вес +1.",
+      "choice": "Грация или Скорость",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-030",
+      "section": "attributes",
+      "name": "Неуклюжий",
+      "pages": "15",
+      "hunger": -3,
+      "summary": "Грация −1.",
+      "appeal": 0.5,
+      "maxCopies": 2,
+      "contentId": "trait-0006",
+      "seedName": "Неуклюжий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-031",
+      "section": "attributes",
+      "name": "Сконцентрированная Мощь",
+      "pages": "15",
+      "hunger": 1,
+      "summary": "До других черт поднять Мощь до 4; Грация уменьшается на прирост.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-032",
+      "section": "attributes",
+      "name": "Мечтатель",
+      "pages": "15",
+      "hunger": -2,
+      "summary": "−2 кубика Инициативы.",
+      "appeal": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-033",
+      "section": "attributes",
+      "name": "Ослепительный",
+      "pages": "16",
+      "hunger": 1,
+      "summary": "Привлекательность +1.",
+      "appeal": 1,
+      "maxCopies": 2,
+      "contentId": "trait-0013",
+      "seedName": "Ослепительный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-034",
+      "section": "attributes",
+      "name": "Тупой",
+      "pages": "16",
+      "hunger": -3,
+      "summary": "Проницательность −1.",
+      "maxCopies": 2,
+      "contentId": "trait-0008",
+      "seedName": "Тупой",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-035",
+      "section": "attributes",
+      "name": "Хрупкий",
+      "pages": "16",
+      "hunger": -3,
+      "summary": "Панцирь −1.",
+      "maxCopies": 2,
+      "contentId": "trait-0007",
+      "seedName": "Хрупкий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-036",
+      "section": "attributes",
+      "name": "Грациозный",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "Грация +0,5.",
+      "appeal": 0.5,
+      "maxCopies": 2,
+      "contentId": "trait-0002",
+      "seedName": "Грациозный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-037",
+      "section": "attributes",
+      "name": "Сердечный",
+      "pages": "16",
+      "hunger": 4,
+      "summary": "Максимум Сердца +1.",
+      "contentId": "trait-0011",
+      "seedName": "Сердечный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-038",
+      "section": "attributes",
+      "name": "Немощный",
+      "pages": "16",
+      "hunger": -4,
+      "summary": "Максимум Сердца −1.",
+      "contentId": "trait-0012",
+      "seedName": "Немощный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-039",
+      "section": "attributes",
+      "name": "Проницательный",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "Проницательность +0,5.",
+      "maxCopies": 2,
+      "contentId": "trait-0004",
+      "seedName": "Проницательный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-040",
+      "section": "attributes",
+      "name": "Увлеченный",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "+2 кубика Инициативы.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-041",
+      "section": "attributes",
+      "name": "Могучий",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "Мощь +0,5.",
+      "fright": 0.5,
+      "maxCopies": 2,
+      "contentId": "trait-0001",
+      "seedName": "Могучий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-042",
+      "section": "attributes",
+      "name": "Ученый",
+      "pages": "16",
+      "hunger": 1,
+      "summary": "Проницательность до 4 перед другими модификациями; −3 к социальным проверкам с общением.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-043",
+      "section": "attributes",
+      "name": "Медленный",
+      "pages": "16",
+      "hunger": -2,
+      "summary": "Скорость −1.",
+      "maxCopies": 2,
+      "contentId": "trait-0010",
+      "seedName": "Медленный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-044",
+      "section": "attributes",
+      "name": "Тонкая Грация",
+      "pages": "16",
+      "hunger": 1,
+      "summary": "До других черт поднять Грацию до 4; Мощь уменьшается на прирост.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-045",
+      "section": "attributes",
+      "name": "Жуткий",
+      "pages": "16",
+      "hunger": 1,
+      "summary": "Жуть +1.",
+      "fright": 1,
+      "maxCopies": 2,
+      "contentId": "trait-0014",
+      "seedName": "Жуткий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-046",
+      "section": "attributes",
+      "name": "Крепкий",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "Панцирь +0,5.",
+      "maxCopies": 2,
+      "contentId": "trait-0003",
+      "seedName": "Крепкий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-047",
+      "section": "attributes",
+      "name": "Быстрый",
+      "pages": "16",
+      "hunger": 2,
+      "summary": "Скорость +1.",
+      "maxCopies": 2,
+      "contentId": "trait-0009",
+      "seedName": "Быстрый",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-048",
+      "section": "attributes",
+      "name": "Слабый",
+      "pages": "17",
+      "hunger": -3,
+      "summary": "Мощь −1.",
+      "appeal": 0.5,
+      "maxCopies": 2,
+      "contentId": "trait-0005",
+      "seedName": "Слабый",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-049",
+      "section": "mind",
+      "name": "Цивилизованный",
+      "pages": "17",
+      "hunger": -5,
+      "summary": "При неполном Сердце −1 кубик атаки и проверок характеристик; минимум потери Сытости за отдых 5.",
+      "appeal": 1,
+      "contentId": "trait-0019",
+      "seedName": "Цивилизованный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-050",
+      "section": "mind",
+      "name": "Подлый",
+      "pages": "17",
+      "hunger": 3,
+      "summary": "При Сердце ≤1 Скорость +2 и Впитывание +2 кубика.",
+      "appeal": -0.5,
+      "contentId": "trait-0020",
+      "seedName": "Подлый",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-051",
+      "section": "mind",
+      "name": "Обездоленный",
+      "pages": "17",
+      "hunger": -2,
+      "summary": "Стартовые деньги 50% обычных; требуется меньше пищи.",
+      "fright": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-052",
+      "section": "mind",
+      "name": "Дикий",
+      "pages": "17",
+      "hunger": -5,
+      "summary": "−1 Проницательность и Душа, минимум потери Сытости 5; ограничения оружия и атаки Грацией.",
+      "contentId": "trait-0018",
+      "seedName": "Дикий",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-053",
+      "section": "mind",
+      "name": "Инструментолог",
+      "pages": "17",
+      "hunger": 3,
+      "summary": "Самодельное оружие и инструменты доступны со штрафом −1 кубик.",
+      "parent": [
+        "Дикий"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-054",
+      "section": "mind",
+      "name": "Коллективный разум",
+      "pages": "18",
+      "hunger": 2,
+      "summary": "+1 кубик атаки по недавно поражённой союзником цели; +1 переброс совместной профессиональной задачи.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "contentId": "trait-0015",
+      "seedName": "Коллективный разум",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-055",
+      "section": "mind",
+      "name": "Избалованный",
+      "pages": "18",
+      "hunger": 2,
+      "summary": "Начальные средства +50%; повышенная потребность в пище.",
+      "appeal": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-056",
+      "section": "mind",
+      "name": "Фобия",
+      "pages": "18",
+      "hunger": -4,
+      "summary": "Встреча с предметом страха: проверка Проницательности по сложности Мастера; при провале −1 кубик кроме Впитывания, нельзя приближаться/противостоять, длительность после прекращения воздействия по недостающим успехам.",
+      "appeal": 0.5,
+      "choice": "Предмет страха",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-057",
+      "section": "mind",
+      "name": "Отважный",
+      "pages": "18",
+      "hunger": 3,
+      "summary": "3 Отваги для перебросов после броска; +1 максимум за два открытых слота; полный отдых при Сытости ≥0 восстанавливает.",
+      "appeal": 0.5,
+      "contentId": "trait-0016",
+      "seedName": "Отважный",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-058",
+      "section": "mind",
+      "name": "Талант",
+      "pages": "18",
+      "hunger": 2,
+      "summary": "Один кубик выбранного навыка считается успешным без броска.",
+      "choice": "Навык",
+      "repeat": "Один раз для каждого навыка",
+      "contentId": "trait-0017",
+      "seedName": "Талант",
+      "status": "EXISTING_PARTIAL"
+    },
+    {
+      "indexId": "trait-src-059",
+      "section": "physiology",
+      "name": "Чужеродное Тело",
+      "pages": "18",
+      "hunger": -4,
+      "summary": "До +2 Жути с равным снижением Привлекательности; лечение теряет 1 успех. Неспециализированные лекарства: d6 1–2 нет эффекта, 3–4 обычный, 5–6 двойной.",
+      "choice": "Выраженность различий, социальный обмен",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-060",
+      "section": "physiology",
+      "name": "Автоварка",
+      "pages": "18",
+      "hunger": 2,
+      "summary": "Одна порция браги за отдых ценой 10 Сытости. Большой Желудок хранит до двух порций вместо пищи; они не считаются переносимым весом.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-061",
+      "section": "physiology",
+      "name": "Кровь Древних",
+      "pages": "18–19",
+      "hunger": 1,
+      "summary": "Выпив кровь на 1 Сердце, другой жук получает 1 Сердце Живокрови; Кровосос получает преимущество раз за отдых.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-062",
+      "section": "physiology",
+      "name": "Первобытный Ихор",
+      "pages": "19",
+      "hunger": 3,
+      "summary": "Потребление крови даёт Живокровь и лечит по 1 урону характеристики, ОУ и отрицательных статусов; обладатель может за невпитываемый урон лечить равное число очков этих эффектов Действием Фокуса.",
+      "parent": [
+        "Кровь Древних"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-063",
+      "section": "physiology",
+      "name": "Кровосос",
+      "pages": "19",
+      "hunger": 4,
+      "summary": "Успешный укус без урона даёт 5 Сытости, жертва теряет 10; по бессознательной/недавно убитой цели вдвое больше, повторения по 1 Выносливости.",
+      "optionalParentRule": "Природное оружие для укуса (тогда только этим оружием)",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-064",
+      "section": "physiology",
+      "name": "Плотоядный",
+      "pages": "19",
+      "hunger": -4,
+      "summary": "Растительная пища не даёт Сытости и полезных эффектов.",
+      "fright": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-065",
+      "section": "physiology",
+      "name": "Пожиратель",
+      "pages": "19",
+      "hunger": null,
+      "summary": "Не менее 20 Сытости из плоти/крови разумного жука восстанавливает 1 выбранного Запаса до максимума +1. Поедание трупа в бою — Действие Фокуса; особое хранение избыточной Души/Выносливости.",
+      "variants": [
+        {
+          "name": "Сердце",
+          "hunger": 4
+        },
+        {
+          "name": "Душа",
+          "hunger": 2
+        },
+        {
+          "name": "Выносливость",
+          "hunger": 1
+        }
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-066",
+      "section": "physiology",
+      "name": "Травоядный",
+      "pages": "19",
+      "hunger": -4,
+      "summary": "Мясо не даёт Сытости и полезных эффектов.",
+      "appeal": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-067",
+      "section": "physiology",
+      "name": "Спячка",
+      "pages": "19",
+      "hunger": 3,
+      "summary": "В неподвижной спячке нет удушения; потери Сытости за отдых 5; −2 к обнаружению окружения, первый ход теряется при резком пробуждении.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-068",
+      "section": "physiology",
+      "name": "Скрытая Красота",
+      "pages": "19",
+      "hunger": 2,
+      "summary": "Раскрываемая внешность даёт +1 Привлекательность; при выборе подчерты скрывает родительскую черту до раскрытия.",
+      "optionalParentRule": "Любая другая черта",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-069",
+      "section": "physiology",
+      "name": "Скрытая Угроза",
+      "pages": "19",
+      "hunger": 2,
+      "summary": "Раскрываемая внешность даёт +1 Жуть; при выборе подчерты скрывает родительскую черту до раскрытия.",
+      "optionalParentRule": "Любая другая черта",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-070",
+      "section": "physiology",
+      "name": "Большой Желудок",
+      "pages": "20",
+      "hunger": 5,
+      "summary": "Вместимость Сытости до +20 сверх Голода; этот дополнительный запас можно обменивать по 10 Сытости за 1 Выносливость.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-071",
+      "section": "physiology",
+      "name": "Светящийся",
+      "pages": "20",
+      "hunger": 1,
+      "summary": "Освещение до 7 клеток; при прямой видимости светящегося всегда обнаруживают зрением.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-072",
+      "section": "physiology",
+      "name": "Мелкий Недостаток",
+      "pages": "20",
+      "hunger": -1,
+      "summary": "−1 к выбранному навыку или характеристике; допускает повторения, дважды как собственная подчерта.",
+      "socialChoice": "Жуть, Привлекательность или обе +0,5",
+      "choice": "Недостаток / проверка",
+      "repeat": "Неоднократно; дважды как подчерта себя",
+      "examples": [
+        "Один Глаз",
+        "Плохая память",
+        "Неумеха"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-073",
+      "section": "physiology",
+      "name": "Линька",
+      "pages": "20",
+      "hunger": 1,
+      "summary": "За отдых регенерирует конечность, Качество природного оружия или Сердце за 5 Сытости; отдых при Сытости ≥0 лечит весь урон характеристик.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-074",
+      "section": "physiology",
+      "name": "Сброс Хвоста",
+      "pages": "20",
+      "hunger": 2,
+      "summary": "Отделение конечности отвлекает диких и полагающихся на запах; при Цепком Хвосте можно сбрасывать хвост. Потеря рук/ног даёт соответствующие черты до регенерации.",
+      "parent": [
+        "Линька"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-075",
+      "section": "physiology",
+      "name": "Быстрая Линька",
+      "pages": "20",
+      "hunger": 4,
+      "summary": "Фокусировка на линьке с затратой до 15 Сытости; в процессе и следующие 3 раунда ограничено применение Панциря для Впитывания.",
+      "parent": [
+        "Линька"
+      ],
+      "review": "Фраза «может не добавлять» сохранена как неопределённость перевода; не автоматизировать обязательный запрет.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-076",
+      "section": "physiology",
+      "name": "Осмотическая Помощь",
+      "pages": "20",
+      "hunger": 2,
+      "summary": "Жук и отдыхающие рядом восстанавливают дополнительное Сердце.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-077",
+      "section": "physiology",
+      "name": "Феромоны",
+      "pages": "20–21",
+      "hunger": 3,
+      "summary": "Раз за сцену облако за 1 Выносливость в пределах 5 клеток; +1 кубик социальных проверок по затронутым, скрывает запах до конца сцены.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-078",
+      "section": "physiology",
+      "name": "Переваривание",
+      "pages": "21",
+      "hunger": 2,
+      "summary": "Во время отдыха преобразует пищу/Сытость в пригодную всем пищу; не опускается ниже 0. Продукт портится без употребления/сохранения; Большой Желудок — до 20 Сытости.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-079",
+      "section": "physiology",
+      "name": "Падальщик",
+      "pages": "21",
+      "hunger": 4,
+      "summary": "+2 сопротивления передозировке и поиска гнилой пищи; гниль не теряет Сытость и не отравляет; два кубика Поиска Припасов автоматически успешны.",
+      "appeal": -0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-080",
+      "section": "physiology",
+      "name": "Шелкопряд",
+      "pages": "21",
+      "hunger": 5,
+      "summary": "Шёлк как верёвка +2 к лазанию, паутина до 2 клеток раз за ход за Выносливость; для выхода более 2 успехов Мощи, можно вложить Выносливость. Иммунитет у игнорирующих пересечённую местность; прямая атака природной Сетью.",
+      "review": "На странице продублирован повреждённый текст; учтён один заголовок и читаемое продолжение.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-081",
+      "section": "physiology",
+      "name": "Песнь",
+      "pages": "21",
+      "hunger": 1,
+      "summary": "Выбрать успокаивающую (+1 Привлекательность) либо пугающую (+1 Жуть) песню при взаимодействии со слышавшими; может привлечь духов.",
+      "choice": "Успокаивающая или пугающая",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-082",
+      "section": "physiology",
+      "name": "Облако Зловония",
+      "pages": "21",
+      "hunger": 1,
+      "summary": "На соседних клетках чуждые виду и непривыкшие получают −1 кубик; скрывает запах от полагающихся на него без этой черты. Включение/выключение Действием Фокуса.",
+      "appeal": -0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-083",
+      "section": "senses",
+      "name": "Слепой",
+      "pages": "22",
+      "hunger": -5,
+      "summary": "Отсутствует зрение; Чутье и Чувство Вибрации могут стать подчертами.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-084",
+      "section": "senses",
+      "name": "Фасеточное Зрение",
+      "pages": "22",
+      "hunger": 4,
+      "summary": "+1 переброс визуального поиска, дальность дальнобойной атаки +1 клетка.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-085",
+      "section": "senses",
+      "name": "Тёмное Зрение",
+      "pages": "22",
+      "hunger": 2,
+      "summary": "Видит в темноте как при свете; светящиеся глаза выдают его в полной темноте.",
+      "fright": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-086",
+      "section": "senses",
+      "name": "Близорукий",
+      "pages": "22",
+      "hunger": -2,
+      "summary": "Зрение не дальше 10 клеток.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-087",
+      "section": "senses",
+      "name": "Чутье",
+      "pages": "22",
+      "hunger": 4,
+      "summary": "Обнаружение по запаху при числе ближайших жуков не больше трёх; темнота не мешает, сильный запах уменьшает дальность.",
+      "optionalParent": [
+        "Слепой"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-088",
+      "section": "senses",
+      "name": "Чувство Вибрации",
+      "pages": "22",
+      "hunger": 4,
+      "summary": "Чувствует через землю/стену/жидкость; −2 к попаданию по летающим при этом чувстве; движение за поверхностью обнаруживается, шум снижает дальность.",
+      "optionalParent": [
+        "Слепой"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-089",
+      "section": "mystic",
+      "name": "Бесплотный",
+      "pages": "22",
+      "hunger": 2,
+      "summary": "Панцирь используется как Поглощение, остаётся для сопротивления; урон Сердцу снижает Поглощение до минимума 2, урон Панцирю — до 1; отдых восстанавливает 1. Смерть от голода превращает в Оболочку; врождённый иммунитет к песчаной буре.",
+      "fright": 1,
+      "minShell": 2,
+      "excludes": [
+        "Мягкое Тело"
+      ],
+      "review": "Заголовок «Бесплотный», внутри текста «бесплодный»; название не унифицировано без решения.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-090",
+      "section": "mystic",
+      "name": "Бледный пух",
+      "pages": "23",
+      "hunger": 3,
+      "summary": "После отдыха +1 Душа, при полном запасе — Душа Славы; ощущает духов и сильную магию, точность по проверке Проницательности/решению Мастера.",
+      "appeal": 0.5,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-091",
+      "section": "mystic",
+      "name": "Родственные души",
+      "pages": "23",
+      "hunger": 3,
+      "summary": "Два жука делят Запас Душ, могут запрещать друг другу свою долю и ощущают связь.",
+      "choice": "Второй жук с той же чертой",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-092",
+      "section": "mystic",
+      "name": "Спиральная Метка",
+      "pages": "23",
+      "hunger": 4,
+      "summary": "За 1 Душу при магическом уроне разрешён бросок Впитывания; при наличии Поглощения оно может использоваться вместо Панциря.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-093",
+      "section": "body",
+      "name": "Безрукий",
+      "pages": "23",
+      "hunger": -10,
+      "summary": "Нельзя владеть оружием и щитами; задачи руками от −1 до невозможности по Мастеру.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-094",
+      "section": "body",
+      "name": "Акробат",
+      "pages": "23",
+      "hunger": 1,
+      "summary": "Проходит без штрафа через пространство для жука на размер меньше.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-095",
+      "section": "body",
+      "name": "Развёртывание",
+      "pages": "23",
+      "hunger": 2,
+      "summary": "Большой жук за 1 Выносливость растягивается на 4 клетки по прямой, в начале следующего хода сворачивается из одной занятой клетки.",
+      "parent": [
+        "Акробат"
+      ],
+      "size": "large",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-096",
+      "section": "body",
+      "name": "Больше Рук",
+      "pages": "23",
+      "hunger": 4,
+      "summary": "Дополнительная функциональная пара рук.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-097",
+      "section": "body",
+      "name": "Больше Ног",
+      "pages": "23",
+      "hunger": 3,
+      "summary": "Одна или две дополнительные пары ног; +3 кубика сопротивления смещению/сбиванию, Нагрузка +1. Без предусмотренной проверки бросает 3d6, одного успеха достаточно.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-098",
+      "section": "body",
+      "name": "Полипод",
+      "pages": "23",
+      "hunger": 3,
+      "summary": "Не сбивается и не смещается без полного поднятия; за −1 Скорости игнорирует пересечённую местность на ход.",
+      "parent": [
+        "Больше Ног"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-099",
+      "section": "body",
+      "name": "Кроха",
+      "pages": "24",
+      "hunger": 2,
+      "summary": "Только Маленький размер; Мощь и Вес −1; другие влияющие на Мощь черты запрещены. Нелёгкое оружие/щиты двуручные, урон природного оружия уменьшается до 2. Может незаметно цепляться за более крупных; укус/потеря Сытости выдаёт.",
+      "appeal": 1,
+      "size": "small",
+      "exclusionRule": "Черты, меняющие Мощь",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-100",
+      "section": "body",
+      "name": "Безногий",
+      "pages": "24",
+      "hunger": -2,
+      "summary": "−1 к уклонению и Скорости; +1 к сопротивлению смещению/Дисбалансу, 1d6 если бросок не предусмотрен.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-101",
+      "section": "body",
+      "name": "Хвост Плавник",
+      "pages": "24",
+      "hunger": 1,
+      "summary": "В воде нет штрафа уклонения, Скорость плавания +3.",
+      "parent": [
+        "Безногий"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-102",
+      "section": "body",
+      "name": "Природное Седло",
+      "pages": "24",
+      "hunger": 1,
+      "summary": "+2 Нагрузки для перевозки пассажиров.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-103",
+      "section": "body",
+      "name": "Одна Рука",
+      "pages": "24",
+      "hunger": -4,
+      "summary": "Одна рука, только один одноручный предмет.",
+      "excludes": [
+        "Безрукий"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-104",
+      "section": "body",
+      "name": "Мягкое Тело",
+      "pages": "24",
+      "hunger": null,
+      "summary": "Нет кубиков Панциря при Впитывании, максимум Сердца +4 и +2 Сердца лечения за отдых.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-105",
+      "section": "body",
+      "name": "Внешний Панцирь",
+      "pages": "24",
+      "hunger": 5,
+      "summary": "Поглощение и прочность равны базовому Панцирю. За 1 Выносливость прячется, оболочка принимает атаки; нельзя атаковать, защищаться, двигаться, направлять наружу магию. +1 прочность за отдых/исцеление фокусировкой, ремонт как броня.",
+      "parent": [
+        "Мягкое Тело"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-106",
+      "section": "body",
+      "name": "Скряга",
+      "pages": "24–25",
+      "hunger": 2,
+      "summary": "Обычный предмет до 100 Гео за 1 прочность оболочки (в бою 3 Выносливости); временные непродаваемые предметы, оружие Качества 0 на бой, без еды.",
+      "parent": [
+        "Внешний Панцирь"
+      ],
+      "ancestor": [
+        "Мягкое Тело"
+      ],
+      "level": 2,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-107",
+      "section": "body",
+      "name": "Похититель Панциря",
+      "pages": "25",
+      "hunger": null,
+      "summary": "Носит найденный панцирь жука хотя бы на размер крупнее; исходный Панцирь задаёт Поглощение/прочность, прежний Вес не учитывается при ношении. Объект только ремонтируется.",
+      "parent": [
+        "Внешний Панцирь"
+      ],
+      "ancestor": [
+        "Мягкое Тело"
+      ],
+      "level": 2,
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-108",
+      "section": "body",
+      "name": "Регенерация",
+      "pages": "25",
+      "hunger": 5,
+      "summary": "В конце хода без Сердца проверка Панциря восстанавливает Сердца по успехам за 5 Сытости каждое; не лечит урон собственной Уязвимости.",
+      "parent": [
+        "Мягкое Тело"
+      ],
+      "excludes": [
+        "Внешний Панцирь"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-109",
+      "section": "body",
+      "name": "Уязвимость",
+      "pages": "25",
+      "hunger": -6,
+      "summary": "При выбранной общей категории урона либо аллергии — ещё 1 невпитываемый урон; выбор с Мастером.",
+      "choice": "Тип урона / вещество",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-110",
+      "section": "movement",
+      "name": "Карабкающийся",
+      "pages": "25",
+      "hunger": 2,
+      "summary": "Лазание на полной Скорости, включая потолки; проверка только для особых поверхностей.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-111",
+      "section": "movement",
+      "name": "Прыгающий",
+      "pages": "25",
+      "hunger": 4,
+      "summary": "Раз за раунд прыжок до 10 клеток за 3 Выносливости, возможен вместо уклонения через Скорость; успех отменяет провокацию; атака летающей цели в прыжке; Кроха не провоцирует.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-112",
+      "section": "movement",
+      "name": "Налетчик",
+      "pages": "25",
+      "hunger": 2,
+      "summary": "Рукопашная атака при приземлении в свой ход использует затраты прыжка без дополнительных.",
+      "parent": [
+        "Прыгающий"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-113",
+      "section": "movement",
+      "name": "Малый Полёт",
+      "pages": "25",
+      "hunger": 4,
+      "summary": "Взлёт за 1 Выносливость, посадка в конце хода или +1 Выносливость для продолжения в пределах 5 клеток высоты; другие траты ресурсов заставляют приземлиться.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-114",
+      "section": "movement",
+      "name": "Надкрылья",
+      "pages": "26",
+      "hunger": -3,
+      "summary": "Раскрываются Действием Фокуса; при раскрытии Панцирь −1.",
+      "parent": [
+        "Малый Полёт"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-115",
+      "section": "movement",
+      "name": "Полет",
+      "pages": "26",
+      "hunger": 4,
+      "summary": "Расход Выносливости или Души в воздухе больше не вынуждает приземлиться; сброс трат Выносливости только после посадки.",
+      "parent": [
+        "Малый Полёт"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-116",
+      "section": "movement",
+      "name": "Воздушный",
+      "pages": "26",
+      "hunger": null,
+      "summary": "Наземная Скорость −2, полёт +2.",
+      "parent": [
+        "Малый Полёт"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-117",
+      "section": "movement",
+      "name": "Плавание",
+      "pages": "26",
+      "hunger": 2,
+      "summary": "Полная Скорость при плавании, без проверки удержания на спокойной воде.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-118",
+      "section": "movement",
+      "name": "Туннельный Змей",
+      "pages": "26",
+      "hunger": 5,
+      "summary": "Роет клетку за 2 Скорости, оставляет тоннель по выбору; без воздуха под землёй удушение.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-119",
+      "section": "movement",
+      "name": "Водомерка",
+      "pages": "26",
+      "hunger": 3,
+      "summary": "Ходит и прыгает по поверхности жидкостей без ограничения рук; плавающие атакующие получают −2 к попаданию.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-120",
+      "section": "movement",
+      "name": "Дыхание Под Водой",
+      "pages": "26",
+      "hunger": 2,
+      "summary": "Дышит под водой.",
+      "optionalParent": [
+        "Плавание"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-121",
+      "section": "defense",
+      "name": "Блокирующие Руки",
+      "pages": "26",
+      "hunger": 2,
+      "summary": "Свободная рука — щит с Качеством половины Панциря вверх; применимы улучшения щита и природное оружие-замена руки. При Шипастом бесплатна модификация Шипованный.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-122",
+      "section": "defense",
+      "name": "Руки-Панцири",
+      "pages": "26",
+      "hunger": 4,
+      "summary": "Обе руки вместе дают эффект панцирного щита; повреждение при совместном использовании затрагивает обе.",
+      "parent": [
+        "Блокирующие Руки"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-123",
+      "section": "defense",
+      "name": "Камуфляж",
+      "pages": "26",
+      "hunger": 1,
+      "summary": "+2 переброса Скрытности в выбранной местности.",
+      "choice": "Местность",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-124",
+      "section": "defense",
+      "name": "Активный Камуфляж",
+      "pages": "26",
+      "hunger": 3,
+      "summary": "Меняет окраску и распространяет бонус Скрытности на любую среду.",
+      "parent": [
+        "Камуфляж"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-125",
+      "section": "defense",
+      "name": "Защитный Клубок",
+      "pages": "27",
+      "hunger": 4,
+      "summary": "Первое действие завершает ход; до следующего хода Поглощение равно Панцирю.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-126",
+      "section": "defense",
+      "name": "Катящийся Рывок",
+      "pages": "27",
+      "hunger": 3,
+      "summary": "При защитном сворачивании движение по прямой до 5 + Скорость, одна атака Шипастым или Ударом при наличии.",
+      "parentAny": [
+        "Защитный Клубок",
+        "Внешний Панцирь"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-127",
+      "section": "defense",
+      "name": "Внешний Слой",
+      "pages": "27",
+      "hunger": 2,
+      "summary": "Позволяет впитывать урон окружения и бросать 1 кубик Впитывания магического урона.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-128",
+      "section": "defense",
+      "name": "Мимикрия",
+      "pages": "27",
+      "hunger": 3,
+      "summary": "Имитирует объект/другой вид жука; в подходящей среде скрытность даёт шестёрки по описанному в книге условию знания и поиска; вне среды преимущества нет.",
+      "socialChoice": "Жуть или Привлекательность +0,5",
+      "choice": "Объект или тип жука",
+      "review": "Условие знания и специального поиска в переводе неясно; не автоматизировать.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-129",
+      "section": "defense",
+      "name": "Ядовитый",
+      "pages": "27",
+      "hunger": 3,
+      "summary": "Получив укус, накладывает на нападающего статус 1 урона окружения за ход со стаками по полученному урону; мясо наносит 1 урон за 10 Сытости.",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-130",
+      "section": "defense",
+      "name": "Токсичная Кровь",
+      "pages": "27",
+      "hunger": 3,
+      "summary": "При ранении атакой кровь попадает на ближайшую к атакующему соседнюю клетку; статус 1 урона окружения за ход со стаками по полученному урону.",
+      "parent": [
+        "Ядовитый"
+      ],
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    },
+    {
+      "indexId": "trait-src-131",
+      "section": "defense",
+      "name": "Устойчивый",
+      "pages": "27",
+      "hunger": 4,
+      "summary": "Для выбранного типа урона 4 кубика Впитывания даже при обычно невпитываемом уроне; 4d6 против связанного статуса, успехи уменьшают Запас или длительность.",
+      "choice": "Тип урона с Мастером",
+      "contentId": null,
+      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+    }
+  ],
+  "reviewNotes": [
+    "Числовой Голод отсутствует у некоторых заголовков; null обозначает отсутствие отдельной напечатанной цены или цену, определяемую выбором, а не утверждённый ноль. Руки-Косы уже имеют поле 0 в старой карточке; это отдельный вопрос сверки.",
+    "Строки примеров Мелкого Недостатка не считаются самостоятельными чертами; повтор повреждённого блока Шелкопряда на с. 21 не считается вторым заголовком.",
+    "Заголовок Полипод на с. 23 вместо прежнего упоминания Многоногий; Бесплотный/бесплодный — расхождение внутри текста. Сохранять названия источника и отдельно фиксировать варианты.",
+    "Зависимости и варианты представлены как сведения книги, не как валидатор персонажа; часть требований требует решения Мастера и выбора конкретного экземпляра родительской черты."
+  ]
+}

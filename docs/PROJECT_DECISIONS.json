@@ -4260,7 +4260,7 @@
       "stagingStatus": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "ZIP 0.4.61 опубликован: 430/430 тестов, 0 структурных ошибок, 5 предупреждений. Дальше: полная инвентаризация отсутствующих записей книги по страницам, зависимости/варианты черт, социальный выбор, атака Ударом и контекстные способности. 320 PARTIAL; один отсутствующий точный локатор и четыре неизвестные редкости. Живая проверка мира и обновление Foundry — владелец.",
+      "openWork": "ZIP 0.4.61 подтверждён, 430/430 тестов. Инвентаризация Черты с. 11–27: 131 заголовков, 33 существующих, 98 отсутствующих; каталог staged, не импортируется. Далее модель вариантов/зависимостей и интеграция природных черт с. 11–15; затем характеристики/разум и остальные группы. 320 PARTIAL Item; Foundry E2E открыта.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4276,6 +4276,83 @@
         "zipVersion": "0.4.61",
         "liveFoundryVerified": false,
         "testsPassed": 430
+      },
+      "traitSourceInventory": {
+        "asOf": "2026-11-30",
+        "source": "core-rus",
+        "printedPages": "11–27",
+        "path": "data/trait-source-index.json",
+        "total": 131,
+        "existing": 33,
+        "missing": 98,
+        "sections": [
+          {
+            "id": "natural",
+            "label": "Природное оружие",
+            "total": 26,
+            "existing": 13,
+            "missing": 13
+          },
+          {
+            "id": "attributes",
+            "label": "Черты Характеристик",
+            "total": 22,
+            "existing": 14,
+            "missing": 8
+          },
+          {
+            "id": "mind",
+            "label": "Черты Разума",
+            "total": 10,
+            "existing": 6,
+            "missing": 4
+          },
+          {
+            "id": "physiology",
+            "label": "Физиологические Черты",
+            "total": 24,
+            "existing": 0,
+            "missing": 24
+          },
+          {
+            "id": "senses",
+            "label": "Черты Чувств",
+            "total": 6,
+            "existing": 0,
+            "missing": 6
+          },
+          {
+            "id": "mystic",
+            "label": "Мистические Черты",
+            "total": 4,
+            "existing": 0,
+            "missing": 4
+          },
+          {
+            "id": "body",
+            "label": "Черты Тела",
+            "total": 17,
+            "existing": 0,
+            "missing": 17
+          },
+          {
+            "id": "movement",
+            "label": "Черты Движения",
+            "total": 11,
+            "existing": 0,
+            "missing": 11
+          },
+          {
+            "id": "defense",
+            "label": "Черты Природной Защиты",
+            "total": 11,
+            "existing": 0,
+            "missing": 11
+          }
+        ],
+        "importedNew": 0,
+        "status": "SOURCE_INVENTORY_STAGED",
+        "foundryVerified": false
       }
     }
   }
