@@ -207,3 +207,21 @@ test("book-verified Path rank 1–3 descriptions contain the real source rules",
   assert.equal(item.system.rank,1);
  }
 });
+
+test("all 15 book Paths have rank-by-rank full descriptions and exact source page",()=>{
+ const sourcePage={"Гвоздь":29,"Игла":30,"Клык":31,"Крюк":32,"Чрево":33,"Ракушка":34,
+  "Праща":35,"Склянка":36,"Шпиль":37,"Плащ":38,"Грёзы":39,"Кошмары":40,
+  "Цветение":41,"Шип":42,"Пыль":43};
+ assert.equal(rules.items.path.length,15);
+ assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.bookVerifiedPathDescriptions.length,15);
+ for(const item of rules.items.path){
+  const n=sourcePage[item.name];
+  assert(n,"unknown Path name "+item.name);
+  for(const rank of [1,2,3])
+   assert.match(item.system.description,new RegExp("Ранг "+rank),"rank "+rank+" missing for "+item.name);
+  assert.match(item.system.description,new RegExp("с\\. "+n));
+  assert.match(item.system.sourceLocator,new RegExp("с\\. "+n));
+  assert(item.system.description.length>250,"description too short for all three ranks: "+item.name);
+ }
+ assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.foundryVerified,false);
+});

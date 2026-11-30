@@ -3290,12 +3290,26 @@
         "bookVerifiedPathDescriptions": [
           "Гвоздь",
           "Игла",
-          "Клык"
-        ]
+          "Клык",
+          "Крюк",
+          "Чрево",
+          "Ракушка",
+          "Праща",
+          "Склянка",
+          "Шпиль",
+          "Плащ",
+          "Грёзы",
+          "Кошмары",
+          "Цветение",
+          "Шип",
+          "Пыль"
+        ],
+        "bookVerifiedPathRankDescriptions": 45
       },
       "stagingStatus": "SOURCE_DATA_ENRICHMENT_COMMITTED; 361 item audit passes with open PARTIAL review; 0.4.57 dist still old",
       "releaseBlockedUntil": "local package + complete tests + actual Foundry 13 verification; GitHub Actions forbidden",
-      "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md"
+      "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
+      "openWork": "Остались сверка 320 PARTIAL записей, 65 пропущенных локаторов и 4 упрощенных описаний; текущий ZIP 0.4.57 со старым runtime, живой Foundry E2E не проводился."
     }
   }
 }
