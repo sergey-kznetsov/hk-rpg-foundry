@@ -111,7 +111,7 @@ test("poison quantity and doses are distinct; light weight is not invented as nu
   assert.equal(s.poisonRules.applicationStamina,1);
   assert.equal(s.poisonRules.defaultDuration,"scene-unless-specified");
   assert.equal(s.manualResolution,true);assert.equal(s.poisonRules.manualResolution,true);
-  assert(s.poisonRules.effect.length>5);assert(!Object.hasOwn(item,"img"));
+  assert(s.poisonRules.effect.length>5);
  }
 });
 test("documented exceptions: two blunt-compatible poisons, one ingestible",()=>{
@@ -130,7 +130,7 @@ test("none of the poisons can spend a portion through the food action",()=>{
   assert.equal(actor.system.pools.stam.value,3);assert.equal(actor.system.pools.satiety.value,0);
  }
 });
-test("twelve previously missing source rows have stable new registry IDs and no approved assets",()=>{
+test("twelve poison records retain stable IDs, source locators and approved images",()=>{
  for(const [i,[name,,,,page]] of expected.entries()){
   const matches=registry.records.filter(x=>x.type==="consumable"&&x.name===name);
   assert.equal(matches.length,1,name);
@@ -138,7 +138,7 @@ test("twelve previously missing source rows have stable new registry IDs and no 
   assert.equal(row.id,"consumable-"+String(44+i).padStart(4,"0"));
   assert.equal(row.legacyKey,"consumable:"+data.source+":"+name);
   assert.equal(row.state,"PARTIAL");assert.equal(row.source,"core-rus");assert.equal(row.seed,"items-core");
-  assert.equal(row.locator,`Глава 9, Яды, с. ${page}`);assert.deepEqual(row.assets,[]);
+  assert.equal(row.locator,`Глава 9, Яды, с. ${page}`);assert.deepEqual(row.assets,[row.id+"-icon"]);
  }
 });
 test("poison sheet exposes informational dose, cost and effect without a new action",()=>{

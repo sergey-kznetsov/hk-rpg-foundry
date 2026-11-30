@@ -79,8 +79,11 @@ test("13 source-backed food and focus cards stay PARTIAL; historic F1 art is REW
  const rows=registry.records.filter(r=>names.has(r.name)&&["focus","consumable"].includes(r.type));
  assert.equal(rows.length,13);
  assert(rows.every(r=>r.state==="PARTIAL"&&r.locator));
- assert(rows.filter(r=>r.type==="focus").every(r=>r.assets.length===1&&registry.assets.find(a=>a.id===r.assets[0]).visualReviewStatus==="REWORK"));
- assert(rows.filter(r=>r.type==="consumable").every(r=>r.assets.length===0));
+ for(const r of rows){
+  const assets=r.assets.map(id=>registry.assets.find(a=>a.id===id));
+  assert.equal(assets.filter(a=>a.visualReviewStatus==="APPROVED").length,1);
+  assert.equal(assets.filter(a=>a.visualReviewStatus==="REWORK").length,r.type==="focus"?1:0);
+ }
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
  assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,360);
  assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,158);

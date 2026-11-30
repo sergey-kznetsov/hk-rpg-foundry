@@ -97,7 +97,7 @@ test("potions and alcohol remain manual and cannot be consumed by ordinary food 
    assert.equal(result.reason,"not-food",name);
  }
 });
-test("new documented entries preserve all existing content IDs and register PARTIAL, no new art",()=>{
+test("potion and alcohol entries preserve content IDs and stay PARTIAL with approved art",()=>{
  const names=new Set([...potionNames,...alcoholNames]);
  const docs=registry.records.filter(r=>r.type==="consumable"&&names.has(r.name));
  assert.equal(docs.length,21);
@@ -106,7 +106,7 @@ test("new documented entries preserve all existing content IDs and register PART
    assert(num>=10&&num<=30,row.id);
    assert.equal(row.state,"PARTIAL",row.id);
    assert(row.locator, row.id);
-   assert.equal(row.assets.length,0,row.id);
+   assert.deepEqual(row.assets,[row.id+"-icon"]);
    assert.equal(row.seed,"items-core",row.id);
  }
 });

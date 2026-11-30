@@ -50,13 +50,13 @@ test("trap exceptions preserve fixed successes, six shots, no activation cell",(
  assert.equal(r("Заводной Плевун").fixedSuccesses,3);assert.equal(r("Заводной Плевун").maxShots,6);
  assert.equal(r("Гигантский Пожиратель Глупцов").plantHearts,10);
 });
-test("existing trap IDs and new flask IDs are source-backed PARTIAL without art",()=>{
+test("existing trap and flask IDs are source-backed PARTIAL with one approved image",()=>{
  for(const [group,offset] of [[expectedT,31],[expectedF,56]]){
   group.forEach(([name],i)=>{
     const row=registry.records.find(x=>x.type==="consumable"&&x.name===name);
     assert(row,name);assert.equal(row.id,"consumable-"+String(offset+i).padStart(4,"0"));
     assert.equal(row.legacyKey,"consumable:"+data.source+":"+name);
-    assert.equal(row.state,"PARTIAL");assert.equal(row.source,"core-rus");assert(row.locator);assert.deepEqual(row.assets,[]);
+    assert.equal(row.state,"PARTIAL");assert.equal(row.source,"core-rus");assert(row.locator);assert.deepEqual(row.assets,[row.id+"-icon"]);
   });
  }
 });
@@ -64,7 +64,7 @@ test("neither flasks nor traps spend resources via ordinary food action",()=>{
  const actor={id:"a",system:{pools:{satiety:{value:0,max:20},stam:{value:3,max:3}}}};
  for(const x of [...flasks,...traps]){
   assert.equal(x.system.manualResolution,true);assert.equal(x.system.quantity,1);assert.equal(x.system.satiety,null);
-  assert(!Object.hasOwn(x,"img"));const item={type:"consumable",parent:actor,system:x.system};
+  const item={type:"consumable",parent:actor,system:x.system};
   const before=JSON.stringify(item.system);assert.equal(previewFoodUse(item,actor,{inCombat:true}).reason,"not-food");
   assert.equal(JSON.stringify(item.system),before);assert.equal(actor.system.pools.stam.value,3);
  }

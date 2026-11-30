@@ -582,7 +582,8 @@
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
       "assets": [
-        "focus-0001-icon"
+        "focus-0001-icon",
+        "focus-0001-v2-icon"
       ]
     },
     {
@@ -595,7 +596,8 @@
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
       "assets": [
-        "focus-0002-icon"
+        "focus-0002-icon",
+        "focus-0002-v2-icon"
       ]
     },
     {
@@ -608,7 +610,8 @@
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
       "assets": [
-        "focus-0003-icon"
+        "focus-0003-icon",
+        "focus-0003-v2-icon"
       ]
     },
     {
@@ -621,7 +624,8 @@
       "locator": "Глава 9, Магическая фокусировка, с. 98",
       "state": "PARTIAL",
       "assets": [
-        "focus-0004-icon"
+        "focus-0004-icon",
+        "focus-0004-v2-icon"
       ]
     },
     {
@@ -633,7 +637,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0001-icon"
+      ]
     },
     {
       "id": "consumable-0002",
@@ -644,7 +650,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0002-icon"
+      ]
     },
     {
       "id": "consumable-0003",
@@ -655,7 +663,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0003-icon"
+      ]
     },
     {
       "id": "consumable-0004",
@@ -666,7 +676,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0004-icon"
+      ]
     },
     {
       "id": "consumable-0005",
@@ -677,7 +689,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0005-icon"
+      ]
     },
     {
       "id": "consumable-0006",
@@ -688,7 +702,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Еда, с. 99",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0006-icon"
+      ]
     },
     {
       "id": "consumable-0007",
@@ -699,7 +715,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Особая еда, с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0007-icon"
+      ]
     },
     {
       "id": "consumable-0008",
@@ -710,7 +728,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Особая еда, с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0008-icon"
+      ]
     },
     {
       "id": "consumable-0009",
@@ -721,7 +741,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Особая еда, с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0009-icon"
+      ]
     },
     {
       "id": "consumable-0010",
@@ -732,7 +754,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (1/2), с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0010-icon"
+      ]
     },
     {
       "id": "consumable-0011",
@@ -743,7 +767,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (1/2), с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0011-icon"
+      ]
     },
     {
       "id": "consumable-0012",
@@ -754,7 +780,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (1/2), с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0012-icon"
+      ]
     },
     {
       "id": "consumable-0013",
@@ -765,7 +793,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (1/2), с. 100",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0013-icon"
+      ]
     },
     {
       "id": "consumable-0014",
@@ -776,7 +806,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0014-icon"
+      ]
     },
     {
       "id": "consumable-0015",
@@ -787,7 +819,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0015-icon"
+      ]
     },
     {
       "id": "consumable-0016",
@@ -798,7 +832,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0016-icon"
+      ]
     },
     {
       "id": "consumable-0017",
@@ -809,7 +845,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0017-icon"
+      ]
     },
     {
       "id": "consumable-0018",
@@ -820,7 +858,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0018-icon"
+      ]
     },
     {
       "id": "consumable-0019",
@@ -831,7 +871,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0019-icon"
+      ]
     },
     {
       "id": "consumable-0020",
@@ -842,7 +884,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0020-icon"
+      ]
     },
     {
       "id": "consumable-0021",
@@ -853,7 +897,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0021-icon"
+      ]
     },
     {
       "id": "consumable-0022",
@@ -864,7 +910,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Зелья (2/2), с. 101",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0022-icon"
+      ]
     },
     {
       "id": "consumable-0023",
@@ -875,7 +923,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0023-icon"
+      ]
     },
     {
       "id": "consumable-0024",
@@ -886,7 +936,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0024-icon"
+      ]
     },
     {
       "id": "consumable-0025",
@@ -897,7 +949,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0025-icon"
+      ]
     },
     {
       "id": "consumable-0026",
@@ -908,7 +962,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0026-icon"
+      ]
     },
     {
       "id": "consumable-0027",
@@ -919,7 +975,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0027-icon"
+      ]
     },
     {
       "id": "consumable-0028",
@@ -930,7 +988,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0028-icon"
+      ]
     },
     {
       "id": "consumable-0029",
@@ -941,7 +1001,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0029-icon"
+      ]
     },
     {
       "id": "consumable-0030",
@@ -952,7 +1014,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Алкогольные напитки, с. 102",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0030-icon"
+      ]
     },
     {
       "id": "consumable-0031",
@@ -963,7 +1027,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 108",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0031-icon"
+      ]
     },
     {
       "id": "consumable-0032",
@@ -974,7 +1040,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 108",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0032-icon"
+      ]
     },
     {
       "id": "consumable-0033",
@@ -985,7 +1053,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 108",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0033-icon"
+      ]
     },
     {
       "id": "consumable-0034",
@@ -996,7 +1066,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 108",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0034-icon"
+      ]
     },
     {
       "id": "consumable-0035",
@@ -1007,7 +1079,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 109",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0035-icon"
+      ]
     },
     {
       "id": "consumable-0036",
@@ -1018,7 +1092,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 109",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0036-icon"
+      ]
     },
     {
       "id": "consumable-0037",
@@ -1029,7 +1105,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 109",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0037-icon"
+      ]
     },
     {
       "id": "consumable-0038",
@@ -1040,7 +1118,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 109",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0038-icon"
+      ]
     },
     {
       "id": "consumable-0039",
@@ -1051,7 +1131,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 109",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0039-icon"
+      ]
     },
     {
       "id": "consumable-0040",
@@ -1062,7 +1144,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 110",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0040-icon"
+      ]
     },
     {
       "id": "consumable-0041",
@@ -1073,7 +1157,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 110",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0041-icon"
+      ]
     },
     {
       "id": "consumable-0042",
@@ -1084,7 +1170,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 110",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0042-icon"
+      ]
     },
     {
       "id": "consumable-0043",
@@ -1095,7 +1183,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Ловушки, с. 110",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0043-icon"
+      ]
     },
     {
       "id": "gear-0001",
@@ -1106,7 +1196,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0001-icon"
+      ]
     },
     {
       "id": "gear-0002",
@@ -1117,7 +1209,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0002-icon"
+      ]
     },
     {
       "id": "gear-0003",
@@ -1128,7 +1222,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0003-icon"
+      ]
     },
     {
       "id": "gear-0004",
@@ -1139,7 +1235,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0004-icon"
+      ]
     },
     {
       "id": "gear-0005",
@@ -1150,7 +1248,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0005-icon"
+      ]
     },
     {
       "id": "gear-0006",
@@ -1161,7 +1261,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0006-icon"
+      ]
     },
     {
       "id": "gear-0007",
@@ -1172,7 +1274,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0007-icon"
+      ]
     },
     {
       "id": "gear-0008",
@@ -1183,7 +1287,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0008-icon"
+      ]
     },
     {
       "id": "gear-0009",
@@ -1194,7 +1300,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0009-icon"
+      ]
     },
     {
       "id": "gear-0010",
@@ -1205,7 +1313,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Инструменты, с. 111",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0010-icon"
+      ]
     },
     {
       "id": "gear-0011",
@@ -1216,7 +1326,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0011-icon"
+      ]
     },
     {
       "id": "gear-0012",
@@ -1227,7 +1339,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0012-icon"
+      ]
     },
     {
       "id": "gear-0013",
@@ -1238,7 +1352,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0013-icon"
+      ]
     },
     {
       "id": "gear-0014",
@@ -1249,7 +1365,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0014-icon"
+      ]
     },
     {
       "id": "gear-0015",
@@ -1260,7 +1378,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0015-icon"
+      ]
     },
     {
       "id": "gear-0016",
@@ -1271,7 +1391,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0016-icon"
+      ]
     },
     {
       "id": "gear-0017",
@@ -1282,7 +1404,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0017-icon"
+      ]
     },
     {
       "id": "gear-0018",
@@ -1293,7 +1417,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0018-icon"
+      ]
     },
     {
       "id": "gear-0019",
@@ -1304,7 +1430,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0019-icon"
+      ]
     },
     {
       "id": "gear-0020",
@@ -1315,7 +1443,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 112",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0020-icon"
+      ]
     },
     {
       "id": "gear-0021",
@@ -1326,7 +1456,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0021-icon"
+      ]
     },
     {
       "id": "gear-0022",
@@ -1337,7 +1469,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0022-icon"
+      ]
     },
     {
       "id": "gear-0023",
@@ -1348,7 +1482,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0023-icon"
+      ]
     },
     {
       "id": "gear-0024",
@@ -1359,7 +1495,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0024-icon"
+      ]
     },
     {
       "id": "gear-0025",
@@ -1370,7 +1508,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0025-icon"
+      ]
     },
     {
       "id": "gear-0026",
@@ -1381,7 +1521,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0026-icon"
+      ]
     },
     {
       "id": "gear-0027",
@@ -1392,7 +1534,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Сокровища и полезные предметы, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0027-icon"
+      ]
     },
     {
       "id": "gear-0028",
@@ -1403,7 +1547,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Находки, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0028-icon"
+      ]
     },
     {
       "id": "gear-0029",
@@ -1414,7 +1560,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Находки, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0029-icon"
+      ]
     },
     {
       "id": "gear-0030",
@@ -1425,7 +1573,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Находки, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0030-icon"
+      ]
     },
     {
       "id": "gear-0031",
@@ -1436,7 +1586,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Находки, с. 113",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0031-icon"
+      ]
     },
     {
       "id": "gear-0032",
@@ -1447,7 +1599,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0032-icon"
+      ]
     },
     {
       "id": "gear-0033",
@@ -1458,7 +1612,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0033-icon"
+      ]
     },
     {
       "id": "gear-0034",
@@ -1469,7 +1625,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0034-icon"
+      ]
     },
     {
       "id": "gear-0035",
@@ -1480,7 +1638,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0035-icon"
+      ]
     },
     {
       "id": "gear-0036",
@@ -1491,7 +1651,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0036-icon"
+      ]
     },
     {
       "id": "gear-0037",
@@ -1502,7 +1664,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0037-icon"
+      ]
     },
     {
       "id": "gear-0038",
@@ -1513,7 +1677,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 114",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0038-icon"
+      ]
     },
     {
       "id": "gear-0039",
@@ -1524,7 +1690,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 115",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0039-icon"
+      ]
     },
     {
       "id": "gear-0040",
@@ -1535,7 +1703,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 115",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0040-icon"
+      ]
     },
     {
       "id": "gear-0041",
@@ -1546,7 +1716,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 115",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0041-icon"
+      ]
     },
     {
       "id": "gear-0042",
@@ -1557,7 +1729,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 115",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0042-icon"
+      ]
     },
     {
       "id": "gear-0043",
@@ -1568,7 +1742,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Предметы Пояса, с. 115",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "gear-0043-icon"
+      ]
     },
     {
       "id": "charm-0001",
@@ -5962,7 +6138,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0044-icon"
+      ]
     },
     {
       "id": "consumable-0045",
@@ -5973,7 +6151,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0045-icon"
+      ]
     },
     {
       "id": "consumable-0046",
@@ -5984,7 +6164,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0046-icon"
+      ]
     },
     {
       "id": "consumable-0047",
@@ -5995,7 +6177,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0047-icon"
+      ]
     },
     {
       "id": "consumable-0048",
@@ -6006,7 +6190,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0048-icon"
+      ]
     },
     {
       "id": "consumable-0049",
@@ -6017,7 +6203,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 106",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0049-icon"
+      ]
     },
     {
       "id": "consumable-0050",
@@ -6028,7 +6216,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0050-icon"
+      ]
     },
     {
       "id": "consumable-0051",
@@ -6039,7 +6229,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0051-icon"
+      ]
     },
     {
       "id": "consumable-0052",
@@ -6050,7 +6242,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0052-icon"
+      ]
     },
     {
       "id": "consumable-0053",
@@ -6061,7 +6255,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0053-icon"
+      ]
     },
     {
       "id": "consumable-0054",
@@ -6072,7 +6268,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0054-icon"
+      ]
     },
     {
       "id": "consumable-0055",
@@ -6083,7 +6281,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Яды, с. 107",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0055-icon"
+      ]
     },
     {
       "id": "consumable-0056",
@@ -6094,7 +6294,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 103 (С водой)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0056-icon"
+      ]
     },
     {
       "id": "consumable-0057",
@@ -6105,7 +6307,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 103 (С кровью)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0057-icon"
+      ]
     },
     {
       "id": "consumable-0058",
@@ -6116,7 +6320,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 103 (С токсином)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0058-icon"
+      ]
     },
     {
       "id": "consumable-0059",
@@ -6127,7 +6333,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 103 (С жиром)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0059-icon"
+      ]
     },
     {
       "id": "consumable-0060",
@@ -6138,7 +6346,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (Горючая)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0060-icon"
+      ]
     },
     {
       "id": "consumable-0061",
@@ -6149,7 +6359,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (С дымом)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0061-icon"
+      ]
     },
     {
       "id": "consumable-0062",
@@ -6160,7 +6372,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (Ржавильная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0062-icon"
+      ]
     },
     {
       "id": "consumable-0063",
@@ -6171,7 +6385,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (Феромонная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0063-icon"
+      ]
     },
     {
       "id": "consumable-0064",
@@ -6182,7 +6398,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (С пыльцой)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0064-icon"
+      ]
     },
     {
       "id": "consumable-0065",
@@ -6193,7 +6411,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (Кислотная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0065-icon"
+      ]
     },
     {
       "id": "consumable-0066",
@@ -6204,7 +6424,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (Взрывная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0066-icon"
+      ]
     },
     {
       "id": "consumable-0067",
@@ -6215,7 +6437,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (С чешуйками)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0067-icon"
+      ]
     },
     {
       "id": "consumable-0068",
@@ -6226,7 +6450,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 104 (С клеем)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0068-icon"
+      ]
     },
     {
       "id": "consumable-0069",
@@ -6237,7 +6463,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Заряженная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0069-icon"
+      ]
     },
     {
       "id": "consumable-0070",
@@ -6248,7 +6476,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (С ветропадом)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0070-icon"
+      ]
     },
     {
       "id": "consumable-0071",
@@ -6259,7 +6489,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Болотная)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0071-icon"
+      ]
     },
     {
       "id": "consumable-0072",
@@ -6270,7 +6502,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (С Живокровью)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0072-icon"
+      ]
     },
     {
       "id": "consumable-0073",
@@ -6281,7 +6515,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Укус вдовы)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0073-icon"
+      ]
     },
     {
       "id": "consumable-0074",
@@ -6292,7 +6528,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Ядовитая желчь)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0074-icon"
+      ]
     },
     {
       "id": "consumable-0075",
@@ -6303,7 +6541,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Мстительная душа)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0075-icon"
+      ]
     },
     {
       "id": "consumable-0076",
@@ -6314,7 +6554,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Шторм в бутылке)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0076-icon"
+      ]
     },
     {
       "id": "consumable-0077",
@@ -6325,7 +6567,9 @@
       "seed": "items-core",
       "locator": "Глава 9, Склянки, с. 105 (Философское яйцо)",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "consumable-0077-icon"
+      ]
     },
     {
       "id": "charm-0108",
@@ -8192,6 +8436,2114 @@
       "height": 256,
       "format": "webp",
       "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "consumable-0001-icon",
+      "contentId": "consumable-0001",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0001.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "60d6eb34ce3191599037b3225c5df129fa069e2f4fe4789376df81b4df1a7a7b",
+      "gitBlob": "54b19e1e7847a61ba4b7913c1f4e561c2ec9cf59",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0002-icon",
+      "contentId": "consumable-0002",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0002.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "5f5b6d69055d71577cc028b835cf2d7f0f8705c65bbccf4ce2303c54112dfbe6",
+      "gitBlob": "12fd34cef7c4acd3846666272c0c71cce903a45b",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0003-icon",
+      "contentId": "consumable-0003",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0003.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "4943e424ca4761e9d31b0e60e5aae74dabc2d0d431a62c15228fcd768cdf4d29",
+      "gitBlob": "54f98416c1b63f0605d1b4304adc8cf1a879c086",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0004-icon",
+      "contentId": "consumable-0004",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0004.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "fbc8722a5829ca1439ec5f940c23f4251b05656a28eabfae4b2b32232003e856",
+      "gitBlob": "d694a03f78af57686815bcc1d2811ef05f600b09",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0005-icon",
+      "contentId": "consumable-0005",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0005.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8c916e540c4e6c4864cfbb3bce91496dc6c79df90965f278a8b5ad75afc37f4f",
+      "gitBlob": "6c1d891450df408ba83a273164e3da4041104a5b",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0006-icon",
+      "contentId": "consumable-0006",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0006.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f8fc21e804751be714e4fee3cb12f418039d21f85a8dc8bc2019d9a723b6de64",
+      "gitBlob": "029841b9219230432e897fed71a14262c2d5dbc2",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0007-icon",
+      "contentId": "consumable-0007",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0007.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0c08872137d3a51a66f69df0a80f0ef0f8330b5f19bdf2ac7ecd78ba8f98de8c",
+      "gitBlob": "f9348e7c540f6b06056b160ddaf0ca0a2a4f7266",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0008-icon",
+      "contentId": "consumable-0008",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0008.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "02f9e2eb1e2779ba9715ff34b18890a811093069093627aaaec9731ade487f0e",
+      "gitBlob": "72ef2ef87c14457abe5836601b5c8b1d9f63b0d4",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0009-icon",
+      "contentId": "consumable-0009",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0009.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F2** согласовано», новый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F2-v2, generation ID 1aa9f334-b429-4227-a956-6ec6b98acabc; исходник SHA-256 2b396e04987b1375c7281a25b39bdd09ab5365ad9914ea12effbf8b468927e2d; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1845823c61d2aefd2ad5d6051b69a91ec9afe2d2b944006179fb1a16b9bbbae7",
+      "gitBlob": "df6c6de5d5faf2f62765f2ad24cc68837cfd862d",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0010-icon",
+      "contentId": "consumable-0010",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0010.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b8b72aa4c7b1b08b4834dabe680adc5f96e826926c4f3ccc8f5e8a9e23f55098",
+      "gitBlob": "7f6df079eaf757f604e2ccc8a398c1935bf8ee66",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0011-icon",
+      "contentId": "consumable-0011",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0011.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "ec555e115552de581f48deb83ddb4eda808281990ae672842392b721c19baeec",
+      "gitBlob": "eb43e162f074d63b99fe0e9f8606d864751ecd4e",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0012-icon",
+      "contentId": "consumable-0012",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0012.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c2b2c5d1efbb448b90a8fb323bdf727aaa2526c7b699f5336cae58e8c53bd1fa",
+      "gitBlob": "25423036a52de92eb318320d6ef9d4c6b2ee6483",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0013-icon",
+      "contentId": "consumable-0013",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0013.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "ada05824fc35da140569fea6c4575dc7043617178ef8d54f89b368a8e3f87f29",
+      "gitBlob": "67c2a8c5b74b11e33d3e954fb26d5cd6aeb6d2ae",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0014-icon",
+      "contentId": "consumable-0014",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0014.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "9272991d2c7589acee6df1f2706e8631bbe81725c914d4b8ee4968a78fcc1e87",
+      "gitBlob": "248927cf92c5442000bd17302b8ce708a2fa3d61",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0015-icon",
+      "contentId": "consumable-0015",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0015.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "43483ed19d626df1ea5d472ee9c5bbd9a06a65c846cc69c044bdcc434de7cd70",
+      "gitBlob": "10238425f505ad338f488c19d5f914bd587700ce",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0016-icon",
+      "contentId": "consumable-0016",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0016.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c77228099199e1cb62c5f83113cf4ffe2a70d21dac36b6d0bac00f1a57bdd6a6",
+      "gitBlob": "903da82a99f16f333936cb7b43e00ec7b432c350",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0017-icon",
+      "contentId": "consumable-0017",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0017.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d00505c24a3f308007a9042241c3a9007d0da36fa9f45774ae08805441f4bcde",
+      "gitBlob": "bf22cb0c160f54dd4d4b648b7abe8a6757019e74",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0018-icon",
+      "contentId": "consumable-0018",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0018.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-A из девяти зелий.",
+      "provenance": "Оригинальная графика проекта, Z1-A-v1, generation ID 43bb2bc3-fd62-40c5-bb2a-bc4ff7253c5b; исходник SHA-256 ce0bfd6277dfbbd637041c1f5bd8b3e12ffb7c551359386b23180cfefac9abfc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "effe09feaa7b67705cd4179a8e7246bad1b21bcad3d3fb13fa149a05266c6d2c",
+      "gitBlob": "c5a961f03da5ff26a232dddedf1c3ac413ca7041",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0019-icon",
+      "contentId": "consumable-0019",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0019.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-B из четырёх зелий; порядок слева направо.",
+      "provenance": "Оригинальная графика проекта, Z1-B-v1, generation ID bd699ceb-4bb6-4308-9bfa-e2578cdceab6; исходник SHA-256 9132f79a04cc9b39f806f9b80424314782ef724a9b356c516d9834648492a03f; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "cc4e2111e9739b5230a423c3ae63c7190c74c405699a4e26cad6cc5cf8f1359d",
+      "gitBlob": "494700b1b2e77816c513340789c2568134391135",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0020-icon",
+      "contentId": "consumable-0020",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0020.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-B из четырёх зелий; порядок слева направо.",
+      "provenance": "Оригинальная графика проекта, Z1-B-v1, generation ID bd699ceb-4bb6-4308-9bfa-e2578cdceab6; исходник SHA-256 9132f79a04cc9b39f806f9b80424314782ef724a9b356c516d9834648492a03f; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c87ea84707ec2f8d022dcae191e2321653b03162a75114bc590724ac13cab0c5",
+      "gitBlob": "303f5b92c97c0792892b953af4b9690d6cda8aad",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0021-icon",
+      "contentId": "consumable-0021",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0021.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-B из четырёх зелий; порядок слева направо.",
+      "provenance": "Оригинальная графика проекта, Z1-B-v1, generation ID bd699ceb-4bb6-4308-9bfa-e2578cdceab6; исходник SHA-256 9132f79a04cc9b39f806f9b80424314782ef724a9b356c516d9834648492a03f; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c7e6efe69fef7af777a07aabc22c131b29e932b10e1cad456c561424d8c7ba34",
+      "gitBlob": "bbe364200b9fef34bc0686628d1dde8236e16025",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0022-icon",
+      "contentId": "consumable-0022",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0022.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист Z1-B из четырёх зелий; порядок слева направо.",
+      "provenance": "Оригинальная графика проекта, Z1-B-v1, generation ID bd699ceb-4bb6-4308-9bfa-e2578cdceab6; исходник SHA-256 9132f79a04cc9b39f806f9b80424314782ef724a9b356c516d9834648492a03f; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "45d78b1a51ed0d0d28a711d548465a19bb824534fd05f657117969212918dc56",
+      "gitBlob": "3224438c7c8e1fb517acfb52f1a682d723ffe352",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0023-icon",
+      "contentId": "consumable-0023",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0023.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a2d1872d907978df64f17fd6134bbc2e1aeaa3932d11e4ea473e453aaca94f91",
+      "gitBlob": "8dba6b363ed8580dbd6cc45cdc67fda654c10e4f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0024-icon",
+      "contentId": "consumable-0024",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0024.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "e213bc210592fa643fe9be751cb0090a6bda13a740e43062e0ad36383c55c7de",
+      "gitBlob": "f7a019d4ee3db25d172906654e4d0d86129e41ab",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0025-icon",
+      "contentId": "consumable-0025",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0025.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f3577e6b550604323909054a61c7181ce051e09f4a963ae36584ba0d49f202d0",
+      "gitBlob": "9414fb90f849c5f911935c40192e8641d9487cf2",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0026-icon",
+      "contentId": "consumable-0026",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0026.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "e36eea8aae83ad8fad21fddf6ddb6b7326b08b21e72ce5453c6ce7dde95a6f1a",
+      "gitBlob": "ee032d193da39dd7e841453d5d47a98f4e05785c",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0027-icon",
+      "contentId": "consumable-0027",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0027.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b0747427b83d7c6c318b81cf6259eb40e9270eda76aefea845d4e11efbffa412",
+      "gitBlob": "8ee19d8e1faf3843d1e772009f679c9cf9c95b6f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0028-icon",
+      "contentId": "consumable-0028",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0028.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8963ed3026230f785e0e9982697a19855c6e050efbcc8d74cb084066184a23d9",
+      "gitBlob": "8b31258748a5f593ee20563e9b9f1bcc0161f199",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0029-icon",
+      "contentId": "consumable-0029",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0029.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "9403e61e403bb404e3e1e550624616f6faa6a604628363e22898c6f1348d158e",
+      "gitBlob": "24c48a17e400d33ecb62dc80ec0dd2843d5bcd5f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0030-icon",
+      "contentId": "consumable-0030",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0030.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил A1, лист из восьми напитков 4×2.",
+      "provenance": "Оригинальная графика проекта, A1-v1, generation ID 1041b96d-2e0a-447e-b4d0-47babf571a51; исходник SHA-256 618869fd472041f5da6c959da0dcc32d961ccf7e33ca9e1c99ab0604b55f34cc; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "02a6ff427b70f0fafff0e05d8198f14b049dc2ba740e5edb968dcfd410323f30",
+      "gitBlob": "ebcd172a4898efc259b2d64fb872f1ee1116036f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0031-icon",
+      "contentId": "consumable-0031",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0031.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "31d35a4db06a311aa9db4a4898451bfe39ed2d0e452688a5082589bbfed68777",
+      "gitBlob": "7147119fdfd54e0ea5c7494bc46abfe334ed5fa0",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0032-icon",
+      "contentId": "consumable-0032",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0032.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2fe922bccd57e940a8d844da51f653f82fa960832975f66b8100448f3d5ca820",
+      "gitBlob": "58e180122e52778b7aeda6a9b5d7bc2fd11b9bd6",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0033-icon",
+      "contentId": "consumable-0033",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0033.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a68e53aeea0f16cdf03a8629810dd03f33e487f0430a9475e513548475b90c61",
+      "gitBlob": "2e7f4a7bc40f16d20af32dc0d8e5a77a0219a0c7",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0034-icon",
+      "contentId": "consumable-0034",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0034.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d6bae8e3092947b74888dd5d4f4506accbf0369fd0b64dfabd4a0c9c53230602",
+      "gitBlob": "070a13708fbd568fc403b772fcc3aefc3fd9c3b7",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0035-icon",
+      "contentId": "consumable-0035",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0035.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "3834da6c61049926518bf59f4ad3e4beb02f887fe4c3e81712e62a9c842ac7ee",
+      "gitBlob": "ea3035e24d42a6e283cbeaf495a58207ebcd039b",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0036-icon",
+      "contentId": "consumable-0036",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0036.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "cce04a6761ad69639d391c6b1d58ec8a2a145b63ab46a8ac80beb42f5f61d215",
+      "gitBlob": "18f4761dd683758d7f632546aa33e3731d0d7cd0",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0037-icon",
+      "contentId": "consumable-0037",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0037.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d7536ceafd383879287b0f8f5df0140d9f2af112b4dee49994c69aca4bc39e71",
+      "gitBlob": "10daf0bd6f42dc7141eb7ebadf3bc7c7da55690e",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0038-icon",
+      "contentId": "consumable-0038",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0038.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "78ec774beeb05b9384bd0903dcd47ee6e5cf5198dbd24ac482d99a9b6be99c63",
+      "gitBlob": "e1c286ae36c0388d3f369d5cbc0aba182bad0a1f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0039-icon",
+      "contentId": "consumable-0039",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0039.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-A; новый лист 3×3 с документным соответствием, не прежний неподписанный лист.",
+      "provenance": "Оригинальная графика проекта, T1-A-v2, generation ID 696e69cd-982b-4d04-8a03-c69cbef7eba1; исходник SHA-256 186e83392bf1b1ed1b0055c6a3fc078c7fba4eb836772cf248071fe679e1f695; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0c7e9394b25aa870d6726fddc45a1c35065a96fb17e8439727b08ecee23bd88c",
+      "gitBlob": "34a9c3339d6cd3546eebaf64958d65da6452b410",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0040-icon",
+      "contentId": "consumable-0040",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0040.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-B, лист 2×2.",
+      "provenance": "Оригинальная графика проекта, T1-B-v1, generation ID 6609af9a-a631-4640-902d-21d3f7505a82; исходник SHA-256 f3d9b680a1326328ecde4314482d8fd71d82c994c7f6187e48fc86d901b23648; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "629d55be7a8442dcd71f0a03e2544d2de24213f8f560c3bd82847c12ce5a247f",
+      "gitBlob": "6503d479662cc61a784df9fa236e51877a85f222",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0041-icon",
+      "contentId": "consumable-0041",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0041.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-B, лист 2×2.",
+      "provenance": "Оригинальная графика проекта, T1-B-v1, generation ID 6609af9a-a631-4640-902d-21d3f7505a82; исходник SHA-256 f3d9b680a1326328ecde4314482d8fd71d82c994c7f6187e48fc86d901b23648; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7bb74db040c2c66b3cd932ddd73bafc722755ab92ce6af376f4ec9eee9a761d0",
+      "gitBlob": "bcae822dfb03e5cd85bfac3d57498aa5253f76e6",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0042-icon",
+      "contentId": "consumable-0042",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0042.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-B, лист 2×2.",
+      "provenance": "Оригинальная графика проекта, T1-B-v1, generation ID 6609af9a-a631-4640-902d-21d3f7505a82; исходник SHA-256 f3d9b680a1326328ecde4314482d8fd71d82c994c7f6187e48fc86d901b23648; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "40f8db599a1f4e6f82256f00976e6a5774bcf967e44cca472dfc40c1d6620ce8",
+      "gitBlob": "e9f7ad150680c808dd9fcf86d4f4c9c8a27141b4",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0043-icon",
+      "contentId": "consumable-0043",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0043.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил T1-B, лист 2×2.",
+      "provenance": "Оригинальная графика проекта, T1-B-v1, generation ID 6609af9a-a631-4640-902d-21d3f7505a82; исходник SHA-256 f3d9b680a1326328ecde4314482d8fd71d82c994c7f6187e48fc86d901b23648; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "29ff4140328437fe816e206e4ff57a10188678691999984c9ff72fba3ec70fb2",
+      "gitBlob": "c674b635e69d2cb34394e93e3edbecc00482f2fd",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0044-icon",
+      "contentId": "consumable-0044",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0044.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f2f7ef09b30c387a6877ec650472057c3bc71e29ffd354052308a6add9105db5",
+      "gitBlob": "1c232196dd086f457d5a5f700693ba17f68a91e7",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0045-icon",
+      "contentId": "consumable-0045",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0045.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1715a5be5d9d6c6a3a8acf9c90afa36423f49881c574a2ddd6dcb051bd0d5cff",
+      "gitBlob": "5cc7c1f68ee51a3d30dc4234f0b251a45d1febf9",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0046-icon",
+      "contentId": "consumable-0046",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0046.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0f41170b8b6732c445e5cd2a90c47137d4dc9840237e0be8f0d9c7f6a7c24673",
+      "gitBlob": "a152611d06f9e9e114c67394613d39705b977089",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0047-icon",
+      "contentId": "consumable-0047",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0047.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "21113c05dc3c1bee32edd2265580c6f356fba27afc260111da3d38aaf23b2135",
+      "gitBlob": "c3a0261445dc8272bc8627eefe132cee548d8d27",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0048-icon",
+      "contentId": "consumable-0048",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0048.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a5eb567d29859687bfce8e8b8e73ea993b7e92ead0d0ba7061ebf0986bdf798a",
+      "gitBlob": "949531ffad8ba7c5ab7489aa22b75a518e947664",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0049-icon",
+      "contentId": "consumable-0049",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0049.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "61cf01025bcee2d77dbc1c2c14ad7c0e9119bd32684135aad5c2a0bd0399cbfd",
+      "gitBlob": "dedd0d6b3348c01dd0e962dcf7067387ed0d6008",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0050-icon",
+      "contentId": "consumable-0050",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0050.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "14dd4e2878f32bc5a9e829bab02c5151e748536a68bbc65f920bff154d3a60bf",
+      "gitBlob": "4fd5017f448ba435a09642f5b58e132d32d89b71",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0051-icon",
+      "contentId": "consumable-0051",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0051.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2c9bf246de95bc25ba030e19e7509ed55999dbe50822fe7ff4d0db0b21754402",
+      "gitBlob": "767efa7e2643d017fca1ddcefc9cdab5505006e0",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0052-icon",
+      "contentId": "consumable-0052",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0052.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-A, лист 3×3.",
+      "provenance": "Оригинальная графика проекта, P1-A-v1, generation ID 80534470-a4ef-434d-8880-1cfa7afd81a5; исходник SHA-256 35cb4a661686ee71f4430c9b69d008b491b1eabf20e46b3d5cffbc69ef8e18b6; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0a69211bb829a2a3d16ba75d92ac6deacb5d411842eda749aaa9e3b8aa596c92",
+      "gitBlob": "ace237899053c96156a6e4fe33f2de342aa80bf6",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0053-icon",
+      "contentId": "consumable-0053",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0053.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-B, лист из трёх ядов.",
+      "provenance": "Оригинальная графика проекта, P1-B-v1, generation ID e6798617-459f-48a4-88e4-83f8438e92ac; исходник SHA-256 8efc4291724dc903ceac6131f695bd89aa36208f73dd54e9eb9a96f56844821e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "9ed5e46de1b225584c8b342b1e4a5b2f611385cf524d27f0f69d9a1c1348575e",
+      "gitBlob": "9c1ca063f8dffaa5b5530b2462547d787a5260d5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0054-icon",
+      "contentId": "consumable-0054",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0054.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-B, лист из трёх ядов.",
+      "provenance": "Оригинальная графика проекта, P1-B-v1, generation ID e6798617-459f-48a4-88e4-83f8438e92ac; исходник SHA-256 8efc4291724dc903ceac6131f695bd89aa36208f73dd54e9eb9a96f56844821e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "48ecef639bc5445b348613084ce062753275ddc48166178291fd10c8c9752551",
+      "gitBlob": "a2957269142115163ca52d2038ce7ca93244f394",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0055-icon",
+      "contentId": "consumable-0055",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0055.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил P1-B, лист из трёх ядов.",
+      "provenance": "Оригинальная графика проекта, P1-B-v1, generation ID e6798617-459f-48a4-88e4-83f8438e92ac; исходник SHA-256 8efc4291724dc903ceac6131f695bd89aa36208f73dd54e9eb9a96f56844821e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "45056d278f5c48c25a65404242989f1dc543a88113b84ee7fe2315dc9d0d8867",
+      "gitBlob": "02f3146b260b35add59481ff643a921d7f15fb8f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0056-icon",
+      "contentId": "consumable-0056",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0056.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b4111074f0ccd5a46549d49b0c3af8c1b8f31198e1e410b14cbb70e72837eef5",
+      "gitBlob": "17772a7cf59562a81fa99c8b2f148017b64cfc12",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0057-icon",
+      "contentId": "consumable-0057",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0057.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b31d9e3cfd24a7453f94354b380a5c52468621c4f03d50455d45f5c22735ec14",
+      "gitBlob": "c36bedc63f86bba46702f3934a0cf569dc1273b3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0058-icon",
+      "contentId": "consumable-0058",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0058.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "86c31ca7a58153a2c3ca6165cbfc2164b6d0b51ecf9c93ae0b71253a324ebef4",
+      "gitBlob": "17a97e31020af4dcaffd10b49cfe4616abd3b995",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0059-icon",
+      "contentId": "consumable-0059",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0059.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "ef30c3214b6fdcfa4158d3012974a87e1533b7edde75155a019861188b81ad51",
+      "gitBlob": "a548257ad2711cf8ce15c6d085f55cd5a7476b7f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0060-icon",
+      "contentId": "consumable-0060",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0060.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d44dbbd0369ec8abf5b214f1aa9c8de6732b6ae4cd5d8fde996c30b57d740316",
+      "gitBlob": "1ccc5cd523f5306c91bc3fe3eef69758b65c4387",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0061-icon",
+      "contentId": "consumable-0061",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0061.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c6e24209cf2b2d413e875877cd2c99846b3551e06e243d835d611b21ed4472b9",
+      "gitBlob": "04fae9395b956f90683d978946b9ca52f91e312e",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0062-icon",
+      "contentId": "consumable-0062",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0062.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "eee812624c526a21fcbcb42d4f723361d5c4ed1079b54507a2ec13a6ae641dc8",
+      "gitBlob": "d0f9fdae107f43089175922dddc05af1b0079ac9",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0063-icon",
+      "contentId": "consumable-0063",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0063.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "449fb59b61096d49ad1d87f95b3c209963d3b2566b5fd39bea8496a950bf4f5e",
+      "gitBlob": "419a241c5fe57a177a1555c0bb53cd64876de7ca",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0064-icon",
+      "contentId": "consumable-0064",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0064.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «склянки согласованны»; согласование только 9 показанных склянок с явным соответствием",
+      "provenance": "Оригинальная графика проекта, F3-v1, generation ID 65116c29-e52c-4a73-91a6-fa4077716666; исходник SHA-256 c320d24a01ca4d90ba0fc91537ec32a958fa696740307d06ea819c4bfc83d35a; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "632a4b2fed5aa5a2bff9b94d4b8b2c07842673650a0ed1ad2a3c2c3c49250f98",
+      "gitBlob": "3b1eaa2fca7cae54a05fc1ca1c2ff39fb5ce0b8f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0065-icon",
+      "contentId": "consumable-0065",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0065.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a8f6eaad664fe0c51f18014e976e96924ffff95e6c9f9cb7cda5e84197072f50",
+      "gitBlob": "ae7b53abbab0a9fad8b151c69ada94f3a70531be",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0066-icon",
+      "contentId": "consumable-0066",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0066.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b9db60eab1d6b4ca66534c0221d13871c1a25e716890b3b7334cc6e2fea22267",
+      "gitBlob": "989fb9c8a16b4ce3661001f44b7e9e9851f6e825",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0067-icon",
+      "contentId": "consumable-0067",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0067.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "41dbe5cd2334853a2901aad01c0541c8dd051a423a9897f533b871c1fc4e4e1b",
+      "gitBlob": "de95be36c1a999733e1714033330948c2c739841",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0068-icon",
+      "contentId": "consumable-0068",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0068.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "ea1b3bef5bef834d4c1f25c9f0bdf54461b51cb8863ee9ff81169a2f8c82fdd7",
+      "gitBlob": "da29a52c1d6b55459613f54d398380571437d082",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0069-icon",
+      "contentId": "consumable-0069",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0069.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "51b8616270d7a097f16560af06a1bec796625df4c60ba29e891075561a69e397",
+      "gitBlob": "445a08e69fc47ffa6e33168c3a67b16c9371fc2c",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0070-icon",
+      "contentId": "consumable-0070",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0070.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7821c8267d62ecb4b879393e0c8be903889e28de9265882581cbba9379faf811",
+      "gitBlob": "78a0d176fca21d964491e3d44e2568cd7ec9330a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0071-icon",
+      "contentId": "consumable-0071",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0071.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d03eec2bcfcd170c396f4c67daef0ce202ab502bc075b569d26d291113b305d6",
+      "gitBlob": "2087e3ae5354ca9942c8c16ac9b68e1498f0a023",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0072-icon",
+      "contentId": "consumable-0072",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0072.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "31d0afe03bddb02870ecf5c78a615be4a12d85e2008db6d84be80afa8b646571",
+      "gitBlob": "1c7fd0579900c97f29be85dbfe983da8d922abb9",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0073-icon",
+      "contentId": "consumable-0073",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0073.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-A** согласовано», только первый лист 3×3.",
+      "provenance": "Оригинальная графика проекта, F4-A-v1, generation ID b8061f8d-6c09-4d49-ae8f-846f3f279ca0; исходник SHA-256 551e4b15c3051e199dd28ef09e9de8c688e4200e7cdfae8851a3273f143b9b07; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "16316451e66b0949bc3b63c63b4a0786c6c5dc97015c5539cb43b46d8b5c5732",
+      "gitBlob": "77291274f3e0093f75ded6f8f6982b117ce16272",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0074-icon",
+      "contentId": "consumable-0074",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0074.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-B** согласовано», только новый лист 2×2.",
+      "provenance": "Оригинальная графика проекта, F4-B-v2, generation ID 5165d26d-44a2-42cf-83d2-0ca161691396; исходник SHA-256 c4da4ff3ce94bbdd33aee80e9ce8571102bdd21fd33bbbf4749860e040ab7187; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "faa2c19aab4f2a560ac540543d44743def20dde32fcbb6c01a4bed9d0e5b25bc",
+      "gitBlob": "c0c7af1a9b1b85a8acdd31417d674c501c48d9d2",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0075-icon",
+      "contentId": "consumable-0075",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0075.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-B** согласовано», только новый лист 2×2.",
+      "provenance": "Оригинальная графика проекта, F4-B-v2, generation ID 5165d26d-44a2-42cf-83d2-0ca161691396; исходник SHA-256 c4da4ff3ce94bbdd33aee80e9ce8571102bdd21fd33bbbf4749860e040ab7187; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "39ee6936dc50dc4e761044dc9c0bbf2dd20e1aa3ced91a65a9528b5639a46820",
+      "gitBlob": "bcc56e357fbf3f648c82ade55d6ab6b0ae01fbab",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0076-icon",
+      "contentId": "consumable-0076",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0076.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-B** согласовано», только новый лист 2×2.",
+      "provenance": "Оригинальная графика проекта, F4-B-v2, generation ID 5165d26d-44a2-42cf-83d2-0ca161691396; исходник SHA-256 c4da4ff3ce94bbdd33aee80e9ce8571102bdd21fd33bbbf4749860e040ab7187; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "56e5cbd7ae5fbb0538c814143969cd38fc7e1bdc7420931db03db9c8315cfe93",
+      "gitBlob": "68ec5a75ac7b42498a05685765cd06baee84ff43",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "consumable-0077-icon",
+      "contentId": "consumable-0077",
+      "kind": "icon",
+      "path": "assets/items/consumables/consumable-0077.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил «**F4-B** согласовано», только новый лист 2×2.",
+      "provenance": "Оригинальная графика проекта, F4-B-v2, generation ID 5165d26d-44a2-42cf-83d2-0ca161691396; исходник SHA-256 c4da4ff3ce94bbdd33aee80e9ce8571102bdd21fd33bbbf4749860e040ab7187; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7aeb6ac5a42955041a73ab8d07bbf58a83400e44bb5c2f8aa81a5938e13bd8da",
+      "gitBlob": "590a82d4d3d96cf315d6449f0afcbf09e3e1341e",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "focus-0001-v2-icon",
+      "contentId": "focus-0001",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0001-v2.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «F1 согласован, давай дальше по загруженным предметам»",
+      "provenance": "Оригинальная графика проекта, F1-v2, generation ID dc7f6ac9-670c-46a8-9ffc-0d8e7c1ee8f0; исходник SHA-256 44f22a1c7732293d9aeff8fe7a27d95e78c298dcd40195880899456ebd7623a1; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "fc7039658b028d0e4abe3d94b07a0add8d2ee16b6746ce4b699c193e28a38c4d",
+      "gitBlob": "f3a3ba1688ad8640d4b4551e76290b614c423e51",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "focus-0002-v2-icon",
+      "contentId": "focus-0002",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0002-v2.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «F1 согласован, давай дальше по загруженным предметам»",
+      "provenance": "Оригинальная графика проекта, F1-v2, generation ID dc7f6ac9-670c-46a8-9ffc-0d8e7c1ee8f0; исходник SHA-256 44f22a1c7732293d9aeff8fe7a27d95e78c298dcd40195880899456ebd7623a1; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "eef54fc6320aa1b1ca242cde0c781e5e402f1f819cb43a604521fec08bf77757",
+      "gitBlob": "f4b73993b12f023ea298ea78b78731d1f6ed558d",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "focus-0003-v2-icon",
+      "contentId": "focus-0003",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0003-v2.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «F1 согласован, давай дальше по загруженным предметам»",
+      "provenance": "Оригинальная графика проекта, F1-v2, generation ID dc7f6ac9-670c-46a8-9ffc-0d8e7c1ee8f0; исходник SHA-256 44f22a1c7732293d9aeff8fe7a27d95e78c298dcd40195880899456ebd7623a1; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a05f69fb9cae24315490c48a443f0709da5455447d3e49eb86abf29583c13bd5",
+      "gitBlob": "31ac6397c59cac25a39acb3418401af255de14be",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "focus-0004-v2-icon",
+      "contentId": "focus-0004",
+      "kind": "icon",
+      "path": "assets/items/focus/focus-0004-v2.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: «F1 согласован, давай дальше по загруженным предметам»",
+      "provenance": "Оригинальная графика проекта, F1-v2, generation ID dc7f6ac9-670c-46a8-9ffc-0d8e7c1ee8f0; исходник SHA-256 44f22a1c7732293d9aeff8fe7a27d95e78c298dcd40195880899456ebd7623a1; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "6c6d39fb824b4170bd12221718a7e1391dafaf19d71ffdb0344bd4dfe68cbe88",
+      "gitBlob": "a7fe910b8f6721b0ea7e531ed8206205a2dcaa5f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0001-icon",
+      "contentId": "gear-0001",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0001.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "37791d524230a6a7c4aa915b613c795ea26d8f2699a4e3773e6ace823b8efa0f",
+      "gitBlob": "0fd6b6b6626fd86944529999dd09742bb9f5f8d6",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0002-icon",
+      "contentId": "gear-0002",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0002.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d8dcda7d8b150d9ef4d835314b030215ad5574d4ab1fa0cbcb2a233fc7dad8df",
+      "gitBlob": "ecd147f775213b1f3eb8021230a4c17ab6b10834",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0003-icon",
+      "contentId": "gear-0003",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0003.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1294cf78dde323e40b966d4ea165aaa1b83f0b4c59680b271f174c33b3d3f1d7",
+      "gitBlob": "54e717b78653679e85ba478531f8e73ca0da3ec5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0004-icon",
+      "contentId": "gear-0004",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0004.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f8e23974c0fa9fa55db4cc62c1c9ac01725120a78c3c01eee41fee0f076d8399",
+      "gitBlob": "c8395029cd1816444ad1a0802e085ea3fd1e9d6b",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0005-icon",
+      "contentId": "gear-0005",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0005.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a92078f3698954b1bd1dd441ff230b08dc1aa14bacf41021628bacb0485cfe4c",
+      "gitBlob": "d0401c2c461cb73a2a57ea93414145ebe4a1e66a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0006-icon",
+      "contentId": "gear-0006",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0006.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7d3bfbf8c7255690ffa39c64f25e00a146039ace82e7829decbb8ff026ff73af",
+      "gitBlob": "9272ae971ca27325520b23ae99281ae8d3f925b9",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0007-icon",
+      "contentId": "gear-0007",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0007.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "50a30d1a7a4102f50c1a6a7fcb2a12f130af41a1423c715725b7d355ba3af5e0",
+      "gitBlob": "f2e3d17ac223afc7301f059dc4ac966b4746cf6f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0008-icon",
+      "contentId": "gear-0008",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0008.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8ea2d0238952163119aa6ad4cf4b22b7b6435d7f35719792aa9750192f628bd6",
+      "gitBlob": "3d93187742a5b20516c97c9d3eb472a9dc9a03a4",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0009-icon",
+      "contentId": "gear-0009",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0009.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1b5dc773595bd420dc2e4e376b56adfb18ce1d9030189fc3e02f9c9f1bebf841",
+      "gitBlob": "7b99b7cdb3f39b77784e3ecb24098ab4222bdb83",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0010-icon",
+      "contentId": "gear-0010",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0010.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G1, лист из десяти инструментов 5×2.",
+      "provenance": "Оригинальная графика проекта, G1-v1, generation ID 922d0183-b8cd-4b87-be7a-24d2e48422b8; исходник SHA-256 519e11045ae58c21bae65f32e4f0d36becba370cefedec02db16d6b9514fd8d5; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c66a12b9bc35141345d539dbe95bb3d198bc095db511e91943ebe3f0632c38e1",
+      "gitBlob": "170875edada19c1b3f895f78d894d11124ef5659",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0011-icon",
+      "contentId": "gear-0011",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0011.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "44c4d61689cbc78ace59f7ad11bcb7e0fa6786f616ea9d82ccf05d0c1e318b7f",
+      "gitBlob": "5941324e396eb0affd5984b2da53c2c619799dbf",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0012-icon",
+      "contentId": "gear-0012",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0012.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "fd194ce8f5a086038d65d8dd1a9dd112996d313781cca00d0f38f17049a4216f",
+      "gitBlob": "0cd8320b9404bb8bf6a62df47d6b54b8deb403ca",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0013-icon",
+      "contentId": "gear-0013",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0013.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "1e5012092a7e12bf92c4335738f0a1aa74636104842b3936bcdff266ecf56775",
+      "gitBlob": "c1a6ba825f01e9bb9f5a0b1a43ad21db27d77d23",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0014-icon",
+      "contentId": "gear-0014",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0014.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0cb29535c2935a2e24ea523d6f3fa724f1eacaa603b2c13af9c27bb10fbe09c7",
+      "gitBlob": "d5899508733945f1cc3cbf1af3e607d559322d22",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0015-icon",
+      "contentId": "gear-0015",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0015.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a791f3a1f15db4f0755dec3a935c88dd188cc73c05cbafea99c14b496db57549",
+      "gitBlob": "889887edfee611bb0e1b9f17db2770ad7dbf1559",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0016-icon",
+      "contentId": "gear-0016",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0016.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "df660bd389d67d0d4bb1f0f02cb6a4b554d6434c57b97e07c495c4db79628aa9",
+      "gitBlob": "7d314cdeda8cf2b1e67e14ad1cbbb5d4706f64eb",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0017-icon",
+      "contentId": "gear-0017",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0017.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "e9b1b4c9850f2af9b7387ffe3c631f24f0979b2d04c1e94e04f4d5b53ac1d3b4",
+      "gitBlob": "807dddad1c17a84a964cafd4516170bd35d46d80",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0018-icon",
+      "contentId": "gear-0018",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0018.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "90fee5713dde01923e231dc1ae4b8435c985f358542bda8db1eaba62b7427ca7",
+      "gitBlob": "f06801078e0566372ea5d1d0154bf3cc5c758826",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0019-icon",
+      "contentId": "gear-0019",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0019.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-A, лист из девяти полезных предметов 3×3.",
+      "provenance": "Оригинальная графика проекта, G2-A-v1, generation ID bd6d3400-bfd9-475e-b8cb-0a2b35d799d4; исходник SHA-256 1e1a80150c5fb4343359cabb20c1af4112cc3e48030d188d0cfc663fa72eaa7b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b5694f3ae81d60af86c1fc0eb2a3a93b9768a3951ac131379a30638bec5f4046",
+      "gitBlob": "b22e40eb95d52067539f3d0982b9d23396ea5aac",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0020-icon",
+      "contentId": "gear-0020",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0020.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "85a41163af4e23e641f44a676e2bc90d63a45300883c43a0ab0c7d57db2678b7",
+      "gitBlob": "f4b33cce6f91ddb18ed9b4fc2d4d8c41993473cf",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0021-icon",
+      "contentId": "gear-0021",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0021.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "aadd11a2416e072d11cccb06ee52678f38a34a140331cf49617798df56a00ca2",
+      "gitBlob": "e89153080a4181cd71f6ffca6339390313f122fb",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0022-icon",
+      "contentId": "gear-0022",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0022.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "86beade475374d3592094c6542d261224febf1f596e82d4571c3c3686dec7c07",
+      "gitBlob": "5d2c7d17a14b3735bffc9a61aa7bb86bb7ca75e8",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0023-icon",
+      "contentId": "gear-0023",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0023.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c19208b1df1f12dfbca52c6d9faaf07c4e8c2bbdc921a7f95f1117daa5bd86a8",
+      "gitBlob": "a0d91f5054a63ecd9f4020c61f1cab18c66c6e2d",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0024-icon",
+      "contentId": "gear-0024",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0024.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "3f78335ed7b1e1c418415a9ec1dd5269b7cead4e258dc95fa3cc632f14e66558",
+      "gitBlob": "8075e2d90ee71657bfff6145d7fdfe2167c603a9",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0025-icon",
+      "contentId": "gear-0025",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0025.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0a877528285c84dc0faa9a50677cfed98d6c122f981c633d9b644763a07081a6",
+      "gitBlob": "e1f1463f3e22e62ec886323fdf053f0f498cb076",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0026-icon",
+      "contentId": "gear-0026",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0026.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "ff1097806f767f8820252e1ce9439ec9db35066d8f6bfe2474c41b8978dad329",
+      "gitBlob": "b13f1a245ff55ce13b37599a542db6808293df50",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0027-icon",
+      "contentId": "gear-0027",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0027.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G2-B, второй лист из восьми полезных предметов 4×2. Первый вариант исключён.",
+      "provenance": "Оригинальная графика проекта, G2-B-v2, generation ID ce80954f-47af-4e42-9894-45aa9b01706f; исходник SHA-256 dde8a819687d8e1847ff7634dd8d3f6a14b318e73be589c651b155bc03a0160b; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "431633277758290f2e0ae29ad52177d334cd1b7cd15ba7954fcbe34204723603",
+      "gitBlob": "f936a41f0c8a302f4fd6bcf6619f66ddc21d090a",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0028-icon",
+      "contentId": "gear-0028",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0028.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист G3 из четырёх находок.",
+      "provenance": "Оригинальная графика проекта, G3-v1, generation ID 144041c7-f545-4cc6-ac29-855f2b4acd7f; исходник SHA-256 0ad74e3c237cffa194d7e9ed7158aa18b49c409e25c7d0f132d52a5d1c69013e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2225890086d2fc1169ee57c57ccdac338329ba1b929a41f20ea5c4eee8d3c2f3",
+      "gitBlob": "29bb48781b0c7c107b78ffb8a5720241c953b278",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0029-icon",
+      "contentId": "gear-0029",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0029.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист G3 из четырёх находок.",
+      "provenance": "Оригинальная графика проекта, G3-v1, generation ID 144041c7-f545-4cc6-ac29-855f2b4acd7f; исходник SHA-256 0ad74e3c237cffa194d7e9ed7158aa18b49c409e25c7d0f132d52a5d1c69013e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "3fd639869cb87807af187b3f53b600e634a495c328cb52a43a4deb0810bc38fb",
+      "gitBlob": "4c945e2d4211eafb904d6018451a936114baa174",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0030-icon",
+      "contentId": "gear-0030",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0030.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист G3 из четырёх находок.",
+      "provenance": "Оригинальная графика проекта, G3-v1, generation ID 144041c7-f545-4cc6-ac29-855f2b4acd7f; исходник SHA-256 0ad74e3c237cffa194d7e9ed7158aa18b49c409e25c7d0f132d52a5d1c69013e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "fc3160db4542a559ba48461a0a05634bf319b454b151adf8703867b703063520",
+      "gitBlob": "6c34ecde8527a72e5fd51cd2d7d1ef59f75bb2b5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0031-icon",
+      "contentId": "gear-0031",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0031.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил лист G3 из четырёх находок.",
+      "provenance": "Оригинальная графика проекта, G3-v1, generation ID 144041c7-f545-4cc6-ac29-855f2b4acd7f; исходник SHA-256 0ad74e3c237cffa194d7e9ed7158aa18b49c409e25c7d0f132d52a5d1c69013e; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8300dd92c074fc6c75305a7307d961f946b2d13405d0d1d61204387f9f173dcc",
+      "gitBlob": "283134a405b19673c8e7fc801616a755c2b0ee90",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0038-icon",
+      "contentId": "gear-0038",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0038.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2fd70ae5cccccffa97439bf94acff2f51cb243fe6e54e553a35b8c5d5b932f15",
+      "gitBlob": "f88650fda0fc99c34633dd41a86354e711c03716",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0039-icon",
+      "contentId": "gear-0039",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0039.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "6087e13430ea8808d0c89d77d48f307d19283cb14bed1d9bb94e31ce9fa3948c",
+      "gitBlob": "312edcfacfc6a70c9eb6828c6f6eb021ec2d607e",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0040-icon",
+      "contentId": "gear-0040",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0040.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8be4c8ae12c191aa9a08d168a80cc263ee4d4520a9c76818a5a161230c80d30e",
+      "gitBlob": "fc6d27d81a73b2d4f1f64973cea593df04cfd969",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0041-icon",
+      "contentId": "gear-0041",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0041.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "dc53788252cff6c281f576b3c0bcc1b7cfea9b18a56152ad354ea1644af65379",
+      "gitBlob": "717054a998b3cbda4e2ba6340040f818455b8dd6",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0042-icon",
+      "contentId": "gear-0042",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0042.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "bd2d5d76fd0d0a2d7f41034dcab9f9ed5c2d14723e1647f2701508ebb970a937",
+      "gitBlob": "f284abb26667b57e193c1f06b5954f25ce38eb0f",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0043-icon",
+      "contentId": "gear-0043",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0043.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-29: владелец явно утвердил G4-B, лист из шести предметов Пояса 3×2.",
+      "provenance": "Оригинальная графика проекта, G4-B-v1, generation ID 0f910655-c95b-4520-aa87-6d6e06891edc; исходник SHA-256 5c8dbc96ed55c471ae54ea7626124e80128371027095f75353ff3d8f24e93693; архив Farlum_MP09A_handoff_2026-11-29.zip.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "484bc38495d90b75e9a0a42859ea6ccb91c284fe17d006b3d670af1c21b9777f",
+      "gitBlob": "3deb2d75095633911699a8c85b1019de5fdf3fe2",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0032-icon",
+      "contentId": "gear-0032",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0032.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "4f708b903230debec6d9d9c6ef700345f24b398c97a7eaf0aad999220107ea18",
+      "gitBlob": "12266dba4aeca6dba694361aca7405fce65168c4",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0033-icon",
+      "contentId": "gear-0033",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0033.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "5541d844b2f06200d999266df157fd7f9b210ab0e0ca94192ed3139597205508",
+      "gitBlob": "b79fb9906566ea1bd1368806a40c051c6767ef83",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0034-icon",
+      "contentId": "gear-0034",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0034.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "656883fdd65d1b1a39f52ee0d372699ea1343f233092d883ed0b779f4994b105",
+      "gitBlob": "9f0af19a0b0cf5fab039dcb657258bd4f4c7380c",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0035-icon",
+      "contentId": "gear-0035",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0035.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "71324eb49ba210fe0cea05880cd1276fa0ec46a0989258d58c1701019e175ce0",
+      "gitBlob": "c9f38726a173dea66641f303dfb23bcc917b1e42",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0036-icon",
+      "contentId": "gear-0036",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0036.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8eaf79863caf726f2dc32a059afbd2734bb8c44a01db7f797760540388460c97",
+      "gitBlob": "befc3625055cbe9f4efc86d306fd69b0d658de90",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
+    },
+    {
+      "id": "gear-0037-icon",
+      "contentId": "gear-0037",
+      "kind": "icon",
+      "path": "assets/items/gear/gear-0037.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: G4-A согласовано",
+      "provenance": "Оригинальная графика проекта, G4-A-v1, generation ID 21ae87f0-d84b-4bfc-a158-d8bda9c8c100; исходник SHA-256 4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7; архив Farlum_MP09A_handoff_2026-11-29.zip. Из исходного PNG выделена и центрирована иконка с исходной прозрачностью.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "aca7c50799daba2efae4648fda6e0f7c0db96d766c53adc4b5e9656d41d65645",
+      "gitBlob": "3b47a9400fab4ff15292a8732630458b903eec91",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Проверены SHA-256 WebP, Git blob и привязка в seed. Foundry 13 E2E не выполнен."
     }
   ]
 }

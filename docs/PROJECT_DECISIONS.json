@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.54",
+  "releaseVersion": "0.4.55",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7",
@@ -99,8 +99,9 @@
         "eligibleForNewImport": false,
         "eligibleForAutoIconSync": false,
         "replaceOnlyAfterNewExplicitApproval": true,
-        "newVariantDecision": "APPROVED_PENDING_BINARY_PUBLICATION",
-        "newVariant": "F1-v2"
+        "newVariantDecision": "LINKED",
+        "newVariant": "F1-v2",
+        "activeVariant": "F1-v2"
       },
       "F2": {
         "contentIds": [
@@ -119,12 +120,13 @@
         "published": false,
         "reason": "Нужна повторная стилистическая проверка по эталону 41 ранее утверждённой иконки",
         "replaceOnlyAfterNewExplicitApproval": true,
-        "newVariantDecision": "APPROVED_PENDING_BINARY_PUBLICATION",
-        "newVariant": "F2-v2"
+        "newVariantDecision": "LINKED",
+        "newVariant": "F2-v2",
+        "activeVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 99,
-    "currentlyApprovedStyleCount": 95,
+    "technicalPublishedAssetCount": 223,
+    "currentlyApprovedStyleCount": 219,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -185,7 +187,9 @@
             "sha256": "fc7039658b028d0e4abe3d94b07a0add8d2ee16b6746ce4b699c193e28a38c4d",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/focus/focus-0001-v2.webp",
+            "gitBlob": "f3a3ba1688ad8640d4b4551e76290b614c423e51"
           },
           {
             "contentId": "focus-0002",
@@ -194,7 +198,9 @@
             "sha256": "eef54fc6320aa1b1ca242cde0c781e5e402f1f819cb43a604521fec08bf77757",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/focus/focus-0002-v2.webp",
+            "gitBlob": "f4b73993b12f023ea298ea78b78731d1f6ed558d"
           },
           {
             "contentId": "focus-0003",
@@ -203,7 +209,9 @@
             "sha256": "a05f69fb9cae24315490c48a443f0709da5455447d3e49eb86abf29583c13bd5",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/focus/focus-0003-v2.webp",
+            "gitBlob": "31ac6397c59cac25a39acb3418401af255de14be"
           },
           {
             "contentId": "focus-0004",
@@ -212,15 +220,16 @@
             "sha256": "6c6d39fb824b4170bd12221718a7e1391dafaf19d71ffdb0344bd4dfe68cbe88",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/focus/focus-0004-v2.webp",
+            "gitBlob": "a7fe910b8f6721b0ea7e531ed8206205a2dcaa5f"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F1_F3.zip",
-        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74",
-        "blocker": "Контейнер не разрешает DNS github.com; GitHub create_blob принимает base64-строку, не ссылку на локальный файл; автоматическая передача подготовленных бинарных файлов в GitHub не подтверждена."
+        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74"
       },
       {
         "batch": "F3-v1",
@@ -237,7 +246,9 @@
             "sha256": "b4111074f0ccd5a46549d49b0c3af8c1b8f31198e1e410b14cbb70e72837eef5",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0056.webp",
+            "gitBlob": "17772a7cf59562a81fa99c8b2f148017b64cfc12"
           },
           {
             "contentId": "consumable-0057",
@@ -246,7 +257,9 @@
             "sha256": "b31d9e3cfd24a7453f94354b380a5c52468621c4f03d50455d45f5c22735ec14",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0057.webp",
+            "gitBlob": "c36bedc63f86bba46702f3934a0cf569dc1273b3"
           },
           {
             "contentId": "consumable-0058",
@@ -255,7 +268,9 @@
             "sha256": "86c31ca7a58153a2c3ca6165cbfc2164b6d0b51ecf9c93ae0b71253a324ebef4",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0058.webp",
+            "gitBlob": "17a97e31020af4dcaffd10b49cfe4616abd3b995"
           },
           {
             "contentId": "consumable-0059",
@@ -264,7 +279,9 @@
             "sha256": "ef30c3214b6fdcfa4158d3012974a87e1533b7edde75155a019861188b81ad51",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0059.webp",
+            "gitBlob": "a548257ad2711cf8ce15c6d085f55cd5a7476b7f"
           },
           {
             "contentId": "consumable-0060",
@@ -273,7 +290,9 @@
             "sha256": "d44dbbd0369ec8abf5b214f1aa9c8de6732b6ae4cd5d8fde996c30b57d740316",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0060.webp",
+            "gitBlob": "1ccc5cd523f5306c91bc3fe3eef69758b65c4387"
           },
           {
             "contentId": "consumable-0061",
@@ -282,7 +301,9 @@
             "sha256": "c6e24209cf2b2d413e875877cd2c99846b3551e06e243d835d611b21ed4472b9",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0061.webp",
+            "gitBlob": "04fae9395b956f90683d978946b9ca52f91e312e"
           },
           {
             "contentId": "consumable-0062",
@@ -291,7 +312,9 @@
             "sha256": "eee812624c526a21fcbcb42d4f723361d5c4ed1079b54507a2ec13a6ae641dc8",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0062.webp",
+            "gitBlob": "d0f9fdae107f43089175922dddc05af1b0079ac9"
           },
           {
             "contentId": "consumable-0063",
@@ -300,7 +323,9 @@
             "sha256": "449fb59b61096d49ad1d87f95b3c209963d3b2566b5fd39bea8496a950bf4f5e",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0063.webp",
+            "gitBlob": "419a241c5fe57a177a1555c0bb53cd64876de7ca"
           },
           {
             "contentId": "consumable-0064",
@@ -309,15 +334,16 @@
             "sha256": "632a4b2fed5aa5a2bff9b94d4b8b2c07842673650a0ed1ad2a3c2c3c49250f98",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0064.webp",
+            "gitBlob": "3b1eaa2fca7cae54a05fc1ca1c2ff39fb5ce0b8f"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F1_F3.zip",
-        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74",
-        "blocker": "Контейнер не разрешает DNS github.com; GitHub create_blob принимает base64-строку, не ссылку на локальный файл; автоматическая передача подготовленных бинарных файлов в GitHub не подтверждена."
+        "preparedArchiveFileId": "file_000000002a8482469645e18feaaeac74"
       },
       {
         "batch": "F4-A-v1",
@@ -334,7 +360,9 @@
             "sha256": "a8f6eaad664fe0c51f18014e976e96924ffff95e6c9f9cb7cda5e84197072f50",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0065.webp",
+            "gitBlob": "ae7b53abbab0a9fad8b151c69ada94f3a70531be"
           },
           {
             "contentId": "consumable-0066",
@@ -343,7 +371,9 @@
             "sha256": "b9db60eab1d6b4ca66534c0221d13871c1a25e716890b3b7334cc6e2fea22267",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0066.webp",
+            "gitBlob": "989fb9c8a16b4ce3661001f44b7e9e9851f6e825"
           },
           {
             "contentId": "consumable-0067",
@@ -352,7 +382,9 @@
             "sha256": "41dbe5cd2334853a2901aad01c0541c8dd051a423a9897f533b871c1fc4e4e1b",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0067.webp",
+            "gitBlob": "de95be36c1a999733e1714033330948c2c739841"
           },
           {
             "contentId": "consumable-0068",
@@ -361,7 +393,9 @@
             "sha256": "ea1b3bef5bef834d4c1f25c9f0bdf54461b51cb8863ee9ff81169a2f8c82fdd7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0068.webp",
+            "gitBlob": "da29a52c1d6b55459613f54d398380571437d082"
           },
           {
             "contentId": "consumable-0069",
@@ -370,7 +404,9 @@
             "sha256": "51b8616270d7a097f16560af06a1bec796625df4c60ba29e891075561a69e397",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0069.webp",
+            "gitBlob": "445a08e69fc47ffa6e33168c3a67b16c9371fc2c"
           },
           {
             "contentId": "consumable-0070",
@@ -379,7 +415,9 @@
             "sha256": "7821c8267d62ecb4b879393e0c8be903889e28de9265882581cbba9379faf811",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0070.webp",
+            "gitBlob": "78a0d176fca21d964491e3d44e2568cd7ec9330a"
           },
           {
             "contentId": "consumable-0071",
@@ -388,7 +426,9 @@
             "sha256": "d03eec2bcfcd170c396f4c67daef0ce202ab502bc075b569d26d291113b305d6",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0071.webp",
+            "gitBlob": "2087e3ae5354ca9942c8c16ac9b68e1498f0a023"
           },
           {
             "contentId": "consumable-0072",
@@ -397,7 +437,9 @@
             "sha256": "31d0afe03bddb02870ecf5c78a615be4a12d85e2008db6d84be80afa8b646571",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0072.webp",
+            "gitBlob": "1c7fd0579900c97f29be85dbfe983da8d922abb9"
           },
           {
             "contentId": "consumable-0073",
@@ -406,15 +448,16 @@
             "sha256": "16316451e66b0949bc3b63c63b4a0786c6c5dc97015c5539cb43b46d8b5c5732",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0073.webp",
+            "gitBlob": "77291274f3e0093f75ded6f8f6982b117ce16272"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F4A.zip",
-        "preparedArchiveFileId": "file_0000000098108246a465e37a5ab8b65b",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_0000000098108246a465e37a5ab8b65b"
       },
       {
         "batch": "F4-B-v2",
@@ -431,7 +474,9 @@
             "sha256": "faa2c19aab4f2a560ac540543d44743def20dde32fcbb6c01a4bed9d0e5b25bc",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0074.webp",
+            "gitBlob": "c0c7af1a9b1b85a8acdd31417d674c501c48d9d2"
           },
           {
             "contentId": "consumable-0075",
@@ -440,7 +485,9 @@
             "sha256": "39ee6936dc50dc4e761044dc9c0bbf2dd20e1aa3ced91a65a9528b5639a46820",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0075.webp",
+            "gitBlob": "bcc56e357fbf3f648c82ade55d6ab6b0ae01fbab"
           },
           {
             "contentId": "consumable-0076",
@@ -449,7 +496,9 @@
             "sha256": "56e5cbd7ae5fbb0538c814143969cd38fc7e1bdc7420931db03db9c8315cfe93",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0076.webp",
+            "gitBlob": "68ec5a75ac7b42498a05685765cd06baee84ff43"
           },
           {
             "contentId": "consumable-0077",
@@ -458,15 +507,16 @@
             "sha256": "7aeb6ac5a42955041a73ab8d07bbf58a83400e44bb5c2f8aa81a5938e13bd8da",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0077.webp",
+            "gitBlob": "590a82d4d3d96cf315d6449f0afcbf09e3e1341e"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F4B.zip",
-        "preparedArchiveFileId": "file_00000000309482469b9b97cccc8c10bf",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000309482469b9b97cccc8c10bf"
       },
       {
         "batch": "F2-v2",
@@ -483,7 +533,9 @@
             "sha256": "60d6eb34ce3191599037b3225c5df129fa069e2f4fe4789376df81b4df1a7a7b",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0001.webp",
+            "gitBlob": "54b19e1e7847a61ba4b7913c1f4e561c2ec9cf59"
           },
           {
             "contentId": "consumable-0002",
@@ -492,7 +544,9 @@
             "sha256": "5f5b6d69055d71577cc028b835cf2d7f0f8705c65bbccf4ce2303c54112dfbe6",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0002.webp",
+            "gitBlob": "12fd34cef7c4acd3846666272c0c71cce903a45b"
           },
           {
             "contentId": "consumable-0003",
@@ -501,7 +555,9 @@
             "sha256": "4943e424ca4761e9d31b0e60e5aae74dabc2d0d431a62c15228fcd768cdf4d29",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0003.webp",
+            "gitBlob": "54f98416c1b63f0605d1b4304adc8cf1a879c086"
           },
           {
             "contentId": "consumable-0004",
@@ -510,7 +566,9 @@
             "sha256": "fbc8722a5829ca1439ec5f940c23f4251b05656a28eabfae4b2b32232003e856",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0004.webp",
+            "gitBlob": "d694a03f78af57686815bcc1d2811ef05f600b09"
           },
           {
             "contentId": "consumable-0005",
@@ -519,7 +577,9 @@
             "sha256": "8c916e540c4e6c4864cfbb3bce91496dc6c79df90965f278a8b5ad75afc37f4f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0005.webp",
+            "gitBlob": "6c1d891450df408ba83a273164e3da4041104a5b"
           },
           {
             "contentId": "consumable-0006",
@@ -528,7 +588,9 @@
             "sha256": "f8fc21e804751be714e4fee3cb12f418039d21f85a8dc8bc2019d9a723b6de64",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0006.webp",
+            "gitBlob": "029841b9219230432e897fed71a14262c2d5dbc2"
           },
           {
             "contentId": "consumable-0007",
@@ -537,7 +599,9 @@
             "sha256": "0c08872137d3a51a66f69df0a80f0ef0f8330b5f19bdf2ac7ecd78ba8f98de8c",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0007.webp",
+            "gitBlob": "f9348e7c540f6b06056b160ddaf0ca0a2a4f7266"
           },
           {
             "contentId": "consumable-0008",
@@ -546,7 +610,9 @@
             "sha256": "02f9e2eb1e2779ba9715ff34b18890a811093069093627aaaec9731ade487f0e",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0008.webp",
+            "gitBlob": "72ef2ef87c14457abe5836601b5c8b1d9f63b0d4"
           },
           {
             "contentId": "consumable-0009",
@@ -555,15 +621,16 @@
             "sha256": "1845823c61d2aefd2ad5d6051b69a91ec9afe2d2b944006179fb1a16b9bbbae7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0009.webp",
+            "gitBlob": "df6c6de5d5faf2f62765f2ad24cc68837cfd862d"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_F2.zip",
-        "preparedArchiveFileId": "file_000000009bcc8246a095100720afd6ed",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000009bcc8246a095100720afd6ed"
       },
       {
         "batch": "T1-A-v2",
@@ -580,7 +647,9 @@
             "sha256": "31d35a4db06a311aa9db4a4898451bfe39ed2d0e452688a5082589bbfed68777",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0031.webp",
+            "gitBlob": "7147119fdfd54e0ea5c7494bc46abfe334ed5fa0"
           },
           {
             "contentId": "consumable-0032",
@@ -589,7 +658,9 @@
             "sha256": "2fe922bccd57e940a8d844da51f653f82fa960832975f66b8100448f3d5ca820",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0032.webp",
+            "gitBlob": "58e180122e52778b7aeda6a9b5d7bc2fd11b9bd6"
           },
           {
             "contentId": "consumable-0033",
@@ -598,7 +669,9 @@
             "sha256": "a68e53aeea0f16cdf03a8629810dd03f33e487f0430a9475e513548475b90c61",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0033.webp",
+            "gitBlob": "2e7f4a7bc40f16d20af32dc0d8e5a77a0219a0c7"
           },
           {
             "contentId": "consumable-0034",
@@ -607,7 +680,9 @@
             "sha256": "d6bae8e3092947b74888dd5d4f4506accbf0369fd0b64dfabd4a0c9c53230602",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0034.webp",
+            "gitBlob": "070a13708fbd568fc403b772fcc3aefc3fd9c3b7"
           },
           {
             "contentId": "consumable-0035",
@@ -616,7 +691,9 @@
             "sha256": "3834da6c61049926518bf59f4ad3e4beb02f887fe4c3e81712e62a9c842ac7ee",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0035.webp",
+            "gitBlob": "ea3035e24d42a6e283cbeaf495a58207ebcd039b"
           },
           {
             "contentId": "consumable-0036",
@@ -625,7 +702,9 @@
             "sha256": "cce04a6761ad69639d391c6b1d58ec8a2a145b63ab46a8ac80beb42f5f61d215",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0036.webp",
+            "gitBlob": "18f4761dd683758d7f632546aa33e3731d0d7cd0"
           },
           {
             "contentId": "consumable-0037",
@@ -634,7 +713,9 @@
             "sha256": "d7536ceafd383879287b0f8f5df0140d9f2af112b4dee49994c69aca4bc39e71",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0037.webp",
+            "gitBlob": "10daf0bd6f42dc7141eb7ebadf3bc7c7da55690e"
           },
           {
             "contentId": "consumable-0038",
@@ -643,7 +724,9 @@
             "sha256": "78ec774beeb05b9384bd0903dcd47ee6e5cf5198dbd24ac482d99a9b6be99c63",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0038.webp",
+            "gitBlob": "e1c286ae36c0388d3f369d5cbc0aba182bad0a1f"
           },
           {
             "contentId": "consumable-0039",
@@ -652,15 +735,16 @@
             "sha256": "0c7e9394b25aa870d6726fddc45a1c35065a96fb17e8439727b08ecee23bd88c",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0039.webp",
+            "gitBlob": "34a9c3339d6cd3546eebaf64958d65da6452b410"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_T1A.zip",
-        "preparedArchiveFileId": "file_000000002c4482468434113522b9df82",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000002c4482468434113522b9df82"
       },
       {
         "batch": "T1-B-v1",
@@ -677,7 +761,9 @@
             "sha256": "629d55be7a8442dcd71f0a03e2544d2de24213f8f560c3bd82847c12ce5a247f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0040.webp",
+            "gitBlob": "6503d479662cc61a784df9fa236e51877a85f222"
           },
           {
             "contentId": "consumable-0041",
@@ -686,7 +772,9 @@
             "sha256": "7bb74db040c2c66b3cd932ddd73bafc722755ab92ce6af376f4ec9eee9a761d0",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0041.webp",
+            "gitBlob": "bcae822dfb03e5cd85bfac3d57498aa5253f76e6"
           },
           {
             "contentId": "consumable-0042",
@@ -695,7 +783,9 @@
             "sha256": "40f8db599a1f4e6f82256f00976e6a5774bcf967e44cca472dfc40c1d6620ce8",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0042.webp",
+            "gitBlob": "e9f7ad150680c808dd9fcf86d4f4c9c8a27141b4"
           },
           {
             "contentId": "consumable-0043",
@@ -704,15 +794,16 @@
             "sha256": "29ff4140328437fe816e206e4ff57a10188678691999984c9ff72fba3ec70fb2",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0043.webp",
+            "gitBlob": "c674b635e69d2cb34394e93e3edbecc00482f2fd"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_T1B.zip",
-        "preparedArchiveFileId": "file_00000000d38082468d190aa18ff9c0e1",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000d38082468d190aa18ff9c0e1"
       },
       {
         "batch": "P1-A-v1",
@@ -729,7 +820,9 @@
             "sha256": "f2f7ef09b30c387a6877ec650472057c3bc71e29ffd354052308a6add9105db5",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0044.webp",
+            "gitBlob": "1c232196dd086f457d5a5f700693ba17f68a91e7"
           },
           {
             "contentId": "consumable-0045",
@@ -738,7 +831,9 @@
             "sha256": "1715a5be5d9d6c6a3a8acf9c90afa36423f49881c574a2ddd6dcb051bd0d5cff",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0045.webp",
+            "gitBlob": "5cc7c1f68ee51a3d30dc4234f0b251a45d1febf9"
           },
           {
             "contentId": "consumable-0046",
@@ -747,7 +842,9 @@
             "sha256": "0f41170b8b6732c445e5cd2a90c47137d4dc9840237e0be8f0d9c7f6a7c24673",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0046.webp",
+            "gitBlob": "a152611d06f9e9e114c67394613d39705b977089"
           },
           {
             "contentId": "consumable-0047",
@@ -756,7 +853,9 @@
             "sha256": "21113c05dc3c1bee32edd2265580c6f356fba27afc260111da3d38aaf23b2135",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0047.webp",
+            "gitBlob": "c3a0261445dc8272bc8627eefe132cee548d8d27"
           },
           {
             "contentId": "consumable-0048",
@@ -765,7 +864,9 @@
             "sha256": "a5eb567d29859687bfce8e8b8e73ea993b7e92ead0d0ba7061ebf0986bdf798a",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0048.webp",
+            "gitBlob": "949531ffad8ba7c5ab7489aa22b75a518e947664"
           },
           {
             "contentId": "consumable-0049",
@@ -774,7 +875,9 @@
             "sha256": "61cf01025bcee2d77dbc1c2c14ad7c0e9119bd32684135aad5c2a0bd0399cbfd",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0049.webp",
+            "gitBlob": "dedd0d6b3348c01dd0e962dcf7067387ed0d6008"
           },
           {
             "contentId": "consumable-0050",
@@ -783,7 +886,9 @@
             "sha256": "14dd4e2878f32bc5a9e829bab02c5151e748536a68bbc65f920bff154d3a60bf",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0050.webp",
+            "gitBlob": "4fd5017f448ba435a09642f5b58e132d32d89b71"
           },
           {
             "contentId": "consumable-0051",
@@ -792,7 +897,9 @@
             "sha256": "2c9bf246de95bc25ba030e19e7509ed55999dbe50822fe7ff4d0db0b21754402",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0051.webp",
+            "gitBlob": "767efa7e2643d017fca1ddcefc9cdab5505006e0"
           },
           {
             "contentId": "consumable-0052",
@@ -801,15 +908,16 @@
             "sha256": "0a69211bb829a2a3d16ba75d92ac6deacb5d411842eda749aaa9e3b8aa596c92",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0052.webp",
+            "gitBlob": "ace237899053c96156a6e4fe33f2de342aa80bf6"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_P1A.zip",
-        "preparedArchiveFileId": "file_00000000977c8246bc1fb35cf38fb1ac",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000977c8246bc1fb35cf38fb1ac"
       },
       {
         "batch": "P1-B-v1",
@@ -826,7 +934,9 @@
             "sha256": "9ed5e46de1b225584c8b342b1e4a5b2f611385cf524d27f0f69d9a1c1348575e",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0053.webp",
+            "gitBlob": "9c1ca063f8dffaa5b5530b2462547d787a5260d5"
           },
           {
             "contentId": "consumable-0054",
@@ -835,7 +945,9 @@
             "sha256": "48ecef639bc5445b348613084ce062753275ddc48166178291fd10c8c9752551",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0054.webp",
+            "gitBlob": "a2957269142115163ca52d2038ce7ca93244f394"
           },
           {
             "contentId": "consumable-0055",
@@ -844,15 +956,16 @@
             "sha256": "45056d278f5c48c25a65404242989f1dc543a88113b84ee7fe2315dc9d0d8867",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0055.webp",
+            "gitBlob": "02f3146b260b35add59481ff643a921d7f15fb8f"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_P1B.zip",
-        "preparedArchiveFileId": "file_000000006e1c82469602d92a8d46301f",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000006e1c82469602d92a8d46301f"
       },
       {
         "batch": "Z1-A-v1",
@@ -869,7 +982,9 @@
             "sha256": "b8b72aa4c7b1b08b4834dabe680adc5f96e826926c4f3ccc8f5e8a9e23f55098",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0010.webp",
+            "gitBlob": "7f6df079eaf757f604e2ccc8a398c1935bf8ee66"
           },
           {
             "contentId": "consumable-0011",
@@ -878,7 +993,9 @@
             "sha256": "ec555e115552de581f48deb83ddb4eda808281990ae672842392b721c19baeec",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0011.webp",
+            "gitBlob": "eb43e162f074d63b99fe0e9f8606d864751ecd4e"
           },
           {
             "contentId": "consumable-0012",
@@ -887,7 +1004,9 @@
             "sha256": "c2b2c5d1efbb448b90a8fb323bdf727aaa2526c7b699f5336cae58e8c53bd1fa",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0012.webp",
+            "gitBlob": "25423036a52de92eb318320d6ef9d4c6b2ee6483"
           },
           {
             "contentId": "consumable-0013",
@@ -896,7 +1015,9 @@
             "sha256": "ada05824fc35da140569fea6c4575dc7043617178ef8d54f89b368a8e3f87f29",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0013.webp",
+            "gitBlob": "67c2a8c5b74b11e33d3e954fb26d5cd6aeb6d2ae"
           },
           {
             "contentId": "consumable-0014",
@@ -905,7 +1026,9 @@
             "sha256": "9272991d2c7589acee6df1f2706e8631bbe81725c914d4b8ee4968a78fcc1e87",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0014.webp",
+            "gitBlob": "248927cf92c5442000bd17302b8ce708a2fa3d61"
           },
           {
             "contentId": "consumable-0015",
@@ -914,7 +1037,9 @@
             "sha256": "43483ed19d626df1ea5d472ee9c5bbd9a06a65c846cc69c044bdcc434de7cd70",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0015.webp",
+            "gitBlob": "10238425f505ad338f488c19d5f914bd587700ce"
           },
           {
             "contentId": "consumable-0016",
@@ -923,7 +1048,9 @@
             "sha256": "c77228099199e1cb62c5f83113cf4ffe2a70d21dac36b6d0bac00f1a57bdd6a6",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0016.webp",
+            "gitBlob": "903da82a99f16f333936cb7b43e00ec7b432c350"
           },
           {
             "contentId": "consumable-0017",
@@ -932,7 +1059,9 @@
             "sha256": "d00505c24a3f308007a9042241c3a9007d0da36fa9f45774ae08805441f4bcde",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0017.webp",
+            "gitBlob": "bf22cb0c160f54dd4d4b648b7abe8a6757019e74"
           },
           {
             "contentId": "consumable-0018",
@@ -941,15 +1070,16 @@
             "sha256": "effe09feaa7b67705cd4179a8e7246bad1b21bcad3d3fb13fa149a05266c6d2c",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0018.webp",
+            "gitBlob": "c5a961f03da5ff26a232dddedf1c3ac413ca7041"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_Z1A.zip",
-        "preparedArchiveFileId": "file_00000000ff24824687d88a94382356be",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000ff24824687d88a94382356be"
       },
       {
         "batch": "Z1-B-v1",
@@ -966,7 +1096,9 @@
             "sha256": "cc4e2111e9739b5230a423c3ae63c7190c74c405699a4e26cad6cc5cf8f1359d",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0019.webp",
+            "gitBlob": "494700b1b2e77816c513340789c2568134391135"
           },
           {
             "contentId": "consumable-0020",
@@ -975,7 +1107,9 @@
             "sha256": "c87ea84707ec2f8d022dcae191e2321653b03162a75114bc590724ac13cab0c5",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0020.webp",
+            "gitBlob": "303f5b92c97c0792892b953af4b9690d6cda8aad"
           },
           {
             "contentId": "consumable-0021",
@@ -984,7 +1118,9 @@
             "sha256": "c7e6efe69fef7af777a07aabc22c131b29e932b10e1cad456c561424d8c7ba34",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0021.webp",
+            "gitBlob": "bbe364200b9fef34bc0686628d1dde8236e16025"
           },
           {
             "contentId": "consumable-0022",
@@ -993,15 +1129,16 @@
             "sha256": "45d78b1a51ed0d0d28a711d548465a19bb824534fd05f657117969212918dc56",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0022.webp",
+            "gitBlob": "3224438c7c8e1fb517acfb52f1a682d723ffe352"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_Z1B.zip",
-        "preparedArchiveFileId": "file_00000000182c8246afddd878ec11ab4b",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000182c8246afddd878ec11ab4b"
       },
       {
         "batch": "A1-v1",
@@ -1018,7 +1155,9 @@
             "sha256": "a2d1872d907978df64f17fd6134bbc2e1aeaa3932d11e4ea473e453aaca94f91",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0023.webp",
+            "gitBlob": "8dba6b363ed8580dbd6cc45cdc67fda654c10e4f"
           },
           {
             "contentId": "consumable-0024",
@@ -1027,7 +1166,9 @@
             "sha256": "e213bc210592fa643fe9be751cb0090a6bda13a740e43062e0ad36383c55c7de",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0024.webp",
+            "gitBlob": "f7a019d4ee3db25d172906654e4d0d86129e41ab"
           },
           {
             "contentId": "consumable-0025",
@@ -1036,7 +1177,9 @@
             "sha256": "f3577e6b550604323909054a61c7181ce051e09f4a963ae36584ba0d49f202d0",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0025.webp",
+            "gitBlob": "9414fb90f849c5f911935c40192e8641d9487cf2"
           },
           {
             "contentId": "consumable-0026",
@@ -1045,7 +1188,9 @@
             "sha256": "e36eea8aae83ad8fad21fddf6ddb6b7326b08b21e72ce5453c6ce7dde95a6f1a",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0026.webp",
+            "gitBlob": "ee032d193da39dd7e841453d5d47a98f4e05785c"
           },
           {
             "contentId": "consumable-0027",
@@ -1054,7 +1199,9 @@
             "sha256": "b0747427b83d7c6c318b81cf6259eb40e9270eda76aefea845d4e11efbffa412",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0027.webp",
+            "gitBlob": "8ee19d8e1faf3843d1e772009f679c9cf9c95b6f"
           },
           {
             "contentId": "consumable-0028",
@@ -1063,7 +1210,9 @@
             "sha256": "8963ed3026230f785e0e9982697a19855c6e050efbcc8d74cb084066184a23d9",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0028.webp",
+            "gitBlob": "8b31258748a5f593ee20563e9b9f1bcc0161f199"
           },
           {
             "contentId": "consumable-0029",
@@ -1072,7 +1221,9 @@
             "sha256": "9403e61e403bb404e3e1e550624616f6faa6a604628363e22898c6f1348d158e",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0029.webp",
+            "gitBlob": "24c48a17e400d33ecb62dc80ec0dd2843d5bcd5f"
           },
           {
             "contentId": "consumable-0030",
@@ -1081,15 +1232,16 @@
             "sha256": "02a6ff427b70f0fafff0e05d8198f14b049dc2ba740e5edb968dcfd410323f30",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/consumables/consumable-0030.webp",
+            "gitBlob": "ebcd172a4898efc259b2d64fb872f1ee1116036f"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_A1.zip",
-        "preparedArchiveFileId": "file_000000006da882469db93424b40fc513",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000006da882469db93424b40fc513"
       },
       {
         "batch": "G1-v1",
@@ -1106,7 +1258,9 @@
             "sha256": "37791d524230a6a7c4aa915b613c795ea26d8f2699a4e3773e6ace823b8efa0f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0001.webp",
+            "gitBlob": "0fd6b6b6626fd86944529999dd09742bb9f5f8d6"
           },
           {
             "contentId": "gear-0002",
@@ -1115,7 +1269,9 @@
             "sha256": "d8dcda7d8b150d9ef4d835314b030215ad5574d4ab1fa0cbcb2a233fc7dad8df",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0002.webp",
+            "gitBlob": "ecd147f775213b1f3eb8021230a4c17ab6b10834"
           },
           {
             "contentId": "gear-0003",
@@ -1124,7 +1280,9 @@
             "sha256": "1294cf78dde323e40b966d4ea165aaa1b83f0b4c59680b271f174c33b3d3f1d7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0003.webp",
+            "gitBlob": "54e717b78653679e85ba478531f8e73ca0da3ec5"
           },
           {
             "contentId": "gear-0004",
@@ -1133,7 +1291,9 @@
             "sha256": "f8e23974c0fa9fa55db4cc62c1c9ac01725120a78c3c01eee41fee0f076d8399",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0004.webp",
+            "gitBlob": "c8395029cd1816444ad1a0802e085ea3fd1e9d6b"
           },
           {
             "contentId": "gear-0005",
@@ -1142,7 +1302,9 @@
             "sha256": "a92078f3698954b1bd1dd441ff230b08dc1aa14bacf41021628bacb0485cfe4c",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0005.webp",
+            "gitBlob": "d0401c2c461cb73a2a57ea93414145ebe4a1e66a"
           },
           {
             "contentId": "gear-0006",
@@ -1151,7 +1313,9 @@
             "sha256": "7d3bfbf8c7255690ffa39c64f25e00a146039ace82e7829decbb8ff026ff73af",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0006.webp",
+            "gitBlob": "9272ae971ca27325520b23ae99281ae8d3f925b9"
           },
           {
             "contentId": "gear-0007",
@@ -1160,7 +1324,9 @@
             "sha256": "50a30d1a7a4102f50c1a6a7fcb2a12f130af41a1423c715725b7d355ba3af5e0",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0007.webp",
+            "gitBlob": "f2e3d17ac223afc7301f059dc4ac966b4746cf6f"
           },
           {
             "contentId": "gear-0008",
@@ -1169,7 +1335,9 @@
             "sha256": "8ea2d0238952163119aa6ad4cf4b22b7b6435d7f35719792aa9750192f628bd6",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0008.webp",
+            "gitBlob": "3d93187742a5b20516c97c9d3eb472a9dc9a03a4"
           },
           {
             "contentId": "gear-0009",
@@ -1178,7 +1346,9 @@
             "sha256": "1b5dc773595bd420dc2e4e376b56adfb18ce1d9030189fc3e02f9c9f1bebf841",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0009.webp",
+            "gitBlob": "7b99b7cdb3f39b77784e3ecb24098ab4222bdb83"
           },
           {
             "contentId": "gear-0010",
@@ -1187,15 +1357,16 @@
             "sha256": "c66a12b9bc35141345d539dbe95bb3d198bc095db511e91943ebe3f0632c38e1",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0010.webp",
+            "gitBlob": "170875edada19c1b3f895f78d894d11124ef5659"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_G1.zip",
-        "preparedArchiveFileId": "file_0000000077c08246b57741297280fc2d",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_0000000077c08246b57741297280fc2d"
       },
       {
         "batch": "G2-A-v1",
@@ -1212,7 +1383,9 @@
             "sha256": "44c4d61689cbc78ace59f7ad11bcb7e0fa6786f616ea9d82ccf05d0c1e318b7f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0011.webp",
+            "gitBlob": "5941324e396eb0affd5984b2da53c2c619799dbf"
           },
           {
             "contentId": "gear-0012",
@@ -1221,7 +1394,9 @@
             "sha256": "fd194ce8f5a086038d65d8dd1a9dd112996d313781cca00d0f38f17049a4216f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0012.webp",
+            "gitBlob": "0cd8320b9404bb8bf6a62df47d6b54b8deb403ca"
           },
           {
             "contentId": "gear-0013",
@@ -1230,7 +1405,9 @@
             "sha256": "1e5012092a7e12bf92c4335738f0a1aa74636104842b3936bcdff266ecf56775",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0013.webp",
+            "gitBlob": "c1a6ba825f01e9bb9f5a0b1a43ad21db27d77d23"
           },
           {
             "contentId": "gear-0014",
@@ -1239,7 +1416,9 @@
             "sha256": "0cb29535c2935a2e24ea523d6f3fa724f1eacaa603b2c13af9c27bb10fbe09c7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0014.webp",
+            "gitBlob": "d5899508733945f1cc3cbf1af3e607d559322d22"
           },
           {
             "contentId": "gear-0015",
@@ -1248,7 +1427,9 @@
             "sha256": "a791f3a1f15db4f0755dec3a935c88dd188cc73c05cbafea99c14b496db57549",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0015.webp",
+            "gitBlob": "889887edfee611bb0e1b9f17db2770ad7dbf1559"
           },
           {
             "contentId": "gear-0016",
@@ -1257,7 +1438,9 @@
             "sha256": "df660bd389d67d0d4bb1f0f02cb6a4b554d6434c57b97e07c495c4db79628aa9",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0016.webp",
+            "gitBlob": "7d314cdeda8cf2b1e67e14ad1cbbb5d4706f64eb"
           },
           {
             "contentId": "gear-0017",
@@ -1266,7 +1449,9 @@
             "sha256": "e9b1b4c9850f2af9b7387ffe3c631f24f0979b2d04c1e94e04f4d5b53ac1d3b4",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0017.webp",
+            "gitBlob": "807dddad1c17a84a964cafd4516170bd35d46d80"
           },
           {
             "contentId": "gear-0018",
@@ -1275,7 +1460,9 @@
             "sha256": "90fee5713dde01923e231dc1ae4b8435c985f358542bda8db1eaba62b7427ca7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0018.webp",
+            "gitBlob": "f06801078e0566372ea5d1d0154bf3cc5c758826"
           },
           {
             "contentId": "gear-0019",
@@ -1284,14 +1471,15 @@
             "sha256": "b5694f3ae81d60af86c1fc0eb2a3a93b9768a3951ac131379a30638bec5f4046",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0019.webp",
+            "gitBlob": "b22e40eb95d52067539f3d0982b9d23396ea5aac"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
-        "preparedArchive": "MP09A_approved_G2A.zip",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchive": "MP09A_approved_G2A.zip"
       },
       {
         "batch": "G3-v1",
@@ -1308,7 +1496,9 @@
             "sha256": "2225890086d2fc1169ee57c57ccdac338329ba1b929a41f20ea5c4eee8d3c2f3",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0028.webp",
+            "gitBlob": "29bb48781b0c7c107b78ffb8a5720241c953b278"
           },
           {
             "contentId": "gear-0029",
@@ -1317,7 +1507,9 @@
             "sha256": "3fd639869cb87807af187b3f53b600e634a495c328cb52a43a4deb0810bc38fb",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0029.webp",
+            "gitBlob": "4c945e2d4211eafb904d6018451a936114baa174"
           },
           {
             "contentId": "gear-0030",
@@ -1326,7 +1518,9 @@
             "sha256": "fc3160db4542a559ba48461a0a05634bf319b454b151adf8703867b703063520",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0030.webp",
+            "gitBlob": "6c34ecde8527a72e5fd51cd2d7d1ef59f75bb2b5"
           },
           {
             "contentId": "gear-0031",
@@ -1335,15 +1529,16 @@
             "sha256": "8300dd92c074fc6c75305a7307d961f946b2d13405d0d1d61204387f9f173dcc",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0031.webp",
+            "gitBlob": "283134a405b19673c8e7fc801616a755c2b0ee90"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_G3.zip",
-        "preparedArchiveFileId": "file_000000008ab88246a735dba21eff6f4b",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000008ab88246a735dba21eff6f4b"
       },
       {
         "batch": "G2-B-v2",
@@ -1360,7 +1555,9 @@
             "sha256": "85a41163af4e23e641f44a676e2bc90d63a45300883c43a0ab0c7d57db2678b7",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0020.webp",
+            "gitBlob": "f4b33cce6f91ddb18ed9b4fc2d4d8c41993473cf"
           },
           {
             "contentId": "gear-0021",
@@ -1369,7 +1566,9 @@
             "sha256": "aadd11a2416e072d11cccb06ee52678f38a34a140331cf49617798df56a00ca2",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0021.webp",
+            "gitBlob": "e89153080a4181cd71f6ffca6339390313f122fb"
           },
           {
             "contentId": "gear-0022",
@@ -1378,7 +1577,9 @@
             "sha256": "86beade475374d3592094c6542d261224febf1f596e82d4571c3c3686dec7c07",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0022.webp",
+            "gitBlob": "5d2c7d17a14b3735bffc9a61aa7bb86bb7ca75e8"
           },
           {
             "contentId": "gear-0023",
@@ -1387,7 +1588,9 @@
             "sha256": "c19208b1df1f12dfbca52c6d9faaf07c4e8c2bbdc921a7f95f1117daa5bd86a8",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0023.webp",
+            "gitBlob": "a0d91f5054a63ecd9f4020c61f1cab18c66c6e2d"
           },
           {
             "contentId": "gear-0024",
@@ -1396,7 +1599,9 @@
             "sha256": "3f78335ed7b1e1c418415a9ec1dd5269b7cead4e258dc95fa3cc632f14e66558",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0024.webp",
+            "gitBlob": "8075e2d90ee71657bfff6145d7fdfe2167c603a9"
           },
           {
             "contentId": "gear-0025",
@@ -1405,7 +1610,9 @@
             "sha256": "0a877528285c84dc0faa9a50677cfed98d6c122f981c633d9b644763a07081a6",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0025.webp",
+            "gitBlob": "e1f1463f3e22e62ec886323fdf053f0f498cb076"
           },
           {
             "contentId": "gear-0026",
@@ -1414,7 +1621,9 @@
             "sha256": "ff1097806f767f8820252e1ce9439ec9db35066d8f6bfe2474c41b8978dad329",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0026.webp",
+            "gitBlob": "b13f1a245ff55ce13b37599a542db6808293df50"
           },
           {
             "contentId": "gear-0027",
@@ -1423,15 +1632,16 @@
             "sha256": "431633277758290f2e0ae29ad52177d334cd1b7cd15ba7954fcbe34204723603",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0027.webp",
+            "gitBlob": "f936a41f0c8a302f4fd6bcf6619f66ddc21d090a"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_G2B.zip",
-        "preparedArchiveFileId": "file_00000000a5308246a0e67119a5aa4643",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_00000000a5308246a0e67119a5aa4643"
       },
       {
         "batch": "G4-B-v1",
@@ -1448,7 +1658,9 @@
             "sha256": "2fd70ae5cccccffa97439bf94acff2f51cb243fe6e54e553a35b8c5d5b932f15",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0038.webp",
+            "gitBlob": "f88650fda0fc99c34633dd41a86354e711c03716"
           },
           {
             "contentId": "gear-0039",
@@ -1457,7 +1669,9 @@
             "sha256": "6087e13430ea8808d0c89d77d48f307d19283cb14bed1d9bb94e31ce9fa3948c",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0039.webp",
+            "gitBlob": "312edcfacfc6a70c9eb6828c6f6eb021ec2d607e"
           },
           {
             "contentId": "gear-0040",
@@ -1466,7 +1680,9 @@
             "sha256": "8be4c8ae12c191aa9a08d168a80cc263ee4d4520a9c76818a5a161230c80d30e",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0040.webp",
+            "gitBlob": "fc6d27d81a73b2d4f1f64973cea593df04cfd969"
           },
           {
             "contentId": "gear-0041",
@@ -1475,7 +1691,9 @@
             "sha256": "dc53788252cff6c281f576b3c0bcc1b7cfea9b18a56152ad354ea1644af65379",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0041.webp",
+            "gitBlob": "717054a998b3cbda4e2ba6340040f818455b8dd6"
           },
           {
             "contentId": "gear-0042",
@@ -1484,7 +1702,9 @@
             "sha256": "bd2d5d76fd0d0a2d7f41034dcab9f9ed5c2d14723e1647f2701508ebb970a937",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0042.webp",
+            "gitBlob": "f284abb26667b57e193c1f06b5954f25ce38eb0f"
           },
           {
             "contentId": "gear-0043",
@@ -1493,15 +1713,16 @@
             "sha256": "484bc38495d90b75e9a0a42859ea6ccb91c284fe17d006b3d670af1c21b9777f",
             "width": 256,
             "height": 256,
-            "alpha": true
+            "alpha": true,
+            "path": "assets/items/gear/gear-0043.webp",
+            "gitBlob": "3deb2d75095633911699a8c85b1019de5fdf3fe2"
           }
         ],
-        "publicationStatus": "BLOCKED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "MP09A_approved_G4B.zip",
-        "preparedArchiveFileId": "file_000000006dc48246971e4f83b502b1a2",
-        "blocker": "Бинарная передача подготовленных файлов в GitHub пока не подтверждена; не включать в runtime до фактической загрузки и проверки."
+        "preparedArchiveFileId": "file_000000006dc48246971e4f83b502b1a2"
       },
       {
         "batch": "C1-A-v1",
@@ -2297,35 +2518,130 @@
         "preparedArchive": "Farlum_C2_51-54_approved_webp_2026-11-30.zip",
         "preparedArchiveSha256": "437c950538dcc25741488b52f41af738640ead4c7964a43348e1d009327c7a75",
         "publishedGitCommit": "e9b081fda45c8e6b56f471901f6f3bd3297c3ca3"
+      },
+      {
+        "batch": "G4-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: G4-A согласовано",
+        "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
+        "sourceFile": "pending/G4-A-v1.png",
+        "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
+        "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
+        "layout": "3 columns × 2 rows, row-major",
+        "entries": [
+          {
+            "contentId": "gear-0032",
+            "name": "Подсумок",
+            "preparedFile": "gear-0032.webp",
+            "sha256": "4f708b903230debec6d9d9c6ef700345f24b398c97a7eaf0aad999220107ea18",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              69,
+              61,
+              483,
+              475
+            ],
+            "path": "assets/items/gear/gear-0032.webp",
+            "gitBlob": "12266dba4aeca6dba694361aca7405fce65168c4"
+          },
+          {
+            "contentId": "gear-0033",
+            "name": "Седло",
+            "preparedFile": "gear-0033.webp",
+            "sha256": "5541d844b2f06200d999266df157fd7f9b210ab0e0ca94192ed3139597205508",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              530,
+              45,
+              1004,
+              491
+            ],
+            "path": "assets/items/gear/gear-0033.webp",
+            "gitBlob": "b79fb9906566ea1bd1368806a40c051c6767ef83"
+          },
+          {
+            "contentId": "gear-0034",
+            "name": "Светокамень",
+            "preparedFile": "gear-0034.webp",
+            "sha256": "656883fdd65d1b1a39f52ee0d372699ea1343f233092d883ed0b779f4994b105",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              1063,
+              59,
+              1472,
+              474
+            ],
+            "path": "assets/items/gear/gear-0034.webp",
+            "gitBlob": "9f0af19a0b0cf5fab039dcb657258bd4f4c7380c"
+          },
+          {
+            "contentId": "gear-0035",
+            "name": "Лампочка Светомухи",
+            "preparedFile": "gear-0035.webp",
+            "sha256": "71324eb49ba210fe0cea05880cd1276fa0ec46a0989258d58c1701019e175ce0",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              105,
+              527,
+              422,
+              983
+            ],
+            "path": "assets/items/gear/gear-0035.webp",
+            "gitBlob": "c9f38726a173dea66641f303dfb23bcc917b1e42"
+          },
+          {
+            "contentId": "gear-0036",
+            "name": "Светомуший фонарь",
+            "preparedFile": "gear-0036.webp",
+            "sha256": "8eaf79863caf726f2dc32a059afbd2734bb8c44a01db7f797760540388460c97",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              592,
+              512,
+              928,
+              985
+            ],
+            "path": "assets/items/gear/gear-0036.webp",
+            "gitBlob": "befc3625055cbe9f4efc86d306fd69b0d658de90"
+          },
+          {
+            "contentId": "gear-0037",
+            "name": "Ловец снов",
+            "preparedFile": "gear-0037.webp",
+            "sha256": "aca7c50799daba2efae4648fda6e0f7c0db96d766c53adc4b5e9656d41d65645",
+            "width": 256,
+            "height": 256,
+            "alpha": true,
+            "crop": [
+              1064,
+              517,
+              1467,
+              986
+            ],
+            "path": "assets/items/gear/gear-0037.webp",
+            "gitBlob": "3b47a9400fab4ff15292a8732630458b903eec91"
+          }
+        ],
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
-      "approvedPreparedUnpublished": 118,
+      "approvedPreparedUnpublished": 0,
       "remainingUnapproved": 62,
-      "shownAwaitingApproval": {
-        "batch": "G4-A-v1",
-        "visualReviewStatus": "APPROVED",
-        "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
-        "sourceFile": "a_clean_high_resolution_illustrated_icon_sheet_on.png",
-        "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
-        "archivePath": "pending/G4-A-v1.png",
-        "contentIds": [
-          "gear-0032",
-          "gear-0033",
-          "gear-0034",
-          "gear-0035",
-          "gear-0036",
-          "gear-0037"
-        ],
-        "layout": "3 columns × 2 rows, row-major",
-        "approval": "2026-11-30: владелец явно написал «G4-A согласовано»",
-        "preparationStatus": "SOURCE_RECOVERED_WEBP_NOT_PREPARED",
-        "publicationStatus": "BLOCKED",
-        "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
-        "note": "G4-A APPROVED; точный PNG восстановлен из архива передачи, SHA256 совпал; WebP и публикация ещё не выполнены."
-      },
       "charmReviewBatches": [
         {
           "batch": "C1",
@@ -2343,7 +2659,7 @@
           "visualReviewStatus": "APPROVED",
           "document": "docs/extensions/MP-09A-approved-C1-2026-11-30.md",
           "approval": "2026-11-30: Согласовано",
-          "publicationStatus": "COMMITTED",
+          "publicationStatus": "LINKED",
           "approvedSheets": [
             "C1-A-v1",
             "C1-11-14-v1",
@@ -2352,7 +2668,7 @@
             "C1-23-26-v1",
             "C1-27-30-v1"
           ],
-          "linked": false
+          "linked": true
         },
         {
           "batch": "C2",
@@ -2381,7 +2697,8 @@
           ],
           "remainingCount": 6,
           "nextContentId": "charm-0055",
-          "document": "docs/extensions/MP-09A-54-charm-binaries-in-main-2026-11-30.md"
+          "document": "docs/extensions/MP-09A-54-charm-binaries-in-main-2026-11-30.md",
+          "approvedPublicationStatus": "LINKED"
         },
         {
           "batch": "C3",
@@ -2417,7 +2734,7 @@
         "manifestSetSha256": "089fe962cdfd7d879a4a198a880618f6dae71b94a02a6b16e1b7abe6fe42c7af",
         "publicationStatus": "NOT_IN_GIT",
         "note": "Архив для передачи владельцем в новый чат. Содержит точные WebP, исходные манифесты и отдельный несогласованный лист G4-A. Доступ в новом чате проверять; при отсутствии попросить приложить архив. Перед загрузкой сверить каждый SHA256 с pendingApprovedBatches.",
-        "lastAccessCheck": "2026-11-30: в этом чате архив доступен; 118 WebP RGBA 256×256, уникальные ID и SHA256; хеш архива и манифеста совпадают. Бинарный перенос из локального контейнера в GitHub не выполнен."
+        "lastAccessCheck": "2026-11-30: получен оригинальный архив; сверены SHA-256 архива, манифеста, 118 WebP и исходного PNG G4-A. G2-B полностью совпал с восемью файлами в архиве. 124 иконки связаны с предметами и входят в 0.4.55."
       },
       "document": "docs/extensions/MP-09A-handoff-2026-11-29.md",
       "c1Archive": {
@@ -2469,34 +2786,34 @@
         }
       ],
       "approvedTotal": 178,
-      "approvedAwaitingBinaryPreparation": 6,
-      "approvedAwaitingAssetPreparation": [
-        {
-          "batch": "G4-A-v1",
-          "visualReviewStatus": "APPROVED",
-          "approval": "2026-11-30: G4-A согласовано",
-          "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
-          "sourceFile": "pending/G4-A-v1.png",
-          "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
-          "contentIds": [
-            "gear-0032",
-            "gear-0033",
-            "gear-0034",
-            "gear-0035",
-            "gear-0036",
-            "gear-0037"
-          ],
-          "layout": "3 columns × 2 rows, row-major",
-          "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
-          "preparationStatus": "SOURCE_RECOVERED_WEBP_NOT_PREPARED",
-          "publicationStatus": "NOT_IN_GIT",
-          "blocker": "Точный исходник доступен в архиве этого чата; отдельные WebP и передача в GitHub ещё не выполнены."
-        }
-      ],
-      "currentlyInGit": 54,
+      "approvedAwaitingBinaryPreparation": 0,
+      "approvedAwaitingAssetPreparation": [],
+      "currentlyInGit": 178,
       "newIconsCommittedNotLinked": 0,
-      "newIconsLinkedInSeeds": 54,
-      "newIconsVerifiedInFoundry": 0
+      "newIconsLinkedInSeeds": 178,
+      "newIconsVerifiedInFoundry": 0,
+      "g4a": {
+        "batch": "G4-A-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "2026-11-30: G4-A согласовано",
+        "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
+        "sourceFile": "pending/G4-A-v1.png",
+        "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
+        "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
+        "layout": "3 columns × 2 rows, row-major",
+        "publicationStatus": "LINKED",
+        "linked": true,
+        "verifiedInRuntime": false,
+        "contentIds": [
+          "gear-0032",
+          "gear-0033",
+          "gear-0034",
+          "gear-0035",
+          "gear-0036",
+          "gear-0037"
+        ]
+      },
+      "publicationDocument": "docs/extensions/MP-09A-handoff-linked-2026-11-30.md"
     },
     "duplicatePrevention": {
       "required": true,
@@ -2522,12 +2839,12 @@
     {
       "id": "C-002",
       "conflict": "F2 ранее получила согласование содержимого, но более позднее требование единого стиля не выполнено",
-      "resolution": "F2 не публиковать, пересмотреть визуальный стиль и получить новое согласование конкретной версии"
+      "resolution": "F2-v1 остаётся REWORK. Отдельно согласованный F2-v2 связан с предметами в 0.4.55."
     },
     {
       "id": "C-003",
       "conflict": "Новые F1-v2 и F3-v1 явно одобрены; релиз 0.4.52 ещё содержит только старые F1-v1, а коннектор не получил подготовленные байты",
-      "resolution": "Не активировать старый F1-v1 и не менять img/статус реестра без фактических новых файлов. Зафиксировать точные исходники и SHA256 13 новых WebP, завершить публикацию и безопасную привязку после доступной бинарной передачи. F2 и ловушки остаются REWORK."
+      "resolution": "Точные F1-v2 и F3-v1 из сверенного архива связаны с предметами в 0.4.55. Исторические F1-v1 сохранены для совместимости, активен только F1-v2."
     }
   ],
   "changesProtocol": {

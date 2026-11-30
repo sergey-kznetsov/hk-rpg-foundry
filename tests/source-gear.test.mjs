@@ -14,7 +14,7 @@ test("all 43 indexed gear items match source price, weight, section and quality"
   assert.deepEqual([s.kind,s.weight,s.weightClass,s.price,s.priceMode,s.quality],[kind,weight,weightClass,price,priceMode,quality],name);
   assert(s.sourceLocator.includes("с. "+page+","),name);
   assert.equal(s.manualResolution,true);assert.equal(s.quantity,1);assert.equal(s.equipped,false);
-  assert(s.gearRules.effect);assert(!Object.hasOwn(gear.find(x=>x.name===name),"img"));
+  assert(s.gearRules.effect);
  }
 });
 test("tools have quality 1, exact weapon analogues, and distinct upgrade tracks",()=>{
@@ -56,12 +56,16 @@ test("belt items have one slot, linked variants and find-only prices",()=>{
  assert.equal(lookup("Монаршие крылья").gearRules.flightSoulCost,null);
  assert.equal(registry.records.find(x=>x.id===lookup("Сальник").gearRules.linkedFlaskId)?.name,"Склянка с жиром");
 });
-test("stable 43 gear IDs, exact source locators, PARTIAL and no art",()=>{
+test("stable 43 gear IDs, exact source locators and approved local images",()=>{
  for(const [i,[name]] of expected.entries()){
   const row=registry.records.find(x=>x.type==="gear"&&x.name===name);
   assert(row,name);assert.equal(row.id,"gear-"+String(i+1).padStart(4,"0"));
   assert.equal(row.legacyKey,"gear:"+data.source+":"+name);
-  assert.equal(row.state,"PARTIAL");assert.equal(row.source,"core-rus");assert(row.locator);assert.deepEqual(row.assets,[]);
+  assert.equal(row.state,"PARTIAL");assert.equal(row.source,"core-rus");assert(row.locator);
+  assert.deepEqual(row.assets,[row.id+"-icon"]);
+  const asset=registry.assets.find(a=>a.id===row.assets[0]);
+  assert.equal(asset.visualReviewStatus,"APPROVED");
+  assert.equal(gear.find(x=>x.name===name).img,"systems/hk-rpg/"+asset.path);
  }
 });
 test("gear card distinguishes unknown and find-only values and does not render fictitious editable zeroes",()=>{

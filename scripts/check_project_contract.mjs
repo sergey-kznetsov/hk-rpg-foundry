@@ -43,18 +43,31 @@ assert.deepEqual(
  "contract statistics stale; update state together with source changes"
 );
 assert.equal(c.visualStyle.baselineApprovedCount,41);
-assert.equal(c.visualStyle.currentlyApprovedStyleCount,95);
-assert.equal(c.visualStyle.technicalPublishedAssetCount,99);
-assert.equal(registry.assets.length,99);
+const style=c.visualStyle;
+const publication=style.currentReviewCheckpoint;
+const linked=style.pendingApprovedBatches.filter(b=>b.publicationStatus==="LINKED").flatMap(b=>b.entries);
+assert.equal(linked.length,publication.newIconsLinkedInSeeds);
+assert.equal(linked.length,publication.currentlyInGit);
 const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
 const revoked=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
-assert.equal(active.length,95);
+assert.equal(active.length,style.baselineApprovedCount+linked.length);
+assert.equal(style.currentlyApprovedStyleCount,active.length);
+assert.equal(style.technicalPublishedAssetCount,registry.assets.length);
+assert.equal(registry.assets.length,active.length+revoked.length);
 assert.equal(revoked.length,4);
-assert.equal(Object.keys(c.visualStyle.frozenApprovedReferences??{}).length,41);
-for(const a of active.filter(a=>!a.contentId.startsWith("charm-"))){
- assert.equal(c.visualStyle.frozenApprovedReferences[a.path],a.sha256,"original style reference hash changed: "+a.path);
- const bytes=readFileSync(new URL("../"+a.path,import.meta.url));
- assert.equal(createHash("sha256").update(bytes).digest("hex"),a.sha256,"actual approved image was overwritten: "+a.path);
+const frozen=Object.entries(style.frozenApprovedReferences);
+assert.equal(frozen.length,41);
+for(const [path,sha256] of frozen){
+ assert.equal(active.find(a=>a.path===path)?.sha256,sha256,"original style reference hash changed: "+path);
+ const bytes=readFileSync(new URL("../"+path,import.meta.url));
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),sha256,"actual approved image was overwritten: "+path);
+}
+for(const e of linked){
+ const asset=active.find(a=>a.contentId===e.contentId);
+ assert(asset&&asset.status==="VERIFIED");
+ assert.equal(asset.path,e.path);
+ assert.equal(asset.sha256,e.sha256);
+ assert.equal(asset.gitBlob,e.gitBlob);
 }
 const revokedIDs=["focus-0001","focus-0002","focus-0003","focus-0004"];
 assert.deepEqual(revoked.map(a=>a.contentId).sort(),revokedIDs);
@@ -66,28 +79,28 @@ assert.equal(c.visualStyle.historicIcons.F2.currentVisualDecision,"REWORK");
 assert.equal(c.visualStyle.historicIcons.F2.published,false);
 const targets=approvedIconTargets(registry,{"items-core":items,"rules-core":rules});
 assert.deepEqual(targets.errors,[]);
-assert.equal(targets.targets.size,95,"revoked graphics must NOT be considered approved");
+assert.equal(targets.targets.size,active.length);
 for(const id of revokedIDs){
  const asset=revoked.find(a=>a.contentId===id);
  assert(asset&&asset.status==="VERIFIED","keep legacy bytes, never confuse byte verification with artist approval");
  assert(asset.visualReviewDecision.includes("отозвано"));
- const item=items.items.focus.find(x=>registry.records.some(r=>r.id===id&&r.name===x.name));
- assert(item&&!Object.hasOwn(item,"img"),"revoked art must not be used by new imports");
- assert(!targets.targets.has(registry.records.find(r=>r.id===id).legacyKey));
+ const record=registry.records.find(r=>r.id===id);
+ const target=targets.targets.get(record.legacyKey);
+ assert.equal(target?.assetId,id+"-v2-icon");
+ assert.notEqual(target.img,"systems/hk-rpg/"+asset.path,"legacy artwork must not be selected");
  const path=new URL("../"+asset.path,import.meta.url);
  assert(existsSync(path),"keep legacy binary file used by existing worlds");
  assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"),asset.sha256);
 }
 for(const id of c.visualStyle.historicIcons.F2.contentIds){
  const row=registry.records.find(r=>r.id===id);
- assert(row&&row.assets.length===0,"F2 still needs new consistent-style approval");
-}
-for(const a of active){
- assert(a.contentId.startsWith("weapon-")||a.contentId.startsWith("shield-")||a.contentId.startsWith("armor-")||a.contentId.startsWith("charm-"),
-   "new published icon requires explicit update of cross-chat contract and tests");
+ const target=targets.targets.get(row.legacyKey);
+ assert.equal(linked.find(e=>e.contentId===id)?.path,target?.img.replace("systems/hk-rpg/",""));
+ assert(row.assets.length===1&&target,"only approved F2-v2 is available");
 }
 assert.equal(c.runtimeRules.noDuplicateItemArt,true);
 assert.equal(c.visualStyle.duplicatePrevention.required,true);
 const trackedItemArt=execFileSync("git",["ls-files","-z","--","assets/items/"],{encoding:"utf8"}).split("\0").filter(Boolean);
 assert.deepEqual(itemArtErrors(registry,c.visualStyle.pendingApprovedBatches,trackedItemArt,p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex")),[],"duplicate or unaccounted item artwork");
-console.log("Project contract valid: 41 frozen references, 54 linked charms, 4 revoked foci, uniqueness guard active.");
+console.log("Project contract valid: "+frozen.length+" frozen references, "+linked.length+
+  " linked icons, "+revoked.length+" legacy foci, uniqueness guard active.");

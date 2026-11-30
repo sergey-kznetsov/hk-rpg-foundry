@@ -19,7 +19,7 @@ test("four historically published F1 binaries remain intact but their visual app
   const row=registry.records.find(r=>r.id===id);
   assert(row);assert.equal(row.name,name);
   assert.equal(row.state,"PARTIAL");
-  assert.deepEqual(row.assets,[id+"-icon"]);
+  assert.deepEqual(row.assets,[id+"-icon",id+"-v2-icon"]);
   const asset=registry.assets.find(a=>a.id===id+"-icon");
   assert(asset);assert.equal(asset.kind,"icon");
   assert.equal(asset.status,"VERIFIED","binary provenance is not artistic approval");
@@ -35,30 +35,39 @@ test("four historically published F1 binaries remain intact but their visual app
   const prefix=Buffer.from("blob "+bytes.length+"\0");
   assert.equal(gitBlob,hash(Buffer.concat([prefix,bytes]),"sha1"));
   const seed=items.items.focus.find(x=>x.name===name);
-  assert.equal(seed.img,undefined,"new imports must not use rejected old F1 image");
+  assert.equal(seed.img,"systems/hk-rpg/assets/items/focus/"+id+"-v2.webp");
+  assert.notEqual(seed.img,"systems/hk-rpg/"+asset.path);
  }
 });
-test("approved-icon targets include 41 frozen references plus 54 linked charms; F1 sync is disabled",()=>{
+test("approved F1-v2 sync updates default artwork while keeping previously selected images",()=>{
  const seeds={"items-core":items,"rules-core":rules},a=approvedIconTargets(registry,seeds);
  assert.deepEqual(a.errors,[]);
- assert.equal(a.targets.size,95);
+ assert.equal(a.targets.size,219);
  for(const [id]of pair){
   const row=registry.records.find(r=>r.id===id);
-  assert(!a.targets.has(row.legacyKey),"historically approved art cannot reactivate via seed name");
+  assert.equal(a.targets.get(row.legacyKey).assetId,id+"-v2-icon");
   const old={_id:"legacy-"+id,type:"focus",name:row.name,img:"icons/svg/item-bag.svg",
     system:{quality:3},flags:{"hk-rpg":{sourceKey:row.legacyKey,contentId:id,importedAt:"2026-01-01"}}};
   const p=planApprovedIconRepair(registry,seeds,{items:[old],actors:[]});
-  assert.equal(p.planned,0);
-  assert.deepEqual(p.operations,[]);
+  assert.equal(p.planned,1);
+  assert.equal(p.operations[0].img,"systems/hk-rpg/assets/items/focus/"+id+"-v2.webp");
+  assert.deepEqual(Object.keys(p.operations[0].patch).sort(),["flags.hk-rpg.syncBaseline","img"]);
   assert.equal(old.system.quality,3);
   const formerlyLinked={...old,img:"systems/hk-rpg/assets/items/focus/"+id+".webp"};
   assert.equal(planApprovedIconRepair(registry,seeds,{items:[formerlyLinked],actors:[]}).planned,0);
  }
 });
-test("no fabricated icon files or asset links for unapproved food and potions",()=>{
- for(const r of registry.records.filter(x=>x.type==="consumable"))
-   assert.deepEqual(r.assets,[],"consumable "+r.id+" has no approval");
- assert.equal(registry.assets.length,99,"four revoked files remain for legacy worlds");
- assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,95);
+test("approved consumables each have one verified file and the exact seed image",()=>{
+ const consumables=registry.records.filter(x=>x.type==="consumable");
+ assert.equal(consumables.length,77);
+ for(const r of consumables){
+  assert.deepEqual(r.assets,[r.id+"-icon"]);
+  const asset=registry.assets.find(a=>a.id===r.assets[0]);
+  assert.equal(asset.visualReviewStatus,"APPROVED");
+  assert.equal(asset.sha256,hash(readFileSync(new URL("../"+asset.path,import.meta.url)),"sha256"));
+  assert.equal(items.items.consumable.find(i=>i.name===r.name).img,"systems/hk-rpg/"+asset.path);
+ }
+ assert.equal(registry.assets.length,223,"four revoked files remain for legacy worlds");
+ assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,219);
  assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="REWORK").length,4);
 });

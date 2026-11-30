@@ -46,19 +46,19 @@ test("source, gameplay, release state and live Foundry blocker stay honest",()=>
  assert.equal(c.gameplayMechanics.liveFoundry13Status,"BLOCKED");
  assert.deepEqual(validateRegistry(registry).errors,[]);
 });
-test("historic VERIFIED binary is not CURRENT visual approval; rejected foci are never auto-imported",()=>{
+test("historic F1 binaries stay unselected while approved replacements are eligible",()=>{
  const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
  const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
- assert.equal(active.length,95);assert.equal(f1.length,4);
- assert.equal(registry.assets.length,99);
+ assert.equal(active.length,219);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,223);
  assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
  const {targets,errors}=approvedIconTargets(registry,seeds);
- assert.deepEqual(errors,[]);assert.equal(targets.size,95);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,219);
  for(const a of f1){
   const r=registry.records.find(r=>r.id===a.contentId);
-  assert(!targets.has(r.legacyKey));
-  assert.equal(items.items.focus.find(x=>x.name===r.name).img,undefined);
-  const x={_id:"old-"+r.id,type:"focus",name:r.name,img:"icons/svg/item-bag.svg",
+  assert.equal(targets.get(r.legacyKey).assetId,r.id+"-v2-icon");
+  assert.notEqual(items.items.focus.find(x=>x.name===r.name).img,"systems/hk-rpg/"+a.path);
+  const x={_id:"old-"+r.id,type:"focus",name:r.name,img:"systems/hk-rpg/"+a.path,
     flags:{"hk-rpg":{sourceKey:r.legacyKey,contentId:r.id,importedAt:"2026-11-28"}}};
   assert.equal(planApprovedIconRepair(registry,seeds,{items:[x],actors:[]}).planned,0);
  }
@@ -68,7 +68,7 @@ test("a future chat cannot silently restore F1 artistic approval in registry",()
  for(const a of edited.assets.filter(a=>a.contentId.startsWith("focus-")))
    a.visualReviewStatus="APPROVED";
  const a=approvedIconTargets(edited,seeds);
- assert(a.errors.length>0,"old F1 seed removed, restoring approval needs a separately reviewed new file/seed");
+ assert(a.errors.length>0,"reactivating old graphics alongside approved F1-v2 must fail");
  assert.equal(c.visualStyle.historicIcons.F1.currentVisualDecision,"REWORK");
  assert.equal(c.visualStyle.historicIcons.F2.currentVisualDecision,"REWORK");
 });

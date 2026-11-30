@@ -13,7 +13,7 @@ const source=(t=target,img="icons/svg/item-bag.svg",extra={})=>({
 });
 test("all approved icon paths exactly match listed local image seeds",()=>{
   const {targets,errors}=approvedIconTargets(registry,seeds);
-  assert.deepEqual(errors,[]);assert.equal(targets.size,95);
+  assert.deepEqual(errors,[]);assert.equal(targets.size,219);
   assert.equal(targets.get(target.legacyKey).img,icon);
 });
 test("previously imported generic weapon art receives approved icon and baseline",()=>{
@@ -73,16 +73,19 @@ test("shield and armor reference items inherit their approved icons",()=>{
 });
 
 
-test("revoked F1 icons cannot re-enter approved targets or touch old user documents",()=>{
+test("F1-v2 is the target for imported defaults and legacy F1 artwork is preserved",()=>{
  const {targets,errors}=approvedIconTargets(registry,seeds);
  assert.deepEqual(errors,[]);
- assert.equal(targets.size,95);
+ assert.equal(targets.size,219);
  for(let i=1;i<=4;i++){
    const id="focus-"+String(i).padStart(4,"0"),r=registry.records.find(r=>r.id===id);
    assert(r);assert.equal(r.state,"PARTIAL");
    assert.equal(registry.assets.find(a=>a.id===id+"-icon").visualReviewStatus,"REWORK");
-   assert(!targets.has(r.legacyKey));
-   for(const img of ["icons/svg/item-bag.svg","worlds/custom/mage-talisman.webp",
+   const next=targets.get(r.legacyKey);
+   assert.equal(next.assetId,id+"-v2-icon");
+   const repair=planApprovedIconRepair(registry,seeds,{items:[source(r)],actors:[]});
+   assert.equal(repair.operations[0].img,next.img);
+   for(const img of ["worlds/custom/mage-talisman.webp",
        "systems/hk-rpg/assets/items/focus/"+id+".webp"]){
      const x=source(r,img,{syncBaseline:JSON.stringify({img,"system.quality":2})});
      const p=planApprovedIconRepair(registry,seeds,{items:[x],actors:[]});
