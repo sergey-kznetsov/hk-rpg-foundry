@@ -2131,10 +2131,10 @@
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
       "approvedPreparedUnpublished": 168,
-      "remainingUnapproved": 72,
+      "remainingUnapproved": 66,
       "shownAwaitingApproval": {
         "batch": "G4-A-v1",
-        "visualReviewStatus": "PENDING",
+        "visualReviewStatus": "APPROVED",
         "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
         "sourceFile": "a_clean_high_resolution_illustrated_icon_sheet_on.png",
         "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
@@ -2147,7 +2147,12 @@
           "gear-0036",
           "gear-0037"
         ],
-        "layout": "3 columns × 2 rows, row-major"
+        "layout": "3 columns × 2 rows, row-major",
+        "approval": "2026-11-30: владелец явно написал «G4-A согласовано»",
+        "preparationStatus": "SOURCE_INACCESSIBLE",
+        "publicationStatus": "BLOCKED",
+        "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
+        "note": "Историческое поле shownAwaitingApproval; актуальный статус APPROVED. Исходный PNG не доступен в этом чате, WebP ещё не подготовлены. Не публиковать замену."
       },
       "charmReviewBatches": [
         {
@@ -2202,7 +2207,24 @@
           ],
           "remainingCount": 10,
           "nextContentId": "charm-0051",
-          "document": "docs/extensions/MP-09A-approved-C2-47-50-2026-11-30.md"
+          "document": "docs/extensions/MP-09A-G4A-approved-C2-51-54-draft-2026-11-30.md",
+          "currentDraftSheet": {
+            "batch": "C2-51-54-v1",
+            "visualReviewStatus": "AWAITING_APPROVAL",
+            "generationId": "23e1a052-d592-4ecf-9c47-c68809810497",
+            "sourceFile": "sources/C2-51-54-v1.png",
+            "sourceSha256": "a1c396b07cec5832ea26c73b2f9d6510dd5893f479053074ff5bdaa8e349858b",
+            "draftArchive": "Farlum_C2_51-54_DRAFT_2026-11-30.zip",
+            "draftArchiveSha256": "0b6a56da35c8ebde61cbeb0d83128da389c86137d041af774cea3b81203ef2c2",
+            "contentIds": [
+              "charm-0051",
+              "charm-0052",
+              "charm-0053",
+              "charm-0054"
+            ],
+            "layout": "2x2, row-major",
+            "note": "Показан лист и задан вопрос о согласовании. Источник RGB содержит тёмный фон, WebP не подготовлены. В APPROVED не включать до явного ответа."
+          }
         },
         {
           "batch": "C3",
@@ -2282,9 +2304,31 @@
           "publicationStatus": "NOT_IN_GIT"
         }
       ],
-      "approvedTotal": 168,
-      "approvedAwaitingBinaryPreparation": 0,
-      "approvedAwaitingAssetPreparation": []
+      "approvedTotal": 174,
+      "approvedAwaitingBinaryPreparation": 6,
+      "approvedAwaitingAssetPreparation": [
+        {
+          "batch": "G4-A-v1",
+          "visualReviewStatus": "APPROVED",
+          "approval": "2026-11-30: G4-A согласовано",
+          "generationId": "21ae87f0-d84b-4bfc-a158-d8bda9c8c100",
+          "sourceFile": "pending/G4-A-v1.png",
+          "sourceSha256": "4e6d69c7a602ba56b943b58cbdd3a6916407372b847f93261bbee18a107510c7",
+          "contentIds": [
+            "gear-0032",
+            "gear-0033",
+            "gear-0034",
+            "gear-0035",
+            "gear-0036",
+            "gear-0037"
+          ],
+          "layout": "3 columns × 2 rows, row-major",
+          "sourceArchive": "Farlum_MP09A_handoff_2026-11-29.zip",
+          "preparationStatus": "SOURCE_INACCESSIBLE",
+          "publicationStatus": "NOT_IN_GIT",
+          "blocker": "Нет точного исходного PNG из архивного файла. Не подменять, не генерировать заново."
+        }
+      ]
     }
   },
   "currentConflictsAndResolutions": [
