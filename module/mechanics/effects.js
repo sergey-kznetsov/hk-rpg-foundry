@@ -6,6 +6,7 @@
 // module/mechanics/effects.js
 
 import { hungerState, satietyRules } from "./rest.js";
+import { traitHunger, traitCombatModifiers } from "./trait-rules.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -56,12 +57,13 @@ function normalizeEffect(item, effect) {
   };
 }
 
-function legacyEffects(item) {
+function legacyEffects(item, actorSystem) {
   const effects = [];
   const system = item.system ?? {};
 
   if (item.type === "trait") {
-    if (n(system.hunger) !== 0) effects.push({ key: "meta.hunger", mode: "add", value: n(system.hunger), label: `${item.name}: Голод` });
+    const hunger=traitHunger(item,actorSystem);
+    if (hunger !== 0) effects.push({ key: "meta.hunger", mode: "add", value: hunger, label: `${item.name}: Голод` });
     if (n(system.fright) !== 0) effects.push({ key: "meta.fright", mode: "add", value: n(system.fright), label: `${item.name}: Жуть` });
     if (n(system.appeal) !== 0) effects.push({ key: "meta.appeal", mode: "add", value: n(system.appeal), label: `${item.name}: Привлекательность` });
   }
@@ -87,7 +89,7 @@ export function collectItemEffects(actor) {
   for (const item of actor?.items ?? []) {
     if (!isItemEnabled(item)) continue;
 
-    for (const effect of legacyEffects(item)) collected.push(effect);
+    for (const effect of legacyEffects(item, actor.system)) collected.push(effect);
 
     const explicit = Array.isArray(item.system?.effects) ? item.system.effects : [];
     for (const raw of explicit) {
@@ -179,6 +181,8 @@ export function calculateEffectiveSystem(actor) {
     };
   }
 
+  const conditional=traitCombatModifiers(actor.items,{heart:system.pools?.heart?.value,heartMax:effective.pools.heart.max});
+  if(conditional.speed)effects.push({key:"meta.speed",mode:"add",value:conditional.speed,label:"Подлый: Скорость",sourceType:"trait"});
   for (const key of META_KEYS) {
     effective.meta[key] = applyNumberEffects(n(system.meta?.[key]), effects, `meta.${key}`);
   }
@@ -196,6 +200,14 @@ export function calculateEffectiveSystem(actor) {
   return effective;
 }
 
+// Recompute the maximum from base + explicit effects, never from a previous
+// derived snapshot. This also handles a Heart-max trait without double counting.
+export function conditionalTraitModifiers(actor){
+  const heart=actor?.system?.pools?.heart;
+  if(!heart||heart.max===null||heart.max===undefined)return traitCombatModifiers([]);
+  const max=applyNumberEffects(heart.max,collectItemEffects(actor),"pools.heart.max");
+  return traitCombatModifiers(actor.items,{heart:heart.value,heartMax:max});
+}
 export function effectiveStat(actor, key) {
   return n(actor.system?.effective?.stats?.[key]?.value ?? actor.system?.stats?.[key]?.value, 0);
 }

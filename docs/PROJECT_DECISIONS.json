@@ -4260,7 +4260,22 @@
       "stagingStatus": "RELEASE_0.4.60_SUCCESS_424_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "320 PARTIAL, один отсутствующий точный локатор («Сбит с ног»), четыре неизвестные редкости. ZIP 0.4.60 опубликован, 424/424 тестов, 0 структурных ошибок, 5 предупреждений. Дальше: устранить несовместимости модели, размерный Голод Удара, автоматизация/Foundry QA и полная инвентаризация книги. Живую проверку Foundry выполняет владелец."
+      "openWork": "Стадия после 0.4.60: три условные/размерные черты и разделение 16 исторических карточек способностей; полный тестовый запуск не выполнен. Далее: инвентаризация всех отсутствующих записей книги, зависимости/варианты черт, социальный выбор, атака Ударом и применение контекстных способностей. 320 PARTIAL, 5 предупреждений последнего проверенного релиза; Foundry E2E открыта.",
+      "ruleAutomationCheckpoint": {
+        "asOf": "2026-11-30",
+        "stage": "SOURCE_STAGED_UNVERIFIED",
+        "traits": [
+          "Удар: размерный Голод 1/2/3 (сохранять ручное изменение)",
+          "Цивилизованный: -1 кубик при неполном Сердце в атаках и проверках",
+          "Подлый: +2 Скорость и +2 кубика Впитывания при Сердце <=1"
+        ],
+        "classifiedPathAbilities": 14,
+        "classifiedNpcAbilities": 2,
+        "sourceIdPreserved": true,
+        "worldChangesApplied": false,
+        "zipVersion": "0.4.60",
+        "liveFoundryVerified": false
+      }
     }
   }
 }

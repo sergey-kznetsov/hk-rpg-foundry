@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* RUS v1.8 p.98. Focus mechanics: quality price and conservative attunement.
  * No assumed spell/Art power, item or Geo spending without Foundry confirmation. */
+import { isStandaloneTechnique } from "./technique-kind.js";
 const qualityOk=q=>Number.isSafeInteger(q)&&q>=1&&q<=3;
 export function focusUpgradeQuote(current,next){
   if(!qualityOk(current))return {ok:false,reason:"invalid-focus-quality"};
@@ -20,7 +21,7 @@ export function previewFocusAttunement(actor,item,{duringRest=false}={}){
   // Never rely solely on text entered into the focus sheet. No requirement
   // that the technique is already prepared in regular slots is invented.
   const matches=Array.from(actor.items??[]).filter(i=>
-    (i.type==="art"||i.type==="spell")&&String(i.name??"").trim()===name);
+    isStandaloneTechnique(i)&&String(i.name??"").trim()===name);
   if(!matches.length)return {ok:false,reason:"technique-not-known"};
   if(matches.length>1)return {ok:false,reason:"ambiguous-technique-name"};
   if(Array.from(actor.items??[]).some(i=>i.type==="focus"&&i.id!==item.id&&i.system?.attuned))

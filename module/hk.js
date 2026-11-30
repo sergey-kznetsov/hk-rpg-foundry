@@ -4,7 +4,7 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/hk.js
-import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption } from "./mechanics/effects.js";
+import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
@@ -14,6 +14,7 @@ import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrap
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
+import { isStandaloneTechnique } from "./mechanics/technique-kind.js";
 import {previewFoodUse,foodUseInActiveCombat} from "./mechanics/source-consumables.js";
 import {previewFocusAttunement} from "./mechanics/focus-rules.js";
 import { HKActor } from "./documents/actor.js";
@@ -93,6 +94,7 @@ export const HK = {
   effectiveStat,
   effectiveStatHalf,
   checkStatDice,
+  conditionalTraitModifiers,
   effectiveSkill,
   effectivePoolMax,
   effectiveMeta,
@@ -224,7 +226,7 @@ export const HK = {
     const armor = HK.getEquippedArmor(targetActor);
     const softBody=targetActor.items.some(i=>i.type==="trait"&&String(i.name).toLowerCase().replaceAll("ё","е")==="мягкое тело");
     const defense=defenseProfile({damageType,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
-      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta"),soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
     const targetDR=defense.dr;
     let absorbSucc=0;
     if(rawDamage>0&&defense.dice>0){
@@ -411,7 +413,7 @@ export const HK = {
       if(!preview.valid)return ui.notifications.warn("Освобождение недоступно: "+preview.reason);
       const debit=await spendEscapeStamina(actor,preview);
       if(!debit.ok)return ui.notifications.warn("Освобождение не проведено: "+debit.reason);
-      const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,selection.stat)))+selection.extraStamina;
+      const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,selection.stat))+selection.extraStamina+conditionalTraitModifiers(actor).statDice);
       const speaker=ChatMessage.getSpeaker({actor});
       const result=await HK.rollPool({dice,speaker,flavor:"Освобождение: "+actor.name+
         " ("+selection.stat+" "+dice+"d6; Выносливость "+preview.cost+")"});
@@ -506,8 +508,9 @@ export const HK = {
         const debit=await spendHolderResistance(holder,profile);
         if(!debit.ok)return ui.notifications.warn("Выносливость схватившего изменилась: "+debit.reason);
         const speaker=ChatMessage.getSpeaker({actor:holder});
-        const roll=await HK.rollPool({dice:profile.dice,speaker,
-          flavor:"Сопротивление захвату: Мощь "+profile.dice+
+        const dice=Math.max(0,profile.dice+conditionalTraitModifiers(holder).statDice);
+        const roll=await HK.rollPool({dice,speaker,
+          flavor:"Сопротивление захвату: Мощь "+dice+
             "d6; вложено "+profile.cost+" Выносливости; бонусы оружия/придатков подтверждены мастером"});
         holderSuccesses=roll.succ;
         if(HK.effectiveStatHalf(holder,"pow"))
@@ -657,7 +660,7 @@ export const HK = {
 
     const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
-    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier;
+    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier+conditionalTraitModifiers(actor).attackDice;
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
 
     const { roll, succ: initialSucc } = await HK.rollPool({
@@ -856,6 +859,7 @@ export const HK = {
 
   async useTechnique(item, actor = item?.actor) {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
+    if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
     if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
     const soulCost = n(item.system?.cost?.soul);
     const stamCost = n(item.system?.cost?.stam);

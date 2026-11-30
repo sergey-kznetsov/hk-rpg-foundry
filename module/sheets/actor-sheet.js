@@ -5,6 +5,8 @@
  */
 // module/sheets/actor-sheet.js
 import { HK } from "../hk.js";
+import { traitHunger } from "../mechanics/trait-rules.js";
+import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 
 export class HKBugSheet extends ActorSheet {
@@ -28,10 +30,11 @@ export class HKBugSheet extends ActorSheet {
     data.weapons = byType("weapon");
     data.armors = byType("armor");
     data.conditions = byType("condition");
-    data.traits = byType("trait");
+    data.traits = byType("trait").map(i=>({_id:i.id??i._id,name:i.name,hunger:traitHunger(i,this.actor.system)}));
     data.paths = byType("path");
-    data.arts = byType("art");
-    data.spells = byType("spell");
+    data.arts = byType("art").filter(isStandaloneTechnique);
+    data.spells = byType("spell").filter(isStandaloneTechnique);
+    data.abilities = [...byType("art"),...byType("spell")].filter(i=>!isStandaloneTechnique(i));
     data.charms = byType("charm");
     data.consumables = byType("consumable");
     data.gear = [...byType("gear"), ...byType("shield"), ...byType("focus")];
@@ -89,7 +92,7 @@ export class HKBugSheet extends ActorSheet {
 
     html.find(".hk-toggle-prepared").on("click", async ev => {
       const item = this.actor.items.get(ev.currentTarget.dataset.itemId);
-      if (item) await item.update({ "system.prepared": !item.system?.prepared });
+      if (isStandaloneTechnique(item)) await item.update({ "system.prepared": !item.system?.prepared });
     });
 
     html.find(".hk-sync-token-size").on("click", async () => {
@@ -137,7 +140,7 @@ export class HKBugSheet extends ActorSheet {
   }
 
   async _rollStat(statKey) {
-    const dice = HK.checkStatDice(this.actor, statKey);
+    const dice = Math.max(0,HK.checkStatDice(this.actor, statKey)+HK.conditionalTraitModifiers(this.actor).statDice);
     const rerollFromHalf = HK.effectiveStatHalf(this.actor, statKey) ? 1 : 0;
     const speaker = ChatMessage.getSpeaker({ actor: this.actor });
     const { roll } = await HK.rollPool({ dice, speaker, flavor: `Проверка: ${HK.statLabels[statKey] ?? statKey} (${dice}d6)` });
@@ -147,12 +150,13 @@ export class HKBugSheet extends ActorSheet {
   async _rollSkill(statKey, skillKey) {
     const statDice = HK.checkStatDice(this.actor, statKey);
     const skillDice = HK.effectiveSkill(this.actor, skillKey);
-    const dice = statDice + skillDice;
+    const modifier=HK.conditionalTraitModifiers(this.actor).statDice;
+    const dice = Math.max(0,statDice + skillDice + modifier);
     const speaker = ChatMessage.getSpeaker({ actor: this.actor });
     const { roll } = await HK.rollPool({
       dice,
       speaker,
-      flavor: `Проверка навыка: ${HK.statLabels[statKey] ?? statKey}+${HK.skillLabels[skillKey] ?? skillKey} (${statDice}+${skillDice} = ${dice}d6)`
+      flavor: `Проверка навыка: ${HK.statLabels[statKey] ?? statKey}+${HK.skillLabels[skillKey] ?? skillKey} (${statDice}+${skillDice}; модификатор ${modifier} = ${dice}d6)`
     });
     if (HK.effectiveStatHalf(this.actor, statKey)) await HK.rerollOneFailureFromHalf({ roll, speaker, label: HK.statLabels[statKey] ?? statKey });
   }

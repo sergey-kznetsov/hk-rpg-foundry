@@ -6,12 +6,11 @@
 // module/documents/actor.js
 import { HK } from "../hk.js";
 import { calculateEffectiveSystem, encumbranceFor } from "../mechanics/effects.js";
+import { preparedTechniques } from "../mechanics/technique-kind.js";
 import { carriedItemWeight } from "../mechanics/equipment.js";
 import {validateActorUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
 
 import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
-
-const TECH_TYPES = new Set(["art", "spell"]);
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -101,7 +100,7 @@ export class HKActor extends Actor {
     s.derived.freeMarks = Math.max(0, marksMax - equippedMarks);
     s.derived.activeEffects = Array.isArray(s.effective?.effects) ? s.effective.effects.length : 0;
 
-    const preparedTech = this.items.filter(i => TECH_TYPES.has(i.type) && i.system?.prepared === true);
+    const preparedTech = preparedTechniques(this.items);
     const preparedArts = preparedTech.filter(i => i.type === "art").length;
     const preparedSpells = preparedTech.filter(i => i.type === "spell").length;
     const usedTechSlots = preparedTech.length;

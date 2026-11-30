@@ -5,6 +5,7 @@
  */
 // module/ui/token-panel.js
 import { HK } from "../hk.js";
+import { preparedTechniques } from "../mechanics/technique-kind.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -29,8 +30,9 @@ function renderPanel() {
 
   const { actor } = selected;
   const weapons = actor.items.filter(i => i.type === "weapon").slice(0, 8);
-  const arts = actor.items.filter(i => i.type === "art" && i.system?.prepared === true).slice(0, 6);
-  const spells = actor.items.filter(i => i.type === "spell" && i.system?.prepared === true).slice(0, 6);
+  const prepared=preparedTechniques(actor.items);
+  const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true).slice(0,6);
+  const spells=prepared.filter(i=>i.type==="spell"&&i.system?.manualResolution!==true).slice(0,6);
   const consumables = actor.items.filter(i => i.type === "consumable" && n(i.system?.quantity, 1) > 0).slice(0, 6);
   const equipped = actor.items.filter(i => ["armor", "shield", "focus", "charm", "gear"].includes(i.type) && (i.system?.equipped === true || i.system?.attuned === true)).slice(0, 8);
 

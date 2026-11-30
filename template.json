@@ -347,7 +347,8 @@
       "isSubtrait": false,
       "effects": [],
       "notes": "",
-      "sourceLocator": ""
+      "sourceLocator": "",
+      "traitRuleKey": ""
     },
     "path": {
       "description": "",
@@ -369,7 +370,8 @@
       "effects": [],
       "notes": "",
       "sourceLocator": "",
-      "manualResolution": false
+      "manualResolution": false,
+      "techniqueKind": "technique"
     },
     "spell": {
       "description": "",
@@ -383,7 +385,8 @@
       "effects": [],
       "notes": "",
       "sourceLocator": "",
-      "manualResolution": false
+      "manualResolution": false,
+      "techniqueKind": "technique"
     },
     "charm": {
       "description": "",
