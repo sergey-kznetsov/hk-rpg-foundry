@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"dc90cf5991322067519e6d3152a284032b091042");
+ assert.equal(hash,"6ffd2b3cd7a8c728d1c348158a5e3ba0f6ff9bba");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -78,7 +78,8 @@ test("owner decision mandates immediate publication and no next art batch before
  assert.equal(c.visualStyle.immediatePublication.sameIteration,true);
  assert.equal(c.visualStyle.immediatePublication.beforeNextArtBatch,true);
  assert.equal(c.visualStyle.immediatePublication.ownerManualUploadRequired,false);
- assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-09/MP-11");
+ assert.equal(c.masterPlan.lastExplicitAmendment.section,"MP-03/MP-04/MP-09/MP-11");
+ assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09/MP-11"),"preserve easy-art-approval amendment");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-09"),"preserve immediate-publication amendment");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-00"),"preserve canonical-repo amendment");
  assert(c.masterPlan.amendmentHistory.some(a=>a.section==="MP-03/MP-10/MP-11"),"preserve no-actions amendment");
@@ -131,4 +132,21 @@ test("canonical GitHub repo is pinned in the master plan and new-chat entrypoint
  assert.equal(c.repositoryAccess.supersededIncorrectRepository,"sergey-kznetsov/hollow-knight-rpg");
  for(const path of ["MASTER_PLAN.md","AGENTS.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt"])
   assert(text(path).includes(url),"canonical URL missing from "+path);
+});
+
+test("approved item artwork must always have source-backed descriptions in imported Item seeds",()=>{
+ assert.equal(c.runtimeRules.itemDescriptionRequiredWithArt,true);
+ assert.equal(c.runtimeRules.sourceBackedCompleteItemCard,true);
+ assert.equal(c.runtimeRules.verifyItemDescriptionInFoundry,true);
+ assert.equal(c.itemDescriptionContract.togetherWithArt,true);
+ assert.equal(c.itemDescriptionContract.githubActionsAllowed,false);
+ assert.equal(c.itemDescriptionContract.verifiedGitSeedState.activeApprovedAssets,225);
+ const out=execFileSync(process.execPath,["scripts/audit_icon_descriptions.mjs"],{
+  cwd:new URL("../",import.meta.url),encoding:"utf8"
+ });
+ assert.match(out,/Approved icon descriptions: 225\/225/);
+ assert.match(text("MASTER_PLAN.md"),/Описание и полнота карточки/);
+ assert.match(text("AGENTS.md"),/system\.description/);
+ assert.match(text("scripts/verify_local.sh"),/audit_icon_descriptions\.mjs/);
+ assert.equal(c.itemDescriptionContract.verifiedGitSeedState.verifiedInLiveFoundry,false);
 });

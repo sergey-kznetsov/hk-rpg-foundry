@@ -10,6 +10,7 @@ fi
 node --experimental-default-type=module --test tests/*.test.mjs
 find module -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check
 node --experimental-default-type=module scripts/check_registry.mjs
+node --experimental-default-type=module scripts/audit_icon_descriptions.mjs
 node --experimental-default-type=module scripts/audit_import_readiness.mjs
 node --experimental-default-type=module scripts/check_project_contract.mjs
 if [[ "${1:-}" == "--build" ]]; then

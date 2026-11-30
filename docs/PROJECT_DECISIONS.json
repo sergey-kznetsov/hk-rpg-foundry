@@ -8,15 +8,15 @@
   "releaseVersion": "0.4.57",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "dc90cf5991322067519e6d3152a284032b091042",
+    "gitBlobSha": "6ffd2b3cd7a8c728d1c348158a5e3ba0f6ff9bba",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-11-30",
-      "ownerDecision": "готовишь картинку, я согласовываю, ты сохраняешь — без лишней воды и бюрократии",
-      "section": "MP-09/MP-11",
-      "scope": "Быстрый цикл графики, согласование показанных маленьких партий, немедленное сохранение в main и краткий итог",
-      "previousGitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56"
+      "ownerDecision": "добавил картинку — добавь описание и проверь чтобы всё было корректно и заполнено максимально подробно",
+      "section": "MP-03/MP-04/MP-09/MP-11",
+      "scope": "Обязательная публикация подробного документно обоснованного описания и всех подтвержденных игровых полей вместе с каждой иконкой; проверка появления в Foundry и безопасное обновление старых карточек без пользовательских потерь",
+      "previousGitBlobSha": "dc90cf5991322067519e6d3152a284032b091042"
     },
     "amendmentHistory": [
       {
@@ -38,6 +38,13 @@
         "ownerDecision": "не используй гитхаб экшен потому что там лимиты небольшие",
         "section": "MP-03/MP-10/MP-11",
         "scope": "Запрет GitHub Actions, локальные тесты и ZIP",
+        "previousGitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56"
+      },
+      {
+        "date": "2026-11-30",
+        "ownerDecision": "готовишь картинку, я согласовываю, ты сохраняешь — без лишней воды и бюрократии",
+        "section": "MP-09/MP-11",
+        "scope": "Быстрый цикл графики, согласование показанных маленьких партий, немедленное сохранение в main и краткий итог",
         "previousGitBlobSha": "93747a58fa429862c470bd1476e2df4d58be3a56"
       }
     ]
@@ -69,7 +76,10 @@
     "localValidationRequired": true,
     "localVersionedZipRequired": true,
     "artApprovalFlexiblePresentation": true,
-    "noIntermediateArtTechnicalApprovals": true
+    "noIntermediateArtTechnicalApprovals": true,
+    "itemDescriptionRequiredWithArt": true,
+    "sourceBackedCompleteItemCard": true,
+    "verifyItemDescriptionInFoundry": true
   },
   "sources": [
     "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
@@ -3091,5 +3101,39 @@
     "statusWhenUnavailable": "LOCAL_BLOCKED; no CI success claim",
     "foundryE2E": "BLOCKED",
     "note": "GitHub is storage, not computation; historical Actions runs only."
+  },
+  "itemDescriptionContract": {
+    "ownerDecisionDate": "2026-11-30",
+    "rule": "Добавил картинку — добавь подробное описание, игровые поля, ссылки на источник и проверь карточку Foundry",
+    "scope": "Каждый новый или обновляемый Item, особенно получающий утверждённую иконку",
+    "togetherWithArt": true,
+    "sourceBookOnly": true,
+    "minimumRequired": [
+      "system.description: связное и максимально подробное описание подтверждённых эффектов, условий, ограничений и применения",
+      "правила механики и типовые поля без догадок",
+      "редкость, цена, Метки/вес/качество и другие поля, если источник их задаёт",
+      "исходный документ и локатор",
+      "корректный Item.img и registry asset",
+      "класс состояния PARTIAL/возможные решения GM"
+    ],
+    "unknownValues": "Не выдумывать; отметить неизвестное/ручное разрешение/авторскую адаптацию отдельно",
+    "worldVerification": "Проверить отображение описания в Item Foundry после импорта, переоткрытия, на Actor/embedded Item и после обновления старого мира",
+    "legacyWorlds": "Не считать icon sync обновлением описания. Должен быть отдельный безопасный dry-run+backup+baseline проверенный механизм восстановления старых PARTIAL Item; не затереть пользовательский текст и картинки",
+    "manualTechnicalApprovalRequired": false,
+    "chatOutput": "Как ранее: показал → согласовано → сразу сохранил оригинал, WebP и описание, короткий итог",
+    "staticAudit": "scripts/audit_icon_descriptions.mjs",
+    "localChecks": "bash scripts/verify_local.sh",
+    "githubActionsAllowed": false,
+    "verifiedGitSeedState": {
+      "asOf": "2026-11-30",
+      "activeApprovedAssets": 225,
+      "withSourceBackedDescriptions": 225,
+      "approvedCharms": 60,
+      "charmDescriptionsAndRulesPresent": 60,
+      "verifiedInLiveFoundry": false
+    },
+    "legacyFoundryDescriptionState": "REPORTED_MISSING_BY_OWNER; ROOT_CAUSE_UNCONFIRMED; LIVE_E2E_BLOCKED",
+    "openTask": "Разработать, проверить и опубликовать безопасную миграцию пустых описаний в ранее импортированных PARTIAL Item и проверить в Foundry 13 на копии мира; не считать задачей выполненной по одному статическому аудиту",
+    "document": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md"
   }
 }
