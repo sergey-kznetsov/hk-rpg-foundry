@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 const decisions=JSON.parse(readFileSync(new URL("../docs/PROJECT_DECISIONS.json",import.meta.url),"utf8"));
+const registry=JSON.parse(readFileSync(new URL("../data/content-registry.json",import.meta.url),"utf8"));
+const items=JSON.parse(readFileSync(new URL("../data/items-core.json",import.meta.url),"utf8"));
 test("54 owner-approved charm icon binaries actually exist with exact SHA256",()=>{
  const rows=decisions.visualStyle.pendingApprovedBatches.flatMap(b=>b.entries).filter(e=>/^charm-\d{4}$/.test(e.contentId)&&Number(e.contentId.slice(-4))<=54);
  assert.equal(rows.length,54);
@@ -15,4 +17,17 @@ test("54 owner-approved charm icon binaries actually exist with exact SHA256",()
   assert.equal(data.toString("ascii",0,4),"RIFF");assert.equal(data.toString("ascii",8,12),"WEBP");
  }
  assert.equal(decisions.visualStyle.currentReviewCheckpoint.currentlyInGit,54);
+ assert.equal(decisions.visualStyle.currentReviewCheckpoint.newIconsLinkedInSeeds,54);
+ for(const e of rows){
+  const r=registry.records.find(r=>r.id===e.contentId);
+  const asset=registry.assets.find(a=>a.id===e.contentId+"-icon");
+  const seed=items.items.charm.find(x=>x.name===r?.name);
+  assert.equal(r.type,"charm");assert.equal(r.state,"PARTIAL");
+  assert.deepEqual(r.assets,[asset.id]);
+  assert.equal(asset.status,"VERIFIED");assert.equal(asset.visualReviewStatus,"APPROVED");
+  assert.equal(asset.sha256,e.sha256);assert.equal(asset.gitBlob,e.gitBlob);
+  assert.equal(seed.img,"systems/hk-rpg/"+e.path);
+  assert(seed.system.description?.length>0);
+ }
+
 });

@@ -13,7 +13,7 @@ const source=(t=target,img="icons/svg/item-bag.svg",extra={})=>({
 });
 test("all approved icon paths exactly match listed local image seeds",()=>{
   const {targets,errors}=approvedIconTargets(registry,seeds);
-  assert.deepEqual(errors,[]);assert.equal(targets.size,41);
+  assert.deepEqual(errors,[]);assert.equal(targets.size,95);
   assert.equal(targets.get(target.legacyKey).img,icon);
 });
 test("previously imported generic weapon art receives approved icon and baseline",()=>{

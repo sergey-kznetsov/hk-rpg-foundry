@@ -1579,7 +1579,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0001-icon"
+      ]
     },
     {
       "id": "charm-0002",
@@ -1590,7 +1592,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0002-icon"
+      ]
     },
     {
       "id": "charm-0003",
@@ -1601,7 +1605,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0003-icon"
+      ]
     },
     {
       "id": "charm-0004",
@@ -1612,7 +1618,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0004-icon"
+      ]
     },
     {
       "id": "charm-0005",
@@ -1623,7 +1631,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0005-icon"
+      ]
     },
     {
       "id": "charm-0006",
@@ -1634,7 +1644,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0006-icon"
+      ]
     },
     {
       "id": "charm-0007",
@@ -1645,7 +1657,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0007-icon"
+      ]
     },
     {
       "id": "charm-0008",
@@ -1656,7 +1670,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0008-icon"
+      ]
     },
     {
       "id": "charm-0009",
@@ -1667,7 +1683,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 75",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0009-icon"
+      ]
     },
     {
       "id": "charm-0010",
@@ -1678,7 +1696,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0010-icon"
+      ]
     },
     {
       "id": "charm-0011",
@@ -1689,7 +1709,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0011-icon"
+      ]
     },
     {
       "id": "charm-0012",
@@ -1700,7 +1722,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0012-icon"
+      ]
     },
     {
       "id": "charm-0013",
@@ -1711,7 +1735,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0013-icon"
+      ]
     },
     {
       "id": "charm-0014",
@@ -1722,7 +1748,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0014-icon"
+      ]
     },
     {
       "id": "charm-0015",
@@ -1733,7 +1761,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0015-icon"
+      ]
     },
     {
       "id": "charm-0016",
@@ -1744,7 +1774,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0016-icon"
+      ]
     },
     {
       "id": "charm-0017",
@@ -1755,7 +1787,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0017-icon"
+      ]
     },
     {
       "id": "charm-0018",
@@ -1766,7 +1800,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0018-icon"
+      ]
     },
     {
       "id": "charm-0019",
@@ -1777,7 +1813,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 76",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0019-icon"
+      ]
     },
     {
       "id": "charm-0020",
@@ -1788,7 +1826,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0020-icon"
+      ]
     },
     {
       "id": "charm-0021",
@@ -1799,7 +1839,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0021-icon"
+      ]
     },
     {
       "id": "charm-0022",
@@ -1810,7 +1852,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0022-icon"
+      ]
     },
     {
       "id": "charm-0023",
@@ -1821,7 +1865,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0023-icon"
+      ]
     },
     {
       "id": "charm-0024",
@@ -1832,7 +1878,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0024-icon"
+      ]
     },
     {
       "id": "charm-0025",
@@ -1843,7 +1891,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0025-icon"
+      ]
     },
     {
       "id": "charm-0026",
@@ -1854,7 +1904,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0026-icon"
+      ]
     },
     {
       "id": "charm-0027",
@@ -1865,7 +1917,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0027-icon"
+      ]
     },
     {
       "id": "charm-0028",
@@ -1876,7 +1930,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0028-icon"
+      ]
     },
     {
       "id": "charm-0029",
@@ -1887,7 +1943,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 77–78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0029-icon"
+      ]
     },
     {
       "id": "charm-0030",
@@ -1898,7 +1956,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0030-icon"
+      ]
     },
     {
       "id": "charm-0031",
@@ -1909,7 +1969,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0031-icon"
+      ]
     },
     {
       "id": "charm-0032",
@@ -1920,7 +1982,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0032-icon"
+      ]
     },
     {
       "id": "charm-0033",
@@ -1931,7 +1995,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0033-icon"
+      ]
     },
     {
       "id": "charm-0034",
@@ -1942,7 +2008,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0034-icon"
+      ]
     },
     {
       "id": "charm-0035",
@@ -1953,7 +2021,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0035-icon"
+      ]
     },
     {
       "id": "charm-0036",
@@ -1964,7 +2034,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0036-icon"
+      ]
     },
     {
       "id": "charm-0037",
@@ -1975,7 +2047,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0037-icon"
+      ]
     },
     {
       "id": "charm-0038",
@@ -1986,7 +2060,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 78–79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0038-icon"
+      ]
     },
     {
       "id": "charm-0039",
@@ -1997,7 +2073,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0039-icon"
+      ]
     },
     {
       "id": "charm-0040",
@@ -2008,7 +2086,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0040-icon"
+      ]
     },
     {
       "id": "charm-0041",
@@ -2019,7 +2099,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0041-icon"
+      ]
     },
     {
       "id": "charm-0042",
@@ -2030,7 +2112,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0042-icon"
+      ]
     },
     {
       "id": "charm-0043",
@@ -2041,7 +2125,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0043-icon"
+      ]
     },
     {
       "id": "charm-0044",
@@ -2052,7 +2138,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0044-icon"
+      ]
     },
     {
       "id": "charm-0045",
@@ -2063,7 +2151,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 79",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0045-icon"
+      ]
     },
     {
       "id": "charm-0046",
@@ -2074,7 +2164,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Общие Амулеты, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0046-icon"
+      ]
     },
     {
       "id": "charm-0047",
@@ -2085,7 +2177,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0047-icon"
+      ]
     },
     {
       "id": "charm-0048",
@@ -2096,7 +2190,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0048-icon"
+      ]
     },
     {
       "id": "charm-0049",
@@ -2107,7 +2203,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0049-icon"
+      ]
     },
     {
       "id": "charm-0050",
@@ -2118,7 +2216,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0050-icon"
+      ]
     },
     {
       "id": "charm-0051",
@@ -2129,7 +2229,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0051-icon"
+      ]
     },
     {
       "id": "charm-0052",
@@ -2140,7 +2242,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0052-icon"
+      ]
     },
     {
       "id": "charm-0053",
@@ -2151,7 +2255,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0053-icon"
+      ]
     },
     {
       "id": "charm-0054",
@@ -2162,7 +2268,9 @@
       "seed": "items-core",
       "locator": "Глава 8, Амулеты Общения, с. 80",
       "state": "PARTIAL",
-      "assets": []
+      "assets": [
+        "charm-0054-icon"
+      ]
     },
     {
       "id": "charm-0055",
@@ -7112,6 +7220,978 @@
       "verification": "Совпадение Git blob SHA1 с локальными 256px WebP, локальные SHA256; реестр и ZIP валидируются CI. Foundry VTT 13 UI/E2E пока BLOCKED.",
       "visualReviewStatus": "REWORK",
       "visualReviewDecision": "2026-11-28: позднее решение владельца — прежние талисманы/фокусировки не подходят по стилю к ранее согласованным 41 иконкам. Согласование F1 отозвано. В Git байты сохранены для обратной совместимости, но не доступны новому импорту/автосинхронизации."
+    },
+    {
+      "id": "charm-0001-icon",
+      "contentId": "charm-0001",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0001.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob 35c3c3739454a30db817398bc2a634845c1d3790.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "19dde27b07c0f61b486bb7525b3798e19ed5590a4644df2d235adaa207d032bf",
+      "gitBlob": "35c3c3739454a30db817398bc2a634845c1d3790",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0002-icon",
+      "contentId": "charm-0002",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0002.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob 53e806e063899d9628fd0d95525ba3f9445d0933.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0652c96160a067645d843a50da8aeeffe9be67cbb7dfd8849656010bd9f75906",
+      "gitBlob": "53e806e063899d9628fd0d95525ba3f9445d0933",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0003-icon",
+      "contentId": "charm-0003",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0003.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob dc3a2948c221f617715fc667dd61a51725a2480c.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "3a0f52b489b70d95a0127ad1d5d5352fb9696781bcbdbe4ed2f7198a85800485",
+      "gitBlob": "dc3a2948c221f617715fc667dd61a51725a2480c",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0004-icon",
+      "contentId": "charm-0004",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0004.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob ef889782d627335e937dfd63ca5ae1dbc3f3e600.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "cfb9edaae293229f948b57aa4e393731ac7677a6bf86ca660c0f4e2d1e2f7e49",
+      "gitBlob": "ef889782d627335e937dfd63ca5ae1dbc3f3e600",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0005-icon",
+      "contentId": "charm-0005",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0005.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob b6962b75250d067a3e0896aede9a7f5a9cad3d69.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "96c56c527acb0251a1bb9b18d98848013d4d1ce03890a08b0415380269aa5e2b",
+      "gitBlob": "b6962b75250d067a3e0896aede9a7f5a9cad3d69",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0006-icon",
+      "contentId": "charm-0006",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0006.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob a118e70b3929bc97f127e7545bb77c296d209796.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "410606cc93eea3c021412b9ee50947136cd29fef17c55b6e0b599f1039fd203d",
+      "gitBlob": "a118e70b3929bc97f127e7545bb77c296d209796",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0007-icon",
+      "contentId": "charm-0007",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0007.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob 62e881dee1d93bd89a96c887a73ab3727525dda5.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a2d606c95dcd4f7d02f54d6da66805c22c7998494de8e20d717a26c7c59c4aa4",
+      "gitBlob": "62e881dee1d93bd89a96c887a73ab3727525dda5",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0008-icon",
+      "contentId": "charm-0008",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0008.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob fe14ca33cdb4d9e1004472d28bb27319e3a06130.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f19c9438c5cfd5fd843a725365ef9f8cba97221af346b00498247d29bbc9e1b2",
+      "gitBlob": "fe14ca33cdb4d9e1004472d28bb27319e3a06130",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0009-icon",
+      "contentId": "charm-0009",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0009.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob 12161b55bdfac687ac0633a39114add6fabf987a.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "7c4c999975c32946e65806c6b9243be44193c266fba788367335bb61356d99b8",
+      "gitBlob": "12161b55bdfac687ac0633a39114add6fabf987a",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0010-icon",
+      "contentId": "charm-0010",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0010.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-A-v1, gen_id 33f1a016-4600-41a1-9ad9-25cddcd28ea4; Git blob c27ccfb253d57d9a0e60ef038c4e7e96fe7e244e.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f8292b642deaa50e03393970c3dee010089c79087c826f5ad7d4f9487e9528f9",
+      "gitBlob": "c27ccfb253d57d9a0e60ef038c4e7e96fe7e244e",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0011-icon",
+      "contentId": "charm-0011",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0011.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-11-14-v1, gen_id 8e4b104f-409c-43c8-802b-fafe52f229b5; Git blob b4f557fc3e64721a33bf5234d26d54353a8dfcd1.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "5469dda70619d0eb3e37654bb43fad1c605ba65eee4e618e940e852946585e74",
+      "gitBlob": "b4f557fc3e64721a33bf5234d26d54353a8dfcd1",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0012-icon",
+      "contentId": "charm-0012",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0012.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-11-14-v1, gen_id 8e4b104f-409c-43c8-802b-fafe52f229b5; Git blob 842902af5ea52639a7ebb32e71420dabba29d2db.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0e91ba86e5103c21cf21c58787e5e22aad35c65ce72bfdc700c7b5779cdd39c5",
+      "gitBlob": "842902af5ea52639a7ebb32e71420dabba29d2db",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0013-icon",
+      "contentId": "charm-0013",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0013.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-11-14-v1, gen_id 8e4b104f-409c-43c8-802b-fafe52f229b5; Git blob 442a7f68a3f48575c070a31c4177702e49b1d6c8.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d515b61434d20f4df7f3db58488b239c011b73d0f797bc1cefdd0bceeff079bc",
+      "gitBlob": "442a7f68a3f48575c070a31c4177702e49b1d6c8",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0014-icon",
+      "contentId": "charm-0014",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0014.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-11-14-v1, gen_id 8e4b104f-409c-43c8-802b-fafe52f229b5; Git blob a7556c35b894c553a3be4850b2e898ca72aeaa26.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c9c101857f43d0ecb6c6bd2ccf04f712bc69c7a862f423aadbf8bdcdd798f39f",
+      "gitBlob": "a7556c35b894c553a3be4850b2e898ca72aeaa26",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0015-icon",
+      "contentId": "charm-0015",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0015.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-15-18-v1, gen_id f10c51f8-07d7-4b61-836a-07aa6a08bc58; Git blob 89da62b17c25a1a4d339a8462acbb23d5a75bb39.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "21fab73f7ca9706e2a80bae4fe9704e05da21bf18c5871abf8b40172ea5b473e",
+      "gitBlob": "89da62b17c25a1a4d339a8462acbb23d5a75bb39",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0016-icon",
+      "contentId": "charm-0016",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0016.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-15-18-v1, gen_id f10c51f8-07d7-4b61-836a-07aa6a08bc58; Git blob 342a8ae0e2554ce36db61beb6777e9cd0b445e7a.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "66d6d75eed434ccaa2925935392323f81a8f7f657e148e40011e265a12dd323a",
+      "gitBlob": "342a8ae0e2554ce36db61beb6777e9cd0b445e7a",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0017-icon",
+      "contentId": "charm-0017",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0017.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-15-18-v1, gen_id f10c51f8-07d7-4b61-836a-07aa6a08bc58; Git blob 6809639ba3de6259975b844630dc4b1b55637e01.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0cd0b414ce080d3dcc84c49817b6dbf60251730b03656ba98760a8efcaf55b4e",
+      "gitBlob": "6809639ba3de6259975b844630dc4b1b55637e01",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0018-icon",
+      "contentId": "charm-0018",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0018.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-15-18-v1, gen_id f10c51f8-07d7-4b61-836a-07aa6a08bc58; Git blob 0dec3ce82041e299f3f22abdfa8eb3b002884421.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "5b768f56d08344dd55a10702c4c12cd091f5c9f6d993dd0adb7ef79da46f30f0",
+      "gitBlob": "0dec3ce82041e299f3f22abdfa8eb3b002884421",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0019-icon",
+      "contentId": "charm-0019",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0019.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-19-22-v1, gen_id f88cef13-687a-49f5-8529-dba88ed4ba02; Git blob b0ceb537bf898bd229d221c1798b71e432de559c.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "40e7da3ffdcbfee95a79018c7784a6645227b1528f07d67a0570b9930d0f8227",
+      "gitBlob": "b0ceb537bf898bd229d221c1798b71e432de559c",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0020-icon",
+      "contentId": "charm-0020",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0020.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-19-22-v1, gen_id f88cef13-687a-49f5-8529-dba88ed4ba02; Git blob f3de9e215537a40315f75589d54465667e457ff8.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f695ceae8d1836987005a5f38c57b74e56fbd3d9fbe581cffc905d885bb01717",
+      "gitBlob": "f3de9e215537a40315f75589d54465667e457ff8",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0021-icon",
+      "contentId": "charm-0021",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0021.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-19-22-v1, gen_id f88cef13-687a-49f5-8529-dba88ed4ba02; Git blob a6fdfe1d85e1f37a015dfb9a582af9e91c16eecc.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8019ccc6ec0ec786c189949c189bf23502296bb6c9b6616fd72c97abc6560218",
+      "gitBlob": "a6fdfe1d85e1f37a015dfb9a582af9e91c16eecc",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0022-icon",
+      "contentId": "charm-0022",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0022.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-19-22-v1, gen_id f88cef13-687a-49f5-8529-dba88ed4ba02; Git blob fcb3e1815528764642a96858b6bfdec5d5522fb8.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "16d8572643e4b6d21bb170094c3fe6157ff7b83b9e63d49ab331c9144be740be",
+      "gitBlob": "fcb3e1815528764642a96858b6bfdec5d5522fb8",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0023-icon",
+      "contentId": "charm-0023",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0023.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-23-26-v1, gen_id e5a18c43-7921-4393-b7b7-189623cdb1ae; Git blob c6ec1bab7cf9ae064104ee0689eb42f2fc88a667.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "0ed5154652a95948103bdfe5637eb8777bafde5a344a782f5cb50c5a139fd54d",
+      "gitBlob": "c6ec1bab7cf9ae064104ee0689eb42f2fc88a667",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0024-icon",
+      "contentId": "charm-0024",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0024.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-23-26-v1, gen_id e5a18c43-7921-4393-b7b7-189623cdb1ae; Git blob 78c13b61344d82d40e349002181aa7712bd11dee.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "e71948989857037cdab50610a28d6c4ca7ca174ef15b41b3c5d32ede20c7fe01",
+      "gitBlob": "78c13b61344d82d40e349002181aa7712bd11dee",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0025-icon",
+      "contentId": "charm-0025",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0025.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-23-26-v1, gen_id e5a18c43-7921-4393-b7b7-189623cdb1ae; Git blob 06bcdaaeb92022976a6e4c318be1adbfbbb02e91.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "399c59b98e327a8e507c82da64acc8b49df85cb8297c7027b4688958eeb2375e",
+      "gitBlob": "06bcdaaeb92022976a6e4c318be1adbfbbb02e91",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0026-icon",
+      "contentId": "charm-0026",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0026.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-23-26-v1, gen_id e5a18c43-7921-4393-b7b7-189623cdb1ae; Git blob 9c08775185e57df1394676122d10c628eac4c7e3.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "17a6e14105247cc98aa9fd18f1fa388040a3eebd6ed2cf1bc08255cb7f76f0d6",
+      "gitBlob": "9c08775185e57df1394676122d10c628eac4c7e3",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0027-icon",
+      "contentId": "charm-0027",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0027.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-27-30-v1, gen_id b2316e54-5c8f-4d5b-b8ce-b3807822e0d7; Git blob 1c64f55088289b0402dc56c676148b9102ae38fa.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2c37629b82362e20d7254610e0fe374aa3ad90dba959d02c1ab5d2d3cf9b75f5",
+      "gitBlob": "1c64f55088289b0402dc56c676148b9102ae38fa",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0028-icon",
+      "contentId": "charm-0028",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0028.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-27-30-v1, gen_id b2316e54-5c8f-4d5b-b8ce-b3807822e0d7; Git blob 47bff48de20f0e2db1a032b55c760c0f2ea1ce06.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "465256d9602c7e1001397d3a482445338de8444159929f576a38b9394dfc7a9a",
+      "gitBlob": "47bff48de20f0e2db1a032b55c760c0f2ea1ce06",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0029-icon",
+      "contentId": "charm-0029",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0029.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-27-30-v1, gen_id b2316e54-5c8f-4d5b-b8ce-b3807822e0d7; Git blob bda452454587c046342ed4a3f935e13ff3f8044f.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "dbc130d8959de4b6f1ed76d8c4e8df6cf8c3e4d561d35816ec0cb6ea282d8019",
+      "gitBlob": "bda452454587c046342ed4a3f935e13ff3f8044f",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0030-icon",
+      "contentId": "charm-0030",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0030.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал C1 одним ответом «Согласовано» после показа оставшихся 20; первый лист 10 сохранён.",
+      "provenance": "Оригинальная генерация ChatGPT; C1-27-30-v1, gen_id b2316e54-5c8f-4d5b-b8ce-b3807822e0d7; Git blob 1b32383f5f1ca0295998ebe69bbe7bd3436825f5.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "4f6ec29b7acbb1b797223b4072746930998992a6a48517862370054ac87823ce",
+      "gitBlob": "1b32383f5f1ca0295998ebe69bbe7bd3436825f5",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0031-icon",
+      "contentId": "charm-0031",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0031.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно согласовал показанный лист 31–34 и потребовал после каждого листа указывать названия и остаток на согласование.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-31-34-v1, gen_id f5ee2271-328d-4938-ad98-e337f338f97b; Git blob 89ab01ea3b52760a344fe17f7a35144a70104149.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a1c81f55123e58f39939964efc4c5987a810e617837e2fe2d5e30eeb9b82c45e",
+      "gitBlob": "89ab01ea3b52760a344fe17f7a35144a70104149",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0032-icon",
+      "contentId": "charm-0032",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0032.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно согласовал показанный лист 31–34 и потребовал после каждого листа указывать названия и остаток на согласование.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-31-34-v1, gen_id f5ee2271-328d-4938-ad98-e337f338f97b; Git blob 942f49c35f1f677ba6f1bd82611285e616e07cd9.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "10c7c4fa60c02607b0c02d0280835035892c9f659d57d67911ee661e36c0c940",
+      "gitBlob": "942f49c35f1f677ba6f1bd82611285e616e07cd9",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0033-icon",
+      "contentId": "charm-0033",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0033.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно согласовал показанный лист 31–34 и потребовал после каждого листа указывать названия и остаток на согласование.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-31-34-v1, gen_id f5ee2271-328d-4938-ad98-e337f338f97b; Git blob 3c1fd3d28af3a5ab1e3d72ac2611aa2a20bef103.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a7438c00b12edb6b38d416c8fb0e6fda58e25215bc4355032d78ca124c8e1a8e",
+      "gitBlob": "3c1fd3d28af3a5ab1e3d72ac2611aa2a20bef103",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0034-icon",
+      "contentId": "charm-0034",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0034.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно согласовал показанный лист 31–34 и потребовал после каждого листа указывать названия и остаток на согласование.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-31-34-v1, gen_id f5ee2271-328d-4938-ad98-e337f338f97b; Git blob b0660894fefbf54440d18bb07d5ae3afcc8fa913.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "2ad9afa996c4cdd2bb06cf581140f7fea0129d3eb29c57197933132274122811",
+      "gitBlob": "b0660894fefbf54440d18bb07d5ae3afcc8fa913",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0035-icon",
+      "contentId": "charm-0035",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0035.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно подтвердил «№ 35–38 согласовано» для последнего показанного листа и четырёх соответствующих WebP.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-35-38-v1, gen_id fe5cce15-35b3-481e-a0b2-dfc8b782c748; Git blob 67b9547990e5be76f8aebdc938543609e6f205a4.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a31d8db7dea2ee4843d66d8d8fcb1e11ed9e16c235c589ccda586be9ebe7b0b2",
+      "gitBlob": "67b9547990e5be76f8aebdc938543609e6f205a4",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0036-icon",
+      "contentId": "charm-0036",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0036.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно подтвердил «№ 35–38 согласовано» для последнего показанного листа и четырёх соответствующих WebP.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-35-38-v1, gen_id fe5cce15-35b3-481e-a0b2-dfc8b782c748; Git blob d4bbd932231dd1a8fce7449477387b6b0ba93f0b.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f8681fe6748d1d2a98846d69d6e4548a8559d254e21f664a480c080f1359e189",
+      "gitBlob": "d4bbd932231dd1a8fce7449477387b6b0ba93f0b",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0037-icon",
+      "contentId": "charm-0037",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0037.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно подтвердил «№ 35–38 согласовано» для последнего показанного листа и четырёх соответствующих WebP.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-35-38-v1, gen_id fe5cce15-35b3-481e-a0b2-dfc8b782c748; Git blob 2c0148ff8cb97e9ced9d146937d37cee465a7f23.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "506db17064526db6bc9002450f04a8ca85258ed798b6b6d87e9cefa38b4f42eb",
+      "gitBlob": "2c0148ff8cb97e9ced9d146937d37cee465a7f23",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0038-icon",
+      "contentId": "charm-0038",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0038.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно подтвердил «№ 35–38 согласовано» для последнего показанного листа и четырёх соответствующих WebP.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-35-38-v1, gen_id fe5cce15-35b3-481e-a0b2-dfc8b782c748; Git blob c74b385d13f0b8af775f011e404240bda913fb21.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a38f4c85997d9e4d05756c543f8c412f8196e953e6f49de0e7b54be9ec6e9c3f",
+      "gitBlob": "c74b385d13f0b8af775f011e404240bda913fb21",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0039-icon",
+      "contentId": "charm-0039",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0039.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №39–42 в переписке 2026-11-30; учёт точных 4 WebP восстановлен.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-39-42-v2, gen_id e6047454-c504-415d-8b42-a1623b230392; Git blob 0cf01e495a7d6e3b24f42b9b727fff7fc6082439.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "32fe95e25dbcca4b114ae0b98c75aaeb33231c6fe31af8b05494e1422cf9e62b",
+      "gitBlob": "0cf01e495a7d6e3b24f42b9b727fff7fc6082439",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0040-icon",
+      "contentId": "charm-0040",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0040.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №39–42 в переписке 2026-11-30; учёт точных 4 WebP восстановлен.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-39-42-v2, gen_id e6047454-c504-415d-8b42-a1623b230392; Git blob 95bf440ba94614dfa99b488cc42aeb52cb70e307.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "9a7423111c495995f6514e4a7880d3f8bc5d04ada11b2aad3e133b247db8d9e4",
+      "gitBlob": "95bf440ba94614dfa99b488cc42aeb52cb70e307",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0041-icon",
+      "contentId": "charm-0041",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0041.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №39–42 в переписке 2026-11-30; учёт точных 4 WebP восстановлен.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-39-42-v2, gen_id e6047454-c504-415d-8b42-a1623b230392; Git blob bb2ac6ecc9023d1d2682ea8b9bc7f60a8df5815f.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d94ab284fda8a490ef925e287b628115cb120af9d526bf60657a84f220ea802a",
+      "gitBlob": "bb2ac6ecc9023d1d2682ea8b9bc7f60a8df5815f",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0042-icon",
+      "contentId": "charm-0042",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0042.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №39–42 в переписке 2026-11-30; учёт точных 4 WebP восстановлен.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-39-42-v2, gen_id e6047454-c504-415d-8b42-a1623b230392; Git blob fc1bc61534a1b71dbcbed578acdedc07a38f9ba7.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "efc42c8ec8d2a0c4c30645cab5d587361ca5cb0708eac68a074b3b9536ebfc07",
+      "gitBlob": "fc1bc61534a1b71dbcbed578acdedc07a38f9ba7",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0043-icon",
+      "contentId": "charm-0043",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0043.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №43–46 в переписке; не считать согласованием №47–50.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-43-46-v1, gen_id f58c42bd-1c4e-4e46-aa82-9c7649a389c8; Git blob 60742449debc60d20f97e3194f5120d51a026770.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "3411a518bf949ebbc2df4ff12f1452f5327b999f96b3d3bdc50f5eeb1a4869ff",
+      "gitBlob": "60742449debc60d20f97e3194f5120d51a026770",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0044-icon",
+      "contentId": "charm-0044",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0044.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №43–46 в переписке; не считать согласованием №47–50.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-43-46-v1, gen_id f58c42bd-1c4e-4e46-aa82-9c7649a389c8; Git blob 6def839f9aa9af9f589723fdad17391da19d72ac.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "f059e6abbeb8528dc769af2d2bd7188c1ee212335cb7643c81f54aa9bd668979",
+      "gitBlob": "6def839f9aa9af9f589723fdad17391da19d72ac",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0045-icon",
+      "contentId": "charm-0045",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0045.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №43–46 в переписке; не считать согласованием №47–50.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-43-46-v1, gen_id f58c42bd-1c4e-4e46-aa82-9c7649a389c8; Git blob 5eec1b3b86cae96ece48c90b9d23c961fd3000f3.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "020820f3931fd921da29ce8f0567fe0a669a3caea7495351e91e363a71bf3521",
+      "gitBlob": "5eec1b3b86cae96ece48c90b9d23c961fd3000f3",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0046-icon",
+      "contentId": "charm-0046",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0046.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "Владелец явно утвердил №43–46 в переписке; не считать согласованием №47–50.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-43-46-v1, gen_id f58c42bd-1c4e-4e46-aa82-9c7649a389c8; Git blob 38d1a545fd96fc8361e983e9ae9cc9c3e8ac7745.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "c8b87428685f9b6e2b8aa3bd8b4911a384164f102f258770083190453fdb514f",
+      "gitBlob": "38d1a545fd96fc8361e983e9ae9cc9c3e8ac7745",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0047-icon",
+      "contentId": "charm-0047",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0047.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно сообщил «Согласовано № 47–50» в ответ на показанный лист 2×2.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-47-50-v1, gen_id b94792fd-50ed-4f11-aa84-457d528485a2; Git blob f04bd2b24e779260666afac7a189f12b7d7c0942.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "711ca27b7e13157348dab36ca7ecfa5e25360080ea8e9b26e8df474eecc42bef",
+      "gitBlob": "f04bd2b24e779260666afac7a189f12b7d7c0942",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0048-icon",
+      "contentId": "charm-0048",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0048.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно сообщил «Согласовано № 47–50» в ответ на показанный лист 2×2.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-47-50-v1, gen_id b94792fd-50ed-4f11-aa84-457d528485a2; Git blob 03cfd55c7ac6b304f5b86b4f3c8e190333cc4a23.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "45d4ce39b11ce7be9278fe15447aac50feff1dc3696bf7603165c8e996266335",
+      "gitBlob": "03cfd55c7ac6b304f5b86b4f3c8e190333cc4a23",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0049-icon",
+      "contentId": "charm-0049",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0049.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно сообщил «Согласовано № 47–50» в ответ на показанный лист 2×2.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-47-50-v1, gen_id b94792fd-50ed-4f11-aa84-457d528485a2; Git blob 2fa76779bf76f181ee4ea7a4f1db9bc21808bce1.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "5f665f7625e913c00c339d8db8b83d230b82bc8ee4205209e41e52aa593b2458",
+      "gitBlob": "2fa76779bf76f181ee4ea7a4f1db9bc21808bce1",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0050-icon",
+      "contentId": "charm-0050",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0050.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно сообщил «Согласовано № 47–50» в ответ на показанный лист 2×2.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-47-50-v1, gen_id b94792fd-50ed-4f11-aa84-457d528485a2; Git blob 0abe821f1781c6c362fb8957e8f7ef058c554ae7.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "a5f08d06e8f4d4e7740b33a453c7771172dfa2eb0568292e54d31156ce6ab5ec",
+      "gitBlob": "0abe821f1781c6c362fb8957e8f7ef058c554ae7",
+      "sourceCommit": "54af224d527d0a50b42a0f545f6293e8f46cfab5",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0051-icon",
+      "contentId": "charm-0051",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0051.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал № 51–54.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-51-54-v1, gen_id 23e1a052-d592-4ecf-9c47-c68809810497; Git blob 7f4ccf8a83a904052443c2a6703855f51b736252.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "b6e43b6d564992dceca04a656f2023da4dd28ae950202e521a0d432fe66d8591",
+      "gitBlob": "7f4ccf8a83a904052443c2a6703855f51b736252",
+      "sourceCommit": "e9b081fda45c8e6b56f471901f6f3bd3297c3ca3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0052-icon",
+      "contentId": "charm-0052",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0052.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал № 51–54.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-51-54-v1, gen_id 23e1a052-d592-4ecf-9c47-c68809810497; Git blob 672bbd1d911e0a5dc46589ca2cb4a15483fd564d.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "d81b2e6c19f434a08ba7a2932d2d04d9e730c21aa25873258f864020ca2d6b52",
+      "gitBlob": "672bbd1d911e0a5dc46589ca2cb4a15483fd564d",
+      "sourceCommit": "e9b081fda45c8e6b56f471901f6f3bd3297c3ca3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0053-icon",
+      "contentId": "charm-0053",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0053.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал № 51–54.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-51-54-v1, gen_id 23e1a052-d592-4ecf-9c47-c68809810497; Git blob 686d8c0b5aa444f4aebcc36b1784230292ea963b.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "9771eb312b7f4c4e3d32d50eb5440a84404b7e08ed627f82223a291fd77b870c",
+      "gitBlob": "686d8c0b5aa444f4aebcc36b1784230292ea963b",
+      "sourceCommit": "e9b081fda45c8e6b56f471901f6f3bd3297c3ca3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
+    },
+    {
+      "id": "charm-0054-icon",
+      "contentId": "charm-0054",
+      "kind": "icon",
+      "path": "assets/items/charms/charm-0054.webp",
+      "status": "VERIFIED",
+      "visualReviewStatus": "APPROVED",
+      "approval": "2026-11-30: владелец явно согласовал № 51–54.",
+      "provenance": "Оригинальная генерация ChatGPT; C2-51-54-v1, gen_id 23e1a052-d592-4ecf-9c47-c68809810497; Git blob b3ffb101713ee16a0ca4b5dc703fbff2bc0a0dbf.",
+      "rights": "Оригинальная ИИ-графика проекта, согласована владельцем; см. LICENSE",
+      "sha256": "8dd7cb1955f83e59fc1553bf72b6ae1468d3b8bc0ecd12e941503d51f1f72661",
+      "gitBlob": "b3ffb101713ee16a0ca4b5dc703fbff2bc0a0dbf",
+      "sourceCommit": "e9b081fda45c8e6b56f471901f6f3bd3297c3ca3",
+      "width": 256,
+      "height": 256,
+      "format": "webp",
+      "verification": "Git blob/WebP/SHA256 in main verified by CI; Foundry 13 E2E not tested."
     }
   ]
 }

@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.53",
+  "releaseVersion": "0.4.54",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "3dc18e1f8573409e9a7c8619bf71c17bb3a14ff7",
@@ -123,8 +123,8 @@
         "newVariant": "F2-v2"
       }
     },
-    "technicalPublishedAssetCount": 45,
-    "currentlyApprovedStyleCount": 41,
+    "technicalPublishedAssetCount": 99,
+    "currentlyApprovedStyleCount": 95,
     "frozenApprovedReferences": {
       "assets/items/armor/armor-0001.webp": "4be75ac8e092a8922d531405cfdd36e8214f6e6ca4430d53f67a887a4d12f6ec",
       "assets/items/armor/armor-0002.webp": "9d0d0ffbb89267209baddbf24b0b9b4ea5905e6a6923e5bf89f6fb128a12bbc5",
@@ -1622,8 +1622,8 @@
             "path": "assets/items/charms/charm-0010.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1683,8 +1683,8 @@
             "path": "assets/items/charms/charm-0014.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1744,8 +1744,8 @@
             "path": "assets/items/charms/charm-0018.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1805,8 +1805,8 @@
             "path": "assets/items/charms/charm-0022.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1866,8 +1866,8 @@
             "path": "assets/items/charms/charm-0026.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1927,8 +1927,8 @@
             "path": "assets/items/charms/charm-0030.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C1_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000f43c81f695aa5068b6634a05",
@@ -1988,8 +1988,8 @@
             "path": "assets/items/charms/charm-0034.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2_31-34_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_00000000267881f6a9cb67f8a9d35d93",
@@ -2049,8 +2049,8 @@
             "path": "assets/items/charms/charm-0038.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2_35-38_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_000000009f0481f6bc5f6df2e3e7cd03",
@@ -2110,8 +2110,8 @@
             "path": "assets/items/charms/charm-0042.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2-39-42-v2_approved_2026-11-30.zip",
         "blocker": "Файлы WebP подготовлены локально и проверены, но точные бинарные байты ещё не загружены в GitHub main.",
@@ -2170,8 +2170,8 @@
             "path": "assets/items/charms/charm-0046.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2-43-46-v1_approved_2026-11-30.zip",
         "blocker": "Файлы WebP подготовлены локально и проверены, но точные бинарные байты ещё не загружены в GitHub main.",
@@ -2230,8 +2230,8 @@
             "path": "assets/items/charms/charm-0050.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2-47-50-v1_approved_2026-11-30.zip",
         "preparedArchiveSha256": "0ae0f9e618cfd45a9781df3138c0ce145b5c37ee93a20b19fe44d5bfe9c974c0",
@@ -2291,8 +2291,8 @@
             "path": "assets/items/charms/charm-0054.webp"
           }
         ],
-        "publicationStatus": "COMMITTED",
-        "linked": false,
+        "publicationStatus": "LINKED",
+        "linked": true,
         "verifiedInRuntime": false,
         "preparedArchive": "Farlum_C2_51-54_approved_webp_2026-11-30.zip",
         "preparedArchiveSha256": "437c950538dcc25741488b52f41af738640ead4c7964a43348e1d009327c7a75",
@@ -2494,7 +2494,9 @@
         }
       ],
       "currentlyInGit": 54,
-      "newIconsCommittedNotLinked": 54
+      "newIconsCommittedNotLinked": 0,
+      "newIconsLinkedInSeeds": 54,
+      "newIconsVerifiedInFoundry": 0
     },
     "duplicatePrevention": {
       "required": true,

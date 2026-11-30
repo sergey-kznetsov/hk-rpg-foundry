@@ -38,10 +38,10 @@ test("four historically published F1 binaries remain intact but their visual app
   assert.equal(seed.img,undefined,"new imports must not use rejected old F1 image");
  }
 });
-test("approved-icon targets are exactly the 41 legacy style-approved icons; F1 sync is disabled",()=>{
+test("approved-icon targets include 41 frozen references plus 54 linked charms; F1 sync is disabled",()=>{
  const seeds={"items-core":items,"rules-core":rules},a=approvedIconTargets(registry,seeds);
  assert.deepEqual(a.errors,[]);
- assert.equal(a.targets.size,41);
+ assert.equal(a.targets.size,95);
  for(const [id]of pair){
   const row=registry.records.find(r=>r.id===id);
   assert(!a.targets.has(row.legacyKey),"historically approved art cannot reactivate via seed name");
@@ -58,7 +58,7 @@ test("approved-icon targets are exactly the 41 legacy style-approved icons; F1 s
 test("no fabricated icon files or asset links for unapproved food and potions",()=>{
  for(const r of registry.records.filter(x=>x.type==="consumable"))
    assert.deepEqual(r.assets,[],"consumable "+r.id+" has no approval");
- assert.equal(registry.assets.length,45,"four revoked files remain for legacy worlds");
- assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,41);
+ assert.equal(registry.assets.length,99,"four revoked files remain for legacy worlds");
+ assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,95);
  assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="REWORK").length,4);
 });

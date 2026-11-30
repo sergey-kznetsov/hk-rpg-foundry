@@ -23,7 +23,7 @@ test("local WebP bytes are real, lossless-linked, transparent and hashed",()=>{
  assert.match(a.approval,/согласовал|согласован|утвердил/);assert.match(a.provenance,/9c6865b4/);
  }
 });
-test("registry and seeds remain structurally valid with 45 assets",()=>{assert.equal(registry.assets.length,45);assert.deepEqual(validateRegistry(registry).errors,[]);assert.deepEqual(checkSeedCoverage(registry,seeds),[])});
+test("registry and seeds remain structurally valid with 99 assets",()=>{assert.equal(registry.assets.length,99);assert.deepEqual(validateRegistry(registry).errors,[]);assert.deepEqual(checkSeedCoverage(registry,seeds),[])});
 const doc=(r,img)=>({documentName:"Item",raw:{_id:r.id,name:r.name,type:"weapon",img,flags:{"hk-rpg":{sourceKey:r.legacyKey,importedAt:"old"}},system:{equipped:true}}});
 test("new artwork migrates for known default icons without changing equipment",()=>{const p=planLibrary(registry,seeds,baseline,records.map(r=>doc(r,"icons/svg/item-bag.svg")));for(const r of records){const op=p.operations.find(o=>o.id===r.id);assert.equal(op.patch.img,weapon(r).img);assert.equal(op.patch["system.equipped"],undefined)}});
 test("user-chosen artwork takes precedence over source icon",()=>{const r=records[0],p=planLibrary(registry,seeds,baseline,[doc(r,"worlds/custom-icon.webp")]);assert.equal(p.operations[0].patch.img,undefined);assert.equal(p.conflicts.some(x=>x.path==="img"),true)});

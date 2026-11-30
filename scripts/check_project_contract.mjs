@@ -43,15 +43,15 @@ assert.deepEqual(
  "contract statistics stale; update state together with source changes"
 );
 assert.equal(c.visualStyle.baselineApprovedCount,41);
-assert.equal(c.visualStyle.currentlyApprovedStyleCount,41);
-assert.equal(c.visualStyle.technicalPublishedAssetCount,45);
-assert.equal(registry.assets.length,45);
+assert.equal(c.visualStyle.currentlyApprovedStyleCount,95);
+assert.equal(c.visualStyle.technicalPublishedAssetCount,99);
+assert.equal(registry.assets.length,99);
 const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
 const revoked=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
-assert.equal(active.length,41);
+assert.equal(active.length,95);
 assert.equal(revoked.length,4);
 assert.equal(Object.keys(c.visualStyle.frozenApprovedReferences??{}).length,41);
-for(const a of active){
+for(const a of active.filter(a=>!a.contentId.startsWith("charm-"))){
  assert.equal(c.visualStyle.frozenApprovedReferences[a.path],a.sha256,"original style reference hash changed: "+a.path);
  const bytes=readFileSync(new URL("../"+a.path,import.meta.url));
  assert.equal(createHash("sha256").update(bytes).digest("hex"),a.sha256,"actual approved image was overwritten: "+a.path);
@@ -66,7 +66,7 @@ assert.equal(c.visualStyle.historicIcons.F2.currentVisualDecision,"REWORK");
 assert.equal(c.visualStyle.historicIcons.F2.published,false);
 const targets=approvedIconTargets(registry,{"items-core":items,"rules-core":rules});
 assert.deepEqual(targets.errors,[]);
-assert.equal(targets.targets.size,41,"revoked graphics must NOT be considered approved");
+assert.equal(targets.targets.size,95,"revoked graphics must NOT be considered approved");
 for(const id of revokedIDs){
  const asset=revoked.find(a=>a.contentId===id);
  assert(asset&&asset.status==="VERIFIED","keep legacy bytes, never confuse byte verification with artist approval");
@@ -83,11 +83,11 @@ for(const id of c.visualStyle.historicIcons.F2.contentIds){
  assert(row&&row.assets.length===0,"F2 still needs new consistent-style approval");
 }
 for(const a of active){
- assert(a.contentId.startsWith("weapon-")||a.contentId.startsWith("shield-")||a.contentId.startsWith("armor-"),
+ assert(a.contentId.startsWith("weapon-")||a.contentId.startsWith("shield-")||a.contentId.startsWith("armor-")||a.contentId.startsWith("charm-"),
    "new published icon requires explicit update of cross-chat contract and tests");
 }
 assert.equal(c.runtimeRules.noDuplicateItemArt,true);
 assert.equal(c.visualStyle.duplicatePrevention.required,true);
 const trackedItemArt=execFileSync("git",["ls-files","-z","--","assets/items/"],{encoding:"utf8"}).split("\0").filter(Boolean);
 assert.deepEqual(itemArtErrors(registry,c.visualStyle.pendingApprovedBatches,trackedItemArt,p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex")),[],"duplicate or unaccounted item artwork");
-console.log("Project contract valid: immutable master plan, 41 current artistic approvals, 4 blocked legacy F1 icons, 9 unpublished F2 icons, correct release state.");
+console.log("Project contract valid: 41 frozen references, 54 linked charms, 4 revoked foci, uniqueness guard active.");

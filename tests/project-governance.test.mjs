@@ -49,11 +49,11 @@ test("source, gameplay, release state and live Foundry blocker stay honest",()=>
 test("historic VERIFIED binary is not CURRENT visual approval; rejected foci are never auto-imported",()=>{
  const active=registry.assets.filter(a=>a.visualReviewStatus==="APPROVED");
  const f1=registry.assets.filter(a=>a.visualReviewStatus==="REWORK");
- assert.equal(active.length,41);assert.equal(f1.length,4);
- assert.equal(registry.assets.length,45);
+ assert.equal(active.length,95);assert.equal(f1.length,4);
+ assert.equal(registry.assets.length,99);
  assert(f1.every(x=>x.kind==="icon"&&x.status==="VERIFIED"));
  const {targets,errors}=approvedIconTargets(registry,seeds);
- assert.deepEqual(errors,[]);assert.equal(targets.size,41);
+ assert.deepEqual(errors,[]);assert.equal(targets.size,95);
  for(const a of f1){
   const r=registry.records.find(r=>r.id===a.contentId);
   assert(!targets.has(r.legacyKey));
