@@ -1971,13 +1971,115 @@
         "preparedArchive": "Farlum_C2_35-38_approved_2026-11-30.zip",
         "preparedArchiveFileId": "file_000000009f0481f6bc5f6df2e3e7cd03",
         "blocker": "Прямая передача новых бинарных файлов и подтверждение фактической публикации в Git не выполнены. Архив сохранён и сверены SHA256 каждого точного WebP."
+      },
+      {
+        "batch": "C2-39-42-v2",
+        "visualReviewStatus": "APPROVED",
+        "approval": "Владелец явно утвердил №39–42 в переписке 2026-11-30; учёт точных 4 WebP восстановлен.",
+        "generationId": "e6047454-c504-415d-8b42-a1623b230392",
+        "sourceFile": "sources/C2-39-42-v2.png",
+        "sourceSha256": "TBD",
+        "entries": [
+          {
+            "contentId": "charm-0039",
+            "name": "Капризный Компасс",
+            "preparedFile": "charm-0039.webp",
+            "sha256": "32fe95e25dbcca4b114ae0b98c75aaeb33231c6fe31af8b05494e1422cf9e62b",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0040",
+            "name": "Песнь Гусеничек",
+            "preparedFile": "charm-0040.webp",
+            "sha256": "9a7423111c495995f6514e4a7880d3f8bc5d04ada11b2aad3e133b247db8d9e4",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0041",
+            "name": "Беспечная Мелодия",
+            "preparedFile": "charm-0041.webp",
+            "sha256": "d94ab284fda8a490ef925e287b628115cb120af9d526bf60657a84f220ea802a",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0042",
+            "name": "Песнь Ткача",
+            "preparedFile": "charm-0042.webp",
+            "sha256": "efc42c8ec8d2a0c4c30645cab5d587361ca5cb0708eac68a074b3b9536ebfc07",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2-39-42-v2_approved_2026-11-30.zip",
+        "blocker": "Файлы WebP подготовлены локально и проверены, но точные бинарные байты ещё не загружены в GitHub main."
+      },
+      {
+        "batch": "C2-43-46-v1",
+        "visualReviewStatus": "APPROVED",
+        "approval": "Владелец явно утвердил №43–46 в переписке; не считать согласованием №47–50.",
+        "generationId": "f58c42bd-1c4e-4e46-aa82-9c7649a389c8",
+        "sourceFile": "sources/C2-43-46-v1.png",
+        "sourceSha256": "8c2fd029a712fbc9a67961fd32e660bb1cd47d0ff6ea1949eb6feea859edffcf",
+        "entries": [
+          {
+            "contentId": "charm-0043",
+            "name": "Колючки Страданий",
+            "preparedFile": "charm-0043.webp",
+            "sha256": "3411a518bf949ebbc2df4ff12f1452f5327b999f96b3d3bdc50f5eeb1a4869ff",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0044",
+            "name": "Наметанный Глаз",
+            "preparedFile": "charm-0044.webp",
+            "sha256": "f059e6abbeb8528dc769af2d2bd7188c1ee212335cb7643c81f54aa9bd668979",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0045",
+            "name": "Искажённые Песочные Часы",
+            "preparedFile": "charm-0045.webp",
+            "sha256": "020820f3931fd921da29ce8f0567fe0a669a3caea7495351e91e363a71bf3521",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          },
+          {
+            "contentId": "charm-0046",
+            "name": "Вращающаяся Шестерня",
+            "preparedFile": "charm-0046.webp",
+            "sha256": "c8b87428685f9b6e2b8aa3bd8b4911a384164f102f258770083190453fdb514f",
+            "width": 256,
+            "height": 256,
+            "alpha": true
+          }
+        ],
+        "publicationStatus": "BLOCKED",
+        "linked": false,
+        "verifiedInRuntime": false,
+        "preparedArchive": "Farlum_C2-43-46-v1_approved_2026-11-30.zip",
+        "blocker": "Файлы WebP подготовлены локально и проверены, но точные бинарные байты ещё не загружены в GitHub main."
       }
     ],
     "currentReviewCheckpoint": {
       "asOf": "2026-11-30",
       "totalPlannedNewIcons": 240,
-      "approvedPreparedUnpublished": 156,
-      "remainingUnapproved": 80,
+      "approvedPreparedUnpublished": 164,
+      "remainingUnapproved": 76,
       "shownAwaitingApproval": {
         "batch": "G4-A-v1",
         "visualReviewStatus": "PENDING",
@@ -2038,27 +2140,32 @@
             2
           ],
           "visualReviewStatus": "PARTIAL_APPROVAL",
-          "approvedCount": 12,
+          "approvedCount": 16,
           "approvedSheets": [
             "C2-31-34-v1",
             "C2-35-38-v1",
-            "C2-39-42-v2"
+            "C2-39-42-v2",
+            "C2-43-46-v1"
           ],
-          "remainingCount": 18,
-          "nextContentId": "charm-0043",
-          "document": "docs/extensions/MP-09A-approved-C2-39-42-2026-11-30.md",
+          "remainingCount": 14,
+          "nextContentId": "charm-0047",
+          "document": "docs/extensions/MP-09A-C2-approved-39-46-draft-47-50-2026-11-30.md",
           "currentDraftSheet": {
-            "batch": "C2-43-46-v1",
+            "batch": "C2-47-50-v1",
             "visualReviewStatus": "AWAITING_APPROVAL",
-            "generationId": "f58c42bd-1c4e-4e46-aa82-9c7649a389c8",
+            "generationId": "b94792fd-50ed-4f11-aa84-457d528485a2",
+            "sourceFile": "sources/C2-47-50-v1.png",
+            "sourceSha256": "25196a2eb5517483d1bd2622393dad29610cb277745360f50b2e838da7f66a6e",
+            "draftArchive": "Farlum_C2-47-50-v1_awaiting_approval_2026-11-30.zip",
+            "draftArchiveSha256": "22833b2c1d85cab9711c08aeafd7e04a27df8382441b6a330fcfad157fc35cc2",
             "contentIds": [
-              "charm-0043",
-              "charm-0044",
-              "charm-0045",
-              "charm-0046"
+              "charm-0047",
+              "charm-0048",
+              "charm-0049",
+              "charm-0050"
             ],
-            "layout": "2x2, row-major",
-            "note": "Показан текущему владельцу; не включать в APPROVED до явного ответа. Альфа исходного файла не проверена."
+            "layout": "2x2",
+            "note": "Показанный вариант только на согласовании, не в APPROVED."
           }
         },
         {
@@ -2116,6 +2223,18 @@
           "file": "Farlum_C2_35-38_approved_2026-11-30.zip",
           "sha256": "4395b4ad056e214ba8e7a08c8bf19e869467ec5747346e78a9a68f0630580fbf",
           "bytes": 2698616,
+          "approvedFiles": 4,
+          "publicationStatus": "NOT_IN_GIT"
+        },
+        {
+          "file": "Farlum_C2-39-42-v2_approved_2026-11-30.zip",
+          "sha256": "ddb355764b33d3151c9a1fc5ec4990e96c9bd3695ce854dd2e2411d85a6bae94",
+          "approvedFiles": 4,
+          "publicationStatus": "NOT_IN_GIT"
+        },
+        {
+          "file": "Farlum_C2-43-46-v1_approved_2026-11-30.zip",
+          "sha256": "a2d8d81a2c239ccd60796f66ea322235c6b34fe6f5e821ad1e945dfffa5ded11",
           "approvedFiles": 4,
           "publicationStatus": "NOT_IN_GIT"
         }
