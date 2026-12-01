@@ -48,6 +48,17 @@
 .hk-token-panel .hk-panel-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .hk-token-panel .hk-panel-tags span { border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 2px 6px; font-size: 0.82em; }
 .hk-token-panel footer { display: flex; gap: 5px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 6px; margin-top: 6px; }
+/* Selected 2+ tokens: put initiative actions ABOVE the single Actor's long
+   inventory, including box selection when no controlled Actor is owned. */
+.hk-token-panel .hk-panel-group-callout {
+ border:1px solid rgba(222,198,120,0.7);
+ background:rgba(222,198,120,0.09);
+ padding:7px;border-radius:6px;margin:6px 0 10px;
+}
+.hk-token-panel .hk-panel-group-callout h4 {margin:0 0 6px;font-weight:700;}
+.hk-token-panel .hk-panel-group-callout .hk-panel-actions {display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.hk-token-panel .hk-panel-group-callout button {width:100%;min-height:32px;white-space:normal;}
+
 
 
 /* MP-06 starter wizard. A focused dialog rather than the entire advanced actor form. */
