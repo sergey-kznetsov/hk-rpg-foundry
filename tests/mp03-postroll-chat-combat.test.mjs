@@ -25,7 +25,9 @@ const setup=(method="dodge",owned=true)=>{
   Roll:globalThis.Roll,ChatMessage:globalThis.ChatMessage,ui:globalThis.ui};
  const a=actor(owned),t=token(a),sent=[],alerts=[],inputs=[];
  globalThis.canvas={tokens:{placeables:[t]}};
- globalThis.game={user:{id:"player",isGM:false,targets:new Set()},messages:[]};
+ const gm={id:"GM",isGM:true,active:true};
+ globalThis.game={user:{id:"player",isGM:false,targets:new Set()},
+  users:[gm,{id:"player",isGM:false,active:true}],messages:[]};
  globalThis.ui={notifications:{warn:v=>alerts.push(v),info:v=>alerts.push(v)}};
  globalThis.Dialog={prompt:async opts=>{
   inputs.push(opts.title);
@@ -71,9 +73,11 @@ test("manual counterattack is announced but never creates a fake defense success
  try{
   const result=await openAttackReactionMenu(HK,attackMessage());
   assert.equal(result.manual,true);
+  assert.equal(result.privateGMApproval,true);
   assert.equal(state.sent.length,1);
-  assert.match(state.sent[0].content,/Мастер/);
-  assert.equal(state.sent[0].flags,undefined);
+  assert.match(state.sent[0].content,/Личный запрос Мастеру/);
+  assert.deepEqual(state.sent[0].whisper,["GM","player"]);
+  assert.equal(state.sent[0].flags["hk-rpg"].counterattackRequest.status,"pending");
   assert.equal(state.inputs.length,1);
  }finally{state.restore();}
 });
