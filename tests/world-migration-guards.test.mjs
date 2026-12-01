@@ -1,5 +1,6 @@
 /* MP-03: common guard contract for all three existing auto-migrations. */
 import test from "node:test";
+import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches}
  from "../module/content/world-migration-guards.js";
@@ -49,7 +50,6 @@ test("invalid limits and missing documents fail closed",async()=>{
  assert.equal(migrationPatchConfirmed({toObject:()=>({})},{img:"x"}),false);
 });
 test("all three auto-migration handlers use common guards and explicit apply",()=>{
- const {readFileSync}=require("node:fs");
  const base=new URL("../module/content/",import.meta.url);
  for(const name of ["approved-icon-sync.js","approved-description-sync.js","documented-equipment-sync.js"]){
   const content=readFileSync(new URL(name,base),"utf8");
