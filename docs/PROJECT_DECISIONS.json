@@ -5058,6 +5058,25 @@
       "releaseCommit": "a2a2727b343df7442249d8582731ac83c89a33cd",
       "addedTests": 15,
       "remainingScope": "Active/contextual individual trait and Path abilities and awarding selected pending Minor Advancements and Mystic Secrets"
+    },
+    "thirdExecutedTranche": {
+      "candidateVersion": "0.4.80",
+      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_LIVE_E2E_BLOCKED",
+      "source": "RUS v1.8 printed pp. 30, 32, 35, 36",
+      "technicalReport": "docs/extensions/MP-07-Path-attack-stat-0.4.80-2026-12-01.md",
+      "firstFourPathAttackStatChoices": [
+        "Игла: Быстрые удары",
+        "Крюк: Тонкий серп",
+        "Праща: Хорошая рука",
+        "Склянка: Лёгкий бросок (только выбор характеристики)"
+      ],
+      "safeChoice": "voluntary attack stat choice, recomputed for weapon mode, effective weapon weight and source Rank before Stamina spend",
+      "pendingMinorAndSecretsStillManual": true,
+      "partialCardsUnchanged": 418,
+      "approvedActiveIconsUnchanged": 281,
+      "preserveDiceUi": true,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "pending": "single controlled test run + ZIP build via system.json; no success asserted yet"
     }
   }
 }
