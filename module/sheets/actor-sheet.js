@@ -10,6 +10,7 @@ import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 import {openPathAdvancement} from "../ui/path-advancement-ui.js";
+import {pathPoolContribution} from "../mechanics/path-advancement.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -34,7 +35,11 @@ export class HKBugSheet extends ActorSheet {
     data.conditions = byType("condition");
     const selection=inspectTraitSelections(this.actor);
     data.traits=selection.rows.map(r=>({_id:r.id,name:r.name,hunger:r.hunger===null?"не определён":r.hunger,subtrait:r.subtrait}));
-    data.paths = byType("path");
+    data.paths = byType("path").map(i=>({
+      _id:i.id,name:i.name,system:i.system,
+      poolBonus:pathPoolContribution(i),
+      pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0
+    }));
     data.arts = byType("art").filter(isStandaloneTechnique);
     data.spells = byType("spell").filter(isStandaloneTechnique);
     data.abilities = [...byType("art"),...byType("spell")].filter(i=>!isStandaloneTechnique(i));
