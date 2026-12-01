@@ -13,7 +13,9 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9");
+ assert.equal(hash,"575f235008a6a54ff659e4a7a296b39e46daf470");
+ assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
+ assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
