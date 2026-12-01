@@ -1534,6 +1534,12 @@ Hooks.once("init", () => {
     scope:"world",config:true,type:String,default:"campaign",
     choices:{"campaign":"Фарлум — простой старт","book-medium":"Дополнение — средний старт"}
   });
+  game.settings.register("hk-rpg","wizardCampaignTraitLimit",{
+    name:"Максимум основных черт на простом старте",
+    hint:"Домашнее правило Фарлума. Книга v1.8 (с. 11) допускает до 7 основных черт; можно установить более строгий предел только для режима «Простой старт».",
+    scope:"world",config:true,type:Number,default:5,
+    range:{min:1,max:7,step:1}
+  });
   registerApprovedIconBackups();
   registerApprovedDescriptionBackups();
   registerDocumentedEquipmentBackups();
