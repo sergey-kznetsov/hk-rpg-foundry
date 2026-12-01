@@ -10,7 +10,9 @@ import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 import {openPathAdvancement} from "../ui/path-advancement-ui.js";
+import {openMinorAdvancement} from "../ui/path-minor-advancement-ui.js";
 import {pathPoolContribution} from "../mechanics/path-advancement.js";
+import {minorAdvancementState,describeMinorAward} from "../mechanics/path-minor-advancements.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -39,7 +41,8 @@ export class HKBugSheet extends ActorSheet {
       _id:i.id,name:i.name,system:i.system,
       poolBonus:pathPoolContribution(i),
       pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0,
-      pendingMystic:i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0
+      pendingMystic:i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0,
+      minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; ")
     }));
     data.arts = byType("art").filter(isStandaloneTechnique);
     data.spells = byType("spell").filter(isStandaloneTechnique);
@@ -79,6 +82,10 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-preview-path-rank").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openPathAdvancement(this.actor,path);
+    });
+    html.find(".hk-resolve-minor-advancement").on("click", async ev => {
+      const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
+      if(path?.type==="path")await openMinorAdvancement(this.actor,path);
     });
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
