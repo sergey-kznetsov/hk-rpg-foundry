@@ -137,6 +137,22 @@ export function normalizeStat(value, half = 0) {
   return { value: Math.floor(units / 2), half: units % 2 };
 }
 
+// RUS v1.8, p. 7: mortal player characters cannot exceed seven in a
+// principal attribute. Apply the limit to the combined whole/half result,
+// never to stored base data or a documented NPC/creature statblock.
+export function normalizeEffectiveStat(system,value,half=0){
+  const normalized=normalizeStat(value,half);
+  return system?.kind==="character"&&(normalized.value>7||normalized.value===7&&normalized.half>0)
+    ? {value:7,half:0}:normalized;
+}
+
+// Soul and Stamina have the same explicit cap. Satiety, Supplies and
+// Essence have separate source rules and must not inherit this limit.
+function limitPoolMax(system,key,max){
+  return system?.kind==="character"&&["soul","stam"].includes(key)
+    ? Math.min(7,Math.max(0,max)):max;
+}
+
 export function encumbranceFor(carry, weight) {
   const limit = Math.max(0, Math.floor(n(carry)));
   const carried = Math.max(0, n(weight));
@@ -190,7 +206,7 @@ export function calculateEffectiveSystem(actor) {
 
   for (const key of STAT_KEYS) {
     const base = attributeTraits.stats[key] ?? system.stats?.[key] ?? {};
-    effective.stats[key] = normalizeStat(
+    effective.stats[key] = normalizeEffectiveStat(system,
       applyNumberEffects(n(base.value), effects, `stats.${key}.value`),
       applyNumberEffects(n(base.half), effects, `stats.${key}.half`)
     );
@@ -206,7 +222,7 @@ export function calculateEffectiveSystem(actor) {
   for (const key of POOL_KEYS) {
     const base = system.pools?.[key] ?? {};
     const modifiedMax = applyNumberEffects(n(base.max), effects, `pools.${key}.max`);
-    const max = system.kind==="character"&&["soul","stam"].includes(key)?Math.min(7,Math.max(0,modifiedMax)):modifiedMax;
+    const max = limitPoolMax(system,key,modifiedMax);
     effective.pools[key] = {
       value: Math.min(n(base.value), max),
       max
@@ -247,12 +263,20 @@ export function conditionalTraitModifiers(actor){
   const max=applyNumberEffects(heart.max,collectItemEffects(actor),"pools.heart.max")+(bodyTraits(actor?.items,actor?.system).softBody?4:0);
   return traitCombatModifiers(actor.items,{heart:heart.value,heartMax:max});
 }
-export function effectiveStat(actor, key) {
-  return n(actor.system?.effective?.stats?.[key]?.value ?? actor.system?.stats?.[key]?.value, 0);
+function readEffectiveStat(actor,key){
+  const system=actor?.system??{};
+  // Read the whole/half pair from one snapshot. Do not mix a calculated
+  // whole value with an old base half when the calculated half is absent.
+  const derived=system.effective?.stats?.[key];
+  const pair=derived?.value!==undefined&&derived.value!==null?derived:system.stats?.[key];
+  return normalizeEffectiveStat(system,pair?.value,pair?.half);
+}
+export function effectiveStat(actor,key){
+  return readEffectiveStat(actor,key).value;
 }
 
-export function effectiveStatHalf(actor, key) {
-  return n(actor.system?.effective?.stats?.[key]?.half ?? actor.system?.stats?.[key]?.half, 0);
+export function effectiveStatHalf(actor,key){
+  return readEffectiveStat(actor,key).half;
 }
 
 export function effectiveSkill(actor, key) {
@@ -260,7 +284,8 @@ export function effectiveSkill(actor, key) {
 }
 
 export function effectivePoolMax(actor, key) {
-  return n(actor.system?.effective?.pools?.[key]?.max ?? actor.system?.pools?.[key]?.max, 0);
+  const system=actor?.system??{};
+  return limitPoolMax(system,key,n(system.effective?.pools?.[key]?.max ?? system.pools?.[key]?.max,0));
 }
 
 export function effectiveMeta(actor, key) {
