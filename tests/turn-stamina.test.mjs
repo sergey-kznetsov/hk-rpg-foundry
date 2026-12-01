@@ -246,3 +246,18 @@ test("the live integration preserves GM authority and retries pending stages",()
  assert.match(hk,/pendingTurnStamina\.add\(lock\)/);
  assert.match(hk,/game\.users\?\.activeGM/);
 });
+
+test("critical status acquired after phase one blocks the condition write",async()=>{
+ const row=writable(2,{failItemBeforeWrite:1}),c=combat(row.a);
+ await assert.rejects(beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c)));
+ row.a.system.pools.heart.value=0;
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).reason,"critical-status-during-decay");
+ assert.equal(row.item.system.stacks.value,2);
+ assert.notEqual(row.a.flags["hk-rpg"].turnStaminaImbalance,null);
+});
+test("verified source content ID survives a renamed local condition card",async()=>{
+ const row=writable(1),c=combat(row.a);
+ row.item.name="Дисбаланс моего жука";
+ assert.equal((await beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c))).ok,true);
+ assert.equal(row.item.system.stacks.value,0);
+});
