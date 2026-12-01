@@ -77,7 +77,7 @@
     },
     "attackTax": {
       "candidate": "0.4.95",
-      "status": "CANDIDATE_CI_PENDING_AFTER_TEST_REPAIR",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 116-117",
       "scope": "Documented normal attacks in active own turn: tax 0/1/2..., not invested; Actor update saves remaining Stamina and count together; reset on Combat/round/combatant change; active GM cleanup at end of turn",
       "exceptions": "Out-of-combat rolls have no fictional turn tax. Legacy non-document attacks keep old costs. Provoked/reaction attacks and special-path exceptions remain GM managed.",
@@ -90,11 +90,27 @@
       ],
       "testsAdded": 14,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Attack-Tax-0.4.94-2026-12-01.md",
+      "report": "docs/extensions/MP-07-Attack-Tax-0.4.95-2026-12-01.md",
       "previousFailedCI": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46636264503",
       "previousTestsPassed": 743,
       "previousTestsFailed": 1,
-      "regressionFix": "Sling long-shot source preflight is checked before attackStaminaSpend and Actor.update; old literal cost expression no longer applies."
+      "regressionFix": "Sling long-shot source preflight is checked before attackStaminaSpend and Actor.update; old literal cost expression no longer applies.",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46636535578",
+      "testsPassed": 744,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.95.zip",
+      "releaseZipFiles": 373,
+      "releaseZipBytes": 13817918,
+      "releaseZipBlob": "d2557cc020f9a335dc678c83df90c06220a849ca",
+      "releaseCommit": "6adbd57b4b41894286f86472c7c11282d524f786",
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeApprovedIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      }
     }
   },
   "ownerLatestUXDecision20261201": {
