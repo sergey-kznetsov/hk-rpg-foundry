@@ -413,7 +413,7 @@ export const HK = {
        !Number.isSafeInteger(response.invested)||response.invested<0)
       return {kind:"invalid",reason:"stale-attack-or-investment"};
     const request={method:response.method,shieldId:response.shieldId,
-      invested:response.invested};
+      weaponId:response.weaponId,invested:response.invested};
     const p=defenseReactionPreview(targetActor,payload,request);
     if(!p.allowed||p.cost!==response.cost||p.dice!==response.dice)
       return {kind:"invalid",reason:"reaction-no-longer-available"};
@@ -437,8 +437,8 @@ export const HK = {
     const calculated=resolvedParryDamage({baseDamage:payload.baseDamage,
       attackSuccesses:payload.successes,parrySuccesses:successes,
       attackerInvestment:payload.invested,capBonus:payload.damageCapBonus,
-      cruel:response.method==="shield"&&payload.cruel===true,
-      defenderExtraStamina:response.method==="shield"?response.invested:0});
+      cruel:["shield","weapon"].includes(response.method)&&payload.cruel===true,
+      defenderExtraStamina:["shield","weapon"].includes(response.method)?response.invested:0});
     return {kind:"resolved",payload:{...payload,amount:calculated.amount,
       degradeArmor:calculated.remaining>0&&payload.degradeArmor,
       defenseCost:p.cost},successes,method:response.method};
