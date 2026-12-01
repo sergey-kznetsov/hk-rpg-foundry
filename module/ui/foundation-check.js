@@ -43,9 +43,17 @@ export function foundationReadinessHtml(summary){
   '<p>Для обращения к разработчику можно отправить скриншот этих чисел; персональные сведения здесь не выводятся.</p></section>';
 }
 
+// A dry-run reports *numeric* skipped counters for records already in the
+// world. Nonzero skipped is normal, not a failed/blocked operation. Reject
+// string skipped reasons, mutations and incomplete write confirmations.
+const readOnlyImportPart=part=>part&&part.created===0&&part.moved===0&&
+ Number.isSafeInteger(part.skipped)&&part.skipped>=0&&!part.stopped&&
+ ["updated","embeddedCreated","embeddedUpdated"].every(key=>
+  part[key]===undefined||part[key]===0);
 export function foundationImportHtml(report){
- if(report?.dryRun!==true||!report.items||!report.creatures||!report.npcs||
-    report.items.skipped||report.creatures.skipped||report.npcs.skipped)
+ if(report?.dryRun!==true||report?.stopped||
+    !readOnlyImportPart(report.items)||!readOnlyImportPart(report.creatures)||
+    !readOnlyImportPart(report.npcs))
   throw Error("HKRPG: expected a read-only import preview");
  const rows=[
   ["Новых документных Item",count(report.items.planned??0,"import.items.planned")],
