@@ -5261,7 +5261,7 @@
     },
     "eighthExecutedTranche": {
       "candidateVersion": "0.4.87",
-      "status": "CORRECTED_FIXTURE_CI_PENDING_E2E_BLOCKED",
+      "status": "RELEASED_0_4_87_CI_SUCCESS_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed p.35, martial Path Sling rank 1",
       "technicalReport": "docs/extensions/MP-07-Sling-Long-Shot-0.4.87-2026-12-01.md",
       "scope": "opt-in double original range at -1 attack die per extra square for source Sling ranged weapon attacks",
@@ -5281,8 +5281,8 @@
       "partialUnchanged": 418,
       "diceUiUnchanged": true,
       "liveFoundryE2E": "DEFERRED_TO_EVENING",
-      "verification": "PENDING",
-      "releaseZip": "PENDING",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46628803129",
+      "releaseZip": "dist/hk-rpg-0.4.87.zip",
       "failedCandidate": {
         "version": "0.4.86",
         "status": "CI_FAILED_NO_RELEASE_ZIP",
@@ -5291,7 +5291,20 @@
         "pass": 687,
         "fail": 2,
         "issue": "test fixture helper defaults masked explicitly passed undefined for distance and baseRange"
-      }
+      },
+      "testsPassed": 689,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "releaseZipFiles": 368,
+      "releaseZipBytes": 13785320,
+      "releaseCommit": "8d3e710c2ce1aa09a312be1c7632e2f2d599d59b"
     }
   }
 }
