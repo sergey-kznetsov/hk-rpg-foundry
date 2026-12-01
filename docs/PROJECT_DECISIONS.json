@@ -5146,7 +5146,7 @@
     },
     "fifthExecutedTranche": {
       "candidateVersion": "0.4.83",
-      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "status": "RELEASED_0_4_83_CI_SUCCESS_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 39-42",
       "technicalReport": "docs/extensions/MP-04-Mystic-Path-passives-0.4.83-2026-12-01.md",
       "scope": "source-gated passive Mystic Path effects and owner-visible Nightmare flame",
@@ -5167,9 +5167,22 @@
       "artUnchanged": 281,
       "partialUnchanged": 418,
       "diceUiUnchanged": true,
-      "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
-      "verification": "PENDING",
-      "releaseZip": "PENDING"
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46624360911",
+      "releaseZip": "dist/hk-rpg-0.4.83.zip",
+      "testsPassed": 640,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "releaseZipFiles": 364,
+      "releaseZipBytes": 13761742,
+      "releaseCommit": "3d5b1f6a1ee498128f0415b5d50eac557fcaeddd"
     }
   }
 }
