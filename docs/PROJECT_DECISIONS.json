@@ -5866,17 +5866,26 @@
     "liveFoundry13E2E": "BLOCKED"
   },
   "mp03BattleConflictTriage20261201": {
-    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "status": "RELEASED_CI_PASS_LIVE_FOUNDRY_BLOCKED",
     "priorRelease": "0.4.102",
     "source": "MP-03 source-backed world preflight; synthetic two-token Node combat",
     "scope": "Privacy-safe grouped fixed conflict reason counts and deterministic 2-token battle pipeline regression",
     "worldHnActualDocumentsAccessible": false,
     "liveFoundry13Accessible": false,
-    "publishedZip": false,
+    "publishedZip": true,
     "foundry13LiveE2E": "BLOCKED",
     "worldHnActual11Blockers": "UNRESOLVED",
     "worldHnActual1044FieldConflicts": "UNRESOLVED",
     "worldHnMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_REVIEW",
-    "report": "docs/extensions/MP-03-Battle-and-Conflict-Triage-2026-12-01.md"
+    "report": "docs/extensions/MP-03-Battle-and-Conflict-Triage-2026-12-01.md",
+    "ciRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46709036874",
+    "testsPassed": 968,
+    "testsFailed": 0,
+    "itemCount": 459,
+    "approvedIconCount": 281,
+    "zipPath": "dist/hk-rpg-0.4.103.zip",
+    "zipFiles": 385,
+    "zipBytes": 13922275,
+    "zipCommit": "822e0c78c23f610dd8b2ced13dbb5f9d8e68d15c"
   }
 }
