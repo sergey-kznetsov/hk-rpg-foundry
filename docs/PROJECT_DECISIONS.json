@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.93",
+  "releaseVersion": "0.4.94",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -74,6 +74,23 @@
       "releaseZipFiles": 372,
       "releaseZipBytes": 13811892,
       "releaseCommit": "144164179cec516755c8ea9261b9970e0bfd645e"
+    },
+    "attackTax": {
+      "candidate": "0.4.94",
+      "status": "CANDIDATE_CI_PENDING",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 116-117",
+      "scope": "Documented normal attacks in active own turn: tax 0/1/2..., not invested; Actor update saves remaining Stamina and count together; reset on Combat/round/combatant change; active GM cleanup at end of turn",
+      "exceptions": "Out-of-combat rolls have no fictional turn tax. Legacy non-document attacks keep old costs. Provoked/reaction attacks and special-path exceptions remain GM managed.",
+      "safety": [
+        "Actor/combatant/token consistency",
+        "No stale dialog writes",
+        "No silently overpaying tax",
+        "Per-client pending spend lock",
+        "No change to Dice UI"
+      ],
+      "testsAdded": 14,
+      "liveFoundryE2E": "BLOCKED",
+      "report": "docs/extensions/MP-07-Attack-Tax-0.4.94-2026-12-01.md"
     }
   },
   "ownerLatestUXDecision20261201": {
