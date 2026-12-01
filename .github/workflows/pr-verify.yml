@@ -1,0 +1,26 @@
+name: HKRPG pull request verification
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Node regressions and system syntax
+        run: |
+          node --experimental-default-type=module --test tests/*.test.mjs
+          find module -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check
+      - name: Source and project audits (no package publish)
+        run: |
+          node --experimental-default-type=module scripts/check_registry.mjs
+          node --experimental-default-type=module scripts/audit_icon_descriptions.mjs
+          node --experimental-default-type=module scripts/audit_all_item_fields.mjs
+          node --experimental-default-type=module scripts/audit_import_readiness.mjs
+          node --experimental-default-type=module scripts/check_project_contract.mjs
