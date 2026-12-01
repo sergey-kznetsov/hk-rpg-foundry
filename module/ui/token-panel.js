@@ -34,7 +34,7 @@ function groupButtons(count){
   '<div class="hk-panel-actions">'+
   button("Бросить инициативу группы","hk-panel-group-initiative",null,
     "Все выделенные участники без инициативы; изменение только после подтверждения Мастера")+
-  button("Перебросить группу","hk-panel-group-init-overwrite",null,
+  button("Переброс группы","hk-panel-group-init-overwrite",null,
     "Подтверждённая замена инициативы только выделенных участников")+
   '</div></section>';
 }
