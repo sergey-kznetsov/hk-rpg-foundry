@@ -46,7 +46,6 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
   const target = action?.target?.mode === "post-roll"
     ? "объявляется после броска"
     : action?.target?.selectedUuid ? "назначена" : "не требуется";
-  const resolutions = Array.isArray(action?.resolutions) ? action.resolutions.length : 0;
   return `<div class="hk-chat-card hk-action-card" data-hk-action-kind="${esc(action?.kind)}" data-hk-action-id="${esc(action?.id)}">
     <header class="hk-action-card__header">
       <h3>${esc(title)}</h3>
@@ -55,12 +54,33 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
     <div class="hk-action-card__meta">
       <span><b class="hk-action-card__cost-label">${esc(costLabel(action))}:</b> ${esc(costs.join(", ") || "без расхода")}</span>
       ${action?.kind === "defense" ? "" : `<span><b>Цель:</b> ${esc(target)}</span>`}
-      ${resolutions ? `<span><b>Подтверждённых последствий:</b> ${resolutions}</span>` : ""}
     </div>
     <div class="hk-action-card__body">${bodyHtml}</div>
     ${notes.map(note => `<p class="hk-muted">${esc(note)}</p>`).join("")}
     ${buttons.length ? `<div class="hk-chat-actions">${buttons.map(button => renderButton(action, button)).join("")}</div>` : ""}
   </div>`;
+}
+
+function showDamageReceipts(root, action) {
+  const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
+  if (!card || !Array.isArray(action.resolutions)) return;
+  const receipts = action.resolutions.filter(row => row?.outcome === "damage-applied");
+  card.querySelector(".hk-action-card__receipts")?.remove();
+  if (!receipts.length) return;
+  const doc = card.ownerDocument;
+  const list = doc.createElement("ul");
+  list.className = "hk-action-card__receipts";
+  for (const { details } of receipts) {
+    if (!details || !Number.isSafeInteger(details.damage) || details.damage < 0) continue;
+    const text = [`${details.targetName || "Цель"}: ${details.damage} урона`];
+    if (details.defenseCost > 0) text.push(`защита −${details.defenseCost} Выносливости`);
+    if (details.armorWear === "applied") text.push("броня −1 Прочность");
+    if (details.armorWear === "manual") text.push("Прочность проверить вручную");
+    const row = doc.createElement("li");
+    row.textContent = text.join(", ");
+    list.append(row);
+  }
+  if (list.childElementCount) card.append(list);
 }
 
 /** Bind data-driven controls on new action cards. Legacy cards remain handled by hk.js. */
@@ -74,6 +94,7 @@ export function bindActionChatCard(message, html, handlers = {}) {
   for (const label of root.querySelectorAll(".hk-action-card__cost-label")) {
     label.textContent = costLabel(action) + ":";
   }
+  showDamageReceipts(root, action);
   for (const control of root.querySelectorAll("[data-hk-action]")) {
     if (control.dataset.hkVisibility === "gm" && !globalThis.game?.user?.isGM) {
       control.hidden = true;

@@ -63,6 +63,16 @@
     "report": "docs/extensions/MP-07-ACTION-ENGINE-ATTACK-2026-12-02.md",
     "next": "Defense action adapter, then shared consequence/damage adapter and multi-target receipts"
   },
+  "combatDefenseAndConsequences20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "source": "Hollow Knight RPG RUS v1.8, printed pp. 116, 118–119",
+    "defense": "Owner rolls and posts a defense action linked to the saved attack. Active GM revalidates the reply and records Stamina with the damage outcome in one Actor write.",
+    "damage": "One Actor stamp per message and recipient. Each recipient has independent defense and damage results. Armor wear is confirmed separately and uncertain wear is flagged for manual review.",
+    "targeting": "Normal attacks keep post-roll selection of one recipient per confirmation. The existing Target and controlled-token batch routes resolve each recipient separately.",
+    "validation": "Tests, CI and Foundry not run under current owner instructions.",
+    "next": "Connect grapple to the defense action while retaining post-roll targeting and the GM's manual input route for old messages."
+  },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",

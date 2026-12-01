@@ -151,7 +151,8 @@ test("magic and natural damage cannot be soaked without a documented exception",
 test("integration performs read-only preflight, one Actor update and no blind Heart subtraction",()=>{
  const source=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
  assert.match(source,/const beforePool=previewDamagePools\(targetActor,\{damage:0,defenseCost,requestedPool\}\)/);
- assert.match(source,/sameDamagePoolSnapshot\(beforePool,plan\)/);
+ const consequences=readFileSync(new URL("../module/actions/damage-action.js",import.meta.url),"utf8");
+ assert.match(consequences,/sameDamagePoolSnapshot\(beforePool, plan\)/);
  assert.match(source,/const update=\{\.\.\.plan\.updates\}/);
  assert.match(source,/pendingActorDamage\.add\(lock\)/);
  assert.match(source,/finally\{pendingActorDamage\.delete\(lock\);\}/);

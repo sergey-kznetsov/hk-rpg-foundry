@@ -5,13 +5,13 @@
  */
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
-import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
-import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
+import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, rerollIndices } from "./mechanics/combat.js";
+import {previewDamagePools} from "./mechanics/damage-pools.js";
 import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,planAttackDebitWrite,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
-import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
+import {previewDamageResistances} from "./mechanics/damage-resistances.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
@@ -46,8 +46,9 @@ import { HKContentImporter,registerImportCreationBackups } from "./content/impor
 import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
-import {checkRecordedDefense} from "./actions/defense-action.js";
-import {commitActionCost,actionMessageFlag,actionFromMessage,recordActionResolution} from "./actions/action-engine.js";
+import {checkRecordedDefense,defenseResponses} from "./actions/defense-action.js";
+import {applyDamageBatch,planDamageConsequence,publishDamageReceipts} from "./actions/damage-action.js";
+import {commitActionCost,actionMessageFlag,actionFromMessage} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
@@ -310,13 +311,13 @@ export const HK = {
       return ui.notifications.warn("Полномочия изменились во время броска; урон не применён.");
     if(!sameDamageDefense(initialDefense.snapshot,captureDefense().snapshot))
       return ui.notifications.warn("Защита цели изменилась во время броска; урон не применён. Повторите после проверки Мастера.");
-    const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
-    const dealtDamage=damageAfterVulnerability(finalDamage,resistance);
-    if(dealtDamage===null)return ui.notifications.warn("Урон не применён: неправильный итог защиты.");
-    const plan=previewDamagePools(targetActor,{damage:dealtDamage,defenseCost,requestedPool});
-    if(!plan.allowed||!sameDamagePoolSnapshot(beforePool,plan))
+    const consequence=planDamageConsequence(targetActor,{
+      beforePool,requestedPool,amount:rawDamage,defense,successes:absorbSucc,absorption,resistance
+    });
+    if(!consequence.ok)
       return ui.notifications.warn("Урон не применён: целевой запас или состояние изменились ("+
-        (plan.reason??"stale-pool-snapshot")+"). Повторите после проверки Мастера.");
+        consequence.reason+"). Повторите после проверки Мастера.");
+    const {plan,damage:dealtDamage,afterDR,absorbed,vulnerabilityExtra}=consequence;
     if(damageAlreadyApplied(targetActor,payload.messageId))
       return ui.notifications.warn("Урон из этой карточки уже применён.");
     if(beforeWrite&&!beforeWrite())
@@ -331,55 +332,46 @@ export const HK = {
     if(!confirmedDamageWrite(targetActor,update,payload.messageId))
       return ui.notifications.warn("Списание или отметка карточки не подтверждены. Проверьте запасы перед повтором.");
 
-    // The Actor flag above is the authoritative anti-repeat receipt. The
-    // action-card receipt is secondary UI state and must never cause a second
-    // debit if its ChatMessage update fails after confirmed damage.
-    const actionMessage=game.messages?.get?.(payload.messageId);
-    if(actionMessage){
-      const receipt=await recordActionResolution(actionMessage,{
-        targetUuid:targetActor.uuid,outcome:"damage-applied",
-        details:{damage:dealtDamage,pool:plan.pool,previous:plan.previous,next:plan.next}
-      });
-      if(!receipt.ok){
-        console.warn("HKRPG | damage applied but action receipt was not confirmed",receipt.reason);
-        ui.notifications.warn("Урон применён, но статус карточки не подтверждён. Не повторяйте урон; проверьте запасы цели.");
-      }
-    }
-    if(defenseReply){
-      const receipt=await recordActionResolution(defenseReply,{
-        targetUuid:targetActor.uuid,outcome:"defense-applied",settleDeferredCost:true,
-        details:{attackMessageId:payload.messageId,staminaSpent:defenseCost}
-      });
-      if(!receipt.ok){
-        console.warn("HKRPG | defense payment saved but action receipt was not confirmed",receipt.reason);
-        ui.notifications.warn("Защита учтена в запасах, но карточка ответа не обновилась. Проверьте запасы цели.");
-      }
-    }
-
+    let armorWear="none";
     if (initialDefense.snapshot.wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
         const currentWear=captureDefense().snapshot;
         if(!damageAuthority(game,targetActor,payload.messageId,operationContext)||currentWear.armorId!==initialDefense.snapshot.armorId||currentWear.durability!==initialDefense.snapshot.durability||currentWear.wear!==initialDefense.snapshot.wear){
-          ui.notifications.warn("Урон уже применён; защита или полномочия изменились. Прочность проверьте вручную, урон не повторяйте.");
+          armorWear="manual";
         }else if(dv>0){
-          try{await armor.update({"system.defense.durability.value":dv-1});}
+          try{
+            const updated=await armor.update({"system.defense.durability.value":dv-1});
+            const liveArmor=updated?.uuid===armor.uuid?updated:armor;
+            armorWear=liveArmor.system?.defense?.durability?.value===dv-1?"applied":"manual";
+          }
           catch(error){
+            armorWear="manual";
             console.error("HKRPG | armor wear failed after stamped damage; GM must check durability",error);
-            ui.notifications.warn("Урон уже применён, но Прочность брони не удалось обновить. Проверьте вручную; не повторяйте урон.");
           }
         }
       }
+    }
+    if(armorWear==="manual")
+      ui.notifications.warn("Урон учтён. Проверьте Прочность брони вручную.");
+
+    const failures=await publishDamageReceipts({
+      attackMessage:game.messages?.get?.(payload.messageId),defenseReply,actor:targetActor,
+      attackMessageId:payload.messageId,damage:dealtDamage,plan,armorWear
+    });
+    if(failures.length){
+      console.warn("HKRPG | damage saved; chat receipts are incomplete",failures);
+      ui.notifications.warn("Запасы обновлены. Статус карточек требует проверки.");
     }
 
     const poolLabel={heart:"Сердца",stam:"Выносливость",soul:"Душа"}[plan.pool];
     const resistanceNote=resistance.resistanceDice?
       " Сопротивление "+resistance.resistanceDice+"d6 (совпавший вид урона).":"";
-    const vulnerabilityNote=dealtDamage>finalDamage?
-      " Уязвимость +"+(dealtDamage-finalDamage)+" невпитываемого урона.":"";
+    const vulnerabilityNote=vulnerabilityExtra>0?
+      " Уязвимость +"+vulnerabilityExtra+" невпитываемого урона.":"";
     const criticalNote=plan.critical&&plan.next===0?
       " По правилам жук у Врат Смерти/без сознания погибает при 0 Выносливости; статус подтверждает Мастер.":
-      plan.pool==="heart"&&plan.next===0&&finalDamage>0?
+      plan.pool==="heart"&&plan.next===0&&dealtDamage>0?
       " Сердца достигли 0: решение о Вратах Смерти, потере сознания или смерти принимает Мастер.":"";
     try{await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: targetActor }),
@@ -387,7 +379,7 @@ export const HK = {
     });}catch(error){console.error("HKRPG | damage chat failed after saved Actor debit",error);}
 
     return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption,
-      finalDamage:dealtDamage,vulnerabilityExtra:dealtDamage-finalDamage,
+      finalDamage:dealtDamage,vulnerabilityExtra,defenseCost,armorWear,
       resistanceDice:resistance.resistanceDice,damageSubtype,targetPool:plan.pool,previous:plan.previous,next:plan.next };
     }finally{pendingActorDamage.delete(lock);}
   },
@@ -454,29 +446,42 @@ export const HK = {
     if (mode === "targeted") actors = selectedTargetActors().targeted;
     if (mode === "controlled") actors = selectedTargetActors().controlled;
     if(mode==="choose"||mode==="choose-parry"){
-      const tokens=(canvas?.tokens?.placeables??[]).filter(t=>t.actor);
-      if(!tokens.length)return ui.notifications.warn("На сцене нет токенов.");
+      const tokens=(canvas?.tokens?.placeables??[]).filter(token=>token.actor?.uuid&&token.document?.uuid&&
+        (!payload.restrictedTargetUuid||token.actor.uuid===payload.restrictedTargetUuid)&&
+        !damageAlreadyApplied(token.actor,message.id));
+      if(!tokens.length)return ui.notifications.warn("На сцене нет доступных получателей для этой карточки.");
+      const options=tokens.map(token=>{
+        const replies=defenseResponses(game.messages,message.id,token.actor.uuid).length;
+        const note=replies===1?" · есть ответ защиты":replies>1?" · несколько ответов защиты":"";
+        const label=esc(token.name)+" ("+esc(token.document.id?.slice(-4)??token.id?.slice(-4))+")"+note;
+        return `<option value="${esc(token.document.uuid)}">${label}</option>`;
+      }).join("");
       let uuid=null;
       await Dialog.prompt({title:"Получатель урона",
-        content:`<div class="form-group"><label>Токен на сцене</label><select id="hkDamageTarget">${tokens.map(t=>`<option value="${esc(t.document.uuid)}">${esc(t.name)} (${esc(t.id.slice(-4))})</option>`).join("")}</select></div>`,
+        content:`<div class="form-group"><label>Токен на сцене</label><select id="hkDamageTarget">${options}</select></div>`,
         label:mode==="choose-parry"?"Выбрать для парирования":"Применить урон",rejectClose:false,callback:html=>{uuid=html.find("#hkDamageTarget").val();}});
       if(!uuid)return;
-      actors=[await actorFromUuid(uuid)];
+      const selected=tokens.find(token=>token.document.uuid===uuid);
+      if(!selected||!canvas?.tokens?.placeables?.includes(selected))
+        return ui.notifications.warn("Выбранный токен больше не доступен на сцене.");
+      actors=[selected.actor];
     }
 
     actors = uniqueActors(actors.filter(Boolean));
     if (!actors.length) return ui.notifications.warn("Нет цели. Выбери токен или назначь Target, затем нажми кнопку в чате снова.");
-    const results=[];
-    for(const actor of actors){
-      if(!damageAuthority(game,actor,message.id))return ui.notifications.warn("Активный Мастер изменился; обработка оставшихся целей остановлена.");
+    const outcomes=await applyDamageBatch(actors,async actor=>{
+      if(!damageAuthority(game,actor,message.id)){
+        ui.notifications.warn("Активный Мастер изменился. Урон цели не применён.");
+        return {status:"authority-changed"};
+      }
       if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==actor.uuid){
         ui.notifications.warn("Этот бросок привязан к другой цели.");
-        continue;
+        return {status:"restricted"};
       }
       const lock=message.id+":"+actor.uuid;
       if(pendingDamage.has(lock)||damageAlreadyApplied(actor,message.id)){
         ui.notifications.warn("Урон из этой карточки уже применён к "+actor.name+" или обрабатывается.");
-        continue;
+        return {status:damageAlreadyApplied(actor,message.id)?"already-applied":"pending"};
       }
       pendingDamage.add(lock);
       try{
@@ -486,7 +491,7 @@ export const HK = {
         const recorded=await HK.resolveRecordedDefense(actor,message,payload);
         if(recorded.kind==="invalid"){
           ui.notifications.warn("HKRPG: ответ защиты требует проверки Мастера ("+recorded.reason+"). Урон не применён.");
-          continue;
+          return {status:"invalid-defense"};
         }
         let resolved;
         if(recorded.kind==="resolved")resolved=recorded.payload;
@@ -497,11 +502,11 @@ export const HK = {
              title:"HKRPG: реакция не получена",
              content:"<p>Для этой цели не найден ответ защиты. Применить атаку без реакции?</p><p>Отмена оставит запасы без изменений. Защищающийся может открыть меню правой кнопкой по числу успехов атаки.</p>",
              defaultYes:false});
-            if(!confirm)continue;
+            if(!confirm)return {status:"cancelled"};
           }
           resolved=payload;
         }
-        if(!resolved||typeof resolved!=="object"||!Number.isFinite(resolved.amount))continue;
+        if(!resolved||typeof resolved!=="object"||!Number.isFinite(resolved.amount))return {status:"cancelled"};
         const replySnapshot=JSON.stringify(recorded.response);
         const beforeWrite=()=>{
           const live=game.messages?.get?.(message.id);
@@ -514,15 +519,25 @@ export const HK = {
         };
         if(!beforeWrite()){
           ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
-          continue;
+          return {status:"changed"};
         }
-        results.push(await HK.applyAttackDamageToActor(actor,resolved,{
+        const result=await HK.applyAttackDamageToActor(actor,resolved,{
           beforeWrite,defenseReply:recorded.reply
-        }));
+        });
+        return {status:result?.target?.uuid===actor.uuid?"applied":"unconfirmed",result};
       }
       finally{pendingDamage.delete(lock);}
+    });
+    const unexpected=outcomes.filter(outcome=>outcome.error);
+    if(unexpected.length){
+      console.error("HKRPG | target damage processing interrupted",unexpected.map(outcome=>outcome.error));
+      ui.notifications.warn("Часть результатов не подтверждена. Проверьте запасы и отметки целей перед повтором.");
     }
-    return results;
+    if(outcomes.length>1){
+      const count=outcomes.filter(outcome=>outcome.status==="applied").length;
+      ui.notifications.info(`Подтверждены результаты для ${count} из ${outcomes.length} выбранных целей.`);
+    }
+    return outcomes.filter(outcome=>Object.hasOwn(outcome,"result")).map(outcome=>outcome.result);
   },
 
   async confirmGrappleFromChat(message){
