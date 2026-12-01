@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../module/mechanics/character-wizard-draft.js";
-import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary}
+import {wizardEligibleTrait,wizardBlockedTraitReason,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary}
  from "../module/mechanics/character-wizard-trait-choices.js";
 const source=JSON.parse(readFileSync(new URL("../data/rules-core.json",import.meta.url),"utf8")).items;
 const baseItems=JSON.parse(readFileSync(new URL("../data/items-core.json",import.meta.url),"utf8")).items;
@@ -119,6 +119,25 @@ test("duplicate generated IDs are rejected; no copies mutate source Items",()=>{
  assert.throws(()=>wizardActorData(d,templates,catalog,{makeId:()=>"AAAAAAAAAAAAAAAA"}),/duplicate/);
  assert.throws(()=>wizardActorData(d,templates,catalog),/generator required/);
  assert.equal(JSON.stringify({d,parent,child}),before);
+});
+test("all 18 unavailable traits have honest source reasons, without becoming selectable",()=>{
+ const blocked=world.filter(x=>x.type==="trait"&&!wizardEligibleTrait(x));
+ assert.equal(blocked.length,18);
+ for(const t of blocked){
+  const reason=wizardBlockedTraitReason(t);
+  assert.equal(typeof reason,"string");
+  assert(reason.length>20);
+  assert(!catalog.some(x=>x.id===t.id));
+ }
+ assert.equal(wizardBlockedTraitReason(byName("trait","Пожиратель")),null);
+});
+test("blocked traits are visible as source-only explanations, not hidden or auto-selected",()=>{
+ const ui=readFileSync(new URL("../module/ui/character-wizard.js",import.meta.url),"utf8");
+ assert(ui.includes("wizardBlockedTraitReason"));
+ assert(ui.includes("blockedTraits.length"));
+ assert(ui.includes("только с Мастером"));
+ assert(ui.includes("documentedItems"));
+ assert(ui.includes("record.id===flags.contentId"));
 });
 test("wizard has source selection controls; actor creation defers all writes to confirmed final action",()=>{
  const ui=readFileSync(new URL("../module/ui/character-wizard.js",import.meta.url),"utf8");
