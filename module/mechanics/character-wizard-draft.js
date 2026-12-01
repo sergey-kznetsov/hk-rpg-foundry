@@ -4,6 +4,7 @@
 // Pure, source-only preview. The UI decides when to create an Actor.
 import {inspectTraitSelections} from "./trait-selection.js";
 import {carriedItemWeight} from "./equipment.js";
+import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary} from "./character-wizard-trait-choices.js";
 
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const str=v=>String(v??"").trim();
@@ -23,7 +24,7 @@ export function starterWizardCatalog(items=[]){
   const f=i.flags?.["hk-rpg"]??{};
   if(!permitted.has(i.type)||!str(i.name)||!str(i.system?.description))return false;
   if(!str(f.sourceKey)||!str(f.contentId)||!f.importedAt&&!f.sourceSynced)return false;
-  return i.type!=="trait"||isWizardSimpleTrait(i);
+  return i.type!=="trait"||wizardEligibleTrait(i);
  });
 }
 export function wizardDraftPreview(draft={},templates={},catalog=[]){
@@ -40,14 +41,15 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  if(!category(draft.path,["path"]))errors.push("Неверный Путь.");
  if(!category(draft.primary,["weapon","focus"]))errors.push("Первый предмет должен быть оружием или фокусировкой.");
  if(!category(draft.secondary,["armor","shield"]))errors.push("Второй предмет должен быть бронёй или щитом.");
- for(const id of traitIds)if(byId.get(id)?.type!=="trait"||!isWizardSimpleTrait(byId.get(id)))errors.push("Черта требует расширенных выборов Мастера.");
+ for(const id of traitIds)if(byId.get(id)?.type!=="trait"||!wizardEligibleTrait(byId.get(id)))errors.push("Черта не может быть выбрана без неподтверждённых сведений источника.");
+ errors.push(...wizardTraitChoiceErrors(draft,all));
  for(const id of charmIds)if(byId.get(id)?.type!=="charm")errors.push("Выбран не амулет.");
- const traits=traitIds.map(id=>byId.get(id)).filter(Boolean);
+ const traits=wizardTraitRows(draft,all);
  const actor={system:{kind:"character",stats:t?Object.fromEntries(Object.entries(t.stats).map(([k,v])=>[k,{value:v,half:0}])):{},meta:{size:t?.size??null}},items:traits};
  const selection=inspectTraitSelections(actor);
  const hunger=(t?.meta?.hungerStart??0)+selection.rows.reduce((v,r)=>v+(r.hunger??0),0);
  const maxHunger=t?.meta?.hungerMax??null;
- if(traits.length>7)errors.push("Не более семи основных черт (RUS v1.8, с. 11).");
+ if(selection.mainCount>7)errors.push("Не более семи основных черт (RUS v1.8, с. 11).");
  if(!selection.hungerComplete)errors.push("Голод черт не определён по первоисточнику.");
  if(selection.warnings.length)errors.push(...selection.warnings.map(w=>w.name+": "+w.detail));
  if(maxHunger!==null&&hunger>maxHunger)errors.push("Голод превышает предел выбранного размера.");
@@ -59,7 +61,9 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const uncommon=rarities.filter(x=>["uncommon","необычный"].includes(x)).length;
  if(!(normal===2&&charmIds.length===2||uncommon===1&&charmIds.length===1))
   errors.push("Средний старт: один Необычный амулет либо два Обычных (дополнение, с. 1).");
- const marks=3+(draft.path?1:0);
+ const pathSummary=wizardPathSummary(byId.get(draft.path));
+ if(draft.path&&!pathSummary)errors.push("Путь не имеет подтверждённой категории (воинский/мистический).");
+ const marks=3+(pathSummary?pathSummary.marksIncrease:0);
  const marksUsed=charmIds.reduce((n,id)=>n+(Number(byId.get(id)?.system?.marks)||0),0);
  if(marksUsed>marks)errors.push("Надетые амулеты используют больше доступных Меток.");
  const size=t?.size??"medium";
@@ -67,23 +71,41 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const carry=Math.floor(t?.stats?.pow??0);
  if(weight>carry*2)errors.push("Стартовые предметы превышают удвоенную Нагрузку.");
  if(weight>carry)notes.push("Нагрузка превышена: некоторые действия потребуют больше Выносливости.");
- notes.push("Черты с обязательным выбором, подчёрты и техники пока оформляются Мастером после создания.");
+ notes.push("Подчерты с неизвестным Голодом или неявным родителем пока выбираются только с Мастером. Техники и рецепты — следующие этапы.");
  notes.push("Средний стартовый комплект — пример из дополнения: 200 Гео; не обязательный для всех кампаний.");
  return {valid:errors.length===0,errors:[...new Set(errors)],notes,
-  name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,
+  name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,subtraitCount:selection.subCount,pathSummary,
   hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
   preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
   pathRank:draft.path?1:0,starterGeo:200};
 }
-export function wizardActorData(draft,templates,catalog){
+export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
  const preview=wizardDraftPreview(draft,templates,catalog);
  if(!preview.valid)throw Error("HKRPG wizard: draft is not valid");
  const t=templates[draft.size],byId=new Map(Array.from(catalog).map(i=>[i.id,i]));
+ const byWorldTraitId=new Map(wizardTraitRows(draft,catalog).map(row=>[row.id,row]));
+ const newIds=new Map();
+ for(const worldId of draft.traits??[]){
+  if(typeof makeId!=="function")throw Error("HKRPG wizard: embedded ID generator required for trait selection");
+  const embeddedId=makeId();
+  if(!/^[a-zA-Z0-9]{16}$/.test(embeddedId)||[...newIds.values()].includes(embeddedId))
+   throw Error("HKRPG wizard: invalid or duplicate embedded trait ID");
+  newIds.set(worldId,embeddedId);
+ }
  const selected=[...draft.traits,draft.path,draft.primary,draft.secondary,...draft.charms];
  const items=selected.map(id=>{
   const src=byId.get(id),copy=src.toObject?src.toObject(true):structuredClone(src);
   delete copy._id;delete copy.id;delete copy.folder;delete copy.sort;delete copy.ownership;
   copy.system={...copy.system};
+  if(src.type==="trait"){
+   const sourceRow=byWorldTraitId.get(id);
+   const selected=sourceRow?.system?.traitSelection??{};
+   const parentId=selected.parentId;
+   copy._id=newIds.get(id);
+   copy.system.isSubtrait=sourceRow.system.isSubtrait===true;
+   copy.system.traitSelection={...selected,
+    ...(parentId?{parentId:newIds.get(parentId)??parentId}:{})};
+  }
   if(src.type==="path")copy.system.rank=1;
   if(["weapon","shield","armor","charm"].includes(src.type))copy.system.equipped=true;
   if(src.type==="focus")copy.system.attuned=false; // Attunement requires rest and a known technique.
