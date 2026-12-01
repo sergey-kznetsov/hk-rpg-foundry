@@ -3,9 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const saved={Hooks:globalThis.Hooks,Actor:globalThis.Actor,Item:globalThis.Item,
+  Combat:globalThis.Combat,Combatant:globalThis.Combatant,
   ActorSheet:globalThis.ActorSheet,ItemSheet:globalThis.ItemSheet};
 globalThis.Actor=class Actor {};
 globalThis.Item=class Item {};
+globalThis.Combat=class Combat {};
+globalThis.Combatant=class Combatant {};
 globalThis.ActorSheet=class ActorSheet {};
 globalThis.ItemSheet=class ItemSheet {};
 globalThis.Hooks={on(){},once(){}};
