@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.77",
+  "releaseVersion": "0.4.78",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -4983,6 +4983,30 @@
     "noBulkPromotion": true,
     "unchangedDiceUi": true,
     "preserveApprovedArt": true,
-    "liveFoundryE2E": "DEFERRED_UNTIL_EVENING"
+    "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
+    "firstExecutedTranche": {
+      "candidateVersion": "0.4.78",
+      "status": "SOURCE_WIZARD_CODE_ADDED_AWAITING_CI",
+      "sourceTotalTraits": 131,
+      "sourceSafeWizardTraits": 113,
+      "requiringMasterOrSource": 18,
+      "sourcePathsWithExplanations": 15,
+      "newTests": 11,
+      "implemented": [
+        "source-gated fixed and size-dependent Hunger, confirmed variants and social choices",
+        "explicit or uniquely auto-inferred source parent for dependent subtraits",
+        "fresh embedded trait IDs and remapped parentId references",
+        "immediate in-wizard traceable trait issues, grouped source Path effects"
+      ],
+      "notClaimed": [
+        "full all-131 trait mechanics",
+        "full 15 Path rank progression/actions",
+        "Foundry 13 E2E",
+        "promotion of PARTIAL Item readiness"
+      ],
+      "artUnchanged": true,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING"
+    }
   }
 }
