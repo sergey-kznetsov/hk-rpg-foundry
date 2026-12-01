@@ -17,14 +17,15 @@ export async function openIncomingDefense(HK,message,{auto=false}={}){
  const attack=message?.getFlag?.("hk-rpg","attackDamage");
  if(!message?.id||!attack?.targetUuid||!Number.isSafeInteger(attack.successes)||attack.successes<1)
   return null; // No target: GM picks receiver manually; never guess.
- const actor=await fromUuid(attack.targetUuid);
+ const resolved=await fromUuid(attack.targetUuid);
+ const actor=resolved?.actor??resolved;
  if(!actor?.isOwner||mustUseGM(actor))return null;
  if(pending.has(message.id)||responseFor(message,actor.uuid))return null;
  const methods=availableDefenseMethods(actor,attack);
  if(!methods.length)return null;
  pending.add(message.id);
  try{
-  const stamina=Number(actor.system?.pools?.stam?.value)??0;
+  const stamina=Math.max(0,Number(actor.system?.pools?.stam?.value)||0);
   const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:""))+'">'+
    escape(m.label+(m.cost? " · "+m.cost+" Выносливость · "+m.dice+"к6":""))+'</option>').join("");
   let answer=null;
