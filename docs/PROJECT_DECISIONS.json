@@ -6,6 +6,51 @@
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
   "releaseVersion": "0.4.75",
+  "ownerUXRequirements20261201": {
+    "status": "OWNER_REQUIREMENTS_RECORDED_NOT_IMPLEMENTED",
+    "date": "2026-12-01",
+    "source": "Direct owner feedback about creation complexity, item automation/sync clarity, and required dice denominations",
+    "extension": "docs/extensions/MP-06-07-player-ux-equipment-d6-2026-12-01.md",
+    "changeMasterPlan": false,
+    "characterCreation": {
+      "requirement": "A clear guided in-Foundry wizard instead of forcing players to use the long manual character sheet",
+      "scope": "MP-06",
+      "acceptance": "Create a legal bug without console or knowledge of rule formulas; explain every limit and confirm before writing"
+    },
+    "equipmentAndTurnFlow": {
+      "requirement": "Make Item -> character -> inventory/equip -> calculated effects -> HUD/chat/turn visibly understandable",
+      "scope": "MP-03/04/06/07",
+      "effectStatusMustBeExplicit": [
+        "automatic",
+        "context-confirmed",
+        "manual",
+        "blocked-source"
+      ],
+      "characterDataPreserved": true,
+      "gmSyncUiRequired": true,
+      "autoSyncReviewRequired": true,
+      "acceptance": "Equip, remove, attack, react, resolve damage and inspect status/backup without a developer console"
+    },
+    "dice": {
+      "requirement": "Only game-required denominations are visible in HKRPG user interface",
+      "supportedByCheckedBaseRules": [
+        "d6"
+      ],
+      "optionalD66": "Render with two d6 for Lands Beyond tables, not a separate die denomination",
+      "addingOtherDiceRequiresSourceLocator": true,
+      "thirdPartyAndFoundryUiRequiresLiveCompatibilityCheck": true
+    },
+    "currentState": {
+      "releaseVersion": "0.4.75",
+      "separateWizardImplemented": false,
+      "charmCardsManualResolution": 116,
+      "charmCardsWithExplicitSeedEffects": 0,
+      "baseSourceItemCount": 459,
+      "readiness": "PARTIAL",
+      "liveFoundry13E2E": "BLOCKED",
+      "releaseBumpForDocsOnly": false
+    }
+  },
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9",
