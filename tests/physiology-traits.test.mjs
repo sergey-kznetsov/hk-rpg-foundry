@@ -13,7 +13,7 @@ const make=(name,id,selection={},extra={})=>{const s=structuredClone(seeds.find(
 const actor=items=>({items,system:{meta:{size:"medium",hunger:4,speed:6,fright:1,appeal:1},pools:{heart:{value:3,max:7},satiety:{value:12,max:30},stam:{value:3,max:3},soul:{value:0,max:3}}}});
 const food=(name,a)=>({type:"consumable",parent:a,...structuredClone(foods.find(r=>r.name===name))});
 test("24 source physiology entries are PARTIAL, with unchanged IDs and no unapproved art",()=>{
- assert.equal(seeds.length,109);assert.equal(index.missing,22);
+ assert.equal(seeds.length,131);assert.equal(index.missing,0);
  assert.equal(seeds.filter(x=>x.system.traitSpec.section==="physiology").length,24);
  const added=registry.records.filter(r=>/^trait-00(59|6[0-9]|7[0-9]|8[0-2])$/.test(r.id));
  assert.equal(added.length,24);assert(added.every(r=>r.state==="PARTIAL"&&r.assets.length===0&&r.locator));
