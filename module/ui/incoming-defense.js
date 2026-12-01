@@ -2,6 +2,7 @@
 // MP-07: defender-owned reaction prompt linked to the attack ChatMessage.
 // A reply records d6 dice and choice; only active GM can confirm resulting damage.
 import {availableDefenseMethods,defenseReactionPreview} from "../mechanics/defense-reactions.js";
+import {requestCounterattackApproval} from "./counterattack-approval.js";
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pending=new Set();
 const responseFor=(msg,id)=>Array.from(game.messages??[]).some(m=>{
@@ -65,11 +66,9 @@ export async function openAttackReactionMenu(HK,message){
   return null;
  }
  if(picked.method==="attack"){
-  await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:token.actor}),
-   content:'<div class="hk-chat-card"><h3>Заявлена ответная атака</h3>'+
-    '<p><b>'+escape(token.actor.name)+'</b> объявляет ответную атаку на бросок из сообщения '+escape(message.id)+
-    '. Возможность ответного действия, стоимость и порядок разрешает Мастер. Исходный урон ещё не применён.</p></div>'});
-  return {manual:true,method:"attack",targetUuid:token.actor.uuid};
+  const requested=await requestCounterattackApproval(message,token.actor);
+  return requested?{manual:true,method:"attack",targetUuid:token.actor.uuid,
+    requestMessageId:requested.id,privateGMApproval:true}:null;
  }
  return openIncomingDefense(HK,message,{targetToken:token,
   preferredMethod:picked.method==="defense"?null:picked.method});
