@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.96",
+  "releaseVersion": "0.4.97",
   "ownerEquipmentDamageFindingsAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -34,7 +34,7 @@
     "testsRun": false,
     "liveFoundryE2E": "BLOCKED",
     "damageRouting": {
-      "status": "IN_PROGRESS_0_4_97_CANDIDATE",
+      "status": "CANDIDATE_CONTROLLED_CI_PENDING",
       "source": "RUS v1.8 printed pp. 9, 119-120",
       "scope": "Source-verified Death Door/unconscious damage redirects Heart hits to Stamina; optionally directed Stamina/Soul damage supported as independent pool; defense cost plus Stamina hit debited in one Actor.update",
       "completedSourceAudit": [
@@ -52,7 +52,9 @@
       "newTests": 25,
       "testsRun": "PENDING_CONTROLLED_RELEASE",
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Damage-Pools-0.4.97-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Damage-Pools-0.4.97-2026-12-01.md",
+      "candidateVersion": "0.4.97",
+      "technicalRevision": "main 63ed94d9; code and tests published before version change"
     }
   },
   "ownerAutomationScopeAndCombatAudit20261201": {
