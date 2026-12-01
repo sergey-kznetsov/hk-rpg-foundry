@@ -20,7 +20,8 @@ test("source-backed technique cost and manual guards preserve old types",()=>{
  const code=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
  const block=code.slice(code.indexOf("async useTechnique("),code.indexOf("async toggleEquip("));
  assert.ok(block.includes("manualResolution === true"));
- assert.ok(block.indexOf("manualResolution === true")<block.indexOf("await HK.spendSoul"));
+ assert.ok(block.indexOf("manualResolution === true")<block.indexOf("await HK.spendResources("));
+ assert.ok(!block.includes("await HK.spendSoul("), "techniques debit Soul and Stamina together instead of a separate Soul write");
 });
 test("unsupported prone modifiers are removed and dust curse is sourced",()=>{
  assert.deepEqual(sys("condition","Сбит с ног").modifiers,{attackDiceDelta:0,defenseDiceDelta:0,speedDelta:0});
