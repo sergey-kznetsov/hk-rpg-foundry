@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.78",
+  "releaseVersion": "0.4.79",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5024,6 +5024,23 @@
       "firstFailedCi": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46615047695",
       "outstandingSourceTraits": 18,
       "nodeTestsOnly": true
+    },
+    "secondExecutedTranche": {
+      "candidateVersion": "0.4.79",
+      "status": "SOURCE_IMPLEMENTED_AWAITING_CI",
+      "source": "RUS v1.8, printed pp. 28 and 47",
+      "technicalReport": "docs/extensions/MP-04-Path-advancement-0.4.79-2026-12-01.md",
+      "verifiedSourceTraitsAvailable": 113,
+      "sourceBlockedTraitsVisible": 18,
+      "pathsCovered": 15,
+      "rankMax": 3,
+      "playerStaminaAndSoulMax": 7,
+      "gmAction": "rank 1->2 or 2->3 with optional pool +1 or pending manual Minor Advancement",
+      "pendingMysticSecretOnFirstAndFurtherMysticRanks": true,
+      "preserveApprovedArt": true,
+      "preserveDiceUi": true,
+      "raisePartialStatus": false,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING"
     }
   }
 }
