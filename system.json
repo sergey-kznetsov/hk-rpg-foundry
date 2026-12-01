@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 разбивка конфликтов игровых полей и описаний, контроль боя двух токенов; 0.4.103.",
+  "description": "HKRPG Foundry 13: MP-03 классификация конфликтов, двухтокенная офлайн-регрессия боя без миграций; 0.4.103.",
   "version": "0.4.103",
   "compatibility": {
     "minimum": 13,
