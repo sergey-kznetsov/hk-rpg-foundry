@@ -49,7 +49,8 @@ test("menu registers a restricted GM Settings submenu with a native Foundry 13 D
  assert.equal(c.menu[0],"hk-rpg");assert.equal(c.menu[1],"foundationReadiness");
  assert.equal(c.menu[2].restricted,true);
  const instance=new c.menu[2].type();assert.equal(c.dialogs.length,1);
- assert.equal(instance.options.buttons.length,3);
+ assert.equal(instance.options.buttons.length,4);
+ assert.equal(instance.options.buttons[2].action,"review-conflicts");
  assert.equal(instance.options.buttons[0].action,"run");
  assert.match(instance.options.content,/без записи данных/);
 });
