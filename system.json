@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 (план импорта, создание жука, экипировка, нулевая атака); исправления 0.4.101.",
-  "version": "0.4.101",
+  "description": "HKRPG Foundry 13: MP-03 приватный локальный разбор конфликтов Item и Actor, только чтение; 0.4.102.",
+  "version": "0.4.102",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.101.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.102.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
