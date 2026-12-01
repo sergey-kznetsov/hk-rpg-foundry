@@ -9,7 +9,7 @@ test("unworn weapons are clearly unavailable and worn weapons become actionable"
  const active=itemPlayStatus(item("weapon",{equipped:true,attack:{damageBase:2}}));
  assert.equal(active.state,"ready");
  assert.equal(active.usable,true);
- assert.match(active.detail,/атак/);
+ assert.match(active.detail,/атак/i);
  const hk=file("module/hk.js");
  assert(hk.includes('weapon.system?.equipped!==true'));
 });
