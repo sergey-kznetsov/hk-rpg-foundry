@@ -16,7 +16,10 @@ export function planEquipmentToggle(item,actor,{combat=null}={}){
   // Hand-made / legacy Foundry Items may store a form boolean as a string,
   // number, null or omit the field. Normalize only explicit true/false values;
   // never infer "equipped" from a nonempty string (e.g. "no").
-  const normalized=stored===true||stored===1||stored==="true"?true:
+  // Focus attunement and armor must stay strictly typed; coercion is safe
+  // only for ordinary equipment switched via an explicit user action.
+  const normalized=["focus","armor"].includes(item.type)?stored:
+   stored===true||stored===1||stored==="true"?true:
    stored===false||stored===0||stored==="false"||stored===undefined||
    stored===null||stored===""?false:null;
   if(typeof normalized!=="boolean")return {ok:false,reason:"invalid-equipment-state"};
