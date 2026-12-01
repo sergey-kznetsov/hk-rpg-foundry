@@ -5,10 +5,10 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.68",
+  "releaseVersion": "0.4.69",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "4ce01d204571147f1ffa6ff71501952260fac0b4",
+    "gitBlobSha": "6d244866fe3561c86e3d0453be1e011fad6fe7e7",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 635,
+      "records": 657,
       "dataReady": 41,
-      "partial": 436,
+      "partial": 458,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 437,
+      "sourceBackedTargets": 459,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4217,15 +4217,15 @@
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
         "asOf": "2026-12-01",
-        "documentedItems": 437,
-        "sourceBackedDescriptionsPresent": 437,
+        "documentedItems": 459,
+        "sourceBackedDescriptionsPresent": 459,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 396,
+        "partial": 418,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
-        "unresolvedAuditWarnings": 14,
+        "unresolvedAuditWarnings": 15,
         "structuralErrors": 0,
         "bookVerifiedDetailedCorrections": [
           "Великая Жадность",
@@ -4256,7 +4256,7 @@
           "Пыль"
         ],
         "bookVerifiedPathRankDescriptions": 45,
-        "unprintedTraitBaseHunger": 9
+        "unprintedTraitBaseHunger": 10
       },
       "stagingStatus": "RELEASE_0.4.64_SUCCESS_460_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
@@ -4284,8 +4284,8 @@
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 109,
-        "missing": 22,
+        "existing": 131,
+        "missing": 0,
         "sections": [
           {
             "id": "natural",
@@ -4340,19 +4340,19 @@
             "id": "movement",
             "label": "Черты Движения",
             "total": 11,
-            "existing": 0,
-            "missing": 11
+            "existing": 11,
+            "missing": 0
           },
           {
             "id": "defense",
             "label": "Черты Природной Защиты",
             "total": 11,
-            "existing": 0,
-            "missing": 11
+            "existing": 11,
+            "missing": 0
           }
         ],
-        "importedNew": 76,
-        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_BODY_PARTIAL_SEEDS_RELEASED_0.4.68",
+        "importedNew": 98,
+        "status": "ALL_NINE_TRAIT_SECTIONS_IMPORTED_AS_PARTIAL_0.4.69_CI_PENDING",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4569,6 +4569,60 @@
         "zipFiles": 346,
         "auditErrors": 0,
         "auditWarnings": 14
+      },
+      "movementDefenseImplementation": {
+        "status": "SOURCE_IMPORTED_0.4.69_CI_PENDING",
+        "sourcePages": "25–27",
+        "newIds": [
+          "trait-0110",
+          "trait-0111",
+          "trait-0112",
+          "trait-0113",
+          "trait-0114",
+          "trait-0115",
+          "trait-0116",
+          "trait-0117",
+          "trait-0118",
+          "trait-0119",
+          "trait-0120",
+          "trait-0121",
+          "trait-0122",
+          "trait-0123",
+          "trait-0124",
+          "trait-0125",
+          "trait-0126",
+          "trait-0127",
+          "trait-0128",
+          "trait-0129",
+          "trait-0130",
+          "trait-0131"
+        ],
+        "testsAdded": 12,
+        "testsPassed": null,
+        "foundryVerified": false,
+        "automatic": [
+          "Aerial −2 ground Speed only with valid Small Flight parent",
+          "deployed Elytra −1 Shell only when explicitly active and parent valid",
+          "Camouflage +2 stealth reroll preview when terrain matches",
+          "Resilient 4 soak-dice preview for exact chosen damage type"
+        ],
+        "manual": [
+          "flight and jump action Stamina/Soul accounting",
+          "water, burrowing and environment detection",
+          "shields, defensive stance and rolling attack timing",
+          "magic/environment soak and poison effects",
+          "Mimicry contextual recognition",
+          "status stack and duration resistance"
+        ],
+        "unprintedHunger": [
+          "Воздушный"
+        ],
+        "sourceReviewRequired": [
+          "Мимикрия"
+        ],
+        "correctedBodyConstraint": "Remove accidental minShell from 17 body traits; preserve Incorporeal Shell minimum",
+        "runUrl": null,
+        "zipVersion": "0.4.69"
       }
     }
   }
