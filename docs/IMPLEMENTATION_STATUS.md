@@ -1,5 +1,12 @@
 # Журнал реализации
 
+## 2026-12-01 — MP-03/04: обнаружение незамеченных заявок на HKRPG-Item (0.4.75 кандидат)
+
+**CANDIDATE / SECURITY_PREVIEW_ONLY / FOUNDRY_13_E2E_BLOCKED.** По действующему контракту MP-03 и существующим `sourceDescriptionTargets`/`planApprovedDescriptionRestore`/`planApprovedIconRepair` устранена слепая зона read-only preflight: библиотечные и вложенные Item с `contentId` без `sourceKey`, с неизвестным `sourceKey` или с одними `importedAt/sourceSynced` ранее могли вообще не попасть в планировщики восстановления. Теперь `inspectWorldReadiness` сообщает отдельные фиксированные `migration.blockers` стадии `provenance` и число `world.unmatchedManagedItems`, не восстанавливает ID автоматически и не усыновляет Item по имени. Из `provenManagedItems` исключаются документы без `_id`. Подлинные старые импорты с распознаваемым sourceKey/importedAt, но без contentId, не блокируются новой проверкой. Обезличенный `HKRPG_READINESS_SUMMARY_V1` получает только дополнительный счётчик и три фиксированных reason-ключа; тексты и ID пользователя не публикуются. Добавлено **8 Node-тестов** `tests/world-readiness-provenance.test.mjs`, [протокол](extensions/MP-03-managed-provenance-preflight-2026-12-01.md).
+
+459 Item, 418 PARTIAL, 281 активная одобренная иконка, 15 предупреждений исходника не изменены. Новых ассетов/игровых правил/записей мира нет; C1–C4/G4-A защищены. До проверки полного CI/ZIP статус кандидата, Foundry 13 E2E **BLOCKED**.
+
+
 ## 2026-12-01 — MP-04: 0.4.74 RELEASED, контекстные эффекты яда и сопротивления статусам
 
 **CI_SUCCESS_538_OF_538 / SOURCE_131_OF_131 / 459_ITEM / 418_PARTIAL / FOUNDRY_13_E2E_BLOCKED.** [GitHub Actions #46601186903](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46601186903) SUCCESS — 538/538 тестов, аудит 459 Item (41 DATA_READY, 418 PARTIAL), 281 утверждённая активная иконка без изменений, **0 ошибок и 15 предупреждений**. Проверенный ZIP `dist/hk-rpg-0.4.74.zip`: **351 файл, 13 660 968 байт**. Публикация в main: [коммит 44d4156](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/44d41560316cd5638bdcb6a19cd785c3cb508484).
