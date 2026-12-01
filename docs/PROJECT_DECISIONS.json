@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.82",
+  "releaseVersion": "0.4.83",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5143,6 +5143,33 @@
       "releaseZipFiles": 362,
       "releaseZipBytes": 13754299,
       "releaseCommit": "482713cda6e402cd3872b80145e643a8ec4e466a"
+    },
+    "fifthExecutedTranche": {
+      "candidateVersion": "0.4.83",
+      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 39-42",
+      "technicalReport": "docs/extensions/MP-04-Mystic-Path-passives-0.4.83-2026-12-01.md",
+      "scope": "source-gated passive Mystic Path effects and owner-visible Nightmare flame",
+      "implemented": [
+        "Dreams: Essence maximum 5 de-duplicated with existing seed",
+        "Nightmares: Essence maximum 5, optional visible flame grants +0.5 Fright per rank while Essence>=1",
+        "Bloom: +0.5 Appeal",
+        "Thorn: +1 maximum Supplies for every Path rank 1 to 3",
+        "retain custom user effects; write only one Nightmare Path flag"
+      ],
+      "deferred": [
+        "concrete Mystic Secrets choice",
+        "light/heat token-scene API",
+        "other individual Path and trait abilities",
+        "Foundry 13 E2E"
+      ],
+      "newTests": 15,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
+      "verification": "PENDING",
+      "releaseZip": "PENDING"
     }
   }
 }
