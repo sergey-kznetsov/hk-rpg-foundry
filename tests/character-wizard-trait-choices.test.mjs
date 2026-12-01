@@ -137,7 +137,14 @@ test("blocked traits are visible as source-only explanations, not hidden or auto
  assert(ui.includes("blockedTraits.length"));
  assert(ui.includes("только с Мастером"));
  assert(ui.includes("documentedItems"));
- assert(ui.includes("record.id===flags.contentId"));
+ assert(ui.includes("verifiedWizardSourceItems"));
+ const source=readFileSync(new URL("../module/mechanics/character-wizard-source-catalog.js",import.meta.url),"utf8");
+ assert(source.includes("flags.contentId!==record.id"));
+ assert(source.includes("record.name!==item.name"));
+ assert(source.includes("record.type!==item.type"));
+ assert(source.includes("record.seed!==seed"));
+ assert(source.includes("sourceSynced:true"));
+ assert(!source.includes("Actor.create("));
 });
 test("wizard has source selection controls; actor creation defers all writes to confirmed final action",()=>{
  const ui=readFileSync(new URL("../module/ui/character-wizard.js",import.meta.url),"utf8");
