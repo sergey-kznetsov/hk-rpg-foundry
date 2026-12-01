@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: read-only проверка мира и план импорта в настройках Мастера; сопротивления и разновидности урона 0.4.98 сохранены.",
-  "version": "0.4.100",
+  "description": "HKRPG Foundry 13: MP-03 QA исправления плана импорта, мастера жука, экипировки и контрольной атаки; 0.4.101.",
+  "version": "0.4.101",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.100.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.101.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
