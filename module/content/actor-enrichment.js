@@ -1,9 +1,9 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* MP-03: conservative synchronization of source-backed manual NPC actors.
  * No update or creation occurs without durable, awaited backup of the plan. */
-import {sourceKey,flatten,parseBaseline,planMerge,matchManaged,indexSeeds,newManagedData,equal} from "./sync-plan.js";
+import {sourceKey,flatten,parseBaseline,planMerge,matchManaged,indexSeeds,newManagedData,equal,readPath} from "./sync-plan.js";
 import {defaultActorSystem} from "./importer.js";
-import {persistManualActorBackup} from "./manual-actor-backup.js";
+import {persistManualActorBackup,manualActorBackupPresent} from "./manual-actor-backup.js";
 
 const PATH="systems/hk-rpg/data/manual-actors-core.json",NS="hk-rpg";
 let running=false;
@@ -99,13 +99,45 @@ function actorFields(raw){
   const copy={...raw};delete copy.items;
   return copy;
 }
-function activeGM(){
-  const user=globalThis.game?.user,gm=globalThis.game?.users?.activeGM;
-  return Boolean(user?.isGM&&(!gm||gm.id===user.id));
+function activeGM(context=null){
+  const app=globalThis.game,user=app?.user,gm=app?.users?.activeGM;
+  return Boolean(user?.isGM===true&&user?.id&&gm?.id===user.id&&
+    (!context||(context.gmId===user.id&&context.world===app.world?.id&&
+      context.systemVersion===app.system?.version)));
+}
+function confirmedFields(doc,patch){
+  const raw=doc?.toObject(true);
+  return Boolean(raw&&Object.entries(patch).every(([path,value])=>{
+    const found=readPath(raw,path);
+    return found.exists&&equal(found.value,value);
+  }));
+}
+function confirmedCreatedActor(result,source,seed){
+  const live=result?.id&&game.actors.get(result.id);
+  if(!live)return false;
+  const raw=live.toObject(true);
+  const items=Array.from(live.items??[],d=>d.toObject(true));
+  const expected=(source.items??[]).map(i=>i.flags?.[NS]?.sourceKey).sort();
+  const actual=items.map(i=>i.flags?.[NS]?.sourceKey).sort();
+  return raw._id===result.id&&raw.type===source.type&&raw.name===seed.name&&
+    raw.flags?.[NS]?.sourceKey===source.flags?.[NS]?.sourceKey&&
+    equal(actual,expected)&&items.every(i=>i?._id&&i.flags?.[NS]?.sourceSynced===true);
+}
+function confirmedCreatedItem(actor,created,source,key){
+  const result=Array.isArray(created)&&created.length===1?created[0]:null;
+  const live=result?.id&&actor.items.get(result.id);
+  const raw=live?.toObject(true);
+  return Boolean(raw&&raw._id===result.id&&raw.type===source.type&&
+    raw.name===source.name&&raw.flags?.[NS]?.sourceKey===key);
+}
+function manualSyncWritable(context,backup){
+  return activeGM(context)&&manualActorBackupPresent(game.settings,backup);
 }
 export async function syncManualActors({apply=false}={}){
+  if(typeof apply!=="boolean")return {dryRun:true,skipped:"invalid-apply",updatedActors:0,createdActors:0};
   if(!activeGM())return {skipped:"not-active-gm",updatedActors:0,createdActors:0};
   if(running)throw Error("HKRPG: manual actor sync already running");
+  const context={gmId:game.user.id,world:game.world.id,systemVersion:game.system.version};
   running=true;
   try{
     const response=await fetch(PATH,{cache:"no-cache"});
@@ -129,11 +161,16 @@ export async function syncManualActors({apply=false}={}){
       p.create||Object.keys(p.patch??{}).length||p.items?.length));
     if(!actionable.length)return report;
     // Persist BEFORE any Actor.create, Item.create or document update.
-    await persistManualActorBackup(game.settings,actionable,{
-      world:game.world.id,systemVersion:game.system.version,
+    if(!activeGM(context))throw Error("HKRPG: active GM or world changed before manual backup");
+    const backup=await persistManualActorBackup(game.settings,actionable,{
+      world:context.world,systemVersion:context.systemVersion,
       createdAt:new Date().toISOString()
     });
     for(const p of actionable){
+      if(!manualSyncWritable(context,backup)){
+        report.stopped=true;issue(report,p,"manual-sync-authority-or-backup-changed");
+        break;
+      }
       if(p.create){
         const current=Array.from(game.actors,snapshot);
         if(matchManaged(current,p.key,p.seed).kind!=="create"){
@@ -141,9 +178,14 @@ export async function syncManualActors({apply=false}={}){
           continue;
         }
         try{
-          await Actor.create(p.create);
+          const created=await Actor.create(p.create);
+          if(!confirmedCreatedActor(created,p.create,p.seed)){
+            report.stopped=true;issue(report,p,"actor-create-not-confirmed");break;
+          }
           report.createdActors++;report.embeddedCreated+=p.create.items.length;
-        }catch(error){issue(report,p,"actor-create-failed",{detail:String(error)});}
+        }catch(error){
+          report.stopped=true;issue(report,p,"actor-create-uncertain",{detail:String(error)});break;
+        }
         continue;
       }
       const actor=game.actors.get(p.id);
@@ -154,6 +196,10 @@ export async function syncManualActors({apply=false}={}){
       }
       let failedEmbedded=false;
       for(const op of p.items){
+        if(!manualSyncWritable(context,backup)||actor.getFlag(NS,"sourceKey")!==p.key){
+          report.stopped=true;issue(report,p,"manual-sync-authority-or-backup-changed",{itemKey:op.key});
+          failedEmbedded=true;break;
+        }
         if(op.create){
           const current=Array.from(actor.items,snapshot);
           if(matchManaged(current,op.key,op.create).kind!=="create"){
@@ -161,11 +207,15 @@ export async function syncManualActors({apply=false}={}){
             failedEmbedded=true;continue;
           }
           try{
-            await actor.createEmbeddedDocuments("Item",[op.create]);
+            const created=await actor.createEmbeddedDocuments("Item",[op.create]);
+            if(!confirmedCreatedItem(actor,created,op.create,op.key)){
+              report.stopped=true;issue(report,p,"embedded-create-not-confirmed",{itemKey:op.key});
+              failedEmbedded=true;break;
+            }
             report.embeddedCreated++;
           }catch(error){
-            issue(report,p,"embedded-create-failed",{itemKey:op.key,detail:String(error)});
-            failedEmbedded=true;
+            report.stopped=true;issue(report,p,"embedded-create-failed",{itemKey:op.key,detail:String(error)});
+            failedEmbedded=true;break;
           }
         }else{
           const current=actor.items.get(op.id);
@@ -176,10 +226,14 @@ export async function syncManualActors({apply=false}={}){
           }
           try{
             await actor.updateEmbeddedDocuments("Item",[{_id:op.id,...op.patch}]);
+            if(!confirmedFields(actor.items.get(op.id),op.patch)){
+              report.stopped=true;issue(report,p,"embedded-update-not-confirmed",{itemKey:op.key});
+              failedEmbedded=true;break;
+            }
             report.embeddedUpdated++;
           }catch(error){
-            issue(report,p,"embedded-update-failed",{itemKey:op.key,detail:String(error)});
-            failedEmbedded=true;
+            report.stopped=true;issue(report,p,"embedded-update-failed",{itemKey:op.key,detail:String(error)});
+            failedEmbedded=true;break;
           }
         }
       }
@@ -188,17 +242,27 @@ export async function syncManualActors({apply=false}={}){
       if(failedEmbedded){
         if(Object.keys(p.patch??{}).length)
           issue(report,p,"actor-update-deferred-due-to-embedded-failure");
+        if(report.stopped)break;
         continue;
       }
       if(Object.keys(p.patch??{}).length){
+        if(!manualSyncWritable(context,backup)){
+          report.stopped=true;issue(report,p,"manual-sync-authority-or-backup-changed");
+          break;
+        }
         if(!equal(actorFields(actor.toObject(true)),actorFields(p.before))){
           issue(report,p,"actor-fields-changed-during-sync");
           continue;
         }
         try{
           await actor.update(p.patch);
+          if(!confirmedFields(actor,p.patch)){
+            report.stopped=true;issue(report,p,"actor-update-not-confirmed");break;
+          }
           report.updatedActors++;
-        }catch(error){issue(report,p,"actor-update-failed",{detail:String(error)});}
+        }catch(error){
+          report.stopped=true;issue(report,p,"actor-update-failed",{detail:String(error)});break;
+        }
       }
     }
     console.log("HKRPG | manual actor sync result",report);

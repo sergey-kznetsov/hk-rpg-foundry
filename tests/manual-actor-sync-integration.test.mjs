@@ -286,3 +286,92 @@ test("manual actor setting is registered before game ready",()=>{
   assert.match(s,/registerManualActorBackups\(\)/);
   assert.match(readFileSync(new URL("../module/content/actor-enrichment.js",import.meta.url),"utf8"),/await persistManualActorBackup/);
 });
+
+test("manual backup readback mismatch aborts every create/update",async()=>{
+ const e=environment({onPersist:({history})=>history.set("hk-rpg."+MANUAL_ACTOR_BACKUP_KEY,[])});
+ try{
+  await assert.rejects(syncManualActors({apply:true}),/backup readback mismatch/);
+  assert.equal(e.actorDocs.length,0);assert.equal(e.events.length,1);
+ }finally{e.restore();}
+});
+test("manual actor sync requires a known active GM and refuses string apply",async()=>{
+ const e=environment();
+ try{
+  assert.equal((await syncManualActors({apply:"false"})).skipped,"invalid-apply");
+  e.game.users.activeGM=null;
+  assert.equal((await syncManualActors({apply:true})).skipped,"not-active-gm");
+  assert.equal(e.events.length,0);assert.equal(e.actorDocs.length,0);
+ }finally{e.restore();}
+});
+test("GM handover or world change while backup persists stops all creates",async()=>{
+ for(const mode of ["gm","world"]){
+  const e=environment({onPersist:()=>{if(mode==="gm")game.users.activeGM={id:"different",isGM:true};
+    else game.world.id="other-world";}});
+  try{
+   const r=await syncManualActors({apply:true});
+   assert.equal(r.createdActors,0);assert.equal(r.stopped,true);
+   assert(r.issues.some(x=>x.reason==="manual-sync-authority-or-backup-changed"));
+   assert.equal(e.actorDocs.length,0);
+  }finally{e.restore();}
+ }
+});
+test("resolved Actor.create without world registration is not counted",async()=>{
+ const e=environment({sourceData:{actors:[fixture.actors[0]]}});
+ try{
+  globalThis.Actor.create=async data=>new ActorDoc({...clone(data),_id:"ghost"});
+  const r=await syncManualActors({apply:true});
+  assert.equal(r.createdActors,0);assert.equal(r.stopped,true);
+  assert(r.issues.some(x=>x.reason==="actor-create-not-confirmed"));
+  assert.equal(e.actorDocs.length,0);
+ }finally{e.restore();}
+});
+test("Actor.create exception after write stops and does not create duplicates",async()=>{
+ const e=environment({sourceData:{actors:[fixture.actors[0]]}});
+ try{
+  globalThis.Actor.create=async data=>{const a=new ActorDoc({...clone(data),_id:"uncertain-created"});
+    e.actorDocs.push(a);throw Error("response was lost");};
+  const r=await syncManualActors({apply:true});
+  assert.equal(r.createdActors,0);assert.equal(r.stopped,true);
+  const after=await syncManualActors({apply:false});
+  assert.equal(after.preview[0].create,false);
+  assert.equal(e.actorDocs.length,1);
+ }finally{e.restore();}
+});
+test("no-op Actor.update is not reported as successfully synced",async()=>{
+ const old=initialActor();old.system.meta.speed=2;
+ const baseline=JSON.parse(old.flags["hk-rpg"].syncBaseline);baseline["system.meta.speed"]=2;
+ old.flags["hk-rpg"].syncBaseline=JSON.stringify(baseline);
+ const e=environment({actors:[old],sourceData:{actors:[fixture.actors[0]]}});
+ try{
+  const actor=e.actorDocs[0];actor.update=async()=>actor;
+  const r=await syncManualActors({apply:true});
+  assert.equal(r.updatedActors,0);assert.equal(r.stopped,true);
+  assert(r.issues.some(x=>x.reason==="actor-update-not-confirmed"));
+  assert.equal(actor.raw.system.meta.speed,2);
+ }finally{e.restore();}
+});
+test("no-op embedded update is not counted and does not advance parent roster",async()=>{
+ const old=initialActor(),item=old.items[0],baseline=JSON.parse(item.flags["hk-rpg"].syncBaseline);
+ item.system.description="OLDER";baseline["system.description"]="OLDER";
+ item.flags["hk-rpg"].syncBaseline=JSON.stringify(baseline);
+ const e=environment({actors:[old],sourceData:{actors:[fixture.actors[0]]}});
+ try{
+  e.actorDocs[0].updateEmbeddedDocuments=async()=>[];
+  const r=await syncManualActors({apply:true});
+  assert.equal(r.embeddedUpdated,0);assert.equal(r.stopped,true);
+  assert(r.issues.some(x=>x.reason==="embedded-update-not-confirmed"));
+  assert.equal(e.actorDocs[0].items[0].raw.system.description,"OLDER");
+ }finally{e.restore();}
+});
+test("no-op embedded create stops without marking roster synced",async()=>{
+ const old=initialActor({itemCount:embedded.length-1});
+ const e=environment({actors:[old],sourceData:{actors:[fixture.actors[0]]}});
+ try{
+  const actor=e.actorDocs[0],before=actor.getFlag("hk-rpg","syncEmbeddedKeys");
+  actor.createEmbeddedDocuments=async()=>[];
+  const r=await syncManualActors({apply:true});
+  assert.equal(r.embeddedCreated,0);assert.equal(r.stopped,true);
+  assert(r.issues.some(x=>x.reason==="embedded-create-not-confirmed"));
+  assert.equal(actor.getFlag("hk-rpg","syncEmbeddedKeys"),before);
+ }finally{e.restore();}
+});

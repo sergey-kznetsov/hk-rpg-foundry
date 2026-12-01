@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* MP-03: persist a precise journal of manual actor synchronization BEFORE
  * creating or updating Actor and embedded Item documents. GM recovery is manual. */
-import {readPath} from "./sync-plan.js";
+import {readPath,equal} from "./sync-plan.js";
 const NS="hk-rpg",KEY="manualActorSyncBackups";
 export const MANUAL_ACTOR_BACKUP_KEY=KEY;
 const copy=value=>value===undefined?null:JSON.parse(JSON.stringify(value));
@@ -47,6 +47,14 @@ export async function persistManualActorBackup(settings,plan,context){
   if(!Array.isArray(old))throw Error("HKRPG: invalid manual actor backup history");
   const data=buildManualActorBackup(plan,context);
   if(!data.changes.length)return null;
-  await settings.set(NS,KEY,[...old,data].slice(-5));
+  const expected=[...old,data].slice(-5);
+  await settings.set(NS,KEY,expected);
+  // A resolved settings write is insufficient proof that the journal survived.
+  if(!equal(settings.get(NS,KEY),expected))
+    throw Error("HKRPG: manual actor backup readback mismatch");
   return data;
+}
+export function manualActorBackupPresent(settings,backup){
+  const stored=settings.get(NS,KEY);
+  return Boolean(backup&&Array.isArray(stored)&&stored.some(entry=>equal(entry,backup)));
 }
