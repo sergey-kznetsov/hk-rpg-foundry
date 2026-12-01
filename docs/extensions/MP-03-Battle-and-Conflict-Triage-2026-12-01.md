@@ -1,6 +1,8 @@
 # MP-03 — боевой офлайн-прогон и точная классификация конфликтов
 
-**Контрольная точка: 01.12.2026. Срез после 0.4.102.** Статус до завершения CI: `RELEASE_CANDIDATE / FOUNDRY_LIVE_BLOCKED / HN_DOCUMENTS_NOT_AVAILABLE`.
+**Контрольная точка: 01.12.2026. Релиз 0.4.103.** Статус: `RELEASED_CI_PASS / FOUNDRY_LIVE_BLOCKED / HN_DOCUMENTS_NOT_AVAILABLE`.
+
+Контролируемый [GitHub Actions #46709036874](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46709036874) **SUCCESS: 968/968 тестов, 0 failures**; [ZIP 0.4.103](https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.103.zip), **385 файлов / 13 922 275 байт**, коммит [822e0c7](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/822e0c78c23f610dd8b2ced13dbb5f9d8e68d15c). Аудит 459 source-backed Item, 41 DATA_READY / 418 PARTIAL, 281 утверждённая иконка, 0 структурных ошибок / 15 предупреждений. Это проверенный релиз и Node-сборка, а не живой Foundry E2E.
 
 ## Задачи
 
