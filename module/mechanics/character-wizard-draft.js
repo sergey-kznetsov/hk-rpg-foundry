@@ -32,6 +32,9 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const errors=[],notes=[],t=templates[draft.size];
  const startMode=draft.startMode??"book-medium",policy=wizardStartPolicy(startMode);
  if(!policy)errors.push("Режим стартового комплекта не подтверждён Мастером.");
+ const traitLimit=startMode==="campaign"?
+  (Number.isSafeInteger(draft.traitLimit)?draft.traitLimit:5):7;
+ if(traitLimit<1||traitLimit>7)errors.push("Лимит стартовых черт должен быть от 1 до 7.");
  const all=Array.from(catalog),byId=new Map(all.map(i=>[i.id,i]));
  const traitIds=Array.isArray(draft.traits)?draft.traits:[];
  const charmIds=Array.isArray(draft.charms)?draft.charms:[];
@@ -52,7 +55,9 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const selection=inspectTraitSelections(actor);
  const hunger=(t?.meta?.hungerStart??0)+selection.rows.reduce((v,r)=>v+(r.hunger??0),0);
  const maxHunger=t?.meta?.hungerMax??null;
- if(selection.mainCount>7)errors.push("Не более семи основных черт (RUS v1.8, с. 11).");
+ if(selection.mainCount>traitLimit)errors.push(
+   traitLimit===7?"Не более семи основных черт (RUS v1.8, с. 11).":
+   "Старт Фарлума: не более "+traitLimit+" основных черт (ограничение кампании; книга допускает до 7).");
  if(!selection.hungerComplete)errors.push("Голод черт не определён по первоисточнику.");
  if(selection.warnings.length)errors.push(...selection.warnings.map(w=>w.name+": "+w.detail));
  if(maxHunger!==null&&hunger>maxHunger)errors.push("Голод превышает предел выбранного размера.");
@@ -89,7 +94,8 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
   ?"Простой старт Фарлума — правило кампании: оружие до 100 Гео, без бесплатных амулетов, броня или щит по желанию; 100 Гео. Не путать с комплектацией из дополнения."
   :"Средний стартовый комплект — пример из дополнения: 200 Гео; не обязательный для всех кампаний.");
  return {valid:errors.length===0,errors:[...new Set(errors)],notes,
-  name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,subtraitCount:selection.subCount,pathSummary,
+  name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,
+  traitLimit,subtraitCount:selection.subCount,pathSummary,
   hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
   preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
   pathRank:draft.path?1:0,starterGeo:policy?.starterGeo??0,
