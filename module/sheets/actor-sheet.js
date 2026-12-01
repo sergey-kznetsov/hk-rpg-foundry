@@ -38,7 +38,8 @@ export class HKBugSheet extends ActorSheet {
     data.paths = byType("path").map(i=>({
       _id:i.id,name:i.name,system:i.system,
       poolBonus:pathPoolContribution(i),
-      pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0
+      pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0,
+      pendingMystic:i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0
     }));
     data.arts = byType("art").filter(isStandaloneTechnique);
     data.spells = byType("spell").filter(isStandaloneTechnique);
