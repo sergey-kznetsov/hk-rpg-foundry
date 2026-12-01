@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.103",
+  "releaseVersion": "0.4.104",
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",
@@ -5887,5 +5887,21 @@
     "zipFiles": 385,
     "zipBytes": 13922275,
     "zipCommit": "822e0c78c23f610dd8b2ced13dbb5f9d8e68d15c"
+  },
+  "mp03CombatRetest20261201": {
+    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "priorRelease": "0.4.103",
+    "scope": "Foundry 13 combat QA: targetless attack chat, post-roll defender selection, weapon parry, manual equipped flag normalization, minor-action Speed confirmation, Combat/Combatant tracker initiative, group selection",
+    "source": "Owner screenshots, MP03-QA-Report.md and source rulebook printed p.118",
+    "latestOwnerQa": "0.4.103 FAIL: attack write unconfirmed; weapon invalid-equipment-state; combat tracker initiative not rolling; 2+ selected tokens group button invisible",
+    "localCodexThreadAccessible": false,
+    "statusLiveFoundry13": "NOT_RETESTED",
+    "sourceWorldHnMigrated": false,
+    "sourceWorldHn11Blockers": "UNRESOLVED",
+    "sourceWorldHn1044FieldConflicts": "UNRESOLVED",
+    "approvedArtChanged": false,
+    "zipPublished": false,
+    "testWorldOnly": true,
+    "report": "docs/extensions/MP-03-Foundry-Combat-QA-2026-12-01.md"
   }
 }
