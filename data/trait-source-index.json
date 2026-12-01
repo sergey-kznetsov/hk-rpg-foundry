@@ -11,8 +11,8 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 109,
-  "missing": 22,
+  "existing": 131,
+  "missing": 0,
   "sections": [
     {
       "id": "natural",
@@ -67,15 +67,15 @@
       "id": "movement",
       "label": "Черты Движения",
       "total": 11,
-      "existing": 0,
-      "missing": 11
+      "existing": 11,
+      "missing": 0
     },
     {
       "id": "defense",
       "label": "Черты Природной Защиты",
       "total": 11,
-      "existing": 0,
-      "missing": 11
+      "existing": 11,
+      "missing": 0
     }
   ],
   "entries": [
@@ -1535,8 +1535,9 @@
       "pages": "25",
       "hunger": 2,
       "summary": "Лазание на полной Скорости, включая потолки; проверка только для особых поверхностей.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0110",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Карабкающийся"
     },
     {
       "indexId": "trait-src-111",
@@ -1545,8 +1546,9 @@
       "pages": "25",
       "hunger": 4,
       "summary": "Раз за раунд прыжок до 10 клеток за 3 Выносливости, возможен вместо уклонения через Скорость; успех отменяет провокацию; атака летающей цели в прыжке; Кроха не провоцирует.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0111",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Прыгающий"
     },
     {
       "indexId": "trait-src-112",
@@ -1558,8 +1560,9 @@
       "parent": [
         "Прыгающий"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0112",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Налетчик"
     },
     {
       "indexId": "trait-src-113",
@@ -1568,8 +1571,9 @@
       "pages": "25",
       "hunger": 4,
       "summary": "Взлёт за 1 Выносливость, посадка в конце хода или +1 Выносливость для продолжения в пределах 5 клеток высоты; другие траты ресурсов заставляют приземлиться.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0113",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Малый Полёт"
     },
     {
       "indexId": "trait-src-114",
@@ -1581,8 +1585,9 @@
       "parent": [
         "Малый Полёт"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0114",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Надкрылья"
     },
     {
       "indexId": "trait-src-115",
@@ -1594,8 +1599,9 @@
       "parent": [
         "Малый Полёт"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0115",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Полет"
     },
     {
       "indexId": "trait-src-116",
@@ -1607,8 +1613,9 @@
       "parent": [
         "Малый Полёт"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0116",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Воздушный"
     },
     {
       "indexId": "trait-src-117",
@@ -1617,8 +1624,9 @@
       "pages": "26",
       "hunger": 2,
       "summary": "Полная Скорость при плавании, без проверки удержания на спокойной воде.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0117",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Плавание"
     },
     {
       "indexId": "trait-src-118",
@@ -1627,8 +1635,9 @@
       "pages": "26",
       "hunger": 5,
       "summary": "Роет клетку за 2 Скорости, оставляет тоннель по выбору; без воздуха под землёй удушение.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0118",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Туннельный Змей"
     },
     {
       "indexId": "trait-src-119",
@@ -1637,8 +1646,9 @@
       "pages": "26",
       "hunger": 3,
       "summary": "Ходит и прыгает по поверхности жидкостей без ограничения рук; плавающие атакующие получают −2 к попаданию.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0119",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Водомерка"
     },
     {
       "indexId": "trait-src-120",
@@ -1650,8 +1660,9 @@
       "optionalParent": [
         "Плавание"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0120",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Дыхание Под Водой"
     },
     {
       "indexId": "trait-src-121",
@@ -1660,8 +1671,9 @@
       "pages": "26",
       "hunger": 2,
       "summary": "Свободная рука — щит с Качеством половины Панциря вверх; применимы улучшения щита и природное оружие-замена руки. При Шипастом бесплатна модификация Шипованный.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0121",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Блокирующие Руки"
     },
     {
       "indexId": "trait-src-122",
@@ -1673,8 +1685,9 @@
       "parent": [
         "Блокирующие Руки"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0122",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Руки-Панцири"
     },
     {
       "indexId": "trait-src-123",
@@ -1684,8 +1697,9 @@
       "hunger": 1,
       "summary": "+2 переброса Скрытности в выбранной местности.",
       "choice": "Местность",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0123",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Камуфляж"
     },
     {
       "indexId": "trait-src-124",
@@ -1697,8 +1711,9 @@
       "parent": [
         "Камуфляж"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0124",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Активный Камуфляж"
     },
     {
       "indexId": "trait-src-125",
@@ -1707,8 +1722,9 @@
       "pages": "27",
       "hunger": 4,
       "summary": "Первое действие завершает ход; до следующего хода Поглощение равно Панцирю.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0125",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Защитный Клубок"
     },
     {
       "indexId": "trait-src-126",
@@ -1721,8 +1737,9 @@
         "Защитный Клубок",
         "Внешний Панцирь"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0126",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Катящийся Рывок"
     },
     {
       "indexId": "trait-src-127",
@@ -1732,8 +1749,9 @@
       "hunger": 2,
       "summary": "Позволяет впитывать урон окружения и бросать 1 кубик Впитывания магического урона.",
       "socialChoice": "Жуть или Привлекательность +0,5",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0127",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Внешний Слой"
     },
     {
       "indexId": "trait-src-128",
@@ -1745,8 +1763,9 @@
       "socialChoice": "Жуть или Привлекательность +0,5",
       "choice": "Объект или тип жука",
       "review": "Условие знания и специального поиска в переводе неясно; не автоматизировать.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0128",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Мимикрия"
     },
     {
       "indexId": "trait-src-129",
@@ -1755,8 +1774,9 @@
       "pages": "27",
       "hunger": 3,
       "summary": "Получив укус, накладывает на нападающего статус 1 урона окружения за ход со стаками по полученному урону; мясо наносит 1 урон за 10 Сытости.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0129",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Ядовитый"
     },
     {
       "indexId": "trait-src-130",
@@ -1768,8 +1788,9 @@
       "parent": [
         "Ядовитый"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0130",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Токсичная Кровь"
     },
     {
       "indexId": "trait-src-131",
@@ -1779,8 +1800,9 @@
       "hunger": 4,
       "summary": "Для выбранного типа урона 4 кубика Впитывания даже при обычно невпитываемом уроне; 4d6 против связанного статуса, успехи уменьшают Запас или длительность.",
       "choice": "Тип урона с Мастером",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0131",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Устойчивый"
     }
   ],
   "reviewNotes": [
@@ -1789,6 +1811,7 @@
     "Заголовок Полипод на с. 23 вместо прежнего упоминания Многоногий; Бесплотный/бесплодный — расхождение внутри текста. Сохранять названия источника и отдельно фиксировать варианты.",
     "Зависимости и варианты представлены как сведения книги, не как валидатор персонажа; часть требований требует решения Мастера и выбора конкретного экземпляра родительской черты.",
     "2026-12-01, MP-04: Бесплотный в заголовке и «бесплодный» в тексте (с. 22); автоматическое исправление и изменение Поглощения без решения Мастера запрещено.",
-    "MP-04 (01.12.2026): у «Мягкое Тело» (trait-src-104) и «Похититель Панциря» (trait-src-107) не напечатана отдельная числовая цена Голода; null/ручное подтверждение. «Скряга» и «Похититель Панциря» — второй уровень подчерт через Внешний Панцирь/Мягкое Тело. Старые реестровые/графические записи неизменны."
+    "MP-04 (01.12.2026): у «Мягкое Тело» (trait-src-104) и «Похититель Панциря» (trait-src-107) не напечатана отдельная числовая цена Голода; null/ручное подтверждение. «Скряга» и «Похититель Панциря» — второй уровень подчерт через Внешний Панцирь/Мягкое Тело. Старые реестровые/графические записи неизменны.",
+    "2026-12-01 MP-04: 131/131 исходниковых черт проиндексировано как EXISTING_PARTIAL; 11 движение + 11 природная защита. Черта «Воздушный» (с. 26) без числового Голода, null до подтверждения Мастером. «Мимикрия» — неоднозначное условие поиска, без автоматизации. «Катящийся Рывок» допускает одного из двух родителей; «Дыхание Под Водой» необязательный родитель Плавание. Исправлен ошибочный minShell=2 у 17 черт тела, без изменения art."
   ]
 }
