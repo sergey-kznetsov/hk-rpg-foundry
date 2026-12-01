@@ -31,3 +31,10 @@ test("battle resolution keeps the original actor and token through confirmation 
  assert.match(hk,/const rechecked=documented\?previewAttackTurnTax\(actor,battle\(\),attackerToken\)/);
  assert.match(hk,/const attackCombat=combatContext\?\.id\?\?null/);
 });
+
+test("combat equipment uses viewed encounter to enforce manual Speed action",()=>{
+ const hk=text("module/hk.js");
+ assert.match(hk,/const equipmentCombat=\(\)=>combatForAttacker\(/);
+ assert.match(hk,/const plan=planEquipmentToggle\(item,actor,\{combat:equipmentCombat\(\)\}\)/);
+ assert.match(hk,/const again=planEquipmentToggle\(item,actor,\{combat:equipmentCombat\(\)\}\)/);
+});
