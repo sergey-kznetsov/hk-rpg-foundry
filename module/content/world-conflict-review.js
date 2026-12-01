@@ -28,8 +28,10 @@ export function localConflictReasonLabel(reason){
 const string=v=>typeof v==="string"?v:"";
 const id=v=>string(v).slice(0,160);
 function safeField(path){
- return typeof path==="string"&&/^(?:img|system\.[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,160})$/.test(path)
-  ?path:null;
+ if(typeof path!=="string"||!/^(?:img|system\.[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,160})$/.test(path))
+  return null;
+ return path.split(".").some(part=>["__proto__","constructor","prototype",""].includes(part))
+  ?null:path;
 }
 export function buildLocalConflictReview(report,world){
  const m=report?.migration;
