@@ -5,10 +5,10 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.67",
+  "releaseVersion": "0.4.68",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "354215b4228e1d3e39fdae03b3d3d8e616724c36",
+    "gitBlobSha": "d2efefec2e9c6f9815d8e2a33e5448c8c83991f7",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 618,
+      "records": 635,
       "dataReady": 41,
-      "partial": 419,
+      "partial": 436,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 420,
+      "sourceBackedTargets": 437,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4217,15 +4217,15 @@
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
         "asOf": "2026-12-01",
-        "documentedItems": 420,
-        "sourceBackedDescriptionsPresent": 410,
+        "documentedItems": 437,
+        "sourceBackedDescriptionsPresent": 437,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 379,
+        "partial": 396,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
-        "unresolvedAuditWarnings": 12,
+        "unresolvedAuditWarnings": 14,
         "structuralErrors": 0,
         "bookVerifiedDetailedCorrections": [
           "Великая Жадность",
@@ -4256,7 +4256,7 @@
           "Пыль"
         ],
         "bookVerifiedPathRankDescriptions": 45,
-        "unprintedTraitBaseHunger": 7
+        "unprintedTraitBaseHunger": 9
       },
       "stagingStatus": "RELEASE_0.4.64_SUCCESS_460_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
@@ -4284,8 +4284,8 @@
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 92,
-        "missing": 39,
+        "existing": 109,
+        "missing": 22,
         "sections": [
           {
             "id": "natural",
@@ -4333,8 +4333,8 @@
             "id": "body",
             "label": "Черты Тела",
             "total": 17,
-            "existing": 0,
-            "missing": 17
+            "existing": 17,
+            "missing": 0
           },
           {
             "id": "movement",
@@ -4351,8 +4351,8 @@
             "missing": 11
           }
         ],
-        "importedNew": 59,
-        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_PARTIAL_SEEDS_RELEASED_0.4.67",
+        "importedNew": 76,
+        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_BODY_PARTIAL_SEEDS_CI_PENDING",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4515,6 +4515,54 @@
         "latestTotalTests": 469,
         "releaseCommit": "b843f4d3eddb1701637e0a1858229129db03a6f6",
         "workflowRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46591103075"
+      },
+      "bodyImplementation": {
+        "status": "SOURCE_IMPORTED_0.4.68_CI_PENDING",
+        "sourcePages": "23–25",
+        "newIds": [
+          "trait-0093",
+          "trait-0094",
+          "trait-0095",
+          "trait-0096",
+          "trait-0097",
+          "trait-0098",
+          "trait-0099",
+          "trait-0100",
+          "trait-0101",
+          "trait-0102",
+          "trait-0103",
+          "trait-0104",
+          "trait-0105",
+          "trait-0106",
+          "trait-0107",
+          "trait-0108",
+          "trait-0109"
+        ],
+        "foundryVerified": false,
+        "releaseVersion": "0.4.68",
+        "testsPassed": null,
+        "addedTests": 12,
+        "automatic": [
+          "More Legs +1 carry once",
+          "Legless −1 speed",
+          "Soft Body +4 maximum Hearts and +2 Hearts per rest, capped",
+          "source-keyed Shell soak exclusion for Soft Body",
+          "size and dependency warnings"
+        ],
+        "manual": [
+          "no arms/one arm equipment restrictions",
+          "Tiny Strength/Weight and natural attack cap",
+          "knockback/displacement checks",
+          "optional Polypod speed tradeoff",
+          "water/swim environment",
+          "shell durability, material production, repair and regeneration cost",
+          "Vulnerability type and unsoakable damage"
+        ],
+        "unprintedHunger": [
+          "Мягкое Тело",
+          "Похититель Панциря"
+        ],
+        "foundryE2E": "BLOCKED"
       }
     }
   }
