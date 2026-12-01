@@ -1,7 +1,8 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* The Unofficial Hollow Knight RPG, RUS v1.8 printed pp. 9, 118, 119–120.
- * Only unambiguous start-of-own-turn stamina cases are automatically written.
- * Other cases return an explicit GM decision; no invented recovery algorithm. */
+ * Zero-remainder recovery is derived from maximum - verified Imbalance N.
+ * Nonzero residual resources and undocumented exceptions stay GM-managed.
+ * Embedded Item decay uses a resumable staged operation, never a fake atomic write. */
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>finite(v)&&Number.isInteger(v);
 const itemId=i=>i?.flags?.["hk-rpg"]?.contentId??null;
@@ -43,7 +44,14 @@ export function previewTurnStamina(actor,combat){
   return manual("not-own-turn");
  if(combatant.defeated===true||combatant.isOwner===false)return manual("combatant-not-usable");
  const stamp=String(combat.id)+":"+String(combat.round)+":"+String(actor.uuid);
- if(actor.flags?.["hk-rpg"]?.turnStaminaRecovery===stamp)
+ const recorded=actor.flags?.["hk-rpg"]??{};
+ const pending=recorded.turnStaminaImbalance;
+ if(pending){
+  if(pending.stamp!==stamp||recorded.turnStaminaRecovery!==stamp)
+    return manual("unsettled-imbalance",{stamp});
+  return manual("imbalance-decay-pending",{stamp,pending});
+ }
+ if(recorded.turnStaminaRecovery===stamp)
   return manual("already-processed",{stamp});
  const critical=criticalStatus(actor);
  if(critical)return manual(critical,{stamp});
@@ -53,8 +61,27 @@ export function previewTurnStamina(actor,combat){
   return manual("invalid-stamina",{stamp});
  const imbalance=imbalanceState(actor);
  if(!imbalance.known)return manual(imbalance.reason,{stamp,maximum:max,current});
- if(imbalance.value>0)return manual("imbalance-needs-gm",{stamp,maximum:max,current,
-  imbalance:imbalance.value,zeroStartExample:Math.max(0,max-imbalance.value),decay:1});
+ if(imbalance.value>0){
+  // With a nonzero remainder, the book's refill boundary is unresolved.
+  // If the effective maximum is not larger than N, even the timing of
+  // the one-stack decay needs GM adjudication (no positive recovery).
+  if(current!==0||max<=imbalance.value)
+    return manual("imbalance-needs-gm",{stamp,maximum:max,current,
+      imbalance:imbalance.value,zeroStartExample:Math.max(0,max-imbalance.value),decay:1});
+  const item=imbalance.condition;
+  if(!item?.id||item.isOwner===false)
+    return manual("imbalance-item-unavailable",{stamp,maximum:max,current});
+  const recoveredTo=max-imbalance.value,after=imbalance.value-1;
+  const pendingOperation={stamp,itemId:item.id,before:imbalance.value,after,recoveredTo};
+  return {allowed:true,mode:"imbalance-recover",reason:null,stamp,
+   maximum:max,current,imbalance:imbalance.value,recoveredTo,conditionId:item.id,
+   afterImbalance:after,
+   update:{"system.pools.stam.value":recoveredTo,
+    "system.combat.reactionAvailable":true,
+    "flags.hk-rpg.turnStaminaRecovery":stamp,
+    "flags.hk-rpg.turnStaminaImbalance":pendingOperation},
+   writeOperations:3};
+ }
  if(current>0&&current<max)return manual("nonzero-remainder-needs-gm",{stamp,maximum:max,current});
  if(max===0)return manual("zero-maximum",{stamp,maximum:max,current});
  const mode=current===max?"mark":"recover";
@@ -69,4 +96,52 @@ export function sameTurnStaminaPreview(a,b){
  return a.stamp===b.stamp&&a.mode===b.mode&&a.maximum===b.maximum&&
   a.current===b.current&&a.imbalance===b.imbalance&&
   JSON.stringify(a.update)===JSON.stringify(b.update);
+}
+
+/* Recovery and condition decay are different Foundry documents. Persist the
+ * recovery stamp and an exact pending operation on Actor BEFORE touching the
+ * embedded condition. If a later write fails, a GM can safely retry without
+ * another stamina refill or another imbalance decrement. */
+export async function completePendingImbalanceTurn(actor,combat){
+ const snapshot=previewTurnStamina(actor,combat);
+ if(snapshot.reason!=="imbalance-decay-pending")
+  return {ok:false,reason:snapshot.reason??"no-pending-imbalance"};
+ const pending=snapshot.pending;
+ const good=pending&&typeof pending.stamp==="string"&&
+  typeof pending.itemId==="string"&&pending.itemId.length>0&&
+  integer(pending.before)&&pending.before>=1&&pending.before<=3&&
+  integer(pending.after)&&pending.after===pending.before-1&&
+  integer(pending.recoveredTo)&&pending.recoveredTo>0;
+ if(!good)return {ok:false,reason:"invalid-pending-imbalance"};
+ if(actor.system?.pools?.stam?.value!==pending.recoveredTo)
+  return {ok:false,reason:"stamina-changed-during-decay"};
+ const rows=conditions(actor).filter(i=>i.id===pending.itemId);
+ if(rows.length!==1)return {ok:false,reason:"pending-condition-missing"};
+ const item=rows[0];
+ if(itemId(item)!=="condition-0001"||item.name!=="Дисбаланс"||
+    item.isOwner===false)return {ok:false,reason:"pending-source-mismatch"};
+ const current=item.system?.stacks?.value;
+ if(current!==pending.before&&current!==pending.after)
+  return {ok:false,reason:"imbalance-changed-during-decay"};
+ // The item may already have been updated before an interrupted final write.
+ if(current===pending.before)
+  await item.update({"system.stacks.value":pending.after});
+ // Verify actual embedded state before marking the operation complete.
+ if(item.system?.stacks?.value!==pending.after)
+  return {ok:false,reason:"imbalance-decay-not-confirmed"};
+ if(actor.flags?.["hk-rpg"]?.turnStaminaRecovery!==pending.stamp||
+    actor.flags?.["hk-rpg"]?.turnStaminaImbalance?.stamp!==pending.stamp)
+  return {ok:false,reason:"pending-stamp-changed"};
+ await actor.update({"flags.hk-rpg.turnStaminaImbalance":null});
+ return {ok:true,mode:"imbalance-recovered",stamp:pending.stamp,
+  recoveredTo:pending.recoveredTo,imbalanceBefore:pending.before,
+  imbalanceAfter:pending.after,finalized:true};
+}
+export async function beginImbalanceTurn(actor,combat,expected){
+ const actual=previewTurnStamina(actor,combat);
+ if(expected?.mode!=="imbalance-recover"||
+    !sameTurnStaminaPreview(expected,actual))
+  return {ok:false,reason:"changed-before-imbalance-recovery"};
+ await actor.update(actual.update);
+ return completePendingImbalanceTurn(actor,combat);
 }
