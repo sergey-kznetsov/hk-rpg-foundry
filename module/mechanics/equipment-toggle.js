@@ -16,3 +16,15 @@ export function planEquipmentToggle(item,actor,{combat=null}={}){
     return {ok:false,reason:"other-armor-equipped"};
   return {ok:true,field,before,after:!before,patch:{["system."+field]:!before}};
 }
+
+// Foundry may return a refreshed embedded Document rather than mutating the
+// original reference immediately. Confirm using the Actor collection or the
+// Document returned by the awaited update; never trust a success notification
+// or a stale item reference alone.
+export function confirmedEquipmentToggle(item,actor,plan,updated){
+ if(!plan?.ok||!item?.id||!actor||!["equipped","attuned"].includes(plan.field)||
+    typeof plan.after!=="boolean")return false;
+ const matches=doc=>doc?.id===item.id&&doc.parent===actor&&
+   doc.system?.[plan.field]===plan.after;
+ return matches(actor.items?.get?.(item.id))||matches(updated);
+}
