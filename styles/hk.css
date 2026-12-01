@@ -84,3 +84,16 @@
 .hk-wz-trait-options small {opacity:.8;}
 .hk-wz-selected .hk-wz-item-body {min-width:0;}
 .hk-wz-step-errors {margin:8px 0;padding:8px;border-left:3px solid #a44;}
+
+/* MP-03: the attack-result number is an accessible mouse/touch reaction control,
+   visually similar to a roll total rather than a full-width action button. */
+.hk-attack-card .hk-attack-reaction-number {
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:2.2em;min-height:1.9em;padding:0.1em 0.35em;margin:0 0.15em;
+ font-weight:700;font-size:1.1em;line-height:1.2;
+ border:1px dashed currentColor;border-radius:4px;
+ background:transparent;color:inherit;cursor:context-menu;
+}
+.hk-attack-card .hk-attack-reaction-number:focus-visible {
+ outline:2px solid currentColor;outline-offset:2px;
+}
