@@ -5,6 +5,7 @@ import {readFileSync} from "node:fs";
 import {verifiedWizardSourceItems} from "../module/mechanics/character-wizard-source-catalog.js";
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../module/mechanics/character-wizard-draft.js";
 import {confirmedEquipmentToggle,planEquipmentToggle} from "../module/mechanics/equipment-toggle.js";
+import {planAttackDebitWrite} from "../module/mechanics/resource-plans.js";
 const read=path=>JSON.parse(readFileSync(new URL("../"+path,import.meta.url),"utf8"));
 const registry=read("data/content-registry.json");
 const books=[{seed:"items-core",data:read("data/items-core.json")},
@@ -82,4 +83,23 @@ test("MP03-04: unconfirmed, stale or foreign equipment updates still fail closed
 test("MP03-03: equipment card choose control has a bounded width",()=>{
  const css=readFileSync(new URL("../styles/hk.css",import.meta.url),"utf8");
  assert.match(css,/\.hk-wizard-root \.hk-wz-item > \.hk-wz-pick \{[^}]*width:94px/);
+});
+
+test("MP03-05: custom attack with zero cost never tries to persist unchanged Stamina",()=>{
+ assert.deepEqual(planAttackDebitWrite(3,0),{});
+ assert.deepEqual(planAttackDebitWrite(0,0),{});
+ const source=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
+ assert.match(source,/const update=planAttackDebitWrite\(available,spend/);
+ assert.match(source,/if\(Object\.keys\(update\)\.length\)\{/);
+});
+test("MP03-05: real attack cost and turn tax still demand verified writes",()=>{
+ assert.deepEqual(planAttackDebitWrite(3,2),{"system.pools.stam.value":1});
+ const record={scope:"test-combat:round1",count:1};
+ assert.deepEqual(planAttackDebitWrite(3,0,{turnRecord:record}),
+  {"flags.hk-rpg.turnAttackTax":record});
+ assert.deepEqual(planAttackDebitWrite(3,1,{turnRecord:record}),
+  {"system.pools.stam.value":2,"flags.hk-rpg.turnAttackTax":record});
+ for(const input of [[3,4],[-1,0],[3,-1],[3,0.5]])
+  assert.equal(planAttackDebitWrite(...input),null);
+ assert.equal(planAttackDebitWrite(3,0,{turnRecord:"untrusted"}),null);
 });
