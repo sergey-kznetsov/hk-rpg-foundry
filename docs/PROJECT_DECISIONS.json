@@ -32,7 +32,28 @@
     ],
     "codeChanged": false,
     "testsRun": false,
-    "liveFoundryE2E": "BLOCKED"
+    "liveFoundryE2E": "BLOCKED",
+    "damageRouting": {
+      "status": "IN_PROGRESS_0_4_97_CANDIDATE",
+      "source": "RUS v1.8 printed pp. 9, 119-120",
+      "scope": "Source-verified Death Door/unconscious damage redirects Heart hits to Stamina; optionally directed Stamina/Soul damage supported as independent pool; defense cost plus Stamina hit debited in one Actor.update",
+      "completedSourceAudit": [
+        "Standard physical, magical and natural categories use existing defenseProfile",
+        "Soak and absorption computed before single debit",
+        "No inferred entering death door at zero Heart"
+      ],
+      "notAutomated": [
+        "Automatic first entry / restoration at Death Door",
+        "Resistances and vulnerabilities",
+        "Delayed damage and poison",
+        "User-specified damage subtypes, armor upgrade tiers and repair",
+        "Foundry 13 multiplayer E2E"
+      ],
+      "newTests": 25,
+      "testsRun": "PENDING_CONTROLLED_RELEASE",
+      "liveFoundryE2E": "BLOCKED",
+      "report": "docs/extensions/MP-07-Damage-Pools-0.4.97-2026-12-01.md"
+    }
   },
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
@@ -249,16 +270,16 @@
   },
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "575f235008a6a54ff659e4a7a296b39e46daf470",
+    "gitBlobSha": "4a6309052e13abfe88394fb0f4d2aec05df0d2ca",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-12-01",
-      "ownerDecision": "Автоматизировать формализованные правила, вычисления и эффекты, а не ведение сюжета",
-      "section": "MP-03/04/06/07/10/11",
-      "scope": "Раздел «Дополнение владельца 2026-12-01» задаёт границы автоматизации, инициатива/выносливость/боевые расчёты/защита/урон и открытые вопросы AUDIT-013–016; нормативный MP-1.0 остаётся",
-      "previousGitBlobSha": "0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9",
-      "sourceCommit": "ccf671f12e52b2e8f0e9f3aed34070507b81e0de"
+      "ownerDecision": "Обязательный аудит снаряжения, урона и Находок; стандартный редактируемый лист NPC/Monster вместо конструктора",
+      "section": "MP-03/04/07/10/11",
+      "scope": "Восемь направлений аудита оружия, щитов, модификаций, магических эффектов, категорий урона, сопротивлений, ядов, износа, ремонта, Находок; не отменяет MP-1.0 и сохраняет решения Мастера",
+      "previousGitBlobSha": "575f235008a6a54ff659e4a7a296b39e46daf470",
+      "sourceCommit": "dac52033fd81365737d82ae95770e2013f470c06"
     },
     "amendmentHistory": [
       {
@@ -324,6 +345,14 @@
         "scope": "Раздел «Дополнение владельца 2026-12-01» задаёт границы автоматизации, инициатива/выносливость/боевые расчёты/защита/урон и открытые вопросы AUDIT-013–016; нормативный MP-1.0 остаётся",
         "previousGitBlobSha": "0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9",
         "sourceCommit": "ccf671f12e52b2e8f0e9f3aed34070507b81e0de"
+      },
+      {
+        "date": "2026-12-01",
+        "ownerDecision": "Обязательный аудит снаряжения, урона и Находок; стандартный редактируемый лист NPC/Monster вместо конструктора",
+        "section": "MP-03/04/07/10/11",
+        "scope": "Восемь направлений аудита оружия, щитов, модификаций, магических эффектов, категорий урона, сопротивлений, ядов, износа, ремонта, Находок; не отменяет MP-1.0 и сохраняет решения Мастера",
+        "previousGitBlobSha": "575f235008a6a54ff659e4a7a296b39e46daf470",
+        "sourceCommit": "dac52033fd81365737d82ae95770e2013f470c06"
       }
     ]
   },

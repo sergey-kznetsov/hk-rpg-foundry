@@ -29,9 +29,11 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"575f235008a6a54ff659e4a7a296b39e46daf470","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
+assert.equal(c.masterPlan.gitBlobSha,"4a6309052e13abfe88394fb0f4d2aec05df0d2ca","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
 assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
 assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
+assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
+assert.equal(c.ownerEquipmentDamageFindingsAudit20261201?.status,"OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
