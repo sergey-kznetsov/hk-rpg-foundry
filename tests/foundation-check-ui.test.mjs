@@ -132,3 +132,27 @@ test("MP03-01: preview refuses nonnumeric skipped reasons and any write counters
  const p=importSummary();p.stopped=true;
  assert.throws(()=>foundationImportHtml(p),/expected a read-only/);
 });
+
+test("MP03: GM summary separates 1044 rule/description conflicts without leaking Item names",()=>{
+ const v=summary();v.migration.descriptions.conflicts=1044;
+ v.migration.descriptions.reasonCounts={
+  "custom-description-preserved":100,"custom-rule-field-preserved":944,
+  "unproven-identity":0,"duplicate-world-identity":0,"invalid-sync-baseline":0,
+  "source-item-seed-mismatch":0,"missing-source-description":0,
+  "missing-approved-description":0,"duplicate-approved-target":0,other:0
+ };
+ v.migration.icons.reasonCounts={
+  "custom-art-preserved":0,"image-edited-after-sync":0,"unproven-identity":0,
+  "duplicate-identity":0,"invalid-baseline":0,"approved-icon-seed-mismatch":0,
+  "duplicate-approved-target":0,other:0
+ };
+ const html=foundationReadinessHtml(v);
+ assert.match(html,/Расхождений игровых полей и описаний/);
+ assert.match(html,/Пользовательские изменения игровых полей сохранены: <b>944<\/b>/);
+ assert.match(html,/Авторские описания сохранены: <b>100<\/b>/);
+ assert.doesNotMatch(html,/PRIVATE_ITEM_ID|conflict\.documentId|<script/);
+ const broken=structuredClone(v);broken.migration.descriptions.reasonCounts["custom-rule-field-preserved"]=943;
+ assert.throws(()=>foundationReadinessHtml(broken),/inconsistent fixed reason counts/);
+ const injected=structuredClone(v);injected.migration.descriptions.reasonCounts['<img src=x onerror=alert(1)>']=1;
+ assert.throws(()=>foundationReadinessHtml(injected),/invalid fixed reason counts/);
+});
