@@ -1,5 +1,10 @@
 # Журнал реализации
 
+## 2026-12-01 — MP-04: обезличенная сводка read-only preflight (кандидат)
+
+Добавлен `game.hk.previewWorldReadinessSummary()` поверх `previewWorldReadiness({summaryOnly:true})`: тот же GM-only локальный read-only снимок, но наружу и в собственный `console.log` выводятся только числовые счётчики и фиксированные коды причин (`other` для неизвестных). Имён, ID, описаний, изображений, путей и исходных patches игрового мира в сводке нет. Подробный preflight не изменён. Добавлены три теста защиты приватности, запрета записи и отказа при некорректном отчёте. [Протокол](extensions/MP-04-private-safe-world-preflight-2026-12-01.md). Последний подтверждённый релиз до проверенной сборки — 0.4.70. Foundry VTT 13 E2E BLOCKED, 281 утверждённая иконка и C1–C4/G4-A неизменны.
+
+
 ## 2026-12-01 — MP-04/MP-03: 0.4.70 RELEASED, read-only world preflight
 
 **CI_SUCCESS_500_OF_500 / SOURCE_131_OF_131 / PARTIAL / FOUNDRY_13_E2E_BLOCKED.** Подтверждённый выпуск 0.4.70: [GitHub Actions #46595563772](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46595563772) SUCCESS, **500/500 Node-тестов**, аудит 459 Item (41 DATA_READY, 418 PARTIAL), 281 действующая ранее утверждённая иконка, 0 структурных ошибок и 15 предупреждений исходника. Полный реестр 657 записей, все 131 черта из книги индексированы. Проверенный ZIP dist/hk-rpg-0.4.70.zip содержит 348 файлов и 13643779 байт, опубликован в main [96f62c0](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/96f62c07563d7337dfc1c8fbb7b800a14799f2bc).
