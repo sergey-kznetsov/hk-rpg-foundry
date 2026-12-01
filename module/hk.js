@@ -820,8 +820,9 @@ export const HK = {
     ];
     const pathStatChoices=[...new Map(pathAttackCandidates.map(choice=>[choice.pathName,choice])).values()];
     const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
-    const targetInitiative=targetActor?combatantFor(targetActor,targetToken)?.initiative:null;
-    const conditionalRerolls=lowerInitiativeRerolls(w,ownInitiative,targetInitiative);
+    // The target is not declared yet: do not grant target-specific Initiative
+    // rerolls using a provisional Target which might not receive this hit.
+    const conditionalRerolls=0;
     const ignoreDR = Math.max(0, n(weapon.system?.flags?.ignoreDR));
     const ignoreArmorAbsorb=asBool(weapon.system?.flags?.ignoreArmorAbsorb);
     const quality=effective.quality;
@@ -870,10 +871,10 @@ export const HK = {
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${effective.rangedRange} кл.)</option></select></div>`:""}
        ${pathStatChoices.length?`<div class="form-group"><label>Способность Пути: характеристика атаки</label><select id="hkPathAttackStat"><option value="">Обычная характеристика оружия</option>${pathStatChoices.map(choice=>`<option value="${esc(choice.pathName)}">${esc(choice.label)}</option>`).join("")}</select><small>Действует только для соответствующего режима и веса оружия. Выбор добровольный.</small></div>`:""}
       ${longShotOption.eligible?`<div class="form-group"><label>Праща, «Длинный выстрел»: до ${longShotOption.extendedRange} клеток (обычно ${longShotOption.originalRange}); штраф −${longShotOption.penalty} куб. измерен автоматически</label><input id="hkLongShot" type="checkbox"/><small>Только дистанционный режим оружия; при выборе точный штраф ставится автоматически, без ручного снижения.</small></div>`:""}
-      ${effective.beastDamageBonus?`<div class="form-group"><label>Цель — Зверь (подтвердил мастер, +${effective.beastDamageBonus} к урону)</label><input id="hkBeastTarget" type="checkbox"/></div>`:""}
+      ${effective.beastDamageBonus?`<p>Бонус против Зверя (+${effective.beastDamageBonus}) требует объявленной цели; применяется Мастером после проверки вида. В общий бросок не включён.</p>`:""}
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
-      ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
+      ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы требует заранее определённого противника. При отложенном выборе цели не применяется автоматически; решает Мастер.</p>`:""}
       <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
 
       ${documented&&n(w.twoHandDamageBonus)>0?'<div class="form-group"><label>Оружие удерживается двумя или более руками</label><input id="hkTwoHands" type="checkbox"/></div>':""}
@@ -893,7 +894,7 @@ export const HK = {
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
         selectedPathAttackStat=String(html.find("#hkPathAttackStat").val()??"");
         requestedLongShot=html.find("#hkLongShot").is(":checked");
-         if(effective.beastDamageBonus)confirmedBeast=html.find("#hkBeastTarget").is(":checked");
+         // No beast bonus for an unbound target.
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
