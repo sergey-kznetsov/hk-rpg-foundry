@@ -3,6 +3,19 @@
 // Only explicit numeric counts and fixed reason labels leave this function.
 // No actor/item IDs, names, custom notes, descriptions, URLs, image paths or patches.
 const REVIEW_REASONS=["hunger-unprinted","rarity-unprinted","source-locator-unverified"];
+// Fixed, privacy-safe buckets. A "description" plan includes ALL managed
+// system rule fields: its conflicts are NOT all actual text descriptions.
+const DESCRIPTION_REASONS=[
+ "custom-description-preserved","custom-rule-field-preserved",
+ "unproven-identity","duplicate-world-identity","invalid-sync-baseline",
+ "source-item-seed-mismatch","missing-source-description",
+ "missing-approved-description","duplicate-approved-target"
+];
+const ICON_REASONS=[
+ "custom-art-preserved","image-edited-after-sync","unproven-identity",
+ "duplicate-identity","invalid-baseline","approved-icon-seed-mismatch",
+ "duplicate-approved-target"
+];
 const BLOCKER_REASONS=[
   "unproven-identity","duplicate-world-identity","invalid-sync-baseline",
   "source-item-seed-mismatch","missing-source-description",
@@ -59,12 +72,14 @@ export function summarizeWorldReadiness(report){
         inspected:count(migration.descriptions.inspected,"descriptions.inspected"),
         planned:count(migration.descriptions.planned,"descriptions.planned"),
         protectedDescriptions:count(migration.descriptions.protectedDescriptions,"protectedDescriptions"),
-        conflicts:descriptionConflicts.length
+        conflicts:descriptionConflicts.length,
+        reasonCounts:reasonCounts(descriptionConflicts,DESCRIPTION_REASONS)
       },
       icons:{
         approved:count(migration.icons.approved,"icons.approved"),
         planned:count(migration.icons.planned,"icons.planned"),
-        conflicts:iconConflicts.length
+        conflicts:iconConflicts.length,
+        reasonCounts:reasonCounts(iconConflicts,ICON_REASONS)
       },
       blockers:blockers.length,blockerReasons:reasonCounts(blockers,BLOCKER_REASONS)
     },
