@@ -2,6 +2,7 @@
 // MP-06: first safe, guided creator; no changes before final confirmation.
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
 import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
+import {verifiedWizardSourceItems} from "../mechanics/character-wizard-source-catalog.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
  ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь","Как вы развиваетесь"],
@@ -163,20 +164,24 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
 }
 export async function openCharacterWizard(HK){
  const templates=HK?.sizeTemplates??{};
- // A copied flag is not enough to trust a world Item. Require an exact
- // canonical registry match (sourceKey, contentId, name and Item type).
- const response=await fetch("systems/hk-rpg/data/content-registry.json",{cache:"no-cache"});
- if(!response.ok){
-  ui.notifications.error("HKRPG: нельзя проверить источник каталога. Предметы не импортируются.");
+ // Do not require world migration to access built-in, documented rules.
+ // Exact source registry + bundled seeds are the authority; a world Item is
+ // preferred only if its provenance is complete and unambiguous.
+ let documentedItems;
+ try{
+  const paths=["content-registry.json","items-core.json","rules-core.json"];
+  const responses=await Promise.all(paths.map(file=>
+   fetch("systems/hk-rpg/data/"+file,{cache:"no-cache"})));
+  if(responses.some(response=>!response.ok))throw Error("source file unavailable");
+  const [registry,items,rules]=await Promise.all(responses.map(response=>response.json()));
+  documentedItems=verifiedWizardSourceItems({registry,books:[
+   {seed:"items-core",data:items},{seed:"rules-core",data:rules}
+  ],worldItems:Array.from(game.items??[])});
+ }catch(error){
+  console.error("HKRPG | wizard source verification failed",error);
+  ui.notifications.error("HKRPG: нельзя проверить исходники каталога. Создание жука недоступно.");
   return null;
  }
- const registry=await response.json();
- const byKey=new Map((registry.records??[]).map(r=>[r.legacyKey,r]));
- const documentedItems=Array.from(game.items??[]).filter(item=>{
-  const flags=item.flags?.["hk-rpg"]??{},record=byKey.get(flags.sourceKey);
-  return record&&record.id===flags.contentId&&record.name===item.name&&record.type===item.type&&
-   ["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(record.state);
- });
  const catalog=starterWizardCatalog(documentedItems);
  const blockedTraits=documentedItems.filter(item=>item.type==="trait"&&
    !catalog.some(allowed=>allowed.id===item.id)&&wizardBlockedTraitReason(item));
