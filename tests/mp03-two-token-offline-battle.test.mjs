@@ -147,7 +147,7 @@ test("MP03 OFFLINE combat: canceled actions, changed resources and GM switch can
  assert.equal(previewAttackTurnTax(attacking,combat,tokens[0]).reason,"not-own-turn");
  assert.equal(attacking.writeCount,0);
 });
-test("MP03 OFFLINE: verified zero-cost equipment attack has no update or turn stamp outside combat",()=>{
+test("MP03 OFFLINE: verified zero-cost equipment attack has no update or turn stamp outside combat",async()=>{
  const a=actor("custom","Пользовательское оружие",{weapon:true});
  const t=previewAttackTurnTax(a,null,null);
  assert.equal(t.allowed,true);assert.equal(t.writeCounter,false);
