@@ -31,6 +31,7 @@ import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approve
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import {previewWorldReadiness} from "./content/world-readiness.js";
 import {terrainMovementPreview} from "./mechanics/movement-defense-traits.js";
+import {jumpActionPreview,defensiveRollPreview} from "./mechanics/contextual-actions.js";
 import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
 import { registerWorldContentBackups } from "./content/library-sync-backup.js";
 import { registerManualActorBackups } from "./content/manual-actor-backup.js";
@@ -965,6 +966,8 @@ function exposeHKApi() {
     previewWorldReadinessSummary: () => previewWorldReadiness({summaryOnly:true}),
     // Source-backed, pure scene preview: never applies GM terrain decisions or spends Stamina.
     previewTerrainMovement: (actor, context={}) => terrainMovementPreview(actor, context),
+    previewJumpAction: (actor, context={}) => jumpActionPreview(actor, context),
+    previewDefensiveRoll: (actor, context={}) => defensiveRollPreview(actor, context),
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
