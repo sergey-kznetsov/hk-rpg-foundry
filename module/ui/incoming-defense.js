@@ -13,12 +13,76 @@ function mustUseGM(actor){
  return Array.from(game.users??[]).some(user=>user.active&&!user.isGM&&
    actor.testUserPermission?.(user,"OWNER"));
 }
-export async function openIncomingDefense(HK,message,{auto=false}={}){
+// The attack is rolled BEFORE declaring a recipient. A defender intentionally
+// selects their owned scene token after that roll, without rewriting the roll.
+export async function openAttackReactionMenu(HK,message){
  const attack=message?.getFlag?.("hk-rpg","attackDamage");
- if(!message?.id||!attack?.targetUuid||!Number.isSafeInteger(attack.successes)||attack.successes<1)
-  return null; // No target: GM picks receiver manually; never guess.
- const resolved=await fromUuid(attack.targetUuid);
+ if(!message?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
+  return null;
+ const tokens=Array.from(canvas?.tokens?.placeables??[]).filter(token=>{
+  const actor=token?.actor;
+  return Boolean(token?.document?.uuid&&actor?.uuid&&actor.isOwner&&!mustUseGM(actor));
+ });
+ if(!tokens.length){
+  ui.notifications.warn("У вас нет доступного персонажа на сцене для ответа на эту атаку.");
+  return null;
+ }
+ let picked=null;
+ const options=tokens.map((token,i)=>{
+  const selected=token.controlled||game.user?.targets?.has?.(token)?" selected":"";
+  return '<option value="'+i+'"'+selected+'>'+escape(token.name??token.actor.name)+
+   ' ('+escape(token.actor.name)+')</option>';
+ }).join("");
+ await Dialog.prompt({
+  title:"Ответ на объявленную атаку",
+  content:'<p>Атака набрала <b>'+attack.successes+
+   '</b> успехов. Объявите, каким вашим жуком вы отвечаете. Исходный бросок не изменится.</p>'+
+   '<div class="form-group"><label>Жук, которому объявлена атака</label>'+
+   '<select id="hkReactionTarget">'+options+'</select></div>'+
+   '<div class="form-group"><label>Действие</label><select id="hkReactionChoice">'+
+   '<option value="dodge">Уклонение</option>'+
+   '<option value="shield">Парирование щитом</option>'+
+   '<option value="none">Не защищаться</option>'+
+   '<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>'+
+   '</select></div>'+
+   '<p>Атака в ответ не отменяет попадание автоматически. Проверки реакции, расход Выносливости и урон подтверждаются отдельно.</p>',
+  label:"Продолжить",rejectClose:false,
+  callback:html=>{
+   const index=Number(html.find("#hkReactionTarget").val());
+   const method=String(html.find("#hkReactionChoice").val()??"");
+   picked={index,method};
+  }
+ });
+ if(!picked||!Number.isSafeInteger(picked.index)||picked.index<0||
+  picked.index>=tokens.length||!["dodge","shield","none","attack"].includes(picked.method))
+  return null;
+ const token=tokens[picked.index];
+ if(!token.actor?.isOwner||mustUseGM(token.actor)||
+    !Array.from(canvas?.tokens?.placeables??[]).includes(token)){
+  ui.notifications.warn("Выбранный жук или права изменились. Повторите выбор.");
+  return null;
+ }
+ if(picked.method==="attack"){
+  await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:token.actor}),
+   content:'<div class="hk-chat-card"><h3>Заявлена ответная атака</h3>'+
+    '<p><b>'+escape(token.actor.name)+'</b> объявляет ответную атаку на бросок из сообщения '+escape(message.id)+
+    '. Возможность ответного действия, стоимость и порядок разрешает Мастер. Исходный урон ещё не применён.</p></div>'});
+  return {manual:true,method:"attack",targetUuid:token.actor.uuid};
+ }
+ return openIncomingDefense(HK,message,{targetToken:token,preferredMethod:picked.method});
+}
+
+export async function openIncomingDefense(HK,message,{auto=false,targetToken=null,preferredMethod=null}={}){
+ const attack=message?.getFlag?.("hk-rpg","attackDamage");
+ if(!message?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
+  return null;
+ // Legacy messages may still carry targetUuid. New ones have no fixed target.
+ const resolved=targetToken??(attack.targetUuid?await fromUuid(attack.targetUuid):null);
  const actor=resolved?.actor??resolved;
+ if(attack.restrictedTargetUuid&&attack.restrictedTargetUuid!==actor?.uuid){
+  ui.notifications.warn("Особый переброс атаки был рассчитан против другой цели.");
+  return null;
+ }
  if(!actor?.isOwner||mustUseGM(actor))return null;
  if(pending.has(message.id)||responseFor(message,actor.uuid))return null;
  const methods=availableDefenseMethods(actor,attack);
@@ -26,7 +90,12 @@ export async function openIncomingDefense(HK,message,{auto=false}={}){
  pending.add(message.id);
  try{
   const stamina=Math.max(0,Number(actor.system?.pools?.stam?.value)||0);
-  const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:""))+'">'+
+  if(preferredMethod&&!methods.some(m=>m.value===preferredMethod)){
+  ui.notifications.warn("Выбранная реакция недоступна этому жуку. Выберите другой способ.");
+  return null;
+ }
+ const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:""))+'"'+
+  (preferredMethod===m.value?" selected":"")+'>'+
    escape(m.label+(m.cost? " · "+m.cost+" Выносливость · "+m.dice+"к6":""))+'</option>').join("");
   let answer=null;
   await Dialog.prompt({
@@ -89,8 +158,5 @@ export async function openIncomingDefense(HK,message,{auto=false}={}){
   return response;
  }finally{pending.delete(message.id);}
 }
-Hooks.on("createChatMessage",message=>{
- if(message?.getFlag?.("hk-rpg","attackDamage")?.targetUuid)
-   void Promise.resolve().then(()=>game.hk?.respondToAttackFromChat?.(message,{auto:true}))
-    .catch(error=>console.error("HKRPG | incoming defense prompt",error));
-});
+// No automatic target binding or popup on the attacker's roll. Defenders
+// choose to respond from the chat result (including touch-friendly button).
