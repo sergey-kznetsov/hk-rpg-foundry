@@ -17,6 +17,9 @@ import {nightmareFlameState} from "../mechanics/mystic-path-passives.js";
 import {toggleNightmareFlame} from "../ui/nightmare-flame-ui.js";
 import {isBookBloomPath,previewBloomSecretAward} from "../mechanics/mystic-secret-awards.js";
 import {openBloomSecretAward} from "../ui/mystic-secret-awards-ui.js";
+import {isSourceBloomCharge} from "../mechanics/spell-long-shot.js";
+import {slingLongShotPath} from "../mechanics/sling-long-shot.js";
+import {openBloomChargeLongShot} from "../ui/spell-long-shot-ui.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -54,7 +57,10 @@ export class HKBugSheet extends ActorSheet {
       nightmareFlame:nightmareFlameState(this.actor,i)
     }));
     data.arts = byType("art").filter(isStandaloneTechnique);
-    data.spells = byType("spell").filter(isStandaloneTechnique);
+    data.spells = byType("spell").filter(isStandaloneTechnique).map(i=>({
+      _id:i.id,name:i.name,system:i.system,
+      bloomChargeLongShot:isSourceBloomCharge(this.actor,i)&&!!slingLongShotPath(this.actor)
+    }));
     data.abilities = [...byType("art"),...byType("spell")].filter(i=>!isStandaloneTechnique(i));
     data.charms = byType("charm");
     data.consumables = byType("consumable");
@@ -127,6 +133,10 @@ export class HKBugSheet extends ActorSheet {
 
     html.find(".hk-use-consumable").on("click", async ev => HK.useConsumable(this.actor.items.get(ev.currentTarget.dataset.itemId), this.actor));
     html.find(".hk-use-tech").on("click", async ev => HK.useTechnique(this.actor.items.get(ev.currentTarget.dataset.itemId), this.actor));
+    html.find(".hk-preview-spell-long-shot").on("click", async ev => {
+      const spell=this.actor.items.get(ev.currentTarget.dataset.itemId);
+      if(spell?.type==="spell")await openBloomChargeLongShot(this.actor,spell);
+    });
     html.find(".hk-toggle-equip").on("click", async ev => HK.toggleEquip(this.actor.items.get(ev.currentTarget.dataset.itemId)));
 
     html.find(".hk-toggle-prepared").on("click", async ev => {
