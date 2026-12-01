@@ -15,8 +15,8 @@ const item=(name,id,selection={},extra={})=>{
 };
 const actor=(items=[],size="medium")=>({items,system:{kind:"bug",stats:{pow:{value:3,half:0},shell:{value:3,half:0},grace:{value:3,half:0},insight:{value:3,half:0}},meta:{size,speed:6,hunger:4,fright:1,appeal:1},pools:{heart:{value:2,max:7},satiety:{value:15,max:20},soul:{value:2,max:3}}}});
 test("17 source body cards with exact IDs and no new art, 109/131 in source index",()=>{
- assert.equal(seeds.length,109);assert.equal(index.existing,109);assert.equal(index.missing,22);
- assert.equal(registry.records.length,635);
+ assert.equal(seeds.length,131);assert.equal(index.existing,131);assert.equal(index.missing,0);
+ assert.equal(registry.records.length,657);
  const body=seeds.filter(x=>x.system.traitSpec.section==="body");
  assert.equal(body.length,17);
  for(let n=93;n<=109;n++){
