@@ -64,7 +64,8 @@ test("GM-only UI has separate explicit overwrite; existing initiative roll and d
  assert.match(hk,/game\.user\?\.isGM/);
  assert.match(hk,/Dialog\.confirm\(/);
  assert.match(hk,/groupInitiativeFingerprint\(selected,plan\)/);
- assert.match(hk,/HK\.rollInitiative\(entry\.actor,\{sourceToken:entry\.token\}\)/);
+ assert.match(hk,/HK\.rollInitiative\(entry\.actor,\{/);
+ assert.match(hk,/combatantOverride:current,combatOverride:combat/);
  assert.match(hk,/rollInitiative: \(actor, options\) => HK\.rollInitiative/);
  assert.match(ui,/Инициатива группы/);
  assert.match(ui,/Переброс группы/);
