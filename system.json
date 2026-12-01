@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: read-only предпросмотр Пращи «Длинный выстрел» для Тайны «Заряд» с измеренными Target-целями, расчётом диапазона и штрафов без траты Души и применения эффектов.",
-  "version": "0.4.88",
+  "description": "HKRPG Foundry 13: проверенный источником ручной предпросмотр «Длинного выстрела» Пращи для Тайны «Заряд», две Target-цели и отдельные штрафы; исправлена тестовая проверка русского текста.",
+  "version": "0.4.89",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.88.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.89.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
