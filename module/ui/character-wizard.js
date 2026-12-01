@@ -84,6 +84,14 @@ function itemList(items,draft,group,types,query=""){
  }).join("")+(shown.length>45?'<p>Показаны первые 45 из '+shown.length+'. Используйте поиск.</p>':"")+
  (!matches.length?'<p>Подходящие записи не найдены. Проверьте импорт библиотеки у Мастера.</p>':"")+'</div>';
 }
+function traitStepWarnings(preview,draft,items){
+ const chosen=(draft.traits??[]).map(id=>items.find(i=>i.id===id)?.name).filter(Boolean);
+ const issues=preview.errors.filter(issue=>
+   chosen.some(name=>issue.startsWith(name+":"))||
+   /^(Голод |Не более семи основных|Черта |Одна и та же карточка)/.test(issue));
+ return issues.length?'<div class="hk-wz-step-errors"><b>Проверьте черты:</b><ul>'+
+  issues.map(issue=>'<li>'+esc(issue)+'</li>').join('')+'</ul></div>':'';
+}
 function stepBody(draft,templates,items,step,search){
  const preview=wizardDraftPreview(draft,templates,items);
  if(step===0){
@@ -103,6 +111,7 @@ function stepBody(draft,templates,items,step,search){
    '/7; подчерт: '+preview.subtraitCount+'. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
    '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
+   traitStepWarnings(preview,draft,items)+
    '<p class="hk-wz-note">Черты с ненапечатанной ценой Голода или неявными родительскими правилами пока остаются для решения Мастера. После выбора варианта или родителя ограничения пересчитываются.</p>';
  }
  if(step===2){
