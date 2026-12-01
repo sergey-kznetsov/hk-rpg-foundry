@@ -6,7 +6,6 @@ import {collectExplicitItems} from "./library-sync.js";
 import {sourceDescriptionTargets,planApprovedDescriptionRestore} from "./approved-description-plan.js";
 import {planApprovedIconRepair} from "./approved-icon-plan.js";
 const DATA="systems/hk-rpg/data/";
-const clone=x=>JSON.parse(JSON.stringify(x));
 
 function sourceReviewQueue(registry,seeds) {
  const explicit=collectExplicitItems(seeds),warnings=[];
@@ -32,7 +31,12 @@ export function inspectWorldReadiness(registry,seeds,world,{templates=null}={}) 
  const description=planApprovedDescriptionRestore(registry,seeds,world,{templates});
  const icons=planApprovedIconRepair(registry,seeds,world);
  const docs=[...world.items,...world.actors.flatMap(a=>a.items??[])];
- const managed=docs.filter(d=>identityFlags(d).sourceKey&&identityFlags(d).contentId).length;
+ const flagged=docs.filter(d=>identityFlags(d).sourceKey&&identityFlags(d).contentId).length;
+ const proven=docs.filter(d=>{
+  const f=identityFlags(d),target=sources.targets.get(f.sourceKey);
+  return Boolean(target&&f.contentId===target.id&&d.name===target.name&&d.type===target.type&&
+    (f.importedAt||(f.sourceSynced===true&&f.contentId===target.id)));
+ }).length;
  const sourceIssues=[...sources.errors];
  const warnings=sourceReviewQueue(registry,seeds);
  // Do not mistake an unimported world for a proven migrated world.
@@ -50,7 +54,7 @@ export function inspectWorldReadiness(registry,seeds,world,{templates=null}={}) 
   source:{itemCards:sources.targets.size,approvedIcons:sources.approved,
    unresolvedBookFacts:warnings.length,reviewQueue:warnings,sourceErrors:sourceIssues},
   world:{libraryItems:world.items.length,actors:world.actors.length,
-   embeddedItems:docs.length-world.items.length,provenManagedItems:managed},
+   embeddedItems:docs.length-world.items.length,flaggedContentItems:flagged,provenManagedItems:proven},
   migration:{
    descriptions:{inspected:description.inspected,planned:description.planned,
     protectedDescriptions:description.protectedDescriptions,conflicts:description.conflicts},
