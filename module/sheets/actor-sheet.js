@@ -9,6 +9,7 @@ import { inspectTraitSelections } from "../mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
+import {openPathAdvancement} from "../ui/path-advancement-ui.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -69,6 +70,10 @@ export class HKBugSheet extends ActorSheet {
     });
 
     html.find(".hk-open-character-wizard").on("click", () => game.hk?.openCharacterWizard?.());
+    html.find(".hk-preview-path-rank").on("click", async ev => {
+      const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
+      if(path?.type==="path")await openPathAdvancement(this.actor,path);
+    });
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
 
