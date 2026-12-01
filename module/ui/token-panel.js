@@ -19,9 +19,13 @@ function ownedControlledActor() {
   return token?.actor ? { token, actor: token.actor } : null;
 }
 
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
 function button(label, cls, item = null, title = "") {
-  const itemAttr = item ? ` data-item-id="${item.id}"` : "";
-  return `<button type="button" class="${cls}"${itemAttr} title="${title || label}">${label}</button>`;
+  const itemAttr = item ? ` data-item-id="${escapeHtml(item.id)}"` : "";
+  return `<button type="button" class="${escapeHtml(cls)}"${itemAttr} title="${escapeHtml(title || label)}">${escapeHtml(label)}</button>`;
 }
 
 function renderPanel() {
@@ -44,9 +48,9 @@ function renderPanel() {
   const html = $(`
     <aside id="hk-token-panel" class="hk-token-panel">
       <header>
-        <img src="${actor.img}"/>
+        <img src="${escapeHtml(actor.img)}"/>
         <div>
-          <b>${actor.name}</b>
+          <b>${escapeHtml(actor.name)}</b>
           <div class="hk-muted">Сердца ${heart.value}/${HK.effectivePoolMax(actor,"heart")} · Душа ${soul.value}/${HK.effectivePoolMax(actor,"soul")} · Вын. ${stam.value}/${HK.effectivePoolMax(actor,"stam")}</div>
         </div>
       </header>
@@ -64,7 +68,7 @@ function renderPanel() {
       </section>
       <section>
         <h4>Снаряжение</h4>
-        <div class="hk-panel-tags">${equipped.map(i => `<span title="${i.detail}">${i.name} · ${i.label}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
+        <div class="hk-panel-tags">${equipped.map(i => `<span title="${escapeHtml(i.detail)}">${escapeHtml(i.name)} · ${escapeHtml(i.label)}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
         ${button("Вын.", "hk-panel-recover", null, "Восстановить Выносливость")}
