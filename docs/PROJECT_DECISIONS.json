@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.81",
+  "releaseVersion": "0.4.82",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5104,6 +5104,32 @@
       "releaseZipFiles": 360,
       "releaseZipBytes": 13743016,
       "releaseCommit": "835997de4b204a07301d9231b41bbd1faa08ec6d"
+    },
+    "fourthExecutedTranche": {
+      "candidateVersion": "0.4.82",
+      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 7 and 47",
+      "technicalReport": "docs/extensions/MP-04-Minor-Advancement-0.4.82-2026-12-01.md",
+      "scope": "four numeric Minor Advancement awards from already pending waived Path pool bonus; independent odd milestone awards deferred",
+      "implemented": [
+        "GM-only selection with double confirmation and single embedded Path update",
+        "+0.5 main attribute to 7 and +1 Speed to 7 via effective effects",
+        "+1 Load and +1 technique slot via derived-only stats",
+        "award history; strict pending+awards=waived; fail closed malformed state"
+      ],
+      "deferred": [
+        "other natural weapon/limited trait Minor Advancement choices",
+        "independent odd milestones",
+        "concrete Mystic Secret selection",
+        "other Path and trait individual abilities"
+      ],
+      "newTests": 14,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
+      "verification": "PENDING",
+      "releaseZip": "PENDING"
     }
   }
 }
