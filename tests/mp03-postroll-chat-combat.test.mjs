@@ -93,7 +93,7 @@ test("no attack data or missed attack cannot open a defender declaration",async(
   assert.equal(state.sent.length,0);
  }finally{state.restore();}
 });
-test("book p.118: equipped weapon parries with Power+Quality, 2 dice per extra Stamina",()=>{
+test("book p.118: weapon parry uses Power dice, Quality caps extra Stamina (2 dice per point)",()=>{
  const a=actor();
  a.items=[{id:"w1",name:"Гвоздь",type:"weapon",system:{equipped:true,quality:2,weight:1,
   modifications:[],upgradeStage:"",attack:{kind:"melee",range:1,damageBase:2}}}];
@@ -101,11 +101,11 @@ test("book p.118: equipped weapon parries with Power+Quality, 2 dice per extra S
  const base=defenseReactionPreview(a,hit,{method:"weapon",weaponId:"w1",invested:0});
  assert.equal(base.allowed,true);
  assert.equal(base.cost,1);
- assert.equal(base.dice,5);
+ assert.equal(base.dice,3);
  const stronger=defenseReactionPreview(a,hit,{method:"weapon",weaponId:"w1",invested:2});
- assert.equal(stronger.allowed,true);assert.equal(stronger.cost,3);assert.equal(stronger.dice,9);
+ assert.equal(stronger.allowed,true);assert.equal(stronger.cost,3);assert.equal(stronger.dice,7);
  assert.equal(defenseReactionPreview(a,hit,{method:"weapon",weaponId:"w1",invested:3}).allowed,false);
- assert.equal(defenseReactionPreview(a,{...hit,ranged:true},{method:"weapon",weaponId:"w1",invested:0}).dice,4);
+ assert.equal(defenseReactionPreview(a,{...hit,ranged:true},{method:"weapon",weaponId:"w1",invested:0}).dice,2);
  assert(availableDefenseMethods(a,hit).some(m=>m.value==="weapon"&&m.weaponId==="w1"));
  a.items[0].system.equipped=false;
  assert.equal(defenseReactionPreview(a,hit,{method:"weapon",weaponId:"w1",invested:0}).reason,"weapon-unavailable");
