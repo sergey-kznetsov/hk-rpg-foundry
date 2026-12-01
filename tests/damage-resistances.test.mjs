@@ -60,7 +60,7 @@ test("Resistant equipped intact armor supplies matching four dice even for magic
 });
 test("Resistant armor has no effect when unequipped, broken, mismatched or invalid",()=>{
  for(const a of [armor("fire",false,5),armor("fire",true,0),armor("ice",true,5),
-    {...armor("fire"),modifications:["armor-resistant","armor-padded"]}].slice(0,3)){
+    {...armor("fire"),modifications:["armor-resistant","armor-weighted","armor-padded"]}]){
   assert.equal(previewDamageResistances(actor(),{category:"natural",subtype:"fire",armor:a}).resistanceDice,0);
  }
  const invalid={...armor("fire"),modificationParameters:{resistantDamageType:""}};
