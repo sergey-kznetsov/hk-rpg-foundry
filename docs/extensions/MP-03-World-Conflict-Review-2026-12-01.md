@@ -1,6 +1,8 @@
 # MP-03 — приватный разбор конфликтов по документам, 01.12.2026
 
-**Статус: SOURCE / CI CANDIDATE. LIVE FOUNDRY 13 NOT RUN. MP-03 НЕ DONE.**
+**Статус: 0.4.102 RELEASED / 963 NODE PASS / LIVE FOUNDRY 13 NOT RUN. MP-03 НЕ DONE.**
+
+**Контролируемый релиз:** [Actions #46706316783](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46706316783) **SUCCESS, 963/963 Node-теста, 0 failures**; [ZIP 0.4.102](https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.102.zip) опубликован в `main` коммитом [`93879ee`](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/93879ee679d61c894e45e899c6df8b69bfdce0b1) (385 файлов, 13 918 323 байта). Аудит 459 source-backed Item, 41 DATA_READY / 418 PARTIAL, 281 утверждённая иконка, 0 структурных ошибок / 15 предупреждений. Это проверка кода и сборки, не запуск Foundry 13.
 
 ## Причина
 
