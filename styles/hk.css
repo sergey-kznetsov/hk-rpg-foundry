@@ -68,6 +68,9 @@
 .hk-wz-item-body b,.hk-wz-item-body small {display:block;}
 .hk-wz-item-body details {margin-top:4px;}
 .hk-wz-item-body p {white-space:pre-wrap;word-break:break-word;}
+/* Foundry button defaults include width:100%; that crushed the item title. */
+.hk-wizard-root .hk-wz-item > .hk-wz-pick {flex:0 0 94px;width:94px;min-width:94px;max-width:94px;align-self:center;}
+.hk-wz-item-body {overflow-wrap:anywhere;}
 .hk-wz-item button {flex:none;}
 .hk-wz-nav {display:flex;justify-content:space-between;border-top:1px solid var(--color-border-light-2);padding-top:8px;}
 .hk-wz-errors {border-left:3px solid #a55;padding-left:10px;}
