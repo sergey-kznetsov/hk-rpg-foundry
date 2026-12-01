@@ -10,6 +10,7 @@ import { preparedTechniques } from "../mechanics/technique-kind.js";
 import { traitSelectionWarnings } from "../mechanics/trait-selection.js";
 import { carriedItemWeight } from "../mechanics/equipment.js";
 import {validateActorUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
+import {minorAdvancementDerivedBonuses} from "../mechanics/path-minor-advancements.js";
 
 import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
 
@@ -63,7 +64,8 @@ export class HKActor extends Actor {
     const shell = n(s.effective?.stats?.shell?.value ?? s.stats?.shell?.value);
     const insight = n(s.effective?.stats?.insight?.value ?? s.stats?.insight?.value);
 
-    const carry = Math.floor(rawPow)+s.effective.attributeTraits.carryBonus;
+    const minorBonuses=minorAdvancementDerivedBonuses(this);
+    const carry = Math.floor(rawPow)+s.effective.attributeTraits.carryBonus+minorBonuses.carry;
     const carriedWeight = this.items.reduce((total, item) => total + carriedItemWeight(item,sizeKey(s)), 0);
     const hardLoad = Math.max(0, carry * 2);
     const { state: encumbrance, penalty: encumbrancePenalty, surcharge: staminaSurcharge } = encumbranceFor(carry, carriedWeight);
@@ -74,7 +76,7 @@ export class HKActor extends Actor {
     s.derived.carry = carry;
     s.derived.maneuver = Math.ceil(grace / 2);
     s.derived.beltSlots = Math.floor(shell);
-    s.derived.techSlots = Math.floor(insight);
+    s.derived.techSlots = Math.floor(insight)+minorBonuses.techSlots;
 
     const armor = HK.getEquippedArmor(this);
     const durability = n(armor?.system?.defense?.durability?.value, 0);
@@ -129,7 +131,7 @@ export class HKActor extends Actor {
       techSlots: s.derived.techSlots,
       carriedWeight,
       carry,
-      carryBonus:s.effective.attributeTraits.carryBonus,
+      carryBonus:s.effective.attributeTraits.carryBonus+minorBonuses.carry,
       bodyWeightBonus:s.effective.attributeTraits.bodyWeightBonus,
       hardLoad,
       encumbrance,
