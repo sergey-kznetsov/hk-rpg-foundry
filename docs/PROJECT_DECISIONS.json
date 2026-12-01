@@ -4752,6 +4752,44 @@
         "auditErrors": 0,
         "auditWarnings": 15,
         "foundryE2E": "BLOCKED"
+      },
+      "defenseStatusPreviewsImplementation": {
+        "status": "RELEASE_0.4.74_SUCCESS_538_TESTS_ZIP_PUBLISHED",
+        "asOf": "2026-12-01",
+        "source": "The Unofficial Hollow Knight RPG RUS v1.8 printed p. 27 (PDF p. 28)",
+        "sourceIds": ["trait-src-127", "trait-src-129", "trait-src-130", "trait-src-131"],
+        "gameAPIs": [
+          "game.hk.previewOuterLayerDefense(actor, context)",
+          "game.hk.previewResilientStatus(actor, context)",
+          "game.hk.previewPoisonDefense(actor, context)"
+        ],
+        "module": "module/mechanics/defense-status-previews.js",
+        "testsFile": "tests/defense-status-previews.test.mjs",
+        "testsAdded": 15,
+        "testsPassed": 538,
+        "purePreview": true,
+        "worldWrites": 0,
+        "rollsPerformed": 0,
+        "statusesApplied": 0,
+        "sourceRules": [
+          "Outer Layer: environmental soak allowed without invented dice count; one die magic soak",
+          "Resilient: four dice against explicitly related status; decrease reserve or duration by confirmed successes",
+          "Poisonous: biting creature status stacks equal confirmed damage taken from bite, one environment damage per turn",
+          "Toxic Blood: requires valid Poisonous parent; attacker-nearest adjacent square and splashed bug explicitly GM-confirmed",
+          "Poisonous meat: one damage per ten restored Satiety; rounding not inferred"
+        ],
+        "documentItemCount": 459,
+        "partialItemCount": 418,
+        "approvedIconsUnchanged": 281,
+        "newArtRequiresApproval": 178,
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46601186903",
+        "releaseVersion": "0.4.74",
+        "releaseCommit": "44d41560316cd5638bdcb6a19cd785c3cb508484",
+        "zipFiles": 351,
+        "zipBytes": 13660968,
+        "auditErrors": 0,
+        "auditWarnings": 15,
+        "foundryE2E": "BLOCKED"
       }
     }
   }
