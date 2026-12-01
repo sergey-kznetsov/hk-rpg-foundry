@@ -2,8 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {foundationReadinessHtml,foundationImportHtml,openFoundationReadiness,openFoundationImportPreview,registerFoundationReadinessMenu} from "../module/ui/foundation-check.js";
-const importSummary=()=>({dryRun:true,items:{planned:459,partialPlanned:418,indexOnly:0,conflicts:0},
- creatures:{planned:0,indexOnly:89,conflicts:0},npcs:{planned:4,indexOnly:69,conflicts:0}});
+const importSummary=()=>({dryRun:true,
+ items:{planned:459,partialPlanned:418,indexOnly:0,conflicts:0,skipped:0,created:0,moved:0},
+ creatures:{planned:0,indexOnly:89,conflicts:0,skipped:0,created:0,moved:0},
+ npcs:{planned:4,indexOnly:69,conflicts:0,skipped:0,created:0,moved:0,updated:0,embeddedCreated:0,embeddedUpdated:0}});
 const summary=()=>({
  format:"HKRPG_READINESS_SUMMARY_V1",privacySafe:true,dryRun:true,writeOperations:0,
  foundryE2EVerified:false,source:{itemCards:459,approvedIcons:281,unresolvedBookFacts:15},
@@ -99,4 +101,30 @@ test("missing/failed preflight fails closed and never displays a fabricated repo
  let result;try{result=await openFoundationReadiness();}finally{console.error=orig;}
  assert.equal(result.error,"preflight-failed");assert.equal(c.dialogs.length,0);
  assert.equal(c.notifications[0][0],"error");
+});
+
+test("MP03-01: filled world with 318 skipped Items still opens a read-only import summary",async()=>{
+ const p=importSummary();p.items.planned=141;p.items.partialPlanned=141;p.items.skipped=318;
+ const html=foundationImportHtml(p);
+ assert.match(html,/Новых документных Item/);
+ assert.match(html,/141/);
+ assert.match(html,/План импорта: только чтение/);
+ assert.doesNotMatch(html,/apply:true|game\\.settings\\.set|Actor\\.create|Item\\.create/);
+ const calls=install();
+ // The two UI previews render from the same existing read-only API.
+ await openFoundationImportPreview();await openFoundationImportPreview();
+ assert.equal(calls.importPreviews,2);assert.equal(calls.dialogs.length,2);
+ assert.equal(calls.writes,0);
+});
+test("MP03-01: preview refuses nonnumeric skipped reasons and any write counters",()=>{
+ const fields=[["items","skipped","not-active-gm"],["items","skipped",-1],
+  ["items","skipped",0.5],["items","created",1],["items","moved",1],
+  ["npcs","updated",1],["npcs","embeddedCreated",1],["npcs","embeddedUpdated",1],
+  ["creatures","created",1]];
+ for(const [section,key,value] of fields){
+  const p=importSummary();p[section][key]=value;
+  assert.throws(()=>foundationImportHtml(p),/expected a read-only/,section+"."+key);
+ }
+ const p=importSummary();p.stopped=true;
+ assert.throws(()=>foundationImportHtml(p),/expected a read-only/);
 });
