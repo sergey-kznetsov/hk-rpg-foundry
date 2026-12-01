@@ -32,6 +32,7 @@ import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./c
 import {previewWorldReadiness} from "./content/world-readiness.js";
 import {terrainMovementPreview} from "./mechanics/movement-defense-traits.js";
 import {jumpActionPreview,defensiveRollPreview} from "./mechanics/contextual-actions.js";
+import {outerLayerDefensePreview,resilientStatusPreview,poisonDefensePreview} from "./mechanics/defense-status-previews.js";
 import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
 import { registerWorldContentBackups } from "./content/library-sync-backup.js";
 import { registerManualActorBackups } from "./content/manual-actor-backup.js";
@@ -968,6 +969,9 @@ function exposeHKApi() {
     previewTerrainMovement: (actor, context={}) => terrainMovementPreview(actor, context),
     previewJumpAction: (actor, context={}) => jumpActionPreview(actor, context),
     previewDefensiveRoll: (actor, context={}) => defensiveRollPreview(actor, context),
+    previewOuterLayerDefense: (actor, context={}) => outerLayerDefensePreview(actor, context),
+    previewResilientStatus: (actor, context={}) => resilientStatusPreview(actor, context),
+    previewPoisonDefense: (actor, context={}) => poisonDefensePreview(actor, context),
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
