@@ -5889,7 +5889,7 @@
     "zipCommit": "822e0c78c23f610dd8b2ced13dbb5f9d8e68d15c"
   },
   "mp03CombatRetest20261201": {
-    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "status": "RELEASED_CI_PASS_LIVE_FOUNDRY_BLOCKED",
     "priorRelease": "0.4.103",
     "scope": "Foundry 13 combat QA: targetless attack chat, post-roll defender selection, weapon parry, manual equipped flag normalization, minor-action Speed confirmation, Combat/Combatant tracker initiative, group selection",
     "source": "Owner screenshots, MP03-QA-Report.md and source rulebook printed p.118",
@@ -5902,6 +5902,18 @@
     "approvedArtChanged": false,
     "zipPublished": false,
     "testWorldOnly": true,
-    "report": "docs/extensions/MP-03-Foundry-Combat-QA-2026-12-01.md"
+    "report": "docs/extensions/MP-03-Foundry-Combat-QA-2026-12-01.md",
+    "publishedZip": true,
+    "ciRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46723123442",
+    "testsPassed": 986,
+    "testsFailed": 0,
+    "itemCount": 459,
+    "approvedIconCount": 281,
+    "zipPath": "dist/hk-rpg-0.4.104.zip",
+    "zipFiles": 387,
+    "zipBytes": 13942050,
+    "zipCommit": "7f0ea49d8d0bd267b6c0855560506891c163de37",
+    "foundry13LiveE2E": "NOT_RUN",
+    "worldHnOriginalMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_REVIEW"
   }
 }
