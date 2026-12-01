@@ -13,6 +13,7 @@ import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechan
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import {previewTurnStamina,sameTurnStaminaPreview} from "./mechanics/turn-stamina.js";
+import {previewAttackTurnTax,sameAttackTurnTax,attackStaminaSpend,endedAttackTurnRecords} from "./mechanics/attack-turn-tax.js";
 import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
@@ -76,6 +77,7 @@ function uniqueActors(actors) {
 
 const pendingDamage = new Set();
 const pendingTurnStamina = new Set();
+const pendingAttackStamina = new Set();
 const pendingGrapple = new Set();
 let pendingGroupInitiative = false;
 function combatantFor(actor,token=null){
@@ -748,11 +750,17 @@ export const HK = {
     const longShotOption=previewSlingLongShot(actor,{kind:dualMode?"ranged":attackKind,
       baseRange:dualMode?facetedRange(actor,effective.rangedRange,"ranged"):range,distance:distSq});
 
-    const surcharge = Math.max(0, n(actor.system?.derived?.staminaSurcharge));
-    let stamTax = Math.max(0, (documented?0:n(weapon.system?.cost?.stamTax)) + surcharge);
-    const investMax = documented?Math.max(0,n(actor.system?.pools?.stam?.value)):Math.max(0,n(weapon.system?.cost?.stamInvestMax));
-    const currentStam = Math.max(0, n(actor.system?.pools?.stam?.value));
-    const maxInvest = Math.min(investMax, Math.max(0, currentStam - stamTax));
+    const surcharge=Math.max(0,n(actor.system?.derived?.staminaSurcharge));
+    const taxPreview=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
+    if(documented&&!taxPreview.allowed)
+      return ui.notifications.warn("Обычная атака не подтверждена в текущем ходу: "+
+        taxPreview.reason+". Реакции и провоцированные атаки разрешите отдельно с Мастером.");
+    const baseTax=Math.max(0,(documented?0:n(weapon.system?.cost?.stamTax))+surcharge);
+    const stamTax=baseTax+(documented?taxPreview.tax:0);
+    const investMax=documented?Math.max(0,n(actor.system?.pools?.stam?.value)):
+      Math.max(0,n(weapon.system?.cost?.stamInvestMax));
+    const currentStam=Math.max(0,n(actor.system?.pools?.stam?.value));
+    const maxInvest=Math.min(investMax,Math.max(0,currentStam-stamTax));
 
     if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
     let invested = documented?1:0;
@@ -769,7 +777,7 @@ export const HK = {
         <p><b>${esc(actor.name)}</b> атакует: <b>${esc(weapon.name)}</b>.</p>
         <p>Цель: <b>${targetActor ? esc(targetActor.name) : "не выбрана"}</b>. ${targetActor ? "Кнопка применения урона будет привязана к этой цели." : "Урон можно будет применить из чата к выбранному или Target-токену."}</p>
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
-        <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${surcharge ? `, включая +${surcharge} за перегруз` : ""}.</p>
+        <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
       </div>
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
@@ -781,7 +789,7 @@ export const HK = {
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
       <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
-      ${documented?'<div class="form-group"><label>Налог за предыдущие атаки в этом ходу</label><input id="hkTurnTax" type="number" min="0" value="0"/></div>':""}
+
       ${documented&&n(w.twoHandDamageBonus)>0?'<div class="form-group"><label>Оружие удерживается двумя или более руками</label><input id="hkTwoHands" type="checkbox"/></div>':""}
       ${documented&&n(w.afterMoveDamageBonus)>0?'<div class="form-group"><label>Сразу после Рывка, Прыжка или Удара с отскоком</label><input id="hkAfterMove" type="checkbox"/></div>':""}
       <div class="form-group"><label>Штраф дальности</label><input id="hkRangePenalty" type="number" value="${autoRangePenalty}" min="0"/></div>
@@ -795,7 +803,7 @@ export const HK = {
       callback: html => {
         confirmed = true;
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
-        if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
+
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
         selectedPathAttackStat=String(html.find("#hkPathAttackStat").val()??"");
         requestedLongShot=html.find("#hkLongShot").is(":checked");
@@ -831,10 +839,29 @@ export const HK = {
     }
     if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
-    const spend = stamTax + invested;
-    const available=Math.max(0,n(actor.system?.pools?.stam?.value));
-    if (spend > available) return ui.notifications.warn("Недостаточно Выносливости.");
-    if (spend > 0) await actor.update({ "system.pools.stam.value": available - spend });
+    const spend=attackStaminaSpend({invested,turnTax:stamTax});
+    if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
+    const lock=String(actor.uuid);
+    if(pendingAttackStamina.has(lock))
+      return ui.notifications.warn("Атака этого жука уже списывает Выносливость.");
+    pendingAttackStamina.add(lock);
+    try{
+      if(weapon.type==="weapon"&&weapon.system?.equipped!==true)
+        return ui.notifications.warn("Оружие снято во время выбора атаки. Выносливость не списана.");
+      if(!actor.isOwner)return ui.notifications.warn("Нет прав на жука.");
+      const available=n(actor.system?.pools?.stam?.value);
+      if(documented&&available!==currentStam)
+        return ui.notifications.warn("Выносливость изменилась во время выбора. Откройте атаку заново.");
+      if(!Number.isInteger(available)||available<0||spend>available)
+        return ui.notifications.warn("Недостаточно Выносливости.");
+      const rechecked=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
+      if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
+        return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
+      const update={"system.pools.stam.value":available-spend};
+      if(documented&&rechecked.writeCounter)
+        update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
+      await actor.update(update);
+    }finally{pendingAttackStamina.delete(lock);}
 
     const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
@@ -1193,6 +1220,7 @@ function exposeHKApi() {
     importNpcs: () => HKContentImporter.importNpcs(),
     recoverStamina: (actor, options) => HK.recoverStamina(actor, options),
     previewTurnStamina: (actor, options) => HK.previewTurnStamina(actor, options),
+    previewAttackTurnTax: (actor, options={}) => previewAttackTurnTax(actor,options.combat===undefined?game.combat:options.combat,options.sourceToken??null),
     focusSoul: (actor, options) => HK.focusSoul(actor, options),
     rest: (actor, options) => HK.rest(actor, options),
     useConsumable: (item, actor) => HK.useConsumable(item, actor),
@@ -1266,6 +1294,16 @@ Hooks.on("updateCombat",(combat,change)=>{
      !Object.prototype.hasOwnProperty.call(change??{},"round")&&
      !Object.prototype.hasOwnProperty.call(change??{},"started"))return;
   if(game.combat?.id!==combat?.id)return;
+  // The old count is inapplicable as soon as the combatant turn changes.
+  // The active GM also removes ended-turn flags when those actors are inactive.
+  for(const row of endedAttackTurnRecords(combat)){
+    void (async()=>{
+      if(row.actor.flags?.["hk-rpg"]?.turnAttackTax?.scope!==row.scope)return;
+      if(game.combat?.id!==combat.id||
+         game.combat?.combatant?.actor?.uuid===row.actor.uuid)return;
+      await row.actor.update({"flags.hk-rpg.turnAttackTax":null});
+    })().catch(error=>console.error("HKRPG | attack-tax reset failed; next turn remains isolated",error));
+  }
   const actor=combat.combatant?.actor;
   if(actor?.isOwner)void HK.recoverStamina(actor,{combat}).catch(error=>
     console.error("HKRPG | own-turn Stamina recovery failed; GM must inspect",error));
