@@ -118,15 +118,17 @@ test("unprepared base Charge is a 20-round ritual, prepared Charge has no ritual
  }
 });
 test("not enough Soul or ambiguous Soul value blocks the declaration, without spending",()=>{
- for(const soul of [0,1,-1,NaN,undefined]){
+ for(const soul of [0,1,-1,NaN]){
   const {a,s}=actor({soul});
   const p=preview(a,s);
   assert.equal(p.allowed,false,String(soul));
   assert.equal(p.reason,"insufficient-soul");
  }
+ const {a,s}=actor();a.system.pools.soul.value=undefined;
+ assert.equal(preview(a,s).reason,"insufficient-soul");
 });
 test("invalid or unavailable effective Insight never gives free extra spell range",()=>{
- for(const insight of [NaN,null,-1,1.5,"3",undefined]){
+ for(const insight of [NaN,null,-1,1.5,"3"]){
   const {a,s}=actor({insight});
   assert.equal(preview(a,s).reason,"effective-insight-unavailable",String(insight));
  }
@@ -134,6 +136,10 @@ test("invalid or unavailable effective Insight never gives free extra spell rang
   const {a,s}=actor({half});
   assert.equal(preview(a,s).reason,"effective-insight-unavailable",String(half));
  }
+ const missing=actor();missing.a.system.effective.stats.insight.value=undefined;
+ assert.equal(preview(missing.a,missing.s).reason,"effective-insight-unavailable");
+ const missingHalf=actor();missingHalf.a.system.effective.stats.insight.half=undefined;
+ assert.equal(preview(missingHalf.a,missingHalf.s).reason,"effective-insight-unavailable");
 });
 test("wrong sources, fake spell, other Bloom mysteries and NPC ability are blocked",()=>{
  const {a,s}=actor();
@@ -201,7 +207,7 @@ test("preview is pure: spell, Path ranks, prepared flags and resources do not ch
 });
 test("book-verified spell limitations: cast costs/rolls/status are strictly GM manual",()=>{
  const ui=read("module/ui/spell-long-shot-ui.js");
- assert(ui.includes("game.hk?.getSquaresBetween?.(caster,target)"));
+ assert(ui.includes("game.hk?.HK?.getSquaresBetween?.(caster,target)"));
  assert(ui.includes("if(tokens.length!==1)"));
  assert(ui.includes("if(targets.length<1||targets.length>2)"));
  assert(ui.includes("defaultYes:false"));
