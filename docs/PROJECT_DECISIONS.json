@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.102",
+  "releaseVersion": "0.4.103",
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",
@@ -5864,5 +5864,19 @@
     "zipBytes": 13918323,
     "zipCommit": "93879ee679d61c894e45e899c6df8b69bfdce0b1",
     "liveFoundry13E2E": "BLOCKED"
+  },
+  "mp03BattleConflictTriage20261201": {
+    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "priorRelease": "0.4.102",
+    "source": "MP-03 source-backed world preflight; synthetic two-token Node combat",
+    "scope": "Privacy-safe grouped fixed conflict reason counts and deterministic 2-token battle pipeline regression",
+    "worldHnActualDocumentsAccessible": false,
+    "liveFoundry13Accessible": false,
+    "publishedZip": false,
+    "foundry13LiveE2E": "BLOCKED",
+    "worldHnActual11Blockers": "UNRESOLVED",
+    "worldHnActual1044FieldConflicts": "UNRESOLVED",
+    "worldHnMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_REVIEW",
+    "report": "docs/extensions/MP-03-Battle-and-Conflict-Triage-2026-12-01.md"
   }
 }
