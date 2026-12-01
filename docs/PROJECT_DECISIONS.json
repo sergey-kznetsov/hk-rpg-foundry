@@ -5027,7 +5027,7 @@
     },
     "secondExecutedTranche": {
       "candidateVersion": "0.4.79",
-      "status": "SOURCE_IMPLEMENTED_AWAITING_CI",
+      "status": "RELEASED_0_4_79_CI_SUCCESS_E2E_BLOCKED",
       "source": "RUS v1.8, printed pp. 28 and 47",
       "technicalReport": "docs/extensions/MP-04-Path-advancement-0.4.79-2026-12-01.md",
       "verifiedSourceTraitsAvailable": 113,
@@ -5040,7 +5040,24 @@
       "preserveApprovedArt": true,
       "preserveDiceUi": true,
       "raisePartialStatus": false,
-      "liveFoundryE2E": "DEFERRED_TO_EVENING"
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46617691477",
+      "testsPassed": 601,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "releaseZip": "dist/hk-rpg-0.4.79.zip",
+      "releaseZipFiles": 359,
+      "releaseZipBytes": 13739232,
+      "releaseCommit": "a2a2727b343df7442249d8582731ac83c89a33cd",
+      "addedTests": 15,
+      "remainingScope": "Active/contextual individual trait and Path abilities and awarding selected pending Minor Advancements and Mystic Secrets"
     }
   }
 }
