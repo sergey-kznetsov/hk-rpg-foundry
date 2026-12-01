@@ -4043,32 +4043,24 @@
     "ownerDecision": "Использовать GitHub Actions для единой проверки и упаковки существующих предметов при смене версии; не расходовать минуты на рутинные push.",
     "workflowsEnabledOnlyForControlledRelease": true,
     "lastControlledRelease": {
-      "version": "0.4.62",
+      "version": "0.4.63",
       "workflow": "HKRPG controlled release",
-      "runId": 46486609819,
-      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46486609819",
+      "runId": 46579520042,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46579520042",
       "status": "SUCCESS",
-      "testsPassed": 442,
+      "testsPassed": 451,
       "testsFailed": 0,
       "itemFieldAudit": {
-        "documented": 374,
+        "documented": 386,
         "illustrated": 281,
         "errors": 0,
         "warnings": 12
       },
-      "zipPath": "dist/hk-rpg-0.4.62.zip",
-      "zipBytes": 13428804,
-      "zipBlobSha": "85c18cce5cf6a49d4d2602b93b5fa3fbcbd7188f",
-      "sourceFilesInZip": 342,
-      "releaseCommit": "42562dc4aef73ce1bf2dcba0f8293273f385e191"
-    },
-    "pendingControlledRelease": {
-      "version": "0.4.63",
-      "status": "REQUESTED_NOT_VERIFIED",
-      "sourceCommit": "7e8f5a0011b6150b4d873214cf3e394562692e79",
-      "previousVerifiedVersion": "0.4.62",
       "zipPath": "dist/hk-rpg-0.4.63.zip",
-      "foundryVerified": false
+      "zipBytes": 13458766,
+      "zipBlobSha": "f644a7d8aa3cfeaa91d5096d8b86d1caf42dca08",
+      "sourceFilesInZip": 343,
+      "releaseCommit": "7f7e870c1146a98a8212fcdd1d06032f6b8353d4"
     }
   },
   "itemDescriptionContract": {
@@ -4266,10 +4258,10 @@
         "bookVerifiedPathRankDescriptions": 45,
         "unprintedTraitBaseHunger": 7
       },
-      "stagingStatus": "RELEASE_0.4.62_SUCCESS_442_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
+      "stagingStatus": "RELEASE_0.4.63_SUCCESS_451_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Запрошен единый контролируемый выпуск 0.4.63: 12 новых черт характеристик и разума, всего 58/131, 386 Item / 345 PARTIAL; 281 утверждённая иконка. Проверить CI и ZIP. Далее 24 физиологические черты, контекстная механика и согласование 25 новых иконок. Последний подтверждённый ZIP — 0.4.62; Foundry E2E открыта.",
+      "openWork": "ZIP 0.4.63 подтверждён: 451/451 тестов, 386 Item, 281 утверждённая иконка, 345 PARTIAL, 0 структурных ошибок, 12 предупреждений (7 неподтверждённых базовых цен Голода, 1 отсутствующий локатор, 4 неизвестных редкости). 58/131 черт, природные 26/26, характеристики 22/22, разум 10/10. Далее 24 физиологические черты (с. 18–21), контекстные эффекты, оставшиеся группы и согласование 25 новых иконок. Живая проверка мира и обновление Foundry — владелец.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4360,7 +4352,7 @@
           }
         ],
         "importedNew": 25,
-        "status": "ATTRIBUTES_MIND_SEEDS_STAGED",
+        "status": "NATURAL_ATTRIBUTES_MIND_PARTIAL_SEEDS_RELEASED",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4391,7 +4383,7 @@
         "testsPassed": 442
       },
       "attributeMindImplementation": {
-        "status": "RELEASE_0.4.63_REQUESTED_NOT_VERIFIED",
+        "status": "RELEASE_0.4.63_SUCCESS_451_TESTS_ZIP_PUBLISHED",
         "sourcePages": "15–18",
         "newIds": [
           "trait-0047",
@@ -4421,7 +4413,9 @@
           "tool-user attack and weapon constraints",
           "phobia context and duration",
           "body weight bonus displayed but not integrated into displacement"
-        ]
+        ],
+        "zipVersion": "0.4.63",
+        "testsPassed": 451
       }
     }
   }
