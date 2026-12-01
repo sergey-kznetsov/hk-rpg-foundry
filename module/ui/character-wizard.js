@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-06: first safe, guided creator; no changes before final confirmation.
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
+import {wizardPathSummary} from "../mechanics/character-wizard-trait-choices.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
  ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь","Как вы развиваетесь"],
@@ -20,26 +21,67 @@ function catalogItems(items,types,query=""){
   String(i.name).toLocaleLowerCase("ru-RU").includes(term)||
   String(i.system?.description??"").toLocaleLowerCase("ru-RU").includes(term)));
 }
+function traitInputs(item,draft,all){
+ const spec=item.system?.traitSpec??{},current=draft.traitSelections?.[item.id]??{};
+ const attr='data-trait-id="'+esc(item.id)+'"';
+ let html='';
+ if(spec.choiceLabel){
+  const opts=spec.choiceOptions??[];
+  if(opts.length)html+='<label>'+esc(spec.choiceLabel)+'<select class="hk-wz-trait-option" data-option="choice" '+attr+'><option value="">— Выбрать —</option>'+
+   opts.map(v=>'<option value="'+esc(v)+'"'+(current.choice===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+  else html+='<label>'+esc(spec.choiceLabel)+'<input class="hk-wz-trait-option" data-option="choice" '+attr+
+    ' maxlength="120" value="'+esc(current.choice??"")+'" placeholder="Выбор по описанию черты"/></label>'+
+    '<small>Допустимость свободного выбора уточняет Мастер.</small>';
+ }
+ if(spec.costMode==="variant")html+='<label>Вариант и Голод<select class="hk-wz-trait-option" data-option="variant" '+attr+
+  '><option value="">— Выбрать —</option>'+(spec.variants??[]).map(v=>'<option value="'+esc(v.name)+'"'+
+  (current.variant===v.name?' selected':'')+'>'+esc(v.name)+' · '+v.hunger+' Голода</option>').join('')+'</select></label>';
+ if(spec.socialChoice){
+  const options=[['fright','Жуть +0,5'],['appeal','Привлекательность +0,5'],
+   ...(spec.socialChoice==='bothAllowed'?[['both','Оба +0,5']]:[])];
+  html+='<label>Социальный бонус<select class="hk-wz-trait-option" data-option="social" '+attr+
+   '><option value="">— Выбрать —</option>'+options.map(([value,label])=>
+   '<option value="'+value+'"'+(current.social===value?' selected':'')+'>'+label+'</option>').join('')+'</select></label>';
+ }
+ if(spec.requiresParent){
+  const parents=(draft.traits??[]).map(id=>all.find(x=>x.id===id)).filter(x=>
+   x&&x.id!==item.id&&(spec.parentIds??[]).includes(x.system?.traitSpec?.sourceId));
+  html+='<label>Родительская черта<select class="hk-wz-trait-option" data-option="parentId" '+attr+
+   '><option value="">'+(parents.length===1?'Автоматически: '+esc(parents[0].name):'— Выберите родителя —')+'</option>'+
+   parents.map(p=>'<option value="'+esc(p.id)+'"'+(current.parentId===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
+   (!parents.length?'<small>Сначала добавьте подходящую основную черту.</small>':'');
+ }
+ if(spec.requiredSize||Number.isFinite(spec.minShell))html+='<small>Требование: '+
+  (spec.requiredSize?'размер '+esc(spec.requiredSize)+' ':'')+
+  (Number.isFinite(spec.minShell)?'Панцирь не ниже '+spec.minShell:'')+'</small>';
+ return html?'<div class="hk-wz-trait-options">'+html+'</div>':'';
+}
 function itemList(items,draft,group,types,query=""){
- const matches=catalogItems(items,types,query);
  const chosen=group==="trait"?draft.traits:group==="charm"?draft.charms:
   [draft[group]].filter(Boolean);
- return '<div class="hk-wz-catalog">'+matches.slice(0,45).map(item=>{
+ const matches=catalogItems(items,types,query);
+ const pinned=items.filter(i=>types.includes(i.type)&&chosen.includes(i.id));
+ const shown=[...pinned,...matches.filter(i=>!chosen.includes(i.id))];
+ return '<div class="hk-wz-catalog">'+shown.slice(0,45).map(item=>{
   const marked=chosen.includes(item.id);
   const s=item.system??{};
-  const detail=group==="trait"?"Голод "+(s.hunger??"не определён"):
+  const pathInfo=group==="path"?wizardPathSummary(item):null;
+  const detail=group==="trait"?(s.traitSpec?.requiresParent?"Подчерта · ":"Основная черта · ")+
+   (s.traitSpec?.costMode==="variant"?"Голод зависит от варианта":"Голод "+(s.hunger??"по размеру")):
    group==="charm"?(s.rarity??"Редкость неизвестна")+" · "+(s.marks??"?")+" Метки":
-   group==="path"?"Ранг 1":group==="primary"?"Атака/фокусировка":"Броня/щит";
+   group==="path"?(pathInfo?.categoryLabel??"Категория не проверена")+" · Ранг 1 · +1 Метка, +1 "+(pathInfo?.poolLabel??"")):
+    group==="primary"?"Атака/фокусировка":"Броня/щит";
   const img=String(item.img??"");
   const image=img.startsWith("systems/hk-rpg/")?
    '<img class="hk-wz-img" src="'+esc(img)+'" alt=""/>':"";
   return '<article class="hk-wz-item'+(marked?' hk-wz-selected':'')+'">'+image+
    '<div class="hk-wz-item-body"><b>'+esc(item.name)+'</b><small>'+esc(detail)+'</small>'+
    '<details><summary>Для чего и как работает</summary><p>'+esc(s.description)+'</p>'+
-   (s.sourceLocator?'<small>Источник: '+esc(s.sourceLocator)+'</small>':"")+'</details></div>'+
+   (s.sourceLocator?'<small>Источник: '+esc(s.sourceLocator)+'</small>':"")+'</details>'+
+   (group==="trait"&&marked?traitInputs(item,draft,items):"")+'</div>'+
    '<button type="button" class="hk-wz-pick" data-group="'+esc(group)+'" data-id="'+esc(item.id)+'">'+
    (marked?"Убрать":"Выбрать")+'</button></article>';
- }).join("")+(matches.length>45?'<p>Показаны первые 45 из '+matches.length+'. Используйте поиск.</p>':"")+
+ }).join("")+(shown.length>45?'<p>Показаны первые 45 из '+shown.length+'. Используйте поиск.</p>':"")+
  (!matches.length?'<p>Подходящие записи не найдены. Проверьте импорт библиотеки у Мастера.</p>':"")+'</div>';
 }
 function stepBody(draft,templates,items,step,search){
