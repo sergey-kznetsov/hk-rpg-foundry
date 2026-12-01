@@ -1334,9 +1334,11 @@ export const HK = {
 
   async toggleEquip(item) {
     const actor=item?.actor??item?.parent;
-    const equipmentCombat=()=>combatForAttacker({actor,
-      token:controlledTokenForActor(actor),sceneId:canvas?.scene?.id,
-      viewed:game.combats?.viewed,active:game.combat})??game.combat??null;
+    const equipmentCombat=()=>globalThis.canvas?.scene?.id
+      ?combatForAttacker({actor,
+       token:controlledTokenForActor(actor),sceneId:globalThis.canvas.scene.id,
+       viewed:game.combats?.viewed,active:game.combat})??game.combat??null
+      :game.combat??null;
     const plan=planEquipmentToggle(item,actor,{combat:equipmentCombat()});
     if(!plan.ok){
       const reason=plan.reason==="combat-armor-requires-gm"
