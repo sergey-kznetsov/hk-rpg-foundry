@@ -43,6 +43,7 @@ export function inspectTraitSelections(actor={}){
    for(const excluded of arr(s.excludesIds))if((bySource.get(excluded)??[]).length)
     warn(r,"incompatible","Присутствует несовместимая черта: "+bySource.get(excluded)[0].item.name+".");
    if(s.choiceLabel&&!text(q.choice))warn(r,"missing-choice","Укажите выбор: "+s.choiceLabel+".");
+   if(number(s.minShell)&&number(system.stats?.shell?.value)&&system.stats.shell.value<s.minShell)warn(r,"minimum-shell","Требуется Панцирь не ниже "+s.minShell+".");
   }
   for(const r of rows){
    const seen=new Set([r.id]);let p=r.parent,chain=[],invalid=false;
