@@ -12,7 +12,7 @@ const row=(p,id)=>p.rows.find(r=>r.id===id);
 const warning=(p,code)=>p.warnings.some(w=>w.code===code);
 test("all 26 natural traits are source-backed, existing IDs remain, new 13 are PARTIAL without art",()=>{
  assert.equal(seeds.filter(r=>r.system.traitSpec?.section==="natural").length,26);
- assert.equal(seeds.length,109);
+ assert.equal(seeds.length,131);
  const newRows=registry.records.filter(r=>/^trait-00(3[4-9]|4[0-6])$/.test(r.id));
  assert.equal(newRows.length,13);
  for(const r of newRows){assert.equal(r.state,"PARTIAL");assert.deepEqual(r.assets,[]);assert.ok(r.locator);}
