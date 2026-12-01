@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"4ce01d204571147f1ffa6ff71501952260fac0b4");
+ assert.equal(hash,"6d244866fe3561c86e3d0453be1e011fad6fe7e7");
  assert.equal(c.masterPlan.gitBlobSha,hash);
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
@@ -161,17 +161,17 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  assert.equal(rule.allItemsNotOnlyIllustrated,true);
  assert.equal(rule.noInventedFields,true);
  assert.equal(rule.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
- assert.equal(rule.checkpoints.documentedItems,437);
+ assert.equal(rule.checkpoints.documentedItems,459);
  assert.equal(rule.checkpoints.approvedIllustratedItems,281);
  assert.equal(rule.checkpoints.dataReady,41);
- assert.equal(rule.checkpoints.partial,396);
+ assert.equal(rule.checkpoints.partial,418);
  assert.equal(rule.checkpoints.foundryVerified,false);
  assert.equal(c.runtimeRules.allBookApplicableItemFieldsRequired,true);
  assert.equal(c.runtimeRules.explicitBookPageCheckRequired,true);
  const report=execFileSync(process.execPath,["scripts/audit_all_item_fields.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(report,/"explicitCount":437/);
+ assert.match(report,/"explicitCount":459/);
  assert.match(report,/"illustrated":281/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -231,13 +231,13 @@ test("all 15 book Paths have rank-by-rank full descriptions and exact source pag
  assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.foundryVerified,false);
 });
 
-test("release restores source fields for all 437 source-backed Item types",async()=>{
+test("release restores source fields for all 459 source-backed Item types",async()=>{
  const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
  assert.equal(selected.approved,281);
- assert.equal(selected.targets.size,437);
- assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,437);
+ assert.equal(selected.targets.size,459);
+ assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,459);
  const manifest=json("system.json");
  assert.equal(manifest.version,c.releaseVersion);
  assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
