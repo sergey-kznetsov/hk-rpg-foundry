@@ -43,7 +43,9 @@ export function defenseReactionPreview(actor={},attack={},request={}){
   if(!effective.valid||!Number.isSafeInteger(effective.quality)||invest>effective.quality)
    return {...base,reason:"weapon-parry-investment-exceeds-quality"};
   const rangedPenalty=attack.ranged===true?1:0;
-  const dice=Math.max(0,Math.floor(checkStatDice(actor,"pow")+effective.quality+2*invest+
+  // Printed p.118: only shield parry adds Quality dice. For a WEAPON,
+  // Quality caps invested Stamina, but is not itself a dice bonus.
+  const dice=Math.max(0,Math.floor(checkStatDice(actor,"pow")+2*invest+
    penalty-rangedPenalty));
   return {...base,allowed:true,invested:invest,cost:baseCost+invest,dice,
    rerolls:nat(effectiveStatHalf(actor,"pow")),weaponId:weapon.id,
