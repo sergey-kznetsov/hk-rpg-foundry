@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Фарлум — действующие решения владельца и неизменяемые границы",
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-02",
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
@@ -23,6 +23,45 @@
     "originalWorldHn": "NO_MIGRATION",
     "githubActions": "DO_NOT_RUN",
     "document": "docs/STRATEGY_DND_CODE_REFERENCE_2026-12-02.md"
+  },
+  "actionEngineAttackSlice20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "scope": "First shared HKRPG action lifecycle and chat-card contract, integrated with normal weapon attacks",
+    "architectureReference": {
+      "repository": "sergey-kznetsov/uhk_rpg",
+      "commit": "a2e1a9e6bc28e7cbcb5d02c1c628b11f36220ce6",
+      "files": [
+        "source/module/documents/activity/mixin.mjs",
+        "source/module/documents/activity/attack.mjs",
+        "source/module/data/chat-message/usage-message-data.mjs"
+      ],
+      "rulesImported": false
+    },
+    "implemented": [
+      "prepared/configured/cost-committed/resolved/awaiting-resolution/completed/applied action phases",
+      "actor/item ownership preflight and local per-action resource commit lock",
+      "confirmed HKRPG resource readback before attack resolution",
+      "serialized flags.hk-rpg.action with stable action ID",
+      "data-driven chat buttons with GM visibility and existing runtime authority checks",
+      "action ID provenance through defense response and private counterattack approval",
+      "secondary chat receipt after authoritative Actor damage receipt"
+    ],
+    "preserved": [
+      "HKRPG d6 attack and damage formulas",
+      "target declaration after the roll",
+      "defender-owned dodge/parry/decline reactions",
+      "private active-GM counterattack approval without automatic off-turn attack",
+      "legacy attackDamage flags and legacy chat cards",
+      "system id hk-rpg, existing UUIDs, content, art and world hn"
+    ],
+    "tests": "NOT_RUN_BY_OWNER_INSTRUCTION",
+    "ci": "NOT_RUN_BY_OWNER_INSTRUCTION",
+    "foundry13LiveE2E": "NOT_RUN",
+    "zip": "NOT_BUILT",
+    "runtimeVersion": "0.4.105_UNCHANGED",
+    "report": "docs/extensions/MP-07-ACTION-ENGINE-ATTACK-2026-12-02.md",
+    "next": "Defense action adapter, then shared consequence/damage adapter and multi-target receipts"
   },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",

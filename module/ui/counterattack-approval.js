@@ -11,6 +11,7 @@ export function counterattackGMRecipients(users=[],requesterId=null){
 }
 export function checkCounterattackRequest({attackMessage,actor,user,users=[],messages=[]}={}){
  const attack=attackMessage?.getFlag?.("hk-rpg","attackDamage");
+ const actionId=attackMessage?.getFlag?.("hk-rpg","action")?.id??null;
  if(!attackMessage?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
   return {ok:false,reason:"attack-unavailable"};
  if(!user?.id||!actor?.uuid||!actor.isOwner)return {ok:false,reason:"no-actor-permission"};
@@ -22,7 +23,7 @@ export function checkCounterattackRequest({attackMessage,actor,user,users=[],mes
    ["pending","approved"].includes(r.status);
  });
  if(existing)return {ok:false,reason:"already-requested"};
- return {ok:true,reason:null,recipients:counterattackGMRecipients(users,user.id)};
+ return {ok:true,reason:null,actionId,recipients:counterattackGMRecipients(users,user.id)};
 }
 export async function requestCounterattackApproval(attackMessage,actor){
  const check=checkCounterattackRequest({attackMessage,actor,user:game.user,users:game.users,messages:game.messages});
@@ -37,7 +38,7 @@ export async function requestCounterattackApproval(attackMessage,actor){
   const fresh=checkCounterattackRequest({attackMessage,actor,user:game.user,users:game.users,messages:game.messages});
   if(!fresh.ok)return null;
   const request={attackMessageId:attackMessage.id,actorUuid:actor.uuid,
-   requesterId:game.user.id,status:"pending"};
+   actionId:fresh.actionId,requesterId:game.user.id,status:"pending"};
   const created=await ChatMessage.create({
    speaker:ChatMessage.getSpeaker({actor}),whisper:fresh.recipients,
    flags:{"hk-rpg":{counterattackRequest:request}},
@@ -64,7 +65,8 @@ export async function decideCounterattackApproval(message,{allow=false}={}){
  // still exist. Fail closed if provenance is missing.
  const author=message.author?.id??message.user?.id??message.user;
  const source=game.messages?.get?.(req.attackMessageId);
- if(author!==req.requesterId||!source?.getFlag?.("hk-rpg","attackDamage"))
+ if(author!==req.requesterId||!source?.getFlag?.("hk-rpg","attackDamage")||
+    (req.actionId&&source.getFlag?.("hk-rpg","action")?.id!==req.actionId))
   return {ok:false,reason:"invalid-origin"};
  inFlight.add(key);
  try{
@@ -80,7 +82,7 @@ export async function decideCounterattackApproval(message,{allow=false}={}){
   const recipients=counterattackGMRecipients(users,req.requesterId);
   await ChatMessage.create({speaker:ChatMessage.getSpeaker(),whisper:recipients,
    flags:{"hk-rpg":{counterattackDecision:{
-    requestMessageId:key,attackMessageId:req.attackMessageId,actorUuid:req.actorUuid,
+    requestMessageId:key,attackMessageId:req.attackMessageId,actionId:req.actionId??null,actorUuid:req.actorUuid,
     status,decidedBy:game.user.id}}},
    content:'<div class="hk-chat-card"><h3>Решение Мастера: ответная атака</h3><p>'+
     (allow?'<b>Разрешено</b> при условиях Мастера. Расход Выносливости и очередность остаются под его контролем.':

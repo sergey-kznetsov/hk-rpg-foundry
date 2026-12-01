@@ -1,0 +1,92 @@
+/* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+import { actionFromMessage } from "./action-engine.js";
+
+const bound = new WeakSet();
+const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[character]);
+
+const statusLabels = {
+  "prepared": "подготовка",
+  "configured": "настроено",
+  "cost-committed": "стоимость подтверждена",
+  "resolved": "бросок разрешён",
+  "awaiting-resolution": "ожидает реакции и последствий",
+  "completed": "завершено",
+  "applied": "последствие применено",
+  "failed": "остановлено без подтверждения"
+};
+const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
+
+function dataset(attributes = {}) {
+  return Object.entries(attributes).map(([key, value]) => ` data-${esc(key)}="${esc(value)}"`).join("");
+}
+
+function renderButton(action, button) {
+  return `<button type="button" class="hk-action-button${button.className ? " "+esc(button.className) : ""}"`+
+    ` data-hk-action="${esc(button.action)}" data-hk-action-id="${esc(action.id)}"`+
+    ` data-hk-visibility="${esc(button.visibility ?? "all")}"`+
+    (button.contextmenu ? " data-hk-contextmenu=\"true\"" : "")+
+    dataset(button.dataset)+`>${esc(button.label)}</button>`;
+}
+
+export function renderActionChatCard({ action, title, bodyHtml = "", notes = [], buttons = [] } = {}) {
+  const costs = Object.entries(action?.costs?.values ?? {}).filter(([, amount]) => amount > 0)
+    .map(([pool, amount]) => `${poolLabels[pool] ?? pool}: ${amount}`);
+  const target = action?.target?.mode === "post-roll"
+    ? "объявляется после броска"
+    : action?.target?.selectedUuid ? "назначена" : "не требуется";
+  const resolutions = Array.isArray(action?.resolutions) ? action.resolutions.length : 0;
+  return `<div class="hk-chat-card hk-action-card" data-hk-action-kind="${esc(action?.kind)}" data-hk-action-id="${esc(action?.id)}">
+    <header class="hk-action-card__header">
+      <h3>${esc(title)}</h3>
+      <span class="hk-action-card__status">${esc(statusLabels[action?.status] ?? action?.status)}</span>
+    </header>
+    <div class="hk-action-card__meta">
+      <span><b>Стоимость:</b> ${esc(costs.join(", ") || "без расхода")}</span>
+      <span><b>Цель:</b> ${esc(target)}</span>
+      ${resolutions ? `<span><b>Подтверждённых последствий:</b> ${resolutions}</span>` : ""}
+    </div>
+    <div class="hk-action-card__body">${bodyHtml}</div>
+    ${notes.map(note => `<p class="hk-muted">${esc(note)}</p>`).join("")}
+    ${buttons.length ? `<div class="hk-chat-actions">${buttons.map(button => renderButton(action, button)).join("")}</div>` : ""}
+  </div>`;
+}
+
+/** Bind data-driven controls on new action cards. Legacy cards remain handled by hk.js. */
+export function bindActionChatCard(message, html, handlers = {}) {
+  const root = html?.querySelectorAll ? html : html?.[0];
+  const action = actionFromMessage(message);
+  if (!root || !action) return;
+  for (const label of root.querySelectorAll(".hk-action-card__status")) {
+    label.textContent = statusLabels[action.status] ?? action.status;
+  }
+  for (const control of root.querySelectorAll("[data-hk-action]")) {
+    if (control.dataset.hkVisibility === "gm" && !globalThis.game?.user?.isGM) {
+      control.hidden = true;
+      continue;
+    }
+    if (bound.has(control)) continue;
+    const name = control.dataset.hkAction;
+    const handler = handlers[name];
+    if (typeof handler !== "function" || control.dataset.hkActionId !== action.id) {
+      control.disabled = true;
+      continue;
+    }
+    bound.add(control);
+    const invoke = async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (control.disabled) return;
+      control.disabled = true;
+      try {
+        await handler({ event, control, message, action });
+      } finally {
+        control.disabled = false;
+      }
+    };
+    control.addEventListener("click", invoke);
+    if (control.dataset.hkContextmenu === "true") control.addEventListener("contextmenu", invoke);
+  }
+}
+

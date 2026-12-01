@@ -47,6 +47,9 @@ import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
 import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
+import {commitActionCost,actionMessageFlag,actionFromMessage,recordActionResolution} from "./actions/action-engine.js";
+import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
+import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import {previewWorldReadiness} from "./content/world-readiness.js";
@@ -326,6 +329,21 @@ export const HK = {
     if(!confirmedDamageWrite(targetActor,update,payload.messageId))
       return ui.notifications.warn("Списание или отметка карточки не подтверждены. Проверьте запасы перед повтором.");
 
+    // The Actor flag above is the authoritative anti-repeat receipt. The
+    // action-card receipt is secondary UI state and must never cause a second
+    // debit if its ChatMessage update fails after confirmed damage.
+    const actionMessage=game.messages?.get?.(payload.messageId);
+    if(actionMessage){
+      const receipt=await recordActionResolution(actionMessage,{
+        targetUuid:targetActor.uuid,outcome:"damage-applied",
+        details:{damage:dealtDamage,pool:plan.pool,previous:plan.previous,next:plan.next}
+      });
+      if(!receipt.ok){
+        console.warn("HKRPG | damage applied but action receipt was not confirmed",receipt.reason);
+        ui.notifications.warn("Урон применён, но статус карточки не подтверждён. Не повторяйте урон; проверьте запасы цели.");
+      }
+    }
+
     if (initialDefense.snapshot.wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
@@ -410,6 +428,9 @@ export const HK = {
     if(!candidates.length)return {kind:"none"};
     if(candidates.length!==1)return {kind:"invalid",reason:"multiple-replies"};
     const answer=candidates[0],response=answer.getFlag("hk-rpg","defenseResponse");
+    const action=actionFromMessage(message);
+    if(action?.id&&response.actionId!==action.id)
+      return {kind:"invalid",reason:"action-mismatch"};
     const author=answer.author??game.users?.get?.(answer.user?.id??answer.user);
     if(!author||!targetActor.testUserPermission?.(author,"OWNER"))
       return {kind:"invalid",reason:"reply-not-owner"};
@@ -841,6 +862,13 @@ export const HK = {
     let baseDamage = effective.damageBase;
     const documented=requiresOrdinaryAttackRules(weapon,combatContext);
     const grappleAttack=w.grappleAttack===true;
+    let attackAction=null;
+    if(!grappleAttack){
+      const started=beginWeaponAttackAction({actor,weapon,attackerToken,
+        referenceTarget:targetToken,combat:combatContext});
+      if(!started.ok)return ui.notifications.warn("Действие атаки недоступно: "+started.reason+".");
+      attackAction=started.action;
+    }
     const damageType = String(w.damageType ?? "physical");
     const damageSubtype=String(w.damageSubtype??"");
     let range = facetedRange(actor,effective.range,attackKind);
@@ -963,6 +991,13 @@ export const HK = {
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend=attackStaminaSpend({invested,turnTax:stamTax});
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
+    if(attackAction){
+      const configured=configureWeaponAttackAction(attackAction,{
+        staminaCost:spend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
+        measuredDistance:distSq,rangePenalty,combatId:attackCombat
+      });
+      if(!configured.ok)return ui.notifications.warn("Действие атаки не настроено: "+configured.reason+".");
+    }
     const lock=String(actor.uuid);
     if(resourceWriteBusy(lock,pendingAttackStamina,pendingActorDamage,pendingResourceWrites,pendingTurnStamina))
       return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
@@ -988,16 +1023,22 @@ export const HK = {
         turnRecord:documented&&rechecked.writeCounter?rechecked.record:null
       });
       if(!update)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
-      // No write is necessary for a no-cost attack with no new turn counter.
-      // All actual resource or turn-counter writes still demand readback.
-      if(Object.keys(update).length){
-        const changed=await actor.update(update);
-        if(!confirmedAttackDebitWrite(actor,update,changed)){
-          const failedKeys=Object.keys(update).filter(key=>key.startsWith("flags.")
-            ?"счётчик":key.startsWith("system.pools.")?"Выносливость":"ресурсы");
-          console.warn("HKRPG | attack write readback incomplete",failedKeys);
+      if(attackAction){
+        const committed=await commitActionCost(attackAction,{
+          lockKey:"attack:"+actor.uuid,
+          // No write is necessary for a no-cost action with no new counter,
+          // but the engine still records a confirmed zero-cost phase.
+          perform:async()=>Object.keys(update).length?actor.update(update):null,
+          confirm:changed=>!Object.keys(update).length||confirmedAttackDebitWrite(actor,update,changed)
+        });
+        if(!committed.ok){
+          console.warn("HKRPG | action cost was not confirmed",committed.reason);
           return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
         }
+      }else if(Object.keys(update).length){
+        const changed=await actor.update(update);
+        if(!confirmedAttackDebitWrite(actor,update,changed))
+          return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
       }
     }catch(error){
       console.error("HKRPG | attack debit uncertain",error);
@@ -1021,6 +1062,15 @@ export const HK = {
     // Apply only after all attack rerolls; preserve natural six count for armor wear.
     const slingBullseye=slingDoubleSixBonus(actor,HK._resultsFromRoll(roll));
     const succ=standardSucc+slingBullseye.bonus;
+    const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
+    const damageResult=grappleAttack?null:attackDamage(baseDamage,succ,invested,effective.damageCapBonus);
+    if(attackAction){
+      const resolved=resolveWeaponAttackAction(attackAction,{
+        dice,successes:succ,damage:damageResult.amount,damageType,damageSubtype,
+        attackSixes,missed:succ<=0
+      });
+      if(!resolved.ok)return ui.notifications.warn("Результат действия атаки не сохранён: "+resolved.reason+".");
+    }
 
     // Return is checked for any thrown boomerang attack, hit or miss.
     if(w.returnOnGrace===true&&attackKind==="ranged"){
@@ -1028,10 +1078,23 @@ export const HK = {
       await rr.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:`Возврат ${weapon.name}: ${rr.total} против Грации ${grace}; ${boomerangReturns(rr.total,grace)?"возвращается":"не возвращается — положение предмета определяет Мастер"}`});
     }
     if (succ <= 0) {
-      await ChatMessage.create({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: `<div class="hk-chat-card"><h3>Промах: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p></div>`
-      });
+      if(attackAction){
+        publishWeaponAttackAction(attackAction,{awaitingResolution:false});
+        const missCard=await ChatMessage.create({
+          speaker: ChatMessage.getSpeaker({ actor }),
+          flags:{"hk-rpg":{action:actionMessageFlag(attackAction)}},
+          content: renderActionChatCard({action:attackAction,title:`${actor.name} — атака: ${weapon.name}`,
+            bodyHtml:`<p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p>`,
+            notes:["Цель после промаха не назначается; защитная реакция не требуется."]})
+        });
+        if(attackRollMessage?.setFlag&&missCard?.id){
+          try{await attackRollMessage.setFlag("hk-rpg","attackCardMessageId",missCard.id);}
+          catch(error){console.warn("HKRPG | could not link missed attack roll to action card",error?.message);}
+        }
+      }else{
+        await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
+          content:`<div class="hk-chat-card"><h3>Промах: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p></div>`});
+      }
       return { roll, succ, damage: 0 };
     }
 
@@ -1055,21 +1118,17 @@ export const HK = {
       return {roll,succ,damage:0,grapple:true,targetActor};
     }
 
-    const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested,effective.damageCapBonus);
-    const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
+    const {cap:addCap,extra:addDamage,amount:rawDamage}=damageResult;
     const degradeArmor = attackSixes>0;
     // The target is declared AFTER the roll. A preliminary Target is only a
     // distance/initiative reference, never a permanent damage recipient.
     const targetUuid = "";
 
-    const attackCard=await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackerUuid:actor.uuid,attackerTokenUuid:attackerToken?.document?.uuid??null,
-        declaredRange:range,measuredDistance:distSq,rangePenalty,
-        attackWeaponWeight:effective.weight}}},
-      content: `<div class="hk-chat-card hk-attack-card">
-        <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
-        <p><b>Попадание:</b> <button type="button" class="hk-attack-reaction-number" title="ПКМ: объявить цель и выбрать реакцию" aria-label="Открыть меню реакции на ${succ} успехов">${succ}</button> успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+    publishWeaponAttackAction(attackAction,{awaitingResolution:true});
+    const actionId=attackAction.id;
+    const attackBody=`
+        <div class="hk-attack-card">
+        <p><b>Попадание:</b> <button type="button" class="hk-attack-reaction-number" data-hk-action="attack-react" data-hk-action-id="${esc(actionId)}" data-hk-visibility="all" data-hk-contextmenu="true" title="ПКМ: объявить цель и выбрать реакцию" aria-label="Открыть меню реакции на ${succ} успехов">${succ}</button> успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
         <p>Защищающийся: нажмите <b>правой кнопкой на число успехов</b> (или кнопку «Ответить на атаку»), выберите своего жука и действие. Мастер применяет урон после реакции.</p>
         ${usedLongShot?`<p>Праща «Длинный выстрел»: исходная дальность ${usedLongShot.originalRange}, удвоенная ${usedLongShot.extendedRange}, измеренный штраф −${usedLongShot.penalty} куб. (за ${usedLongShot.extraSquares} дополнительн. клеток).</p>`:""}
         ${slingBullseye.bonus?`<p>Праща, Ранг 3 «В яблочко»: ${slingBullseye.sixes} шестёрок дают дополнительно ${slingBullseye.bonus} успех(ов). Базовый бросок: ${standardSucc}; итог: ${succ}.</p>`:""}
@@ -1077,9 +1136,9 @@ export const HK = {
         ${weapon.system?.flags?.provokesAdjacent?"<p>Провоцируемая атака соседнего противника: проверить вручную.</p>":""}
         ${weapon.system?.flags?.fireFromCover?"<p>Допустима стрельба из укрытия по дуге (вручную).</p>":""}
         ${effective.soakPenalty?`<p>Впитывание цели: −${effective.soakPenalty} куб.</p>`:""}
-         ${effective.absorbThreshold===4?"<p>Мясницкое: Впитывание цели успешно уже на 4+.</p>":""}
-         ${effective.cruel?"<p>Жестокое: при добровольном вложении дополнительной Выносливости в парирование и оставшемся попадании урон +1 автоматически; другие реакции и урон захваченной цели разрешает мастер.</p>":""}
-         ${effective.arcane||effective.pipette||effective.dreamforged||effective.trick?"<p>Ситуативные эффекты Чародейского, Пипетки, Грёз и Обманки разрешает мастер.</p>":""}
+        ${effective.absorbThreshold===4?"<p>Мясницкое: Впитывание цели успешно уже на 4+.</p>":""}
+        ${effective.cruel?"<p>Жестокое: при добровольном вложении дополнительной Выносливости в парирование и оставшемся попадании урон +1 автоматически; другие реакции и урон захваченной цели разрешает мастер.</p>":""}
+        ${effective.arcane||effective.pipette||effective.dreamforged||effective.trick?"<p>Ситуативные эффекты Чародейского, Пипетки, Грёз и Обманки разрешает мастер.</p>":""}
         ${n(w.hookShellReduction)>0?`<p>При попадании: за 1 Выносливость можно уменьшить Панцирь на ${n(w.hookShellReduction)} (общий предел 2). Пока применяется мастером вручную.</p>`:""}
         ${shieldIgnored(w,attackKind)?"<p>Метательная атака игнорирует щиты и укрытие (укрытие учитывается Мастером).</p>":""}
         ${n(w.adjacentDodgePenalty)>0?`<p>Хлыст: уклонение рядом −${n(w.adjacentDodgePenalty)}; парирование не рядом −${n(w.nonadjacentParryPenalty)}.</p>`:""}
@@ -1087,11 +1146,18 @@ export const HK = {
         ${n(w.nextAttackOrDefensePenalty)>0?`<p>Следующий бросок атаки или защиты цели −${n(w.nextAttackOrDefensePenalty)} кость (вручную).</p>`:""}
         ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}${damageSubtype?"; разновидность "+esc(damageSubtype):""}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
-        <div class="hk-chat-actions">
-          <button type="button" class="hk-attack-reaction-open">Ответить на атаку</button>
-          <button type="button" class="hk-chat-apply-damage" data-mode="choose">Мастер: применить к объявленной цели</button>
-        </div>
-      </div>`
+        </div>`;
+    const attackCard=await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      flags:{"hk-rpg":{action:actionMessageFlag(attackAction),attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackerUuid:actor.uuid,attackerTokenUuid:attackerToken?.document?.uuid??null,
+        declaredRange:range,measuredDistance:distSq,rangePenalty,
+        attackWeaponWeight:effective.weight}}},
+      content:renderActionChatCard({action:attackAction,
+        title:`${actor.name} — атака: ${weapon.name}`,bodyHtml:attackBody,
+        buttons:[
+          {action:"attack-react",label:"Ответить на атаку",visibility:"all"},
+          {action:"attack-apply",label:"Мастер: применить к объявленной цели",visibility:"gm",dataset:{mode:"choose"}}
+        ]})
     });
     // Foundry's ordinary dice total is also right-clickable: link the
     // initial Roll.toMessage to this resolved attack card by explicit ID.
@@ -1401,6 +1467,10 @@ const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
    const root=html?.querySelectorAll?html:html?.[0];
    bindCounterattackApproval(message,root);
+   bindActionChatCard(message,root,{
+     "attack-react":()=>openAttackReactionMenu(HK,message),
+     "attack-apply":({control})=>HK.handleChatDamageButton(control,message)
+   });
    // A native Foundry Roll total is a separate ChatMessage. Its persisted
    // link points to the attack card, not to an unverified current Target.
    const linkedId=message?.getFlag?.("hk-rpg","attackCardMessageId");
@@ -1448,6 +1518,7 @@ function bindDamageButtons(message,html){
     });
   }
   for(const element of root?.querySelectorAll(".hk-attack-reaction-number, .hk-attack-reaction-open")??[]){
+    if(element.dataset.hkAction)continue;
     if(boundDamageButtons.has(element))continue;
     boundDamageButtons.add(element);
     const open=async event=>{

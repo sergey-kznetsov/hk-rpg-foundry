@@ -145,6 +145,7 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   rerollIndices.forEach((idx,j)=>{final[idx]=Math.max(final[idx],HK._resultsFromRoll(rolls[j+1])[0]);});
   const successes=final.filter(v=>v>=5).length;
   const response={attackMessageId:message.id,targetUuid:actor.uuid,method:answer.method,
+   actionId:message.getFlag?.("hk-rpg","action")?.id??null,
    shieldId:answer.method==="shield"?answer.shieldId:null,
    weaponId:answer.method==="weapon"?answer.weaponId:null,
    invested:answer.method==="none"?0:answer.invested,
