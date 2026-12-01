@@ -11,6 +11,7 @@ import { inspectTraitSelections } from "./trait-selection.js";
 import { attributeTraitBase } from "./attribute-traits.js";
 import { physiologyTraits } from "./physiology-traits.js";
 import { bodyTraits } from "./body-traits.js";
+import {movementDefenseTraits} from "./movement-defense-traits.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -157,9 +158,12 @@ export function calculateEffectiveSystem(actor) {
   const attributeTraits=attributeTraitBase(actor);
   const physiology=physiologyTraits(actor.items,system);
   const body=bodyTraits(actor.items,system);
+  const movementDefense=movementDefenseTraits(actor);
   const effects = collectItemEffects(actor,traitSelections);
   if(body.softBody)effects.push({key:"pools.heart.max",mode:"add",value:4,label:"Мягкое Тело: +4 Сердца",sourceType:"trait"});
   if(body.legless)effects.push({key:"meta.speed",mode:"add",value:-1,label:"Безногий: −1 Скорость",sourceType:"trait"});
+  if(movementDefense.groundSpeedDelta)effects.push({key:"meta.speed",mode:"add",value:movementDefense.groundSpeedDelta,label:"Воздушный: наземная Скорость",sourceType:"trait"});
+  if(movementDefense.deployedShellDelta)effects.push({key:"stats.shell.value",mode:"add",value:movementDefense.deployedShellDelta,label:"Надкрылья: раскрытые крылья",sourceType:"trait"});
   const hunger = hungerState(system.pools?.satiety?.value);
   if(hunger.statPenalty)for(const key of STAT_KEYS)effects.push({key:`stats.${key}.value`,mode:"add",value:hunger.statPenalty,label:"Голод",sourceType:"hunger"});
   const effective = {
@@ -171,6 +175,7 @@ export function calculateEffectiveSystem(actor) {
     attributeTraits,
     physiology,
     body,
+    movementDefense,
     effects
   };
 
