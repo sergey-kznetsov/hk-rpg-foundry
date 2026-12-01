@@ -1,5 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // RUS v1.8 pp. 15–16. These rules modify BASE attributes before other effects.
+import {bodyTraits} from "./body-traits.js";
 // Explicit rule keys only; fixed NPC statblocks retain their existing values.
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const stat=(s,k)=>finite(s.stats?.[k]?.value)?s.stats[k].value+(finite(s.stats[k].half)?s.stats[k].half/2:0):null;
@@ -40,7 +41,7 @@ export function attributeTraitBase(actor={}){
  }
  const haulers=items.filter(i=>i.system.traitRuleKey==="hauler").length;
  if(haulers>3)warnings.push("Жук-тягач: больше трёх экземпляров; лишние не увеличивают Нагрузку.");
- return {stats:Object.fromEntries(Object.entries(changed).filter(([k])=>k!=="speed").map(([k,v])=>[k,normalize(v)])),speed:changed.speed??null,carryBonus:Math.min(3,haulers),bodyWeightBonus:items.some(i=>i.system.traitRuleKey==="heavy-shell")?1:0,warnings,effects};
+ return {stats:Object.fromEntries(Object.entries(changed).filter(([k])=>k!=="speed").map(([k,v])=>[k,normalize(v)])),speed:changed.speed??null,carryBonus:Math.min(3,haulers)+(bodyTraits(actor.items,system).extraLegs?1:0),bodyWeightBonus:items.some(i=>i.system.traitRuleKey==="heavy-shell")?1:0,warnings,effects};
 }
 export function initiativeTraitDice(actor={}){
  if(["npc","creature"].includes(actor.system?.kind))return 0;
