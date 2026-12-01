@@ -116,7 +116,7 @@ test("integration uses target-owned prompt and explicit GM confirmation, not aut
  assert(hk.includes("resolveRecordedDefense(targetActor,message,payload)"));
  assert(hk.includes("verifyDefenseRolls(answer.rolls??[],response,p.rerolls)"));
  assert(hk.includes("hk-chat-defend"));
- assert(hk.includes("Подтвердить"));
+ assert(hk.includes("defaultYes:false"));
  assert(ui.includes('Hooks.on("createChatMessage"'));
  assert(ui.includes("fromUuid(attack.targetUuid)"));
  assert(ui.includes('rolls,'));
