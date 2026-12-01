@@ -123,6 +123,11 @@ test("manual Item without equipped flag can be drawn; invalid explicit flag rema
  delete weapon.system.weight;
  assert.equal(planEquipmentToggle(weapon,a,{combat:c}).combatManualSpeed.cost,null);
  weapon.system.equipped="false";
+ assert.equal(planEquipmentToggle(weapon,a,{combat:c}).ok,true);
+ assert.equal(planEquipmentToggle(weapon,a,{combat:c}).after,true);
+ weapon.system.equipped="true";
+ assert.equal(planEquipmentToggle(weapon,a,{combat:c}).after,false);
+ weapon.system.equipped="unknown";
  assert.equal(planEquipmentToggle(weapon,a,{combat:c}).reason,"invalid-equipment-state");
  assert.equal(planEquipmentToggle(weapon,a,{combat:null}).reason,"invalid-equipment-state");
 });
