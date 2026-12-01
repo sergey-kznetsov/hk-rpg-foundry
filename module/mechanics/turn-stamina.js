@@ -118,8 +118,10 @@ export async function completePendingImbalanceTurn(actor,combat){
  const rows=conditions(actor).filter(i=>i.id===pending.itemId);
  if(rows.length!==1)return {ok:false,reason:"pending-condition-missing"};
  const item=rows[0];
- if(itemId(item)!=="condition-0001"||item.name!=="Дисбаланс"||
-    item.isOwner===false)return {ok:false,reason:"pending-source-mismatch"};
+ if(itemId(item)!=="condition-0001"||item.isOwner===false)
+  return {ok:false,reason:"pending-source-mismatch"};
+ const critical=criticalStatus(actor);
+ if(critical)return {ok:false,reason:"critical-status-during-decay"};
  const current=item.system?.stacks?.value;
  if(current!==pending.before&&current!==pending.after)
   return {ok:false,reason:"imbalance-changed-during-decay"};
