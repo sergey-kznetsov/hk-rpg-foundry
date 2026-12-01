@@ -21,6 +21,7 @@ import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTo
 import {previewTurnStamina,sameTurnStaminaPreview,beginImbalanceTurn,completePendingImbalanceTurn} from "./mechanics/turn-stamina.js";
 import {previewAttackTurnTax,sameAttackTurnTax,attackStaminaSpend,endedAttackTurnRecords} from "./mechanics/attack-turn-tax.js";
 import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
+import {resolveGroupCombat} from "./mechanics/group-initiative-combat.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
 import {previewSlingLongShot} from "./mechanics/sling-long-shot.js";
@@ -711,11 +712,21 @@ export const HK = {
     if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
       return ui.notifications.warn("Групповая инициатива доступна только активному Мастеру.");
     if(pendingGroupInitiative)return ui.notifications.warn("Групповая инициатива уже выполняется.");
-    const combat=game.combat,sceneId=canvas?.scene?.id;
-    if(!combat||!sceneId||combat.scene?.id!==sceneId)
-      return ui.notifications.warn("Откройте активное сражение на текущей сцене.");
     const selected=Array.from(canvas?.tokens?.controlled??[]);
     if(selected.length<2)return ui.notifications.warn("Выделите не менее двух токенов на карте.");
+    const sceneId=canvas?.scene?.id;
+    const locate=()=>resolveGroupCombat({
+      sceneId:canvas?.scene?.id,tokens:canvas?.tokens?.controlled,
+      viewed:game.combats?.viewed??null,active:game.combat??null,
+      sceneCombats:game.combats?.combats??[]
+    });
+    const location=locate(),combat=location.combat;
+    if(!combat){
+      const reason=location.reason==="ambiguous-combat"?
+        "Найдено несколько подходящих сражений. Выберите нужное в трекере боя.":
+        "Выбранные токены не найдены в просмотренном сражении на текущей сцене. Выберите нужный бой в трекере и проверьте, что токены добавлены в него.";
+      return ui.notifications.warn(reason);
+    }
     const plan=planGroupInitiative(selected,combat.combatants,{overwrite});
     if(!plan.eligible.length)
       return ui.notifications.warn("Нет выбранных участников без инициативы. Для повторного броска используйте отдельную кнопку.");
@@ -733,23 +744,34 @@ export const HK = {
         defaultYes:false
       });
       if(!confirmed)return null;
-      if(!game.user?.isGM||game.combat?.id!==combat.id||canvas?.scene?.id!==sceneId)
-        return ui.notifications.warn("Сражение или права Мастера изменились. Повторите действие.");
+      const confirmedLocation=locate();
+      if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id)||
+        confirmedLocation.combat?.id!==combat.id||confirmedLocation.source!==location.source||
+        canvas?.scene?.id!==sceneId)
+        return ui.notifications.warn("Просматриваемое сражение или права Мастера изменились. Повторите действие.");
       const now=Array.from(canvas?.tokens?.controlled??[]);
-      const second=planGroupInitiative(now,game.combat.combatants,{overwrite});
+      const second=planGroupInitiative(now,confirmedLocation.combat.combatants,{overwrite});
       if(groupInitiativeFingerprint(selected,plan)!==groupInitiativeFingerprint(now,second))
         return ui.notifications.warn("Выбранные токены или их инициатива изменились. Повторите подтверждение.");
       const results=[];
       for(const entry of second.eligible){
         // Another client's edit may arrive after confirmation. Never overwrite it silently.
-        const current=Array.from(game.combat?.combatants??[]).find(c=>String(c.id)===entry.combatantId);
+        const liveLocation=locate();
+        const current=Array.from(liveLocation.combat?.combatants??[]).find(c=>String(c.id)===entry.combatantId);
         const currentInit=current?.initiative==null?null:Number(current.initiative);
-        if(!current||current.actor?.uuid!==entry.actorUuid||currentInit!==entry.previousInitiative||
-          !entry.actor.isOwner||!current.isOwner||game.combat?.id!==combat.id){
-          ui.notifications.warn("Сражение изменилось во время бросков. Оставшиеся участники не затронуты.");
+        if(!current||current.actor?.uuid!==entry.actorUuid||current.tokenId!==entry.tokenId||
+          currentInit!==entry.previousInitiative||!entry.actor.isOwner||!current.isOwner||
+          liveLocation.combat?.id!==combat.id||liveLocation.source!==location.source){
+          ui.notifications.warn("Сражение или состав группы изменились во время бросков. Оставшиеся участники не затронуты.");
           break;
         }
-        const outcome=await HK.rollInitiative(entry.actor,{sourceToken:entry.token});
+        const outcome=await HK.rollInitiative(entry.actor,{
+          sourceToken:entry.token,combatantOverride:current,combatOverride:combat,
+          saveGuard:()=>{const live=locate();
+            return live.combat?.id===combat.id&&live.source===location.source&&
+              canvas?.scene?.id===sceneId&&game.user?.isGM===true&&
+              (!game.users?.activeGM||game.users.activeGM.id===game.user.id);}
+        });
         if(!outcome?.saved){
           ui.notifications.warn("Не удалось записать инициативу токена: "+entry.label+".");
           break;
@@ -764,8 +786,9 @@ export const HK = {
     }finally{pendingGroupInitiative=false;}
   },
 
-  async rollInitiative(actor,{sourceToken=null,combatantOverride=null}={}){
+  async rollInitiative(actor,{sourceToken=null,combatantOverride=null,combatOverride=null,saveGuard=null}={}){
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    const expectedInitiative=combatantOverride?.initiative??null;
     const traitDice=initiativeTraitDice(actor);
     const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace"))+traitDice);
     const bonus=weaponInitiativeBonus(actor.items),speaker=ChatMessage.getSpeaker({actor});
@@ -777,12 +800,15 @@ export const HK = {
       await rr.toMessage({speaker,flavor:"Переброс Инициативы: "+old+" → "+rr.total+"; сохранён "+values[idx]});
     }
     const total=initiativeTotal(values,bonus);
+    const scope=combatOverride??game.combat??null;
     const candidate=combatantOverride??combatantFor(actor,sourceToken??controlledTokenForActor(actor));
-    const combatant=candidate?.actor?.uuid===actor.uuid&&
-      (!combatantOverride||candidate.parent?.id===game.combat?.id||candidate.combat?.id===game.combat?.id)
-      ?candidate:null;
+    const combatant=Array.from(scope?.combatants??[]).find(c=>
+      c.id===candidate?.id&&c.actor?.uuid===actor.uuid&&
+      (!sourceToken||c.tokenId===(sourceToken.document?.id??sourceToken.id)))??null;
     let saved=false;
-    if(combatant?.isOwner){
+    if(combatant?.isOwner&&actor.isOwner&&
+      (!combatantOverride||combatant.initiative===expectedInitiative)&&
+      (!saveGuard||saveGuard())){
       const updated=await combatant.update({initiative:total});
       saved=combatant.initiative===total||updated?.initiative===total;
     }
