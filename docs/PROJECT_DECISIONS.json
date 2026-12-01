@@ -74,7 +74,7 @@
     },
     "resistanceAndVulnerability": {
       "version": "0.4.98",
-      "status": "CANDIDATE_CI_PENDING",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8 printed pp.25, 27, 97, 119-120",
       "scope": "Player trait Resilient (source trait-src-131) and source Resistant equipped armor grant exactly 4d6 Soak for a confirmed selected matching damage variety or category, including normally nonsoakable magical/natural; identical sources do not double count. Vulnerability trait-src-109 adds +1 unsoakable AFTER ordinary reduction if any actual damage remains.",
       "categoryAndSubtype": "Keep original category/subtype in attack payload and Item weapon sheet, match explicit source labels with a narrow synonym table (e.g. огонь/fire, рубящий/slashing), never infer damage types from natural weapons",
@@ -90,7 +90,23 @@
       "testsAdded": 20,
       "expectedTests": 803,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Resistances-0.4.98-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Resistances-0.4.98-2026-12-01.md",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46656157472",
+      "testsPassed": 803,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.98.zip",
+      "releaseZipFiles": 376,
+      "releaseZipBytes": 13837156,
+      "releaseZipBlob": "3af000626fb1ec1f41c8823bd4e5a6233fe0bc66",
+      "releaseCommit": "30c8b114f558592cb5f9f14bb1f79b061eb61179",
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeApprovedIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      }
     }
   },
   "ownerAutomationScopeAndCombatAudit20261201": {
