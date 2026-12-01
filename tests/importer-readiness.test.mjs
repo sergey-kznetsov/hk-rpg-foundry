@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {HKContentImporter} from "../module/content/importer.js";
+import {HKContentImporter,registerImportCreationBackups} from "../module/content/importer.js";
 const load=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
 const fixtures=Object.fromEntries(["items-core","rules-core","actors-npcs","actors-creatures","content-registry"].map(n=>[n,load(n)]));
 let nextId=0;
@@ -21,7 +21,7 @@ function wrap(raw){
     ?{id:source.folder}:null,
     getFlag(ns,key){return source.flags?.[ns]?.[key];}};
 }
-function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
+function environment({activeGM=true,manualCount=4,foreignItems=[],failBackup=false,onBackup=null}={}){
   const old={game:globalThis.game,foundry:globalThis.foundry,ui:globalThis.ui,
     fetch:globalThis.fetch,Item:globalThis.Item,Actor:globalThis.Actor,
     Folder:globalThis.Folder,ChatMessage:globalThis.ChatMessage};
@@ -38,9 +38,20 @@ function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
     return {sourceActors:manualCount,createdActors,updatedActors:0,
       embeddedCreated:createdActors===0?0:11,embeddedUpdated:0,conflicts:0};
   };
+  const storage=new Map(),settingsWrites=[];
   globalThis.game={
     items,actors,folders,user:activeGM?gm:{id:"other",isGM:true},
-    users:{activeGM:gm},hk:{syncManualActors:manual}
+    users:{activeGM:gm},world:{id:"import-world"},system:{version:"0.4.98"},
+    settings:{
+      register(ns,key,cfg){storage.set(ns+"."+key,structuredClone(cfg.default));},
+      get(ns,key){return structuredClone(storage.get(ns+"."+key));},
+      async set(ns,key,v){
+        if(failBackup)throw Error("simulated import backup failure");
+        storage.set(ns+"."+key,structuredClone(v));settingsWrites.push({ns,key});
+        if(onBackup)onBackup({storage,items,actors,folders});
+      }
+    },
+    hk:{syncManualActors:manual}
   };
   globalThis.foundry={utils:{mergeObject:(a,b)=>merge(a,b),deepClone:structuredClone}};
   globalThis.ui={notifications:{warn:v=>{warns.push(v);return v;},
@@ -53,14 +64,16 @@ function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
   globalThis.Item={
     async createDocuments(entries){
       calls.push({type:"items-create",count:entries.length});
-      for(const entry of entries)items.push(wrap({...entry,_id:"new-"+(++nextId)}));
+      const made=entries.map(entry=>wrap({...entry,_id:"new-"+(++nextId)}));
+      items.push(...made);return made;
     },
     async updateDocuments(entries){calls.push({type:"items-move",count:entries.length});}
   };
   globalThis.Actor={
     async createDocuments(entries){
       calls.push({type:"actors-create",count:entries.length});
-      for(const entry of entries)actors.push(wrap({...entry,_id:"actor-"+(++nextId)}));
+      const made=entries.map(entry=>wrap({...entry,_id:"actor-"+(++nextId)}));
+      actors.push(...made);return made;
     },
     async updateDocuments(entries){calls.push({type:"actors-move",count:entries.length});}
   };
@@ -69,7 +82,8 @@ function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
     folders.push(folder);return folder;
   }};
   globalThis.ChatMessage={create:data=>calls.push({type:"chat",data})};
-  return {items,actors,folders,calls,warns,notes,restore(){
+  registerImportCreationBackups();
+  return {items,actors,folders,calls,warns,notes,storage,settingsWrites,restore(){
     for(const [k,v] of Object.entries(old)){
       if(v===undefined)delete globalThis[k];else globalThis[k]=v;
     }
@@ -283,4 +297,54 @@ test("partial Item sheets show an explicit source-readiness warning; ready equip
     assert.match(t,/\{\{#if isPartialContent\}\}/);
     assert.match(t,/PARTIAL — документная запись не завершена/);
   }
+});
+
+test("initial import persists a manifest before creating documents",async()=>{
+ const e=environment();try{
+  const p=await HKContentImporter.importItems();
+  assert.equal(p.created,459);
+  const saved=e.storage.get("hk-rpg.importCreationBackups");
+  assert.equal(saved.length,1);assert.equal(saved[0].creations.length,459);
+  assert(saved[0].creations.every(x=>x.contentId&&x.sourceKey&&Array.isArray(x.folderPath)));
+  const again=await HKContentImporter.importItems();
+  assert.equal(again.created,0);assert.equal(e.settingsWrites.length,1);
+ }finally{e.restore();}
+});
+test("failed backup prevents folders and items",async()=>{
+ const e=environment({failBackup:true});try{
+  await assert.rejects(HKContentImporter.importItems(),/simulated import backup failure/);
+  assert.equal(e.items.length,0);assert.equal(e.folders.length,0);
+ }finally{e.restore();}
+});
+test("backup readback mismatch prevents creation",async()=>{
+ const e=environment({onBackup:({storage})=>storage.set("hk-rpg.importCreationBackups",[])});try{
+  await assert.rejects(HKContentImporter.importItems(),/backup readback mismatch/);
+  assert.equal(e.folders.length,0);assert.equal(e.items.length,0);
+ }finally{e.restore();}
+});
+test("active GM handover during backup prevents creation",async()=>{
+ const e=environment({onBackup:()=>{game.users.activeGM={id:"new-gm",isGM:true};}});try{
+  const r=await HKContentImporter.importItems();
+  assert.equal(r.stopped,true);assert.equal(r.created,0);
+  assert.equal(e.folders.length,0);assert.equal(e.items.length,0);
+ }finally{e.restore();}
+});
+test("lost bulk response is not counted and repeat is idempotent",async()=>{
+ const e=environment();try{
+  const original=globalThis.Item.createDocuments;
+  globalThis.Item.createDocuments=async rows=>{await original(rows);return undefined;};
+  const r=await HKContentImporter.importItems();
+  assert.equal(r.created,0);assert.equal(r.reason,"import-create-not-confirmed");
+  assert.equal(e.items.length,459);
+  const again=await HKContentImporter.importItems();
+  assert.equal(again.created,0);assert.equal(e.items.length,459);
+ }finally{e.restore();}
+});
+test("string apply never creates records or folders",async()=>{
+ const e=environment();try{
+  assert.equal((await HKContentImporter.importItems({apply:"false"})).skipped,"invalid-apply");
+  assert.equal((await HKContentImporter.importNpcs({apply:"true"})).skipped,"invalid-apply");
+  assert.equal(e.items.length,0);assert.equal(e.folders.length,0);
+  assert.equal(e.settingsWrites.length,0);
+ }finally{e.restore();}
 });

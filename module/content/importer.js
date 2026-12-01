@@ -4,6 +4,16 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/content/importer.js
+import {migrationContext,migrationAuthorized,persistMigrationHistory,migrationBackupPresent} from "./world-migration-guards.js";
+const NS="hk-rpg",IMPORT_BACKUP_KEY="importCreationBackups";
+export function registerImportCreationBackups(){
+  game.settings.register(NS,IMPORT_BACKUP_KEY,{
+    name:"HKRPG — журнал первичного импорта",
+    hint:"До пяти журналов создания; это не полный backup мира и не разрешение на автоматическое удаление.",
+    scope:"world",config:false,type:Array,default:[]
+  });
+}
+
 const CONTENT_BASE = "systems/hk-rpg/data";
 const ITEM_SEED_FILES = ["items-core.json", "rules-core.json"];
 
@@ -349,27 +359,49 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     pending.push({copy,path:makePath(doc)});
   }
 
-  // Planning is entirely read-only: even new folders are deferred until the
-  // active GM explicitly applies the import. Existing folders never move by
-  // default, including when a source item was reorganized by the GM.
-  const partialPlanned=pending.filter(e=>e.copy.flags?.["hk-rpg"]?.contentState==="PARTIAL").length;
-  if(!apply)return {planned:pending.length,partialPlanned,created:0,
+  // Planning creates neither folders nor documents.
+  const partialPlanned=pending.filter(e=>e.copy.flags?.[NS]?.contentState==="PARTIAL").length;
+  const report={planned:pending.length,partialPlanned,created:0,
     skipped:docs.length-pending.length-conflicts,moved:0,conflicts};
-
-  let moved=0;
-  if(organizeExisting)
-    moved=await moveExistingDocuments(documentName,docs,makePath,existingByKey,folderCache);
+  if(apply!==true||!pending.length)return report;
+  if(organizeExisting)return {...report,stopped:true,reason:"folder-move-requires-separate-backup"};
+  const context=migrationContext(game);
+  if(!context)return {...report,stopped:true,reason:"active-gm-or-world-changed"};
+  const previous=game.settings.get(NS,IMPORT_BACKUP_KEY);
+  const backup={world:context.world,systemVersion:context.systemVersion,
+    createdAt:new Date().toISOString(),documentName,
+    creations:pending.map(e=>({sourceKey:e.copy.flags?.[NS]?.sourceKey??null,
+      contentId:e.copy.flags?.[NS]?.contentId??null,
+      type:e.copy.type,name:e.copy.name,folderPath:e.path??[]}))};
+  await persistMigrationHistory(game.settings,NS,IMPORT_BACKUP_KEY,previous,backup);
+  const canWrite=()=>migrationAuthorized(game,context)&&
+    migrationBackupPresent(game.settings,NS,IMPORT_BACKUP_KEY,backup);
   const creations=[];
   for(const entry of pending){
+    if(!canWrite())return {...report,stopped:true,reason:"import-authority-or-backup-changed"};
     if(entry.path?.length){
       const folder=await ensureFolderPath(documentName,entry.path,folderCache);
+      if(!canWrite())return {...report,stopped:true,reason:"import-authority-or-backup-changed"};
       entry.copy.folder=folder.id;
     }
     creations.push(entry.copy);
   }
-  if(creations.length)await cls.createDocuments(creations,{keepId:false});
-  return {planned:creations.length,partialPlanned,created:creations.length,
-    skipped:docs.length-creations.length-conflicts,moved,conflicts};
+  if(!canWrite())return {...report,stopped:true,reason:"import-authority-or-backup-changed"};
+  try{
+    const returned=await cls.createDocuments(creations,{keepId:false});
+    const rows=Array.from(returned??[]),expected=new Map(creations.map(d=>[d.flags?.[NS]?.sourceKey,d]));
+    const allConfirmed=rows.length===creations.length&&rows.every(d=>{
+      const key=d?.getFlag?.(NS,"sourceKey"),seed=expected.get(key);
+      const live=d?.id&&(collection.get?.(d.id)??Array.from(collection).find(x=>x.id===d.id));
+      return Boolean(seed&&live&&live.getFlag(NS,"contentId")===seed.flags[NS].contentId&&
+        live.type===seed.type&&live.name===seed.name);
+    })&&new Set(rows.map(d=>d.getFlag(NS,"sourceKey"))).size===rows.length;
+    return allConfirmed?{...report,created:rows.length}:
+      {...report,stopped:true,reason:"import-create-not-confirmed"};
+  }catch(error){
+    console.error("HKRPG | import creation uncertain; inspect journal before retry",error);
+    return {...report,stopped:true,reason:"import-create-uncertain",detail:String(error)};
+  }
 }
 
 async function loadAllItems() {
@@ -377,10 +409,7 @@ async function loadAllItems() {
   return {items:raws.flatMap(normalizeItems),
     indexOnly:raws.reduce((sum,raw)=>sum+indexOnlyCount(raw,"items"),0)};
 }
-function activeGM() {
-  const user=game.user,gm=game.users?.activeGM;
-  return Boolean(user?.isGM&&(!gm||gm.id===user.id));
-}
+function activeGM() {return Boolean(migrationContext(game));}
 const emptyImport=()=>({created:0,skipped:0,moved:0,conflicts:0});
 
 export const HKContentImporter = {
@@ -394,6 +423,7 @@ export const HKContentImporter = {
     return report;
   },
   async importItems({apply=true}={}) {
+    if(typeof apply!=="boolean")return {dryRun:true,skipped:"invalid-apply",created:0};
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const {items,indexOnly}=await loadAllItems();
     const result=items.length
@@ -407,6 +437,7 @@ export const HKContentImporter = {
   },
 
   async importCreatures({apply=true}={}) {
+    if(typeof apply!=="boolean")return {dryRun:true,skipped:"invalid-apply",created:0};
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const raw=await loadJson("actors-creatures.json");
     const actors=normalizeActors(raw,"creature");
@@ -419,14 +450,15 @@ export const HKContentImporter = {
   },
 
   async importNpcs({apply=true}={}) {
+    if(typeof apply!=="boolean")return {dryRun:true,skipped:"invalid-apply",created:0};
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const raw=await loadJson("actors-npcs.json");
     const actors=normalizeActors(raw,"npc");
     const result=actors.length
       ?await createMissingDocuments("Actor",actors,{folderForDoc:a=>actorFolderPath(NPC_ROOT,a),apply})
       :emptyImport();
-    // Four reviewed-but-PARTIAL source NPCs are imported through the guarded
-    // Actor/embedded Item synchronizer, never from their name-only index.
+    // Detailed NPCs use the guarded source synchronizer.
+    if(result.stopped)return result;
     const manual=game.hk?.syncManualActors;
     if(typeof manual!=="function")throw Error("HKRPG: документная синхронизация НИПов не загружена");
     const detailed=await manual({apply});
@@ -447,8 +479,11 @@ export const HKContentImporter = {
   async organizeContent() {
     if (!activeGM()) return ui.notifications.warn("Организация HKRPG доступна только активному Мастеру.");
     const items = await this.importItems();
+    if(items?.stopped)return {items,stopped:true};
     const creatures = await this.importCreatures();
+    if(creatures?.stopped)return {items,creatures,stopped:true};
     const npcs = await this.importNpcs();
+    if(npcs?.stopped)return {items,creatures,npcs,stopped:true};
     const summary = { items, creatures, npcs };
     ui.notifications.info("HKRPG: папки контента обновлены.");
     console.log("HKRPG | content organize", summary);
@@ -458,8 +493,11 @@ export const HKContentImporter = {
   async importAll() {
     if (!activeGM()) return ui.notifications.warn("Импорт HKRPG доступен только активному Мастеру.");
     const items = await this.importItems();
+    if(items?.stopped)return {items,stopped:true};
     const creatures = await this.importCreatures();
+    if(creatures?.stopped)return {items,creatures,stopped:true};
     const npcs = await this.importNpcs();
+    if(npcs?.stopped)return {items,creatures,npcs,stopped:true};
     const summary = { items, creatures, npcs };
     console.log("HKRPG | content import", summary);
     ChatMessage.create({

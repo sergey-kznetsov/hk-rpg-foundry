@@ -38,7 +38,7 @@ import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
-import { HKContentImporter } from "./content/importer.js";
+import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
 import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense} from "./ui/incoming-defense.js";
 import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
@@ -1417,6 +1417,7 @@ Hooks.once("init", () => {
   registerDocumentedEquipmentBackups();
   registerWorldContentBackups();
   registerManualActorBackups();
+  registerImportCreationBackups();
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
