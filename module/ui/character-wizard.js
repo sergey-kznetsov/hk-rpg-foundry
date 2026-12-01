@@ -9,7 +9,7 @@ const steps=[
  ["История","Внешность и прошлое"],["Проверка","Перед созданием"]
 ];
 const explain={
- trait:"Черты меняют тело, умения, Голод и свойства жука. До семи основных черт. Черты со сложными вариантами и подчёрты пока выбираются Мастером в листе.",
+ trait:"До семи основных черт; подчёрты не занимают этот лимит, но требуют родителя. Варианты Голода, конкретный выбор и социальные бонусы указываются в карточке. Черты без подтверждённого правила источника пока недоступны.",
  path:"Жук начинает с первого Ранга одного Пути. Воинский путь увеличивает максимум Выносливости, мистический — Души. Каждый Ранг добавляет Метку для амулетов.",
  primary:"Средний стартовый комплект: одно оружие либо фокусировка. Оружие уже можно использовать в бою; фокусировку надо настроить во время отдыха на известную технику.",
  secondary:"Выберите щит либо броню. Броня снижает получаемый урон, щит позволяет парировать. Износ и ограничения учитываются по реальным данным предмета.",
@@ -100,15 +100,16 @@ function stepBody(draft,templates,items,step,search){
  }
  if(step===1){
   return '<p>'+esc(explain.trait)+'</p><p><b>Выбрано основных черт: '+preview.traitCount+
-   '/7. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
+   '/7; подчерт: '+preview.subtraitCount+'. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
    '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
-   '<p class="hk-wz-note">Сложные черты не скрыты из книги, но пока не предлагаются мастером автоматически: нужны варианты, подтверждённые затраты Голода и родительские подчёрты.</p>';
+   '<p class="hk-wz-note">Черты с ненапечатанной ценой Голода или неявными родительскими правилами пока остаются для решения Мастера. После выбора варианта или родителя ограничения пересчитываются.</p>';
  }
  if(step===2){
   return '<p>'+esc(explain.path)+'</p>'+
    '<label>Найти Путь<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
-   itemList(items,draft,"path",["path"],search[step]);
+   itemList(items,draft,"path",["path"],search[step])+
+    (preview.pathSummary?'<p class="hk-wz-note"><b>Выбран: '+esc(preview.pathSummary.name)+'.</b> '+esc(preview.pathSummary.rule)+'</p>':"");
  }
  if(step===3){
   return '<p>'+esc(explain.primary)+'</p>'+
@@ -132,7 +133,7 @@ function stepBody(draft,templates,items,step,search){
  }
  return '<h3>'+esc(draft.name||"Безымянный жук")+'</h3>'+
   '<p>Размер: '+esc(templates[draft.size]?.label??"не выбран")+
-  ' · Черты: '+preview.traitCount+' / 7 · Голод: '+preview.hunger+'/'+preview.maxHunger+
+  ' · Черты: '+preview.traitCount+' / 7, подчёрты '+preview.subtraitCount+' · Голод: '+preview.hunger+'/'+preview.maxHunger+
   ' · Метки: '+preview.marksUsed+'/'+preview.marks+
   ' · Нагрузка: '+preview.carriedWeight+'/'+preview.carry+
   ' · Ранг Пути: '+preview.pathRank+' · Гео: '+preview.starterGeo+'</p>'+
@@ -162,7 +163,7 @@ export async function openCharacterWizard(HK){
   return record&&record.id===flags.contentId&&record.name===item.name&&record.type===item.type&&
    ["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(record.state);
  });
- const draft={name:"",size:"medium",traits:[],path:null,primary:null,secondary:null,charms:[],appearance:"",history:""};
+ const draft={name:"",size:"medium",traits:[],traitSelections:{},path:null,primary:null,secondary:null,charms:[],appearance:"",history:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
  const render=()=>{
@@ -190,12 +191,18 @@ export async function openCharacterWizard(HK){
    });
    html.on("keydown",".hk-wz-search",event=>{if(event.key==="Enter"){event.preventDefault();redraw();}});
    html.on("click",".hk-wz-refresh",redraw);
+   html.on("input change",".hk-wz-trait-option",event=>{
+    const id=event.currentTarget.dataset.traitId,field=event.currentTarget.dataset.option;
+    if(!draft.traits.includes(id)||!["choice","variant","social","parentId"].includes(field))return;
+    draft.traitSelections[id]={...(draft.traitSelections[id]??{}),[field]:event.currentTarget.value};
+   });
    html.on("click",".hk-wz-pick",event=>{
     const {group,id}=event.currentTarget.dataset;
     if(!catalog.some(item=>item.id===id))return;
     if(group==="trait"||group==="charm"){
      const field=group==="trait"?"traits":"charms";
      draft[field]=draft[field].includes(id)?draft[field].filter(x=>x!==id):[...draft[field],id];
+     if(group==="trait"&&!draft.traits.includes(id))delete draft.traitSelections[id];
     }else if(["path","primary","secondary"].includes(group)){
      draft[group]=draft[group]===id?null:id;
     }
@@ -212,7 +219,7 @@ export async function openCharacterWizard(HK){
     if(!accepted)return;
     creating=true;redraw();
     try{
-     const data=wizardActorData(draft,templates,catalog);
+     const data=wizardActorData(draft,templates,catalog,{makeId:()=>foundry.utils.randomID(16)});
      data.ownership={default:0,[game.user.id]:3};
      const created=await Actor.create(data,{renderSheet:false});
      if(!created)throw Error("Foundry не создала Actor");
