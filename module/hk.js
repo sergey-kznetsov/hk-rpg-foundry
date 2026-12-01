@@ -15,6 +15,7 @@ import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTo
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { physiologyTraits } from "./mechanics/physiology-traits.js";
+import {sensoryMysticTraits,facetedRange} from "./mechanics/sensory-mystic-traits.js";
 import { inspectTraitSelections } from "./mechanics/trait-selection.js";
 import { initiativeTraitDice } from "./mechanics/attribute-traits.js";
 import { isStandaloneTechnique } from "./mechanics/technique-kind.js";
@@ -583,7 +584,7 @@ export const HK = {
     const documented=w.documentRules===true;
     const grappleAttack=w.grappleAttack===true;
     const damageType = String(w.damageType ?? "physical");
-    let range = effective.range;
+    let range = facetedRange(actor,effective.range,attackKind);
     const dualMode=documented&&effective.rangedRange>0;
     const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
     const targetInitiative=targetActor?combatantFor(targetActor,targetToken)?.initiative:null;
@@ -647,7 +648,7 @@ export const HK = {
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
         if(dualMode){
           const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());
-          if(mode){statKey=mode.stat;attackKind=mode.kind;range=mode.range;}
+          if(mode){statKey=mode.stat;attackKind=mode.kind;range=facetedRange(actor,mode.range,mode.kind);}
           // The displayed distance modifier was calculated for melee. If left
           // untouched, recompute for the selected mode; otherwise honor manual modifier.
           if(rangePenalty===autoRangePenalty)rangePenalty=distSq==null?0:HK.distancePenalty(Math.max(0,distSq-range));
@@ -795,14 +796,14 @@ export const HK = {
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
     const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
-      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul")});
+      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system)});
     if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
     const updates={};
     if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
     if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
     if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
     if(Object.keys(updates).length)await actor.update(updates);
-    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
+    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.glorySoulManual?" Бледный пух: запас Души полон; +1 Душа Славы — учтите вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
     return updates;
   },
 
