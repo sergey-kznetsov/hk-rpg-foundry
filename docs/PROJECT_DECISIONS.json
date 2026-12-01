@@ -4986,7 +4986,7 @@
     "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
     "firstExecutedTranche": {
       "candidateVersion": "0.4.78",
-      "status": "SOURCE_WIZARD_CODE_ADDED_AWAITING_CI",
+      "status": "RELEASED_0_4_78_WITH_CI_SUCCESS_AND_LIVE_E2E_BLOCKED",
       "sourceTotalTraits": 131,
       "sourceSafeWizardTraits": 113,
       "requiringMasterOrSource": 18,
@@ -5006,7 +5006,24 @@
       ],
       "artUnchanged": true,
       "diceUiUnchanged": true,
-      "liveFoundryE2E": "DEFERRED_TO_EVENING"
+      "liveFoundryE2E": "DEFERRED_UNTIL_EVENING",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46615271934",
+      "testsPassed": 586,
+      "testsFailed": 0,
+      "itemCount": 459,
+      "dataReady": 41,
+      "partial": 418,
+      "approvedActiveIcons": 281,
+      "auditErrors": 0,
+      "auditWarnings": 15,
+      "zip": "dist/hk-rpg-0.4.78.zip",
+      "zipEntries": 357,
+      "zipBytes": 13726025,
+      "publicationCommit": "2a222a065e740c8511ed7f37fbf673b4b5f88dac",
+      "technicalReport": "docs/extensions/MP-06-trait-path-first-tranche-0.4.78-2026-12-01.md",
+      "firstFailedCi": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46615047695",
+      "outstandingSourceTraits": 18,
+      "nodeTestsOnly": true
     }
   }
 }
