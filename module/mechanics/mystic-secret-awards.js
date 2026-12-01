@@ -76,11 +76,12 @@ export function previewBloomSecretAward(actor,path,sourceItems=[]){
   return {...base,reason:orphans.length===1?"incomplete-grant-recover-first":"multiple-incomplete-grants",
    pending:state.pending,recoverable:orphans};
  }
+ const knownNames=new Set(Array.from(actor.items).filter(i=>i.type==="spell"&&isStandaloneTechnique(i)).map(i=>i.name));
  const known=new Set([...state.grants.map(x=>x.contentId),...Array.from(actor.items)
   .filter(i=>i.type==="spell"&&isStandaloneTechnique(i))
   .map(i=>i.flags?.["hk-rpg"]?.contentId)]);
  const options=Array.from(sourceItems??[]).filter(isBookBloomSecret)
-  .filter(i=>!known.has(i.flags["hk-rpg"].contentId))
+  .filter(i=>!known.has(i.flags["hk-rpg"].contentId)&&!knownNames.has(i.name))
   .map(i=>({value:i.flags["hk-rpg"].contentId,name:i.name,sourceItemId:i.id??null}))
   .filter((x,i,arr)=>arr.findIndex(y=>y.value===x.value)===i);
  if(!options.length)return {...base,reason:"no-eligible-source-bloom-secrets",pending:state.pending};
