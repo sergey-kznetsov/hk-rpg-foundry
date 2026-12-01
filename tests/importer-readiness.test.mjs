@@ -75,28 +75,28 @@ function environment({activeGM=true,manualCount=4,foreignItems=[]}={}){
     }
   }};
 }
-test("source fixture: 0 index-only items, 386 documented items, 73 NPC names and 89 creature names",()=>{
+test("source fixture: 0 index-only items, 410 documented items, 73 NPC names and 89 creature names",()=>{
   const structured=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="object").length+
     Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="object").length;
   const index=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="string").length+
     Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="string").length;
-  assert.equal(structured,386);
+  assert.equal(structured,410);
   assert.equal(index,0);
   assert.equal(fixtures["actors-npcs"].actors.length,73);
   assert.equal(fixtures["actors-creatures"].actors.length,89);
 });
-test("item import creates 386 source-backed records and zero guessed index-only items",async()=>{
+test("item import creates 410 source-backed records and zero guessed index-only items",async()=>{
   const e=environment();
   try{
     const result=await HKContentImporter.importItems();
-    assert.equal(result.created,386);
-    assert.equal(result.partialPlanned,345);
+    assert.equal(result.created,410);
+    assert.equal(result.partialPlanned,369);
     assert.equal(result.indexOnly,0);
     assert.equal(result.conflicts,0);
-    assert.equal(e.items.length,386);
+    assert.equal(e.items.length,410);
     assert(e.items.every(i=>i.type&&i.getFlag("hk-rpg","sourceKey")&&i.getFlag("hk-rpg","contentId")));
     assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="DATA_READY").length,41);
-    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,345);
+    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,369);
     assert(e.items.every(i=>i.system?.source));
     assert(e.items.some(i=>i.name==="Талисман"&&i.type==="focus"));
     assert(e.items.some(i=>i.name==="Сырые растения"&&i.type==="consumable"));
@@ -139,7 +139,7 @@ test("item import creates 386 source-backed records and zero guessed index-only 
     const second=await HKContentImporter.importItems();
     assert.equal(second.created,0);
     assert.equal(second.indexOnly,0);
-    assert.equal(e.items.length,386);
+    assert.equal(e.items.length,410);
   }finally{e.restore();}
 });
 test("name-only creatures remain index entries, no fake Actor or folder created",async()=>{
@@ -226,7 +226,7 @@ test("one-click import summary differentiates documented content from the index"
     await HKContentImporter.importAll();
     const call=e.calls.find(c=>c.type==="chat");
     assert(call);
-    assert.match(call.data.content,/из них PARTIAL: 345/);
+    assert.match(call.data.content,/из них PARTIAL: 369/);
     assert.match(call.data.content,/индекс без полных данных: 0/);
     assert.match(call.data.content,/индекс без статблоков: 89/);
     assert.match(call.data.content,/индекс без статблоков: 69/);
@@ -239,8 +239,8 @@ test("previewImportContent is side-effect-free, including folders and embedded N
   try{
     const preview=await HKContentImporter.previewAll();
     assert.equal(preview.dryRun,true);
-    assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[386,0,4]);
-    assert.equal(preview.items.partialPlanned,345);
+    assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[410,0,4]);
+    assert.equal(preview.items.partialPlanned,369);
     assert.deepEqual([preview.items.indexOnly,preview.creatures.indexOnly,preview.npcs.indexOnly],[0,89,69]);
     assert.equal(e.items.length,0);
     assert.equal(e.actors.length,0);
@@ -263,7 +263,7 @@ test("registry row removal prevents orphan item import instead of inventing an I
       return fetchOriginal(url);
     };
     const result=await HKContentImporter.importItems();
-    assert.equal(result.created,385);
+    assert.equal(result.created,409);
     assert(result.conflicts>=1);
     assert(!e.items.some(i=>i.type==="weapon"&&i.name==="Гвоздь"));
     assert(e.items.every(i=>i.getFlag("hk-rpg","contentId")));

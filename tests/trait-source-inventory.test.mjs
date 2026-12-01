@@ -14,7 +14,7 @@ test("printed trait inventory tracks all nine sections and existing source IDs",
  const known=index.entries.filter(e=>e.status==="EXISTING_PARTIAL");
  const missing=index.entries.filter(e=>e.status==="SOURCE_INDEXED_NOT_IMPORTED");
  assert.equal(known.length,rules.items.trait.length);
- assert.equal(missing.length,73);
+ assert.equal(missing.length,49);
  assert.equal(new Set(index.entries.map(e=>norm(e.name))).size,index.count);
  assert.equal(new Set(index.entries.map(e=>e.indexId)).size,index.count);
  for(const e of known){

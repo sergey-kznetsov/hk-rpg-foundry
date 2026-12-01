@@ -151,7 +151,9 @@
           "warnings": [],
           "hungerComplete": true,
           "carryBonus": 0,
-          "bodyWeightBonus": 0
+          "bodyWeightBonus": 0,
+          "largeStomach": false,
+          "hibernating": false
         }
       },
       "combat": {
@@ -455,7 +457,9 @@
       "effects": [],
       "notes": "",
       "manualResolution": false,
-      "foodRules": {},
+      "foodRules": {
+        "dietCategory": ""
+      },
       "sourceLocator": "",
       "potionRules": {},
       "weightClass": "",

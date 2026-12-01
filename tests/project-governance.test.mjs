@@ -161,17 +161,17 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  assert.equal(rule.allItemsNotOnlyIllustrated,true);
  assert.equal(rule.noInventedFields,true);
  assert.equal(rule.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
- assert.equal(rule.checkpoints.documentedItems,386);
+ assert.equal(rule.checkpoints.documentedItems,410);
  assert.equal(rule.checkpoints.approvedIllustratedItems,281);
  assert.equal(rule.checkpoints.dataReady,41);
- assert.equal(rule.checkpoints.partial,345);
+ assert.equal(rule.checkpoints.partial,369);
  assert.equal(rule.checkpoints.foundryVerified,false);
  assert.equal(c.runtimeRules.allBookApplicableItemFieldsRequired,true);
  assert.equal(c.runtimeRules.explicitBookPageCheckRequired,true);
  const report=execFileSync(process.execPath,["scripts/audit_all_item_fields.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(report,/"explicitCount":386/);
+ assert.match(report,/"explicitCount":410/);
  assert.match(report,/"illustrated":281/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -231,13 +231,13 @@ test("all 15 book Paths have rank-by-rank full descriptions and exact source pag
  assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.foundryVerified,false);
 });
 
-test("release restores source fields for all 386 source-backed Item types",async()=>{
+test("release restores source fields for all 410 source-backed Item types",async()=>{
  const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
  assert.equal(selected.approved,281);
- assert.equal(selected.targets.size,386);
- assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,386);
+ assert.equal(selected.targets.size,410);
+ assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,410);
  const manifest=json("system.json");
  assert.equal(manifest.version,c.releaseVersion);
  assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
