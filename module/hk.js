@@ -12,6 +12,7 @@ import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
+import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { physiologyTraits } from "./mechanics/physiology-traits.js";
@@ -663,6 +664,13 @@ export const HK = {
     const damageType = String(w.damageType ?? "physical");
     let range = facetedRange(actor,effective.range,attackKind);
     const dualMode=documented&&effective.rangedRange>0;
+    const pathAttackCandidates=[
+      ...pathAttackStatChoices(actor,{kind:attackKind,baseStat:statKey,weight:effective.weight,
+        weaponTypes:effective.weaponTypes,grapple:grappleAttack}),
+      ...(dualMode?pathAttackStatChoices(actor,{kind:"ranged",baseStat:"grace",
+        weight:effective.weight,weaponTypes:effective.weaponTypes,grapple:grappleAttack}):[])
+    ];
+    const pathStatChoices=[...new Map(pathAttackCandidates.map(choice=>[choice.pathName,choice])).values()];
     const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
     const targetInitiative=targetActor?combatantFor(targetActor,targetToken)?.initiative:null;
     const conditionalRerolls=lowerInitiativeRerolls(w,ownInitiative,targetInitiative);
@@ -687,6 +695,7 @@ export const HK = {
     let confirmed = false;
     let grappleAtReach=distSq!=null&&distSq>1;
     let confirmedBeast=false;
+    let selectedPathAttackStat="";
 
     const content = `
       <div class="hk-dialog-help">
@@ -698,7 +707,8 @@ export const HK = {
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${effective.rangedRange} кл.)</option></select></div>`:""}
-       ${effective.beastDamageBonus?`<div class="form-group"><label>Цель — Зверь (подтвердил мастер, +${effective.beastDamageBonus} к урону)</label><input id="hkBeastTarget" type="checkbox"/></div>`:""}
+       ${pathStatChoices.length?`<div class="form-group"><label>Способность Пути: характеристика атаки</label><select id="hkPathAttackStat"><option value="">Обычная характеристика оружия</option>${pathStatChoices.map(choice=>`<option value="${esc(choice.pathName)}">${esc(choice.label)}</option>`).join("")}</select><small>Действует только для соответствующего режима и веса оружия. Выбор добровольный.</small></div>`:""}
+      ${effective.beastDamageBonus?`<div class="form-group"><label>Цель — Зверь (подтвердил мастер, +${effective.beastDamageBonus} к урону)</label><input id="hkBeastTarget" type="checkbox"/></div>`:""}
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы: ${conditionalRerolls?"доступен для текущей цели":"не подтверждён; требуется Target и значения Инициативы в трекере"}.</p>`:""}
@@ -719,6 +729,7 @@ export const HK = {
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
+        selectedPathAttackStat=String(html.find("#hkPathAttackStat").val()??"");
          if(effective.beastDamageBonus)confirmedBeast=html.find("#hkBeastTarget").is(":checked");
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
@@ -734,6 +745,14 @@ export const HK = {
     });
 
     if(!confirmed)return;
+    let chosenPathStat=null;
+    if(selectedPathAttackStat){
+      const eligible=pathAttackStatChoices(actor,{kind:attackKind,baseStat:statKey,
+        weight:effective.weight,weaponTypes:effective.weaponTypes,grapple:grappleAttack});
+      chosenPathStat=eligible.find(choice=>choice.pathName===selectedPathAttackStat)??null;
+      if(!chosenPathStat)return ui.notifications.warn("Способность Пути не подходит для выбранного режима или веса оружия. Выносливость не потрачена.");
+      statKey=chosenPathStat.statKey;
+    }
     if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend = stamTax + invested;
@@ -749,7 +768,7 @@ export const HK = {
     const { roll, succ: initialSucc } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
+      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
