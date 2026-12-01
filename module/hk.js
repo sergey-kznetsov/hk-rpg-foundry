@@ -204,8 +204,8 @@ export const HK = {
     const d = Math.max(0, Math.floor(Number(dice) || 0));
     const roll = await (new Roll(d > 0 ? `${d}d6` : "0")).evaluate();
     const succ = HK.countSuccesses(roll,successAt);
-    await roll.toMessage({ speaker, flavor: `${flavor} | успехов: ${succ}` });
-    return { roll, succ };
+    const message=await roll.toMessage({ speaker, flavor: `${flavor} | успехов: ${succ}` });
+    return { roll, succ, message };
   },
 
   async rerollOneFailureFromHalf({ roll, speaker, label }) {
@@ -974,7 +974,7 @@ export const HK = {
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier+conditionalTraitModifiers(actor).attackDice;
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
 
-    const { roll, succ: initialSucc } = await HK.rollPool({
+    const { roll, succ: initialSucc, message: attackRollMessage } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
       flavor: `Атака ${weapon.name}${usedLongShot?" (Праща: Длинный выстрел, штраф −"+usedLongShot.penalty+")":""}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
@@ -1027,7 +1027,7 @@ export const HK = {
     // distance/initiative reference, never a permanent damage recipient.
     const targetUuid = "";
 
-    await ChatMessage.create({
+    const attackCard=await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackerUuid:actor.uuid,attackerTokenUuid:attackerToken?.document?.uuid??null,
         declaredRange:range,measuredDistance:distSq,rangePenalty,
@@ -1061,6 +1061,13 @@ export const HK = {
         </div>
       </div>`
     });
+    // Foundry's ordinary dice total is also right-clickable: link the
+    // initial Roll.toMessage to this resolved attack card by explicit ID.
+    // Failing to attach the optional link never invalidates the attack roll.
+    if(attackRollMessage?.setFlag&&attackCard?.id){
+      try{await attackRollMessage.setFlag("hk-rpg","attackCardMessageId",attackCard.id);}
+      catch(error){console.warn("HKRPG | could not link native dice total to attack card",error?.message);}
+    }
 
     return { roll, succ, damage: rawDamage, targetActor };
   },
