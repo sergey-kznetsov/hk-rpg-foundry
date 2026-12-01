@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.90",
+  "releaseVersion": "0.4.91",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -5348,10 +5348,10 @@
       "releaseCommit": "8d3e710c2ce1aa09a312be1c7632e2f2d599d59b"
     },
     "ninthExecutedTranche": {
-      "candidateVersion": "0.4.90",
-      "status": "GOVERNANCE_OWNER_AMENDMENT_SYNC_CI_PENDING_E2E_BLOCKED",
+      "candidateVersion": "0.4.91",
+      "status": "GOVERNANCE_RELEASE_CONTRACT_FIX_CI_PENDING_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 35, 57-59, 67",
-      "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.90-2026-12-01.md",
+      "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md",
       "scope": "read-only player-visible preview of Sling Long Shot doubling for source Bloom Charge mystery, 1-2 Target tokens",
       "implemented": [
         "source-verified Bloom Charge spell & Sling/Bloom Paths",
@@ -5373,13 +5373,13 @@
       "verification": "PENDING",
       "releaseZip": "PENDING",
       "failedCandidate": {
-        "version": "0.4.89",
+        "version": "0.4.90",
         "status": "CI_FAILED_NO_RELEASE_ZIP",
-        "run": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46630563266",
+        "run": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46631097609",
         "tests": 708,
-        "pass": 707,
-        "fail": 1,
-        "issue": "owner's new MASTER_PLAN.md amendment changed the git blob while governance test still pinned previous immutable SHA"
+        "pass": 708,
+        "fail": 0,
+        "issue": "post-test scripts/check_project_contract.mjs expected the outdated owner MASTER_PLAN SHA"
       },
       "failedCandidates": [
         {
@@ -5399,13 +5399,23 @@
           "pass": 707,
           "fail": 1,
           "issue": "owner's new MASTER_PLAN.md amendment changed the git blob while governance test still pinned previous immutable SHA"
+        },
+        {
+          "version": "0.4.90",
+          "status": "CI_FAILED_NO_RELEASE_ZIP",
+          "run": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46631097609",
+          "tests": 708,
+          "pass": 708,
+          "fail": 0,
+          "issue": "post-test scripts/check_project_contract.mjs expected the outdated owner MASTER_PLAN SHA"
         }
       ],
       "ownerMasterPlanAddendum": {
         "sourceCommit": "ccf671f12e52b2e8f0e9f3aed34070507b81e0de",
         "gitBlobSha": "575f235008a6a54ff659e4a7a296b39e46daf470",
         "handled": "update governance test and decision hash without rewriting OWNER MASTER_PLAN"
-      }
+      },
+      "extraGovernanceRegressionTests": 1
     }
   }
 }

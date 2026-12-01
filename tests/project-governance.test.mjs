@@ -20,6 +20,13 @@ test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including c
  assert.match(text("MASTER_PLAN.md"),/MP-00/);
  assert.equal(c.masterPlan.immutableExceptSeparateExplicitOwnerDecision,true);
 });
+test("standalone release contract pins the current owner-approved MASTER_PLAN addendum",()=>{
+ const check=text("scripts/check_project_contract.mjs");
+ assert.match(check,/575f235008a6a54ff659e4a7a296b39e46daf470/);
+ assert.doesNotMatch(check,/0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9/);
+ assert.match(check,/AUDIT-013–016/);
+});
+
 test("each project chat has a fixed repo-first bootstrap including the source books",()=>{
  const docs=[
   text("AGENTS.md"),
