@@ -140,3 +140,54 @@ test("public wizard entry point and Foundry sheet control exist, dice subsystem 
  assert(!ui.includes("game.settings.set("));
  assert(!ui.includes("new Roll("));
 });
+
+test("owner campaign profile defaults to one simple weapon, no charms and permits no armor",()=>{
+ const draft={...base(),startMode:"campaign",charms:[],secondary:null,skipSecondary:true};
+ const p=wizardDraftPreview(draft,templates,catalog);
+ assert.equal(p.valid,true,p.errors.join("; "));
+ assert.equal(p.starterGeo,100);
+ assert.equal(p.starterWeaponMaxPrice,100);
+ assert.equal(p.starterCharms,"none");
+ assert.equal(p.secondaryRequired,false);
+ const data=wizardActorData(draft,templates,catalog);
+ assert.equal(data.system.currency.geo,100);
+ assert.equal(data.items.length,2); // Path and weapon, no starter armor or charm
+ assert(data.items.every(i=>i.type!=="armor"&&i.type!=="charm"));
+ assert.equal(data.system.pools.satiety.max,10);
+});
+test("simple campaign cannot choose expensive weapon or free charms and needs explicit no-armor choice",()=>{
+ const draft={...base(),startMode:"campaign",charms:[],secondary:null,skipSecondary:true};
+ const rich=lookup("weapon",i=>i.system.price>100);
+ assert(rich);
+ draft.primary=rich.id;
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("ограничению цены")));
+ draft.primary=weapon.id;draft.charms=[one.id];
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("приобретаются в игре")));
+ draft.charms=[];draft.skipSecondary=false;
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("Подтвердите старт без брони")));
+ draft.secondary=armor.id;draft.skipSecondary=true;
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("одновременно")));
+});
+test("source medium recommendation remains available as a separate GM world mode",()=>{
+ const draft={...base(),startMode:"book-medium"};
+ assert.equal(wizardDraftPreview(draft,templates,catalog).valid,true);
+ const high=lookup("weapon",i=>i.system.price>100&&i.system.price<300);
+ draft.primary=high.id;
+ assert.equal(wizardDraftPreview(draft,templates,catalog).valid,true,
+  wizardDraftPreview(draft,templates,catalog).errors.join("; "));
+ draft.secondary=null;
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("Выберите броню")));
+});
+test("seven traits remain the book's upper limit, not a mandatory number",()=>{
+ const draft={...base(),startMode:"campaign",charms:[],secondary:null,skipSecondary:true,traits:[]};
+ const p=wizardDraftPreview(draft,templates,catalog);
+ assert.equal(p.traitCount,0);
+ assert.equal(p.valid,true,p.errors.join("; "));
+ const ui=read("module/ui/character-wizard.js"),sheet=read("templates/actor-bug-sheet.hbs");
+ assert(ui.includes("до СЕМИ основных черт"));
+ assert(ui.includes("Что такое Голод и Сытость"));
+ assert(sheet.includes("Как работает Голод и Сытость"));
+ assert(ui.includes("data-field=\"skipSecondary\""));
+ const hk=read("module/hk.js");
+ assert(hk.includes('game.settings.register("hk-rpg","wizardStartMode"'));
+});
