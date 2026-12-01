@@ -107,7 +107,9 @@ test("Foundry integration uses per-turn tax and no manual field",()=>{
  assert.match(hk,/const taxPreview=documented\?previewAttackTurnTax\(actor,game\.combat,attackerToken\)/);
  assert.match(hk,/sameAttackTurnTax\(taxPreview,rechecked\)/);
  assert.match(hk,/pendingAttackStamina/);
- assert.match(hk,/update\["flags\.hk-rpg\.turnAttackTax"\]=rechecked\.record/);
+ assert.match(hk,/planAttackDebitWrite\(available,spend/);
+ assert.match(hk,/turnRecord:documented&&rechecked\.writeCounter\?rechecked\.record:null/);
+ assert.match(hk,/if\(Object\.keys\(update\)\.length\)\{/);
  assert.match(hk,/endedAttackTurnRecords\(combat\)/);
  assert.doesNotMatch(hk,/id="hkTurnTax"/);
  assert.doesNotMatch(hk,/stamTax\+=/);
