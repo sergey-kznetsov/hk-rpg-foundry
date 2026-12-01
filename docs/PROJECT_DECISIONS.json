@@ -4043,32 +4043,24 @@
     "ownerDecision": "Использовать GitHub Actions для единой проверки и упаковки существующих предметов при смене версии; не расходовать минуты на рутинные push.",
     "workflowsEnabledOnlyForControlledRelease": true,
     "lastControlledRelease": {
-      "version": "0.4.63",
+      "version": "0.4.64",
       "workflow": "HKRPG controlled release",
-      "runId": 46579520042,
-      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46579520042",
+      "runId": 46589017634,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46589017634",
       "status": "SUCCESS",
-      "testsPassed": 451,
+      "testsPassed": 460,
       "testsFailed": 0,
       "itemFieldAudit": {
-        "documented": 386,
+        "documented": 410,
         "illustrated": 281,
         "errors": 0,
         "warnings": 12
       },
-      "zipPath": "dist/hk-rpg-0.4.63.zip",
-      "zipBytes": 13458766,
-      "zipBlobSha": "f644a7d8aa3cfeaa91d5096d8b86d1caf42dca08",
-      "sourceFilesInZip": 343,
-      "releaseCommit": "7f7e870c1146a98a8212fcdd1d06032f6b8353d4"
-    },
-    "pendingControlledRelease": {
-      "version": "0.4.64",
-      "status": "REQUESTED_NOT_VERIFIED",
-      "sourceCommit": "a073e6dfbae3db8478ab755d42b403e4e33f378c",
-      "previousVerifiedVersion": "0.4.63",
       "zipPath": "dist/hk-rpg-0.4.64.zip",
-      "foundryVerified": false
+      "zipBytes": 13516460,
+      "zipBlobSha": "05b68b67bdd333ccf704c22b8c316a503944d431",
+      "sourceFilesInZip": 344,
+      "releaseCommit": "30c8f93e65fef758500b6d525043f1a42900fccc"
     }
   },
   "itemDescriptionContract": {
@@ -4266,10 +4258,10 @@
         "bookVerifiedPathRankDescriptions": 45,
         "unprintedTraitBaseHunger": 7
       },
-      "stagingStatus": "RELEASE_0.4.63_SUCCESS_451_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
+      "stagingStatus": "RELEASE_0.4.64_SUCCESS_460_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "Запрошен единый контролируемый выпуск 0.4.64: 24 физиологические черты, 82/131, 410 Item / 369 PARTIAL, 281 утверждённая иконка. Проверить CI и ZIP. Далее 6 черт чувств и 4 мистические черты (с. 22–23), контекстная механика и согласование 49 новых иконок. Последний проверенный ZIP 0.4.63.",
+      "openWork": "ZIP 0.4.64 подтверждён: 460/460 тестов, 410 Item, 281 утверждённая иконка, 369 PARTIAL, 0 структурных ошибок, 12 предупреждений (7 неподтверждённых базовых цен Голода, 1 отсутствующий локатор, 4 неизвестных редкости). 82/131 черт, природные 26/26, характеристики 22/22, разум 10/10, физиология 24/24. Далее 6 черт чувств и 4 мистические черты (с. 22–23), тело, движение, природная защита; контекстные эффекты и согласование 49 новых иконок. Живая проверка мира и обновление Foundry — владелец.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4360,7 +4352,7 @@
           }
         ],
         "importedNew": 49,
-        "status": "PHYSIOLOGY_SEEDS_STAGED",
+        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_PARTIAL_SEEDS_RELEASED",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4426,7 +4418,7 @@
         "testsPassed": 451
       },
       "physiologyImplementation": {
-        "status": "RELEASE_0.4.64_REQUESTED_NOT_VERIFIED",
+        "status": "RELEASE_0.4.64_SUCCESS_460_TESTS_ZIP_PUBLISHED",
         "sourcePages": "18–21",
         "newIds": [
           "trait-0059",
@@ -4477,7 +4469,9 @@
           "situational penalties and song",
           "mushrooms and special foods"
         ],
-        "selectionProtected": true
+        "selectionProtected": true,
+        "zipVersion": "0.4.64",
+        "testsPassed": 460
       }
     }
   }
