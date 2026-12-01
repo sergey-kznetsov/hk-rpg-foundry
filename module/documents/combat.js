@@ -2,10 +2,16 @@
 // Foundry VTT 13 Combat Tracker initiative: sum Grace d6, NOT default d20.
 // Route native tracker / roll-all / roll-NPC controls through HK's recorded
 // initiative workflow, preserving token identity and ownership.
+import {linkedCombatSceneId,combatMatchesSelection} from "../mechanics/group-initiative-combat.js";
 export class HKCombat extends Combat {
  async rollInitiative(ids,options={}){
-  if(game.combat?.id!==this.id){
-   ui.notifications.warn("Фарлум: откройте сражение для инициативы на активной сцене.");
+  const stillViewed=()=>Boolean(
+   (game.combats?.viewed?.id===this.id||game.combat?.id===this.id)&&
+   canvas?.scene?.id&&
+   (!linkedCombatSceneId(this)||linkedCombatSceneId(this)===canvas.scene.id)
+  );
+  if(!stillViewed()){
+   ui.notifications.warn("Фарлум: выберите сражение на текущей сцене в трекере боя.");
    return this;
   }
   const idsList=Array.isArray(ids)?ids:[ids];
@@ -29,16 +35,21 @@ export class HKCombat extends Combat {
     });
     if(!confirm)continue;
    }
-   if(game.combat?.id!==this.id||!combatant.isOwner||!combatant.actor.isOwner){
+   if(!stillViewed()||!combatant.isOwner||!combatant.actor.isOwner){
     ui.notifications.warn("Фарлум: сражение или права изменились; повторите бросок.");
     break;
    }
    const sourceToken=canvas?.tokens?.get?.(combatant.tokenId) ??
     combatant.token?.object??null;
    const safeToken=sourceToken?.actor?.uuid===combatant.actor.uuid?sourceToken:null;
+   if(!safeToken||!combatMatchesSelection(this,canvas.scene.id,[safeToken])){
+    ui.notifications.warn("Фарлум: токен участника отсутствует на текущей сцене; инициатива не изменена.");
+    continue;
+   }
    try{
     const outcome=await game.hk?.rollInitiative?.(combatant.actor,{
-     sourceToken:safeToken,combatantOverride:combatant
+     sourceToken:safeToken,combatantOverride:combatant,combatOverride:this,
+     saveGuard:stillViewed
     });
     if(!outcome?.saved)ui.notifications.warn(
      "Фарлум: инициатива не подтверждена в трекере. Проверьте участника.");
