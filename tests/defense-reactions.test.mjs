@@ -112,9 +112,10 @@ test("GM verifier rejects invented success totals, duplicate indices and tampere
 });
 test("integration declares target after roll, verifies owned reaction and leaves HP to active GM",()=>{
  const repo=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- const hk=repo("module/hk.js"),ui=repo("module/ui/incoming-defense.js");
+ const hk=repo("module/hk.js"),ui=repo("module/ui/incoming-defense.js"),
+  defenseAction=repo("module/actions/defense-action.js");
  assert(hk.includes("resolveRecordedDefense(targetActor,message,payload)"));
- assert(hk.includes("verifyDefenseRolls(answer.rolls??[],response,p.rerolls)"));
+ assert(defenseAction.includes("verifyDefenseRolls(rolls, response, plan.rerolls)"));
  assert(hk.includes("hk-attack-reaction-number"));
  assert(hk.includes("defaultYes:false"));
  assert(ui.includes("openAttackReactionMenu"));

@@ -18,6 +18,16 @@ const statusLabels = {
 };
 const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
+function statusLabel(action) {
+  if (action?.kind === "defense" && action.status === "awaiting-resolution") return "ожидает решения Мастера";
+  if (action?.kind === "defense" && action.status === "applied") return "защита учтена";
+  return statusLabels[action?.status] ?? action?.status;
+}
+
+function costLabel(action) {
+  return action?.costs?.deferred ? (action.costs.committed ? "Подтверждённая стоимость" : "Стоимость при подтверждении") : "Стоимость";
+}
+
 function dataset(attributes = {}) {
   return Object.entries(attributes).map(([key, value]) => ` data-${esc(key)}="${esc(value)}"`).join("");
 }
@@ -40,11 +50,11 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
   return `<div class="hk-chat-card hk-action-card" data-hk-action-kind="${esc(action?.kind)}" data-hk-action-id="${esc(action?.id)}">
     <header class="hk-action-card__header">
       <h3>${esc(title)}</h3>
-      <span class="hk-action-card__status">${esc(statusLabels[action?.status] ?? action?.status)}</span>
+      <span class="hk-action-card__status">${esc(statusLabel(action))}</span>
     </header>
     <div class="hk-action-card__meta">
-      <span><b>Стоимость:</b> ${esc(costs.join(", ") || "без расхода")}</span>
-      <span><b>Цель:</b> ${esc(target)}</span>
+      <span><b class="hk-action-card__cost-label">${esc(costLabel(action))}:</b> ${esc(costs.join(", ") || "без расхода")}</span>
+      ${action?.kind === "defense" ? "" : `<span><b>Цель:</b> ${esc(target)}</span>`}
       ${resolutions ? `<span><b>Подтверждённых последствий:</b> ${resolutions}</span>` : ""}
     </div>
     <div class="hk-action-card__body">${bodyHtml}</div>
@@ -59,7 +69,10 @@ export function bindActionChatCard(message, html, handlers = {}) {
   const action = actionFromMessage(message);
   if (!root || !action) return;
   for (const label of root.querySelectorAll(".hk-action-card__status")) {
-    label.textContent = statusLabels[action.status] ?? action.status;
+    label.textContent = statusLabel(action);
+  }
+  for (const label of root.querySelectorAll(".hk-action-card__cost-label")) {
+    label.textContent = costLabel(action) + ":";
   }
   for (const control of root.querySelectorAll("[data-hk-action]")) {
     if (control.dataset.hkVisibility === "gm" && !globalThis.game?.user?.isGM) {

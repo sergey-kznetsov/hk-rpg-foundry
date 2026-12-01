@@ -46,7 +46,7 @@ import { HKContentImporter,registerImportCreationBackups } from "./content/impor
 import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
-import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
+import {checkRecordedDefense} from "./actions/defense-action.js";
 import {commitActionCost,actionMessageFlag,actionFromMessage,recordActionResolution} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
@@ -254,7 +254,7 @@ export const HK = {
       + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
-  async applyAttackDamageToActor(targetActor, payload = {}) {
+  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null} = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if(!validateDamageInput(payload))return ui.notifications.warn("Некорректная величина урона, стоимость защиты или ID операции.");
     const operationContext=damageOperationContext(game,targetActor);
@@ -319,6 +319,8 @@ export const HK = {
         (plan.reason??"stale-pool-snapshot")+"). Повторите после проверки Мастера.");
     if(damageAlreadyApplied(targetActor,payload.messageId))
       return ui.notifications.warn("Урон из этой карточки уже применён.");
+    if(beforeWrite&&!beforeWrite())
+      return ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
     const update={...plan.updates};
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     try{await targetActor.update(update);}
@@ -341,6 +343,16 @@ export const HK = {
       if(!receipt.ok){
         console.warn("HKRPG | damage applied but action receipt was not confirmed",receipt.reason);
         ui.notifications.warn("Урон применён, но статус карточки не подтверждён. Не повторяйте урон; проверьте запасы цели.");
+      }
+    }
+    if(defenseReply){
+      const receipt=await recordActionResolution(defenseReply,{
+        targetUuid:targetActor.uuid,outcome:"defense-applied",settleDeferredCost:true,
+        details:{attackMessageId:payload.messageId,staminaSpent:defenseCost}
+      });
+      if(!receipt.ok){
+        console.warn("HKRPG | defense payment saved but action receipt was not confirmed",receipt.reason);
+        ui.notifications.warn("Защита учтена в запасах, но карточка ответа не обновилась. Проверьте запасы цели.");
       }
     }
 
@@ -421,52 +433,8 @@ export const HK = {
   // No second roll, silent cost or automatic movement. On invalid data, fail
   // closed rather than silently applying the attack.
   async resolveRecordedDefense(targetActor,message,payload){
-    const candidates=Array.from(game.messages??[]).filter(m=>{
-      const f=m.getFlag?.("hk-rpg","defenseResponse");
-      return f?.attackMessageId===message.id&&f.targetUuid===targetActor.uuid;
-    });
-    if(!candidates.length)return {kind:"none"};
-    if(candidates.length!==1)return {kind:"invalid",reason:"multiple-replies"};
-    const answer=candidates[0],response=answer.getFlag("hk-rpg","defenseResponse");
-    const action=actionFromMessage(message);
-    if(action?.id&&response.actionId!==action.id)
-      return {kind:"invalid",reason:"action-mismatch"};
-    const author=answer.author??game.users?.get?.(answer.user?.id??answer.user);
-    if(!author||!targetActor.testUserPermission?.(author,"OWNER"))
-      return {kind:"invalid",reason:"reply-not-owner"};
-    if(response.attackSuccesses!==payload.successes||
-       !Number.isSafeInteger(response.invested)||response.invested<0)
-      return {kind:"invalid",reason:"stale-attack-or-investment"};
-    const request={method:response.method,shieldId:response.shieldId,
-      weaponId:response.weaponId,invested:response.invested};
-    const p=defenseReactionPreview(targetActor,payload,request);
-    if(!p.allowed||p.cost!==response.cost||p.dice!==response.dice)
-      return {kind:"invalid",reason:"reaction-no-longer-available"};
-    if(p.cost>n(targetActor.system?.pools?.stam?.value))
-      return {kind:"invalid",reason:"stamina-changed"};
-    let successes=0;
-    if(response.method==="none"){
-      if(response.successes!==0||response.cost!==0||(answer.rolls?.length??0)!==0)
-       return {kind:"invalid",reason:"malformed-decline"};
-    }else if(p.dice===0){
-      if((answer.rolls?.length??0)!==0||response.successes!==0)
-       return {kind:"invalid",reason:"malformed-zero-dice"};
-    }else{
-      if(answer.rolls?.[0]?.terms?.find?.(t=>Array.isArray(t?.results))?.results?.length!==p.dice)
-       return {kind:"invalid",reason:"wrong-dice-pool"};
-      const verified=verifyDefenseRolls(answer.rolls??[],response,p.rerolls);
-      if(verified===null||verified!==response.successes)
-       return {kind:"invalid",reason:"unverified-defense-roll"};
-      successes=verified;
-    }
-    const calculated=resolvedParryDamage({baseDamage:payload.baseDamage,
-      attackSuccesses:payload.successes,parrySuccesses:successes,
-      attackerInvestment:payload.invested,capBonus:payload.damageCapBonus,
-      cruel:["shield","weapon"].includes(response.method)&&payload.cruel===true,
-      defenderExtraStamina:["shield","weapon"].includes(response.method)?response.invested:0});
-    return {kind:"resolved",payload:{...payload,amount:calculated.amount,
-      degradeArmor:calculated.remaining>0&&payload.degradeArmor,
-      defenseCost:p.cost},successes,method:response.method};
+    return checkRecordedDefense({actor:targetActor,attackMessage:message,
+      attack:payload,messages:game.messages,users:game.users});
   },
 
   async handleChatDamageButton(button, message) {
@@ -477,6 +445,8 @@ export const HK = {
     const saved=message.getFlag("hk-rpg","attackDamage");
     if(!saved)return ui.notifications.warn("Старая карточка атаки. Сделайте новый бросок.");
     const payload={...saved,messageId:message.id};
+    const attackSnapshot=JSON.stringify(saved);
+    const attackActionId=actionFromMessage(message)?.id??null;
 
     const mode = button.dataset.mode ?? "stored";
     let actors = [];
@@ -532,7 +502,23 @@ export const HK = {
           resolved=payload;
         }
         if(!resolved||typeof resolved!=="object"||!Number.isFinite(resolved.amount))continue;
-        results.push(await HK.applyAttackDamageToActor(actor,resolved));
+        const replySnapshot=JSON.stringify(recorded.response);
+        const beforeWrite=()=>{
+          const live=game.messages?.get?.(message.id);
+          if(!live||JSON.stringify(live.getFlag("hk-rpg","attackDamage"))!==attackSnapshot||
+             (actionFromMessage(live)?.id??null)!==attackActionId)return false;
+          const current=checkRecordedDefense({actor,attackMessage:live,attack:payload,
+            messages:game.messages,users:game.users});
+          return current.kind===recorded.kind&&current.reply?.id===recorded.reply?.id&&
+            JSON.stringify(current.response)===replySnapshot;
+        };
+        if(!beforeWrite()){
+          ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
+          continue;
+        }
+        results.push(await HK.applyAttackDamageToActor(actor,resolved,{
+          beforeWrite,defenseReply:recorded.reply
+        }));
       }
       finally{pendingDamage.delete(lock);}
     }

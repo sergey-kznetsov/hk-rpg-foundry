@@ -49,7 +49,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
    penalty-rangedPenalty));
   return {...base,allowed:true,invested:invest,cost:baseCost+invest,dice,
    rerolls:nat(effectiveStatHalf(actor,"pow")),weaponId:weapon.id,
-   description:"Парирование оружием: Мощь + Качество; каждая дополнительно вложенная Выносливость даёт 2 кубика, максимум вложений равен Качеству. Дистанционные атаки: −1 кубик."};
+   description:"Парирование оружием: Мощь. Каждая дополнительно вложенная Выносливость даёт 2 кубика, максимум вложений равен Качеству. Дистанционные атаки: −1 кубик."};
  }
  if(method==="shield"){
   if(attack.parryable!==true)return {...base,reason:"unparryable",description:"Площадные атаки и некоторые заклинания нельзя парировать обычным щитом."};

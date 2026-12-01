@@ -2,13 +2,13 @@
 // MP-07: defender-owned reaction prompt linked to the attack ChatMessage.
 // A reply records d6 dice and choice; only active GM can confirm resulting damage.
 import {availableDefenseMethods,defenseReactionPreview} from "../mechanics/defense-reactions.js";
+import {damageAlreadyApplied} from "../mechanics/damage-transaction.js";
+import {actionFromMessage,actionMessageFlag} from "../actions/action-engine.js";
+import {renderActionChatCard} from "../actions/action-chat-card.js";
+import {defenseResponses,rollDefenseAction} from "../actions/defense-action.js";
 import {requestCounterattackApproval} from "./counterattack-approval.js";
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pending=new Set();
-const responseFor=(msg,id)=>Array.from(game.messages??[]).some(m=>{
- const v=m.getFlag?.("hk-rpg","defenseResponse");
- return v?.attackMessageId===msg.id&&v?.targetUuid===id;
-});
 function mustUseGM(actor){
  if(!game.user?.isGM)return false;
  return Array.from(game.users??[]).some(user=>user.active&&!user.isGM&&
@@ -86,10 +86,19 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   return null;
  }
  if(!actor?.isOwner||mustUseGM(actor))return null;
- if(pending.has(message.id)||responseFor(message,actor.uuid))return null;
+ const key=message.id+":"+actor.uuid;
+ const attackId=actionFromMessage(message)?.id??null;
+ const attackSnapshot=JSON.stringify(attack);
+ const responseIsOpen=()=>{
+  const live=typeof game.messages?.get==="function"?game.messages.get(message.id):message;
+  return Boolean(live&&JSON.stringify(live.getFlag("hk-rpg","attackDamage"))===attackSnapshot&&
+   (actionFromMessage(live)?.id??null)===attackId&&actor.isOwner&&!mustUseGM(actor)&&
+   !damageAlreadyApplied(actor,message.id)&&!defenseResponses(game.messages,message.id,actor.uuid).length);
+ };
+ if(pending.has(key)||!responseIsOpen())return null;
  const methods=availableDefenseMethods(actor,attack);
  if(!methods.length)return null;
- pending.add(message.id);
+ pending.add(key);
  try{
   const stamina=Math.max(0,Number(actor.system?.pools?.stam?.value)||0);
   if(preferredMethod&&!methods.some(m=>m.value===preferredMethod)){
@@ -121,47 +130,33 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
    }
   });
   if(!answer)return null;
-  const latest=actor.system?.pools?.stam?.value;
-  const plan=defenseReactionPreview(actor,attack,answer);
-  if(!plan.allowed||!Number.isSafeInteger(answer.invested)||answer.invested<0||
-      plan.cost>latest){
-   ui.notifications.warn("Защита недоступна: "+(plan.reason??"изменилось состояние жука")+". Повторите выбор.");
+  if(!responseIsOpen())return null;
+  const rolled=await rollDefenseAction({
+   actor,attackMessage:message,attack,request:answer,
+   tokenUuid:targetToken?.document?.uuid??(resolved?.actor?resolved.uuid:null),
+   evaluate:dice=>(new Roll(dice+"d6")).evaluate()
+  });
+  if(!rolled.ok){
+   ui.notifications.warn("Защита недоступна: "+rolled.reason+". Повторите выбор.");
    return null;
   }
-  if(responseFor(message,actor.uuid))return null;
-  const rolls=[],rerollIndices=[];
-  if(answer.method!=="none"&&plan.dice>0){
-   const roll=await(new Roll(plan.dice>0?plan.dice+"d6":"0")).evaluate();
-   rolls.push(roll);
-   const values=HK._resultsFromRoll(roll);
-   const failures=values.map((v,i)=>({v,i})).filter(x=>x.v<5).sort((a,b)=>a.v-b.v||a.i-b.i);
-   for(const {i}of failures.slice(0,plan.rerolls)){
-    rolls.push(await(new Roll("1d6")).evaluate());
-    rerollIndices.push(i);
-   }
+  const {action,rolls,plan,response}=rolled;
+  const current=defenseReactionPreview(actor,attack,answer);
+  if(!responseIsOpen()||!current.allowed||current.dice!==plan.dice||
+     current.cost!==plan.cost||current.rerolls!==plan.rerolls){
+   ui.notifications.warn("Ответ защиты изменился или атака уже разрешена.");
+   return null;
   }
-  const results=rolls[0]?HK._resultsFromRoll(rolls[0]):[];
-  const final=[...results];
-  rerollIndices.forEach((idx,j)=>{final[idx]=Math.max(final[idx],HK._resultsFromRoll(rolls[j+1])[0]);});
-  const successes=final.filter(v=>v>=5).length;
-  const response={attackMessageId:message.id,targetUuid:actor.uuid,method:answer.method,
-   actionId:message.getFlag?.("hk-rpg","action")?.id??null,
-   shieldId:answer.method==="shield"?answer.shieldId:null,
-   weaponId:answer.method==="weapon"?answer.weaponId:null,
-   invested:answer.method==="none"?0:answer.invested,
-   cost:plan.cost,dice:plan.dice,rerollIndices,successes,
-   attackSuccesses:attack.successes};
-  const content='<div class="hk-chat-card"><h3>Защита: '+escape(actor.name)+'</h3>'+
-   '<p>'+escape(answer.method==="none"?"Отказывается от реакции":answer.method==="dodge"?"Уклонение":answer.method==="weapon"?"Парирование оружием":"Парирование щитом")+
-   '. Защита '+successes+' успех(ов) против '+attack.successes+' успехов атаки.</p>'+
-   '<p>Выносливость к списанию при подтверждении Мастером: '+plan.cost+
-   '. Урон и состояние пока не изменены.</p>'+
-   (answer.method==="dodge"?'<p>При движении на клетку учитывайте Дисбаланс; это действие подтверждается Мастером отдельно.</p>':"")+'</div>';
+  const label={none:"Отказ от защиты",dodge:"Уклонение",weapon:"Парирование оружием",shield:"Парирование щитом"}[response.method];
+  const content=renderActionChatCard({action,title:"Защита: "+actor.name,
+   bodyHtml:'<p>'+escape(label)+'. Успехи защиты: '+response.successes+
+    '. Успехи атаки: '+response.attackSuccesses+'.</p>',
+   notes:response.method==="dodge"?["Перемещение на клетку и Дисбаланс разрешает Мастер."]:[]});
   await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content,rolls,
-   flags:{"hk-rpg":{defenseResponse:response}}});
+   flags:{"hk-rpg":{action:actionMessageFlag(action),defenseResponse:response}}});
   ui.notifications.info("Ответ защиты отправлен в чат. Мастер применит результат.");
   return response;
- }finally{pending.delete(message.id);}
+ }finally{pending.delete(key);}
 }
 // No automatic target binding or popup on the attacker's roll. Defenders
 // choose to respond from the chat result (including touch-friendly button).

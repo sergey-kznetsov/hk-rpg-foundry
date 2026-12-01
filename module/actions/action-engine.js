@@ -15,7 +15,7 @@ const ACTION_PHASES = new Set([
   "completed", "applied", "cancelled", "failed"
 ]);
 const costLocks = new Set();
-const resolutionLocks = new Set();
+const resolutionWrites = new Map();
 
 const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
 const now = () => new Date().toISOString();
@@ -78,7 +78,7 @@ export function beginAction({ kind, actor, item = null, user = null, target = {}
       mode: String(target.mode ?? "none"),
       sceneId: target.sceneId ?? null,
       referenceTokenUuid: target.referenceTokenUuid ?? null,
-      selectedUuid: null
+      selectedUuid: target.selectedUuid ?? null
     },
     costs: { values: {}, committed: false },
     parameters: {},
@@ -94,12 +94,12 @@ export function beginAction({ kind, actor, item = null, user = null, target = {}
 /**
  * Store the confirmed dialog choices and calculated HKRPG costs.
  */
-export function configureAction(action, { costs = {}, parameters = {}, context = {} } = {}) {
+export function configureAction(action, { costs = {}, parameters = {}, context = {}, deferCost = false } = {}) {
   const normalized = normalizeCosts(costs);
   if (!normalized) return fail("invalid-cost");
   const moved = transition(action, "prepared", "configured");
   if (!moved.ok) return moved;
-  action.costs = { values: normalized, committed: false };
+  action.costs = { values: normalized, committed: false, ...(deferCost ? { deferred: true } : {}) };
   action.parameters = clone(parameters) ?? {};
   action.context = { ...(action.context ?? {}), ...(clone(context) ?? {}) };
   return { ok: true, action };
@@ -112,6 +112,7 @@ export function configureAction(action, { costs = {}, parameters = {}, context =
  */
 export async function commitActionCost(action, { perform, confirm, lockKey = null } = {}) {
   if (action?.status !== "configured") return fail("action-not-configured");
+  if (action.costs?.deferred) return fail("cost-is-deferred");
   if (typeof perform !== "function" || typeof confirm !== "function") return fail("invalid-commit-adapter");
   const key = lockKey ?? `${action.actorUuid}:${action.kind}`;
   if (!key || costLocks.has(key)) return fail("action-in-progress");
@@ -151,7 +152,8 @@ export async function commitActionCost(action, { perform, confirm, lockKey = nul
 
 /** Store resolved dice/result data without applying consequences. */
 export function resolveAction(action, result = {}) {
-  const moved = transition(action, COST_PHASE, "resolved");
+  const expected = action?.costs?.deferred ? "configured" : COST_PHASE;
+  const moved = transition(action, expected, "resolved");
   if (!moved.ok) return moved;
   action.result = clone(result) ?? {};
   return { ok: true, action };
@@ -180,18 +182,25 @@ export function actionFromMessage(message) {
  * remain authoritative for damage idempotency; this receipt is chat state and
  * deliberately never substitutes for the Actor readback guard.
  */
-export async function recordActionResolution(message, { targetUuid, outcome, userId = null, details = {} } = {}) {
-  const current = actionFromMessage(message);
-  if (!current) return { ok: true, legacy: true };
-  if (!targetUuid || !outcome) return fail("invalid-resolution");
-  const key = `${message.id}:${current.id}:${targetUuid}:${outcome}`;
-  if (resolutionLocks.has(key)) return fail("resolution-in-progress");
-  const existing = Array.isArray(current.resolutions) ? current.resolutions : [];
-  if (existing.some(row => row?.targetUuid === targetUuid && row?.outcome === outcome)) {
-    return { ok: true, duplicate: true, action: current };
-  }
-  resolutionLocks.add(key);
-  try {
+export async function recordActionResolution(message, {
+  targetUuid, outcome, userId = null, details = {}, settleDeferredCost = false
+} = {}) {
+  const initial = actionFromMessage(message);
+  if (!initial) return { ok: true, legacy: true };
+  if (!message.id || !targetUuid || !outcome) return fail("invalid-resolution");
+  const key = message.id;
+  const previous = resolutionWrites.get(key);
+  const write = async () => {
+    const messages = globalThis.game?.messages;
+    const liveMessage = typeof messages?.get === "function" ? messages.get(message.id) : message;
+    const current = actionFromMessage(liveMessage);
+    if (current?.id !== initial.id) return fail("action-changed");
+    const existing = Array.isArray(current.resolutions) ? current.resolutions : [];
+    if (existing.some(row => row?.targetUuid === targetUuid && row?.outcome === outcome)) {
+      return { ok: true, duplicate: true, action: current };
+    }
+    if (!["awaiting-resolution", "applied"].includes(current.status)) return fail("action-not-awaiting-resolution");
+    if (Boolean(current.costs?.deferred) !== settleDeferredCost) return fail("cost-settlement-mismatch");
     const next = clone(current);
     next.resolutions = [...existing, {
       targetUuid,
@@ -200,18 +209,24 @@ export async function recordActionResolution(message, { targetUuid, outcome, use
       details: clone(details) ?? {},
       at: now()
     }];
+    if (settleDeferredCost) next.costs.committed = true;
     next.status = "applied";
     next.updatedAt = now();
-    await message.setFlag("hk-rpg", "action", next);
-    const saved = actionFromMessage(message);
-    const confirmed = saved?.resolutions?.some(row =>
+    await liveMessage.setFlag("hk-rpg", "action", next);
+    const saved = actionFromMessage(liveMessage);
+    const confirmed = saved?.id === initial.id && saved.resolutions?.some(row =>
       row?.targetUuid === targetUuid && row?.outcome === outcome
-    );
+    ) && (!settleDeferredCost || saved.costs?.committed === true);
     return confirmed ? { ok: true, action: saved } : fail("resolution-write-unconfirmed");
+  };
+  const pending = Promise.resolve(previous).then(write, write);
+  resolutionWrites.set(key, pending);
+  try {
+    return await pending;
   } catch (error) {
     return fail("resolution-write-uncertain", { error });
   } finally {
-    resolutionLocks.delete(key);
+    if (resolutionWrites.get(key) === pending) resolutionWrites.delete(key);
   }
 }
 
