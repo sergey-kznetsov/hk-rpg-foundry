@@ -32,11 +32,11 @@ test("all 420 existing book-backed Item seeds, including unillustrated records, 
  assert.equal(all.targets.size,420);
  const noArt=[...all.targets.entries()]
   .filter(([key])=>!chosen.targets.has(key)).map(([key,target])=>({key,...target}));
- assert.equal(noArt.length,129);
+ assert.equal(noArt.length,139);
  const plan=planning({items:noArt.map(old),actors:[]});
  assert.equal(plan.approved,281);
  assert.equal(plan.eligible,420);
- assert.equal(plan.planned,129);
+ assert.equal(plan.planned,139);
  assert(plan.operations.every(op=>String(op.patch["system.description"]??"").trim()));
  assert(!plan.conflicts.some(v=>v.reason==="unproven-identity"));
 });
