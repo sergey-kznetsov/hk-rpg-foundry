@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 классификация конфликтов, двухтокенная офлайн-регрессия боя без миграций; 0.4.103.",
-  "version": "0.4.103",
+  "description": "HKRPG Foundry 13: MP-03 боевые исправления — атака без цели, меню защиты из чата, экипировка в бою, инициатива трекера и группы; 0.4.104.",
+  "version": "0.4.104",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.103.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.104.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
