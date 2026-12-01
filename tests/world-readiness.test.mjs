@@ -193,3 +193,27 @@ test("GM shareable API never logs raw conflicts or changes world documents",asyn
   console.log=prior.log;
  }
 });
+
+test("MP03: 1044 field-plan conflicts are NOT automatically 1044 broken descriptions",()=>{
+ const r=inspectWorldReadiness(registry,seeds,{items:[],actors:[]},{templates});
+ r.migration.descriptions.conflicts=Array.from({length:1044},(_,i)=>({
+  reason:i<920?"custom-rule-field-preserved":i<1020?"custom-description-preserved":"unproven-identity",
+  documentId:"PRIVATE_WORLD_ID_"+i,
+  current:"PRIVATE CAMPAIGN RULE VALUE",
+  path:i<920?"system.attack.quality":"system.description"
+ }));
+ r.migration.icons.conflicts=[
+  {reason:"custom-art-preserved",img:"PRIVATE_PORTRAIT_URL"},
+  {reason:"unknown-private-reason",img:"PRIVATE_PORTRAIT_URL"}
+ ];
+ const sum=summarizeWorldReadiness(r);
+ assert.equal(sum.migration.descriptions.conflicts,1044);
+ assert.equal(sum.migration.descriptions.reasonCounts["custom-rule-field-preserved"],920);
+ assert.equal(sum.migration.descriptions.reasonCounts["custom-description-preserved"],100);
+ assert.equal(sum.migration.descriptions.reasonCounts["unproven-identity"],24);
+ assert.equal(sum.migration.icons.reasonCounts["custom-art-preserved"],1);
+ assert.equal(sum.migration.icons.reasonCounts.other,1);
+ for(const privateText of ["PRIVATE_WORLD_ID","PRIVATE CAMPAIGN RULE","PRIVATE_PORTRAIT_URL","unknown-private-reason"]){
+  assert.equal(JSON.stringify(sum).includes(privateText),false);
+ }
+});
