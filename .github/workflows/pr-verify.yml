@@ -1,5 +1,7 @@
 name: HKRPG pull request verification
 on:
+  push:
+    branches: [fix/mp03-qa-blockers-2026-12-01]
   pull_request:
     branches: [main]
 permissions:
