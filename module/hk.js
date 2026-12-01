@@ -40,7 +40,7 @@ import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
 import {openCharacterWizard} from "./ui/character-wizard.js";
-import {openIncomingDefense} from "./ui/incoming-defense.js";
+import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
@@ -853,7 +853,7 @@ export const HK = {
     const content = `
       <div class="hk-dialog-help">
         <p><b>${esc(actor.name)}</b> атакует: <b>${esc(weapon.name)}</b>.</p>
-        <p>Цель: <b>${targetActor ? esc(targetActor.name) : "не выбрана"}</b>. ${targetActor ? "Кнопка применения урона будет привязана к этой цели." : "Урон можно будет применить из чата к выбранному или Target-токену."}</p>
+        <p><b>Цель не закрепляется за броском.</b> ${targetActor ? "Текущий Target «"+esc(targetActor.name)+"» используется только для оценки расстояния." : "Можно бросить без Target, затем объявить цель."} Защищающийся откроет меню правой кнопкой мыши по числу успехов в чате.</p>
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
       </div>
@@ -1010,15 +1010,19 @@ export const HK = {
     const {cap:addCap,extra:addDamage,amount:rawDamage}=attackDamage(baseDamage,succ,invested,effective.damageCapBonus);
     const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
     const degradeArmor = attackSixes>0;
-    const targetUuid = targetActor?.uuid ?? "";
-    const targetButton = targetActor ? `<button type="button" class="hk-chat-apply-damage" data-mode="stored" data-target-uuid="${esc(targetUuid)}" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести сохранённой цели: ${esc(targetActor.name)}</button>` : "";
+    // The target is declared AFTER the roll. A preliminary Target is only a
+    // distance/initiative reference, never a permanent damage recipient.
+    const targetUuid = "";
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackWeaponWeight:effective.weight}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackerUuid:actor.uuid,attackerTokenUuid:attackerToken?.document?.uuid??null,
+        declaredRange:range,measuredDistance:distSq,rangePenalty,
+        attackWeaponWeight:effective.weight}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
-        <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        <p><b>Попадание:</b> <button type="button" class="hk-attack-reaction-number" title="ПКМ: объявить цель и выбрать реакцию" aria-label="Открыть меню реакции на ${succ} успехов">${succ}</button> успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        <p>Защищающийся: нажмите <b>правой кнопкой на число успехов</b> (или кнопку «Ответить на атаку»), выберите своего жука и действие. Мастер применяет урон после реакции.</p>
         ${usedLongShot?`<p>Праща «Длинный выстрел»: исходная дальность ${usedLongShot.originalRange}, удвоенная ${usedLongShot.extendedRange}, измеренный штраф −${usedLongShot.penalty} куб. (за ${usedLongShot.extraSquares} дополнительн. клеток).</p>`:""}
         ${slingBullseye.bonus?`<p>Праща, Ранг 3 «В яблочко»: ${slingBullseye.sixes} шестёрок дают дополнительно ${slingBullseye.bonus} успех(ов). Базовый бросок: ${standardSucc}; итог: ${succ}.</p>`:""}
         ${ignoreArmorAbsorb?"<p>Бонусы Впитывания и перебросы от брони не действуют; собственный Панцирь цели сохраняется.</p>":""}
@@ -1036,10 +1040,9 @@ export const HK = {
         ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}${damageSubtype?"; разновидность "+esc(damageSubtype):""}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
-          ${targetUuid?'<button type="button" class="hk-chat-defend">Защититься (владелец цели)</button>':""}
-          <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
+          <button type="button" class="hk-attack-reaction-open">Ответить на атаку</button>
+          <button type="button" class="hk-chat-apply-damage" data-mode="choose">Мастер: применить к объявленной цели</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="choose-parry">Парировать щитом (выбрать цель)</button>
-          ${targetButton}
           <button type="button" class="hk-chat-apply-damage" data-mode="targeted" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести текущим Target-целям</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="controlled" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести выбранному токену</button>
         </div>
