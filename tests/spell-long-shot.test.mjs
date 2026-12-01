@@ -83,7 +83,7 @@ test("two separate targets receive individual penalties rather than one invented
  assert.deepEqual(p.targets.map(x=>x.penalty),[0,2]);
  assert.equal(p.maxPenalty,2);
  assert.match(p.targetChoiceNote,/Мастер определяет первую/);
- assert.match(p.resolutionNote,/встречной проверк/);
+ assert.match(p.resolutionNote,/встречная проверка/);
  assert.equal(p.manualOnly,true);
 });
 test("one beyond doubling invalidates preview even when another is in original range",()=>{
