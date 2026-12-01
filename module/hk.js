@@ -14,6 +14,7 @@ import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrap
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
+import {previewSlingLongShot} from "./mechanics/sling-long-shot.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { physiologyTraits } from "./mechanics/physiology-traits.js";
@@ -683,6 +684,8 @@ export const HK = {
     if (attackerToken && targetToken) distSq = HK.getSquaresBetween(attackerToken, targetToken);
     const autoExtra = distSq == null ? 0 : Math.max(0, distSq - range);
     const autoRangePenalty = HK.distancePenalty(autoExtra);
+    const longShotOption=previewSlingLongShot(actor,{kind:dualMode?"ranged":attackKind,
+      baseRange:dualMode?facetedRange(actor,effective.rangedRange,"ranged"):range,distance:distSq});
 
     const surcharge = Math.max(0, n(actor.system?.derived?.staminaSurcharge));
     let stamTax = Math.max(0, (documented?0:n(weapon.system?.cost?.stamTax)) + surcharge);
@@ -697,6 +700,8 @@ export const HK = {
     let grappleAtReach=distSq!=null&&distSq>1;
     let confirmedBeast=false;
     let selectedPathAttackStat="";
+    let requestedLongShot=false;
+    let usedLongShot=null;
 
     const content = `
       <div class="hk-dialog-help">
@@ -709,6 +714,7 @@ export const HK = {
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${effective.rangedRange} кл.)</option></select></div>`:""}
        ${pathStatChoices.length?`<div class="form-group"><label>Способность Пути: характеристика атаки</label><select id="hkPathAttackStat"><option value="">Обычная характеристика оружия</option>${pathStatChoices.map(choice=>`<option value="${esc(choice.pathName)}">${esc(choice.label)}</option>`).join("")}</select><small>Действует только для соответствующего режима и веса оружия. Выбор добровольный.</small></div>`:""}
+      ${longShotOption.eligible?`<div class="form-group"><label>Праща, «Длинный выстрел»: до ${longShotOption.extendedRange} клеток (обычно ${longShotOption.originalRange}); штраф −${longShotOption.penalty} куб. измерен автоматически</label><input id="hkLongShot" type="checkbox"/><small>Только дистанционный режим оружия; при выборе точный штраф ставится автоматически, без ручного снижения.</small></div>`:""}
       ${effective.beastDamageBonus?`<div class="form-group"><label>Цель — Зверь (подтвердил мастер, +${effective.beastDamageBonus} к урону)</label><input id="hkBeastTarget" type="checkbox"/></div>`:""}
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
@@ -731,6 +737,7 @@ export const HK = {
         if(documented)stamTax+=Math.max(0,Math.floor(n(html.find("#hkTurnTax").val())));
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
         selectedPathAttackStat=String(html.find("#hkPathAttackStat").val()??"");
+        requestedLongShot=html.find("#hkLongShot").is(":checked");
          if(effective.beastDamageBonus)confirmedBeast=html.find("#hkBeastTarget").is(":checked");
         if(documented&&html.find("#hkAfterMove").is(":checked"))baseDamage+=Math.max(0,n(w.afterMoveDamageBonus));
         if(documented)baseDamage+=gripDamageBonus(w,html.find("#hkTwoHands").is(":checked"));
@@ -754,6 +761,13 @@ export const HK = {
       if(!chosenPathStat)return ui.notifications.warn("Способность Пути не подходит для выбранного режима или веса оружия. Выносливость не потрачена.");
       statKey=chosenPathStat.statKey;
     }
+    if(requestedLongShot){
+      const longShotCheck=previewSlingLongShot(actor,{kind:attackKind,baseRange:range,distance:distSq});
+      if(!longShotCheck.eligible)return ui.notifications.warn("Длинный выстрел недоступен для выбранного режима и расстояния: "+longShotCheck.reason+". Выносливость не потрачена.");
+      usedLongShot=longShotCheck;
+      range=longShotCheck.extendedRange;
+      rangePenalty=longShotCheck.penalty;
+    }
     if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend = stamTax + invested;
@@ -769,7 +783,7 @@ export const HK = {
     const { roll, succ: initialSucc } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `Атака ${weapon.name}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
+      flavor: `Атака ${weapon.name}${usedLongShot?" (Праща: Длинный выстрел, штраф −"+usedLongShot.penalty+")":""}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
     });
 
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
@@ -824,6 +838,7 @@ export const HK = {
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        ${usedLongShot?`<p>Праща «Длинный выстрел»: исходная дальность ${usedLongShot.originalRange}, удвоенная ${usedLongShot.extendedRange}, измеренный штраф −${usedLongShot.penalty} куб. (за ${usedLongShot.extraSquares} дополнительн. клеток).</p>`:""}
         ${slingBullseye.bonus?`<p>Праща, Ранг 3 «В яблочко»: ${slingBullseye.sixes} шестёрок дают дополнительно ${slingBullseye.bonus} успех(ов). Базовый бросок: ${standardSucc}; итог: ${succ}.</p>`:""}
         ${ignoreArmorAbsorb?"<p>Бонусы Впитывания и перебросы от брони не действуют; собственный Панцирь цели сохраняется.</p>":""}
         ${weapon.system?.flags?.provokesAdjacent?"<p>Провоцируемая атака соседнего противника: проверить вручную.</p>":""}
