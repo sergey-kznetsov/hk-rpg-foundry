@@ -34,7 +34,8 @@ test("battle resolution keeps the original actor and token through confirmation 
 
 test("combat equipment uses viewed encounter to enforce manual Speed action",()=>{
  const hk=text("module/hk.js");
- assert.match(hk,/const equipmentCombat=\(\)=>combatForAttacker\(/);
+ assert.match(hk,/const equipmentCombat=\(\)=>globalThis\.canvas\?\.scene\?\.id/);
+ assert.match(hk,/\?combatForAttacker\(\{actor,/);
  assert.match(hk,/const plan=planEquipmentToggle\(item,actor,\{combat:equipmentCombat\(\)\}\)/);
  assert.match(hk,/const again=planEquipmentToggle\(item,actor,\{combat:equipmentCombat\(\)\}\)/);
 });
