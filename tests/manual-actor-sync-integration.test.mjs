@@ -42,7 +42,9 @@ class Collection extends Array{
 let counter=0;
 class ActorDoc extends ItemDoc{
   constructor(raw){
-    super(raw);this.items=Collection.from(raw.items??[],x=>new ItemDoc(x));
+    super(raw);this.items=Collection.from(raw.items??[],x=>new ItemDoc({
+      ...x,_id:x._id??"created-item-"+(++counter)
+    }));
     delete this.raw.items;this.embeddedCreates=[];this.embeddedUpdates=[];
   }
   toObject(){return {...clone(this.raw),items:Array.from(this.items,i=>i.toObject())};}
