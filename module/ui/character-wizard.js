@@ -111,12 +111,14 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
    '<p class="hk-wz-note">Стартовый комплект: <b>'+esc(preview.starterLabel)+'</b>. Его выбирает Мастер в настройках мира. Черты изменят начальный Голод, но не дают автоматических бесплатных предметов.</p>';
  }
  if(step===1){
-  return '<p>'+esc(explain.trait)+'</p><details class="hk-wz-hunger-help"><summary>Что такое Голод и Сытость? (книга, с. 8)</summary>'+
+  return '<p>'+esc(explain.trait)+'</p><p><b>Лимит этой кампании: '+preview.traitLimit+
+   ' основных черт.</b> В книге предел 7, Мастер может установить меньше.</p>'+
+   '<details class="hk-wz-hunger-help"><summary>Что такое Голод и Сытость? (книга, с. 8)</summary>'+
    '<p><b>Голод</b> — потребность жука в пище, а не количество еды у него в животе. Итоговый Голод = показатель размера + сумма черт; нельзя превышать предел размера. Можно выбрать меньше семи черт.</p>'+
    '<p><b>Сытость</b> — отдельный запас еды в организме. Её обычный максимум — большее из 10 и Голода. При продолжительном отдыхе жук теряет Сытость, равную большему из 10 и Голода (черты могут менять правило).</p>'+
    '<p>Сытость 0 или выше: нормальный отдых. От −1 до −50: восстанавливается лишь половина Души. Ниже −50: также −1 к основным характеристикам. Ниже −100: жук погибает. Точные эффекты могут меняться чертами.</p></details>'+
    '<p><b>Выбрано основных черт: '+preview.traitCount+
-   '/7; подчерт: '+preview.subtraitCount+'. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
+   '/'+preview.traitLimit+'; подчерт: '+preview.subtraitCount+'. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
    '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
    traitStepWarnings(preview,draft,items)+
@@ -164,7 +166,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
  }
  return '<h3>'+esc(draft.name||"Безымянный жук")+'</h3>'+
   '<p>Размер: '+esc(templates[draft.size]?.label??"не выбран")+
-  ' · Черты: '+preview.traitCount+' / 7, подчёрты '+preview.subtraitCount+' · Голод: '+preview.hunger+'/'+preview.maxHunger+
+  ' · Черты: '+preview.traitCount+' / '+preview.traitLimit+', подчёрты '+preview.subtraitCount+' · Голод: '+preview.hunger+'/'+preview.maxHunger+
   ' · Метки: '+preview.marksUsed+'/'+preview.marks+
   ' · Нагрузка: '+preview.carriedWeight+'/'+preview.carry+
   ' · Ранг Пути: '+preview.pathRank+' · Гео: '+preview.starterGeo+'</p>'+
@@ -203,11 +205,14 @@ export async function openCharacterWizard(HK){
    !catalog.some(allowed=>allowed.id===item.id)&&wizardBlockedTraitReason(item));
  // World configuration is GM-controlled; a player cannot grant themselves
  // the higher-value starter simply by changing the wizard form.
- let startMode="campaign";
- try{const configured=game.settings?.get?.("hk-rpg","wizardStartMode");
+ let startMode="campaign",traitLimit=5;
+ try{
+  const configured=game.settings?.get?.("hk-rpg","wizardStartMode");
   if(wizardStartPolicy(configured))startMode=configured;
- }catch(error){ /* registered setting is unavailable in older test harnesses */ }
- const draft={name:"",size:"medium",startMode,traits:[],traitSelections:{},path:null,
+  const cap=game.settings?.get?.("hk-rpg","wizardCampaignTraitLimit");
+  if(Number.isSafeInteger(cap)&&cap>=1&&cap<=7)traitLimit=cap;
+ }catch(error){ /* registered settings unavailable in older test harnesses */ }
+ const draft={name:"",size:"medium",startMode,traitLimit,traits:[],traitSelections:{},path:null,
   primary:null,secondary:null,skipSecondary:false,charms:[],appearance:"",history:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
