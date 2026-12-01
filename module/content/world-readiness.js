@@ -6,6 +6,7 @@ import {collectExplicitItems} from "./library-sync.js";
 import {sourceDescriptionTargets,planApprovedDescriptionRestore} from "./approved-description-plan.js";
 import {planApprovedIconRepair} from "./approved-icon-plan.js";
 import {summarizeWorldReadiness} from "./world-readiness-summary.js";
+import {buildLocalConflictReview} from "./world-conflict-review.js";
 const DATA="systems/hk-rpg/data/";
 
 function sourceReviewQueue(registry,seeds) {
@@ -99,7 +100,8 @@ async function read(name) {
  if(!res.ok)throw Error("HKRPG preflight: "+name+" "+res.status);
  return res.json();
 }
-export async function previewWorldReadiness({summaryOnly=false}={}) {
+export async function previewWorldReadiness({summaryOnly=false,localConflicts=false}={}) {
+ if(summaryOnly&&localConflicts)throw Error("HKRPG: conflicting readiness modes");
  if(!globalThis.game?.user?.isGM||
     (game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
   return {dryRun:true,skipped:"not-active-gm",writeOperations:0};
@@ -112,6 +114,8 @@ export async function previewWorldReadiness({summaryOnly=false}={}) {
  const world={items:Array.from(game.items,i=>i.toObject(true)),
   actors:Array.from(game.actors,a=>a.toObject(true))};
  const report=inspectWorldReadiness(registry,{"items-core":items,"rules-core":rules},world,{templates});
+ // The local review intentionally includes names/IDs; never log or publish it.
+ if(localConflicts)return buildLocalConflictReview(report,world);
  if(summaryOnly){
   const summary=summarizeWorldReadiness(report);
   console.log("HKRPG | shareable read-only world readiness summary",summary);
