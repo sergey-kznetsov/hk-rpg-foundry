@@ -573,6 +573,7 @@ export const HK = {
 
   async rollWeaponAttack(actor, weapon, { sourceToken = null } = {}) {
     if (!actor || !weapon) return ui.notifications.warn("Нужны жук и оружие.");
+    if(weapon.type==="weapon"&&weapon.system?.equipped!==true)return ui.notifications.warn("Сначала экипируйте оружие на листе персонажа.");
     if(!actor.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     if(actor.system?.derived?.character?.encumbrance==="blocked")return ui.notifications.warn("Превышена удвоенная Нагрузка. Сначала разгрузите жука.");
     const targets = Array.from(game.user.targets ?? []);
