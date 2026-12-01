@@ -1,6 +1,6 @@
 # MP-03 — устранение дефектов Foundry 13, 2026-12-01
 
-Статус: **CANDIDATE / LIVE RECHECK REQUIRED / MP-03 NOT DONE**.
+Статус: **0.4.101 RELEASED / 956 NODE PASS / LIVE FOUNDRY RECHECK REQUIRED / MP-03 NOT DONE**.
 
 Основание: QA-прогон системы 0.4.100 в Foundry VTT 13 build 347, мир `hn`, отчёт `MP03-QA-Report.md` пользователя. Этот документ фиксирует именно исправления исходного кода, не заменяет повторное UI-тестирование.
 
@@ -29,6 +29,6 @@
 
 Регрессия MP03-01 теперь проверяет два последовательных UI-вызова с фактическим заполненным миром: 141 запланированная карточка, 318 пропущенных, отсутствие записей.
 
-Статус: `0.4.101 RELEASE_CANDIDATE / LIVE_FOUNDRY_RECHECK_REQUIRED`. Кандидат не считается установленным или опубликованным до SUCCESS полной сборки ZIP и проверки точного URL из `system.json`.
+**Контролируемый выпуск завершён:** [Actions #46703831779](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46703831779) SUCCESS, **956/956 Node-тестов**, 0 ошибок; аудит 459 source-backed Item (41 DATA_READY / 418 PARTIAL), 281 одобренная иконка, 15 нерешённых книжных фактов. [ZIP 0.4.101](https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.101.zip): **384 файла / 13 907 235 байт**, опубликован коммитом [`96df792`](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/96df792a82a6d2a2f741d66434a07f0885e6faac). Приёмка в реальной Foundry 13 после обновления ещё не выполнялась.
 
 В `hn` остаются 11 блокеров и 1044 конфликта описаний с неустановленными документными причинами. Не выполнять миграцию/импорт/восстановление этого мира без отдельного архива, read-only разбора и согласования владельца.
