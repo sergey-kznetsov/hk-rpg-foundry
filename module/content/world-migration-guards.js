@@ -3,6 +3,20 @@
 // Client readback and active GM checks do not constitute a server transaction.
 import {readPath,equal} from "./sync-plan.js";
 const isRecord=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+// One browser client must not overlap any first-party world migration,
+// even when each entry point has its own local running flag.
+let worldMutation=null;
+export function acquireWorldMutation(owner){
+  if(typeof owner!=="string"||!owner||worldMutation!==null)return null;
+  worldMutation=owner;
+  let released=false;
+  return ()=>{
+    if(released)return false;
+    released=true;
+    if(worldMutation===owner)worldMutation=null;
+    return true;
+  };
+}
 export function migrationContext(game){
   const u=game?.user,gm=game?.users?.activeGM;
   if(u?.isGM!==true||!u.id||gm?.id!==u.id||!game.world?.id||!game.system?.version)

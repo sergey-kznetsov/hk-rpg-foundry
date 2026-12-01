@@ -4,7 +4,7 @@
  */
 import {planApprovedDescriptionRestore} from "./approved-description-plan.js";
 import {readPath,equal} from "./sync-plan.js";
-import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches,acquireWorldMutation} from "./world-migration-guards.js";
 const BASE="systems/hk-rpg/data/",NS="hk-rpg",BACKUPS="approvedDescriptionBackups";
 let running=false;
 async function read(name){
@@ -43,6 +43,8 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
   const context=migrationContext(game);
   if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
+  const release=acquireWorldMutation("approved-descriptions");
+  if(!release)return {skipped:"world-mutation-busy",updated:0};
   running=true;
   try{
     const [registry,items,rules,templateResponse]=await Promise.all([
@@ -119,5 +121,5 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
     console.error("HKRPG | approved description sync failed",error);
     if(!auto)ui.notifications.error("HKRPG: описания не обновлены. Проверьте резервную копию и консоль.");
     throw error;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }

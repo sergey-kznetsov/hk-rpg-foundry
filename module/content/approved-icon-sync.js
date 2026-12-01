@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* GM-only, one-time-per-legacy-icon upgrade with persisted rollback records. */
 import {planApprovedIconRepair} from "./approved-icon-plan.js";
-import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches,acquireWorldMutation} from "./world-migration-guards.js";
 const BASE="systems/hk-rpg/data/";
 const NS="hk-rpg";
 const BACKUPS="approvedIconBackups";
@@ -28,6 +28,8 @@ export async function syncApprovedIcons({apply=false,auto=false}={}){
   const context=migrationContext(game);
   if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
+  const release=acquireWorldMutation("approved-icons");
+  if(!release)return {skipped:"world-mutation-busy",updated:0};
   running=true;
   try{
     const [registry,items,rules]=await Promise.all(
@@ -90,7 +92,7 @@ export async function syncApprovedIcons({apply=false,auto=false}={}){
     console.error("HKRPG | approved icon sync failed; no unbacked-up writes",error);
     if(!auto)ui.notifications.error("HKRPG: обновление изображений не удалось. См. консоль.");
     throw error;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }
 export function registerApprovedIconBackups(){
   game.settings.register(NS,BACKUPS,{

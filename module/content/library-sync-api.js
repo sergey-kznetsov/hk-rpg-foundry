@@ -5,6 +5,7 @@ import {persistWorldSyncBackup,worldSyncBackupPresent} from "./library-sync-back
 import {readPath,equal} from "./sync-plan.js";
 import {planWorldSyncRestore,restorePatchConfirmed} from "./library-sync-restore.js";
 import {WORLD_SYNC_BACKUP_KEY} from "./library-sync-backup.js";
+import {acquireWorldMutation} from "./world-migration-guards.js";
 const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 const path="systems/hk-rpg/data/";
 let running=false;
@@ -26,6 +27,8 @@ export async function syncWorldContent({apply=false}={}){
   if(typeof apply!=="boolean")return {dryRun:true,blocked:"invalid-apply",updated:0};
   if(!game.user.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))return ui.notifications.warn("Синхронизация доступна активному Мастеру.");
   if(running)throw Error("Синхронизация уже выполняется.");
+  const release=acquireWorldMutation("world-sync");
+  if(!release)return {dryRun:!apply,blocked:"world-mutation-busy",updated:0};
   const context={gmId:game.user.id,world:game.world.id,systemVersion:game.system.version};
   running=true;
   try{
@@ -77,7 +80,7 @@ export async function syncWorldContent({apply=false}={}){
     console.log("HKRPG | world sync result",report);
     ui.notifications[report.stopped?"warn":"info"]("HKRPG: обновлено "+report.updated+", конфликтов "+report.conflicts.length+(report.stopped?". Синхронизация остановлена; проверьте резервную запись и конфликты.":". Подробности в консоли."));
     return report;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }
 function restoreSnapshot(){
   const rows=snapshot().map(d=>({...d,documentId:d.raw._id,parentId:null}));
@@ -90,6 +93,8 @@ export async function restoreWorldContent({createdAt,apply=false}={}){
   const context={gmId:game.user?.id,world:game.world?.id,systemVersion:game.system?.version};
   if(!hasWorldSyncAuthority(context))return {blocked:"active-gm-required",updated:0};
   if(running)throw Error("Синхронизация или восстановление уже выполняется.");
+  const release=acquireWorldMutation("world-restore");
+  if(!release)return {dryRun:!apply,blocked:"world-mutation-busy",updated:0};
   running=true;
   try{
     const history=game.settings.get("hk-rpg",WORLD_SYNC_BACKUP_KEY);
@@ -124,7 +129,7 @@ export async function restoreWorldContent({createdAt,apply=false}={}){
     }
     console.log("HKRPG | world restore result",report);
     return report;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }
 Hooks.once("ready",()=>{
   game.hk=game.hk??{};game.hk.syncWorldContent=syncWorldContent;game.hk.restoreWorldContent=restoreWorldContent;

@@ -3,7 +3,7 @@
  * successfully persisted before any update. Custom edits are never forced. */
 import {planDocumentedEquipmentUpgrade,backupDocumentedPatch} from "./documented-equipment-plan.js";
 import {validateRegistry,checkSeedCoverage} from "./registry.js";
-import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches,acquireWorldMutation} from "./world-migration-guards.js";
 const NS="hk-rpg",KEY="documentedEquipmentBackups",BASE="systems/hk-rpg/data/";
 const FILES=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 let running=false;
@@ -35,6 +35,8 @@ export async function syncDocumentedEquipment({apply=false,auto=false}={}){
   const context=migrationContext(game);
   if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
+  const release=acquireWorldMutation("documented-equipment");
+  if(!release)return {skipped:"world-mutation-busy",updated:0};
   running=true;
   try{
     const [registry,legacy,...data]=await Promise.all(
@@ -100,5 +102,5 @@ export async function syncDocumentedEquipment({apply=false,auto=false}={}){
     console.error("HKRPG | documented equipment sync failed",error);
     if(!auto)ui.notifications.error("HKRPG: не удалось синхронизировать экипировку.");
     throw error;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }

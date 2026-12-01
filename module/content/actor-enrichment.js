@@ -4,6 +4,7 @@
 import {sourceKey,flatten,parseBaseline,planMerge,matchManaged,indexSeeds,newManagedData,equal,readPath} from "./sync-plan.js";
 import {defaultActorSystem} from "./importer.js";
 import {persistManualActorBackup,manualActorBackupPresent} from "./manual-actor-backup.js";
+import {acquireWorldMutation} from "./world-migration-guards.js";
 
 const PATH="systems/hk-rpg/data/manual-actors-core.json",NS="hk-rpg";
 let running=false;
@@ -137,6 +138,8 @@ export async function syncManualActors({apply=false}={}){
   if(typeof apply!=="boolean")return {dryRun:true,skipped:"invalid-apply",updatedActors:0,createdActors:0};
   if(!activeGM())return {skipped:"not-active-gm",updatedActors:0,createdActors:0};
   if(running)throw Error("HKRPG: manual actor sync already running");
+  const release=acquireWorldMutation("manual-actors");
+  if(!release)return {skipped:"world-mutation-busy",createdActors:0,updatedActors:0};
   const context={gmId:game.user.id,world:game.world.id,systemVersion:game.system.version};
   running=true;
   try{
@@ -270,7 +273,7 @@ export async function syncManualActors({apply=false}={}){
       report.createdActors+", обновлено "+report.updatedActors+
       ", конфликтов "+report.conflicts+". См. консоль.");
     return report;
-  }finally{running=false;}
+  }finally{running=false;release();}
 }
 export const enrichActors=syncManualActors;
 Hooks.once("ready",()=>{
