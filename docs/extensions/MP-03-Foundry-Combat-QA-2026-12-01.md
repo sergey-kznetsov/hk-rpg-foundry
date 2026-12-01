@@ -1,6 +1,8 @@
 # MP-03 — Foundry 13 combat QA follow-up: attack, equipment, initiative and post-roll reactions
 
-**Date:** 2026-12-01. **Status:** implemented in `main`, CI release candidate; no fresh Foundry 13 E2E yet. This note does not close MP-03.
+**Date:** 2026-12-01. **Status:** released as **0.4.104** in `main`, **986/986 Node tests PASS / 0 failures**; no fresh Foundry 13 E2E yet. This note does not close MP-03.
+
+**Verified release:** [GitHub Actions #46723123442](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46723123442) SUCCESS; [ZIP 0.4.104](https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.104.zip) **387 files / 13 942 050 bytes**, published by commit [7f0ea49](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/7f0ea49d8d0bd267b6c0855560506891c163de37). Source audit: 459 Item (41 DATA_READY / 418 PARTIAL), 281 approved icons, 0 structural errors / 15 warnings.
 
 ## Concrete evidence
 
@@ -16,7 +18,7 @@ New screenshots and owner observations are real QA evidence for the **old versio
 
 ## Code changes in this candidate
 
-- `module/mechanics/equipment-toggle.js`: accept absent, null, booleans or exact legacy form `"false"/"true"`, `0/1` for Item `equipped`/focus `attuned`; unknown values remain denied. In combat weapon/sheath requires an explicit **minor-action Speed cost** confirmation. Speed is *not automatically deducted*: no persistent action-budget ledger exists. Armor still requires GM resolution and explicit Stamina according to book.
+- `module/mechanics/equipment-toggle.js`: accept absent, null, booleans or exact legacy form `"false"/"true"`, `0/1` for *ordinary* equipment state `equipped`. **Focus attunement and armor keep strict boolean validation**; unknown values remain denied. In combat weapon/sheath requires an explicit **minor-action Speed cost** confirmation. Speed is *not automatically deducted*: no persistent action-budget ledger exists. Armor still requires GM resolution and explicit Stamina according to book.
 - `module/mechanics/resource-plans.js` and `module/hk.js`: attack debit checks a same-UUID Actor document returned by Foundry `update` as well as an up-to-date current Actor, using exact Stamina and turn-stamp readback. A failed/uncertain write remains blocked, not claimed successful; zero-cost no-stamp attacks still perform no empty write.
 - `module/documents/combat.js` and `module/documents/combatant.js`: both Foundry 13 entry points `Combat.rollInitiative` and `Combatant.rollInitiative` use the existing HK initiative calculation (sum of Grace d6 + permitted equipment/traits), not a default d20. Confirmation is needed before overwriting an existing value. Source: [Foundry v13 Combat API](https://foundryvtt.com/api/v13/classes/foundry.documents.Combat.html), [Combatant API](https://foundryvtt.com/api/v13/classes/foundry.documents.Combatant.html).
 - `module/ui/token-panel.js`: after box selection, refresh the panel on a microtask; a GM sees large group roll/reroll controls **above** the one-token inventory (even without an individually owned Actor). Selection and current Combat are validated again when confirming. Unselected combatants are never changed.
@@ -37,7 +39,7 @@ Older `tests/defense-reactions.test.mjs` now correctly prohibits auto-popup on a
 
 ## Required **live** acceptance on an isolated test world
 
-1. Confirm `game.system.version` equals the released candidate version. **Only a fully backed-up test world / restored copy**; original `hn` is not migrated.
+1. Confirm `game.system.version` equals **0.4.104**. **Only a fully backed-up test world / restored copy**; original `hn` is not migrated.
 2. On two linked and two unlinked test tokens, select them with mouse marquee (and Ctrl-click) as active GM. **«Инициатива группы»** must appear above the inventory; repeated selection must not hide it. Confirm roll; check that each selected, unmatched participant is skipped and no unrelated participant gets initiative. Reroll requires explicit confirmation.
 3. Click the native die on each Combatant's row and on the whole group. Verify sum of Grace d6, written Combatant initiative (including after reload), no default d20 and no duplicate initiative/turn update.
 4. Add a handmade `weapon` Item on a test Actor; test `equipped` absent, false, `"false"`, true. Try equip/unequip both in and out of combat. In battle approve manual Speed action. Confirm state persists and no unexplained `invalid-equipment-state`. Armor still requires separate GM confirmation.
