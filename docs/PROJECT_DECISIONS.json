@@ -6,6 +6,38 @@
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
   "releaseVersion": "0.4.88",
+  "ownerAutomationScopeAndCombatAudit20261201": {
+    "date": "2026-12-01",
+    "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
+    "source": "Direct owner instruction during tutorial: automate calculations and equipment effects, not narrative decisions; selected-token initiative",
+    "canonical": "MASTER_PLAN.md — Дополнение владельца 2026-12-01 — границы автоматизации и аудит боевых расчётов (MP-03/04/06/07/10/11)",
+    "masterPlanCommit": "ccf671f12e52b2e8f0e9f3aed34070507b81e0de",
+    "mandatory": [
+      "Unified source-aware item effects on equip/unequip; derived stats and conditional bonuses",
+      "GM selected-token group initiative with effective Grace, roll sum, rerolls and tie precedence",
+      "Own-turn Stamina recovery with imbalance and exceptions; attack tax reset at end of turn",
+      "Attack investment, remaining successes, capped bonus damage; weapon/shield parry, dodge, PU, soak, absorption and damage application"
+    ],
+    "outOfMandatoryScope": [
+      "AUDIT-013–016: repeated-check limits, hidden searches, interactive locks/doors/chests, barricade destruction, threat clocks and narrative consequences; GM adjudication via generic checks"
+    ],
+    "pendingSourceAudit": [
+      "Weapon parry quality cap and absorption formula: confirm original English",
+      "Imbalance with remaining Stamina, simultaneous turn triggers, small actions, Death's Door/unconsciousness, skill stacking, satiety boundaries, short rest, overcharm damage order, large token footprint",
+      "Incomplete NPC/bestiary data; no invented encounter balance formula"
+    ],
+    "acceptance": "Compare actual implementation and tests first; add missing regressions and Foundry 13 live GM/player checks. See canonical master plan for examples and exact formulas.",
+    "preserve": [
+      "Existing roadmap and release checkpoints",
+      "Approved 281 art assets",
+      "Dice UI",
+      "User world data",
+      "MP-1.0 foundation"
+    ],
+    "codeChanged": false,
+    "testsRun": false,
+    "liveFoundryE2E": "BLOCKED"
+  },
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
