@@ -5839,7 +5839,7 @@
     "zipCommit": "96df792a82a6d2a2f741d66434a07f0885e6faac"
   },
   "mp03WorldConflictReview20261201": {
-    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "status": "RELEASED_CI_PASS_LIVE_FOUNDRY_BLOCKED",
     "priorRelease": "0.4.101",
     "purpose": "Active GM-only read-only per-document review for unresolved conflicts in test copy of world hn",
     "source": "Actual source-backed world readiness report; no access to the private world contents in repository",
@@ -5851,7 +5851,18 @@
     "worldHnDescriptionConflicts": 1044,
     "worldHnMigration": "PROHIBITED_WITHOUT_BACKUP_DOCUMENT_REVIEW_AND_OWNER_APPROVAL",
     "foundry13E2E": "BLOCKED",
-    "zipPublished": false,
-    "report": "docs/extensions/MP-03-World-Conflict-Review-2026-12-01.md"
+    "zipPublished": true,
+    "report": "docs/extensions/MP-03-World-Conflict-Review-2026-12-01.md",
+    "ciRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46706316783",
+    "testsPassed": 963,
+    "testsFailed": 0,
+    "itemCount": 459,
+    "approvedIconCount": 281,
+    "unresolvedBookFacts": 15,
+    "zipPath": "dist/hk-rpg-0.4.102.zip",
+    "zipFiles": 385,
+    "zipBytes": 13918323,
+    "zipCommit": "93879ee679d61c894e45e899c6df8b69bfdce0b1",
+    "liveFoundry13E2E": "BLOCKED"
   }
 }
