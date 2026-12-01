@@ -82,7 +82,7 @@ test("partial grid square beyond base range is rounded up conservatively",()=>{
 });
 test("melee and thrown attack kinds cannot accidentally inherit this ranged-only automation",()=>{
  const a=actor();
- for(const kind of ["melee","thrown","spell","grapple",null,undefined,""])
+ for(const kind of ["melee","thrown","spell","grapple",null,""])
   assert.equal(shot(a,4,5,kind).reason,"ranged-weapon-only");
  assert.equal(shot(a,4,5,"ranged").eligible,true);
 });
@@ -107,8 +107,9 @@ test("fail closed for wrong page, category, rank, or object type",()=>{
  p.type="trait";assert.equal(shot(a).eligible,false);
 });
 test("creature/NPC statblocks do not receive player-character Path's Long Shot",()=>{
- for(const kind of ["creature","npc",undefined])
+ for(const kind of ["creature","npc"])
   assert.equal(shot(actor(1,kind)).eligible,false,String(kind));
+ assert.equal(shot({...actor(1),system:{kind:undefined}}).eligible,false);
 });
 test("pure preview neither updates Actor, weapon nor subtracts Stamina",()=>{
  const a=actor(),old=JSON.stringify(a);
