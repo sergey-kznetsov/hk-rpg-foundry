@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.83",
+  "releaseVersion": "0.4.84",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5183,6 +5183,33 @@
       "releaseZipFiles": 364,
       "releaseZipBytes": 13761742,
       "releaseCommit": "3d5b1f6a1ee498128f0415b5d50eac557fcaeddd"
+    },
+    "sixthExecutedTranche": {
+      "candidateVersion": "0.4.84",
+      "status": "CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 47, 57-58 and 67",
+      "report": "docs/extensions/MP-04-Bloom-Mystic-Secrets-0.4.84-2026-12-01.md",
+      "scope": "GM-only source-backed granting of 3 standalone Bloom Mysteries from already pending Path rank awards",
+      "implemented": [
+        "three source-gated standalone Bloom Secret choices (content IDs spell-0001..0003)",
+        "avoid 5 pathAbility and 2 npcAbility cards in spell catalog",
+        "one unprepared embedded Spell and one confirmed Path pending/history write",
+        "idempotent recovery when Path write interrupted after Spell created",
+        "GM confirmation, duplicate guard, immutable world seed and user artwork"
+      ],
+      "deferred": [
+        "learnable standalone Mysteries for six other Mystic Paths (source catalog pending)",
+        "actual casting automation for 3 Bloom spells",
+        "odd milestone/remaining Minor Advancements",
+        "Foundry 13 live E2E"
+      ],
+      "newTests": 17,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "verification": "PENDING",
+      "releaseZip": "PENDING"
     }
   }
 }
