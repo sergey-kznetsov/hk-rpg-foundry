@@ -6,7 +6,9 @@ const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const safePath=p=>typeof p==="string"&&p.length<=500&&p.split(".").every(k=>
   /^[A-Za-z0-9_-]+$/.test(k)&&!["__proto__","prototype","constructor"].includes(k));
 const flags=new Set(["flags.hk-rpg.contentId","flags.hk-rpg.syncBaseline"]);
-const eligible=p=>safePath(p)&&!protectedPath(p)&&
+// Parent object replacement cannot bypass protected leaf fields.
+const protectedAncestors=p=>/^(system\.(pools(\.[^.]+)?|meta(\.marks)?|profile|defense(\.durability)?))$/.test(p);
+const eligible=p=>safePath(p)&&!protectedPath(p)&&!protectedAncestors(p)&&
   (flags.has(p)||p==="img"||p==="prototypeToken.texture.src"||p.startsWith("system."));
 const validState=s=>record(s)&&typeof s.exists==="boolean"&&Object.hasOwn(s,"value")&&
   (s.exists||s.value===null);
@@ -28,7 +30,7 @@ export function planWorldSyncRestore(backup,documents,{world,systemVersion}={}){
   const key=d=>JSON.stringify([d.documentName,d.parentId??null,d.documentId]);
   const seen=new Set();
   for(const entry of backup.documents){
-    if(!entry||!["Actor","Item","Scene","JournalEntry"].includes(entry.documentName)||
+    if(!entry||!["Actor","Item"].includes(entry.documentName)||
        typeof entry.documentId!=="string"||!entry.documentId||
        (entry.parentId!=null&&(entry.documentName!=="Item"||typeof entry.parentId!=="string"))||
        !record(entry.previous)||!record(entry.expected)){
@@ -58,7 +60,7 @@ export function planWorldSyncRestore(backup,documents,{world,systemVersion}={}){
     const previousId=entry.previous["flags.hk-rpg.contentId"];
     const expectedId=entry.expected["flags.hk-rpg.contentId"];
     if(!entry.contentId||!(actualId.value===entry.contentId||
-      (previousId&&expectedId&&sameState(actualId,previousId)&&expectedId.value===entry.contentId))){
+      (entry.sourceKey&&previousId&&expectedId&&sameState(actualId,previousId)&&expectedId.value===entry.contentId))){
       conflict("content-identity-mismatch");continue;
     }
     const patch={},checks=[],changed=[];
