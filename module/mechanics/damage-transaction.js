@@ -1,0 +1,43 @@
+/* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+// MP-03: client-side write guards, NOT a server transaction or distributed lock.
+const whole=v=>Number.isSafeInteger(v)&&v>=0;
+export function validDamageMessageId(id){
+  // Foundry IDs are flat document keys, never update-path fragments.
+  return id===undefined||id===null||(typeof id==="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(id)&&!["__proto__","constructor","prototype"].includes(id)&&!id.startsWith("-="));
+}
+export function validateDamageInput(payload={}){
+  return validDamageMessageId(payload.messageId)&&whole(payload.amount)&&
+    (payload.defenseCost===undefined||whole(payload.defenseCost));
+}
+export function damageAuthority(game,actor,messageId,context=null){
+  const user=game?.user,world=game?.world?.id,uuid=actor?.uuid;
+  if(!user?.id||!world||!uuid||!validDamageMessageId(messageId))return false;
+  if(context&&(context.userId!==user.id||context.world!==world||context.actorUuid!==uuid))return false;
+  // Chat operations (and manual GM operations) use one active GM client.
+  // Non-GM owners keep the legacy explicit manual, unstamped self-damage API.
+  if(messageId||user.isGM===true)return user.isGM===true&&game.users?.activeGM?.id===user.id;
+  return actor.isOwner===true;
+}
+export function damageOperationContext(game,actor){
+  return {userId:game?.user?.id,world:game?.world?.id,actorUuid:actor?.uuid};
+}
+export function damageAlreadyApplied(actor,messageId){
+  if(!messageId)return false;
+  const stamps=actor?.getFlag?.("hk-rpg","appliedDamage");
+  // Do not interpret inherited property names as recorded operations.
+  return Boolean(stamps&&Object.hasOwn(stamps,messageId)&&stamps[messageId]);
+}
+export function sameDamageDefense(a,b){
+  // Inputs are explicit scalar/array snapshots produced by the caller, not
+  // references to Foundry Documents which may change during an awaited roll.
+  return Boolean(a&&b&&JSON.stringify(a)===JSON.stringify(b));
+}
+export function confirmedDamageWrite(actor,update,messageId){
+  if(messageId&&!damageAlreadyApplied(actor,messageId))return false;
+  for(const [path,value]of Object.entries(update)){
+    if(!path.startsWith("system.pools."))continue;
+    const actual=path.split(".").reduce((o,k)=>o?.[k],actor);
+    if(actual!==value)return false;
+  }
+  return true;
+}

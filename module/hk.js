@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
+import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
@@ -235,17 +236,19 @@ export const HK = {
 
   async applyAttackDamageToActor(targetActor, payload = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
-    if (!targetActor.isOwner && !game.user.isGM) return ui.notifications.warn("Нет прав изменять Сердца этой цели.");
+    if(!validateDamageInput(payload))return ui.notifications.warn("Некорректная величина урона, стоимость защиты или ID операции.");
+    const operationContext=damageOperationContext(game,targetActor);
+    if(!damageAuthority(game,targetActor,payload.messageId,operationContext))return ui.notifications.warn("Нет полномочий применить этот урон: карточки обрабатывает активный Мастер.");
     if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==targetActor.uuid)return ui.notifications.warn("Этот бросок получил особый переброс против другой цели.");
-    if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])return ui.notifications.warn("Урон из этой карточки уже применён.");
+    if(damageAlreadyApplied(targetActor,payload.messageId))return ui.notifications.warn("Урон из этой карточки уже применён.");
     const lock=String(targetActor.uuid??"");
     if(!lock)return ui.notifications.warn("У цели нет устойчивого UUID; урон не применён.");
     if(pendingActorDamage.has(lock))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
     pendingActorDamage.add(lock);
     try{
 
-    const rawDamage = Math.max(0, n(payload.amount));
-    const defenseCost=Math.max(0,Math.floor(n(payload.defenseCost)));
+    const rawDamage = payload.amount;
+    const defenseCost=payload.defenseCost??0;
     if(defenseCost>n(targetActor.system?.pools?.stam?.value))return ui.notifications.warn("Недостаточно Выносливости для защиты.");
     const requestedPool=payload.targetPool??"heart";
     if(requestedPool!=="heart"&&!game.user?.isGM)
@@ -261,11 +264,20 @@ export const HK = {
     // Older saved chat cards stored only a Boolean; treat them as one six.
     const attackSixes=Math.max(0,Math.floor(n(payload.attackSixes, degradeArmor?1:0)));
 
-    const armor = HK.getEquippedArmor(targetActor);
-    const softBody=bodyTraits(targetActor.items,targetActor.system).softBody;
-    const resistance=previewDamageResistances(targetActor,{category:damageType,subtype:damageSubtype,armor:armor?.system});
-    const defense=defenseProfile({damageType,damageSubtype,resistanceDice:resistance.resistanceDice,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
-      modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+    const captureDefense=()=>{
+      const armor=HK.getEquippedArmor(targetActor);
+      const softBody=bodyTraits(targetActor.items,targetActor.system).softBody;
+      const resistance=previewDamageResistances(targetActor,{category:damageType,subtype:damageSubtype,armor:armor?.system});
+      const defense=defenseProfile({damageType,damageSubtype,resistanceDice:resistance.resistanceDice,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
+        modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+      const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
+      const durability=armor?n(armor.system?.defense?.durability?.value):null;
+      const wear=Boolean(rawDamage>0&&degradeArmor&&armor&&modifiedArmorWear({armor:armor.system,damageType,damageSubtype,attackSixes}).wear);
+      return {armor, snapshot:{armorId:armor?.id??null,durability,wear,defense,resistance,absorption}};
+    };
+    const initialDefense=captureDefense();
+    const {armor}=initialDefense;
+    const {defense,resistance,absorption}=initialDefense.snapshot;
     const targetDR=defense.dr;
     let absorbSucc=0;
     if(rawDamage>0&&defense.dice>0){
@@ -274,7 +286,10 @@ export const HK = {
       const res=await HK.rollPool({dice:defense.dice,speaker,successAt:absorbThreshold,flavor:`Впитывание: ${targetActor.name} (${defense.dice}d6, броня +${defense.armorDice}; успех ${absorbThreshold}+)`});
       absorbSucc=await HK.rerollFailedDice({roll:res.roll,count:defense.rerolls,speaker,label:"Впитывание",successAt:absorbThreshold});
     }
-    const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
+    if(!damageAuthority(game,targetActor,payload.messageId,operationContext))
+      return ui.notifications.warn("Полномочия изменились во время броска; урон не применён.");
+    if(!sameDamageDefense(initialDefense.snapshot,captureDefense().snapshot))
+      return ui.notifications.warn("Защита цели изменилась во время броска; урон не применён. Повторите после проверки Мастера.");
     const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
     const dealtDamage=damageAfterVulnerability(finalDamage,resistance);
     if(dealtDamage===null)return ui.notifications.warn("Урон не применён: неправильный итог защиты.");
@@ -282,16 +297,25 @@ export const HK = {
     if(!plan.allowed||!sameDamagePoolSnapshot(beforePool,plan))
       return ui.notifications.warn("Урон не применён: целевой запас или состояние изменились ("+
         (plan.reason??"stale-pool-snapshot")+"). Повторите после проверки Мастера.");
-    if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])
+    if(damageAlreadyApplied(targetActor,payload.messageId))
       return ui.notifications.warn("Урон из этой карточки уже применён.");
     const update={...plan.updates};
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
-    await targetActor.update(update);
+    try{await targetActor.update(update);}
+    catch(error){
+      console.error("HKRPG | damage write failed or uncertain",error);
+      return ui.notifications.warn("Результат списания не подтверждён. Проверьте запасы и отметку карточки перед повтором.");
+    }
+    if(!confirmedDamageWrite(targetActor,update,payload.messageId))
+      return ui.notifications.warn("Списание или отметка карточки не подтверждены. Проверьте запасы перед повтором.");
 
-    if (rawDamage>0 && degradeArmor && armor && modifiedArmorWear({armor:armor.system,damageType,damageSubtype,attackSixes}).wear) {
+    if (initialDefense.snapshot.wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
-        if(dv>0){
+        const currentWear=captureDefense().snapshot;
+        if(!damageAuthority(game,targetActor,payload.messageId,operationContext)||currentWear.armorId!==initialDefense.snapshot.armorId||currentWear.durability!==initialDefense.snapshot.durability||currentWear.wear!==initialDefense.snapshot.wear){
+          ui.notifications.warn("Урон уже применён; защита или полномочия изменились. Прочность проверьте вручную, урон не повторяйте.");
+        }else if(dv>0){
           try{await armor.update({"system.defense.durability.value":dv-1});}
           catch(error){
             console.error("HKRPG | armor wear failed after stamped damage; GM must check durability",error);
@@ -409,9 +433,9 @@ export const HK = {
 
   async handleChatDamageButton(button, message) {
     // One authoritative GM client; players may still roll attacks.
-    if(!game.user.isGM || (game.users.activeGM && game.users.activeGM.id!==game.user.id))
+    if(!game.user.isGM || game.users?.activeGM?.id!==game.user.id)
       return ui.notifications.warn("Урон из чата применяет активный Мастер.");
-    if(!message?.id)return ui.notifications.warn("Не найдено сообщение атаки.");
+    if(!message?.id||!validDamageMessageId(message.id))return ui.notifications.warn("Не найдено сообщение атаки.");
     const saved=message.getFlag("hk-rpg","attackDamage");
     if(!saved)return ui.notifications.warn("Старая карточка атаки. Сделайте новый бросок.");
     const payload={...saved,messageId:message.id};
@@ -436,12 +460,13 @@ export const HK = {
     if (!actors.length) return ui.notifications.warn("Нет цели. Выбери токен или назначь Target, затем нажми кнопку в чате снова.");
     const results=[];
     for(const actor of actors){
+      if(!damageAuthority(game,actor,message.id))return ui.notifications.warn("Активный Мастер изменился; обработка оставшихся целей остановлена.");
       if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==actor.uuid){
         ui.notifications.warn("Этот бросок привязан к другой цели.");
         continue;
       }
       const lock=message.id+":"+actor.uuid;
-      if(pendingDamage.has(lock)||actor.getFlag("hk-rpg","appliedDamage")?.[message.id]){
+      if(pendingDamage.has(lock)||damageAlreadyApplied(actor,message.id)){
         ui.notifications.warn("Урон из этой карточки уже применён к "+actor.name+" или обрабатывается.");
         continue;
       }
