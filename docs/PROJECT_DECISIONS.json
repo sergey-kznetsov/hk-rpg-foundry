@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.86",
+  "releaseVersion": "0.4.87",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5260,10 +5260,10 @@
       "releaseCommit": "8c6a1db0cf7169a552bd68b343bf020e9a063fac"
     },
     "eighthExecutedTranche": {
-      "candidateVersion": "0.4.86",
-      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "candidateVersion": "0.4.87",
+      "status": "CORRECTED_FIXTURE_CI_PENDING_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed p.35, martial Path Sling rank 1",
-      "technicalReport": "docs/extensions/MP-07-Sling-Long-Shot-0.4.86-2026-12-01.md",
+      "technicalReport": "docs/extensions/MP-07-Sling-Long-Shot-0.4.87-2026-12-01.md",
       "scope": "opt-in double original range at -1 attack die per extra square for source Sling ranged weapon attacks",
       "implemented": [
         "source/rank/actor/mode/distance-gated pure preview",
@@ -5282,7 +5282,16 @@
       "diceUiUnchanged": true,
       "liveFoundryE2E": "DEFERRED_TO_EVENING",
       "verification": "PENDING",
-      "releaseZip": "PENDING"
+      "releaseZip": "PENDING",
+      "failedCandidate": {
+        "version": "0.4.86",
+        "status": "CI_FAILED_NO_RELEASE_ZIP",
+        "run": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46628524803",
+        "tests": 689,
+        "pass": 687,
+        "fail": 2,
+        "issue": "test fixture helper defaults masked explicitly passed undefined for distance and baseRange"
+      }
     }
   }
 }
