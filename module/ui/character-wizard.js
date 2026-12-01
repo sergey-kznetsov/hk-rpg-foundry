@@ -106,7 +106,20 @@ function stepBody(draft,templates,items,step,search){
 }
 export async function openCharacterWizard(HK){
  const templates=HK?.sizeTemplates??{};
- const catalog=starterWizardCatalog(game.items??[]);
+ // A copied flag is not enough to trust a world Item. Require an exact
+ // canonical registry match (sourceKey, contentId, name and Item type).
+ const response=await fetch("systems/hk-rpg/data/content-registry.json",{cache:"no-cache"});
+ if(!response.ok){
+  ui.notifications.error("HKRPG: нельзя проверить источник каталога. Предметы не импортируются.");
+  return null;
+ }
+ const registry=await response.json();
+ const byKey=new Map((registry.records??[]).map(r=>[r.legacyKey,r]));
+ const catalog=starterWizardCatalog(game.items??[]).filter(item=>{
+  const flags=item.flags?.["hk-rpg"]??{},record=byKey.get(flags.sourceKey);
+  return record&&record.id===flags.contentId&&record.name===item.name&&record.type===item.type&&
+   ["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(record.state);
+ });
  const draft={name:"",size:"medium",traits:[],path:null,primary:null,secondary:null,charms:[],appearance:"",history:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
