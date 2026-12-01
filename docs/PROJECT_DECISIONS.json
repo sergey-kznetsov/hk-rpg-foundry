@@ -5,10 +5,10 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.64",
+  "releaseVersion": "0.4.65",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "5494894268899960487aa2f9d871f6ab336df945",
+    "gitBlobSha": "d5e894c61ac815716915edbf1106d7f3bbbfaa39",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 608,
+      "records": 618,
       "dataReady": 41,
-      "partial": 409,
+      "partial": 419,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 410,
+      "sourceBackedTargets": 420,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4217,11 +4217,11 @@
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
         "asOf": "2026-12-01",
-        "documentedItems": 410,
+        "documentedItems": 420,
         "sourceBackedDescriptionsPresent": 410,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 369,
+        "partial": 379,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
@@ -4284,8 +4284,8 @@
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 82,
-        "missing": 49,
+        "existing": 92,
+        "missing": 39,
         "sections": [
           {
             "id": "natural",
@@ -4319,15 +4319,15 @@
             "id": "senses",
             "label": "Черты Чувств",
             "total": 6,
-            "existing": 0,
-            "missing": 6
+            "existing": 6,
+            "missing": 0
           },
           {
             "id": "mystic",
             "label": "Мистические Черты",
             "total": 4,
-            "existing": 0,
-            "missing": 4
+            "existing": 4,
+            "missing": 0
           },
           {
             "id": "body",
@@ -4351,8 +4351,8 @@
             "missing": 11
           }
         ],
-        "importedNew": 49,
-        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_PARTIAL_SEEDS_RELEASED",
+        "importedNew": 59,
+        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_PARTIAL_SEEDS_CI_PENDING",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4472,6 +4472,38 @@
         "selectionProtected": true,
         "zipVersion": "0.4.64",
         "testsPassed": 460
+      },
+      "sensesMysticImplementation": {
+        "status": "SOURCE_IMPORTED_CI_PENDING",
+        "sourcePages": "22–23",
+        "newIds": [
+          "trait-0083",
+          "trait-0084",
+          "trait-0085",
+          "trait-0086",
+          "trait-0087",
+          "trait-0088",
+          "trait-0089",
+          "trait-0090",
+          "trait-0091",
+          "trait-0092"
+        ],
+        "foundryVerified": false,
+        "automated": [
+          "Faceted Vision +1 ranged attack range",
+          "Pale Fuzz +1 Soul after rest, manual Glory notice at full Soul",
+          "optional Blind parent and Incorporeal Shell warnings"
+        ],
+        "manual": [
+          "visual search rerolls",
+          "environmental and vibration perception",
+          "shared Soul between two actors",
+          "Incorporeal Absorption and hunger death",
+          "Spiral Mark magic soak"
+        ],
+        "selectionProtected": true,
+        "zipVersion": "0.4.65",
+        "testsPassed": null
       }
     }
   }
