@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* Core RUS v1.8: shield modifications printed p.95; armor modifications p.97.
  * Pure rules only; never rewrite purchased base stats or current wear. */
+import {matchesDamageTag} from "./damage-tags.js";
 const n=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
 const nonnegative=value=>Math.max(0,n(value));
 const mod=(id,name,price,description)=>Object.freeze({id,name,price,description});
@@ -102,9 +103,11 @@ export function modifiedShieldStats(shield={}){
     wallMode:d.wallMode===true
   };
 }
-export function modifiedArmorWear({armor,damageType,attackSixes=0}={}){
+export function modifiedArmorWear({armor,damageType,damageSubtype="",attackSixes=0}={}){
   const stats=modifiedArmorStats(armor);
-  const required=stats.resistantDamageType===String(damageType)&&stats.resistantDamageType!==null?2:1;
+  const resisted=Boolean(stats.resistantDamageType)&&
+    matchesDamageTag(stats.resistantDamageType,{category:damageType,subtype:damageSubtype});
+  const required=resisted?2:1;
   return {required,sixes:Math.max(0,Math.floor(n(attackSixes))),wear:Math.floor(n(attackSixes))>=required&&nonnegative(armor?.defense?.durability?.value)>0};
 }
 export function carriedCreatureWeight(baseWeight,armor){

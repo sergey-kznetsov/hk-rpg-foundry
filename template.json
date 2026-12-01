@@ -175,6 +175,7 @@
         "range": 1,
         "damageBase": 2,
         "damageType": "physical",
+        "damageSubtype": "",
         "kind": "melee",
         "weaponTypes": [],
         "rerolls": 0,

@@ -2,6 +2,7 @@
 // RUS v1.8: p.5 (rerolls), ch.9 (weapon quality), p.96 (armor), p.119 (damage).
 import {damageAfterAbsorption} from "./effects.js";
 import {modifiedArmorStats} from "./equipment-modifications.js";
+import {normalizeDamageCategory,matchesDamageTag} from "./damage-tags.js";
 const int=(v)=>Number.isFinite(Number(v))?Math.max(0,Math.floor(Number(v))):0;
 export function attackDice({stat=0,skill=0,quality=0,invested=0,modifier=0,rangePenalty=0}={}){
   return Math.max(0,Math.floor(int(stat)+int(skill)+int(quality)+int(invested)+(Number(modifier)||0)-int(rangePenalty)));
@@ -21,16 +22,20 @@ export function resolvedParryDamage({baseDamage=0,attackSuccesses=0,parrySuccess
   const cruelBonus=cruel===true&&remaining>0&&int(defenderExtraStamina)>0?1:0;
   return {...result,remaining,cruelBonus,amount:result.amount+cruelBonus};
 }
-export function defenseProfile({damageType="physical",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false,soakPenalty=0}={}){
+export function defenseProfile({damageType="physical",damageSubtype="",armor=null,shell=0,shellHalf=0,modifier=0,ignoreDR=0,ignoreArmorAbsorb=false,softBody=false,soakPenalty=0,resistanceDice=0}={}){
   const valid=armor?.equipped===true&&int(armor.defense?.durability?.value)>0;
   const d=valid?armor.defense:{};
   const effective=valid?modifiedArmorStats(armor):null;
-  const physical=damageType==="physical";
-  const drAllowed=physical||(Array.isArray(d.drTypes)&&d.drTypes.includes(damageType));
+  const physical=normalizeDamageCategory(damageType)==="physical";
+  const drAllowed=physical||(Array.isArray(d.drTypes)&&d.drTypes.some(tag=>
+    matchesDamageTag(tag,{category:damageType,subtype:damageSubtype})));
   const dr=drAllowed?Math.max(0,int(effective?.dr)-int(ignoreDR)):0;
   const armorDice=physical&&!ignoreArmorAbsorb?int(effective?.absorbBonus):0;
   const armorRerolls=physical&&!ignoreArmorAbsorb?int(effective?.absorbRerolls):0;
-  const dice=physical?Math.max(0,(softBody?0:int(shell))+armorDice+(Number(modifier)||0)-int(soakPenalty)):0;
+  const ordinaryDice=physical?Math.max(0,(softBody?0:int(shell))+armorDice+(Number(modifier)||0)-int(soakPenalty)):0;
+  // Source-based resistance works even where ordinary Shell cannot soak.
+  // Never grant Shell half-stat rerolls to a magical/natural resistance roll.
+  const dice=ordinaryDice+int(resistanceDice);
   const rerolls=physical?(softBody?0:int(shellHalf))+armorRerolls:0;
   return {dr,dice,rerolls,armorDice,armorRerolls};
 }
