@@ -15,6 +15,7 @@ import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTo
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { physiologyTraits } from "./mechanics/physiology-traits.js";
+import { bodyTraits } from "./mechanics/body-traits.js";
 import {sensoryMysticTraits,facetedRange} from "./mechanics/sensory-mystic-traits.js";
 import { inspectTraitSelections } from "./mechanics/trait-selection.js";
 import { initiativeTraitDice } from "./mechanics/attribute-traits.js";
@@ -229,7 +230,7 @@ export const HK = {
     const attackSixes=Math.max(0,Math.floor(n(payload.attackSixes, degradeArmor?1:0)));
 
     const armor = HK.getEquippedArmor(targetActor);
-    const softBody=targetActor.items.some(i=>i.type==="trait"&&String(i.name).toLowerCase().replaceAll("ё","е")==="мягкое тело");
+    const softBody=bodyTraits(targetActor.items,targetActor.system).softBody;
     const defense=defenseProfile({damageType,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
       modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
     const targetDR=defense.dr;
@@ -796,7 +797,7 @@ export const HK = {
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
     const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
-      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system)});
+      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system),body:bodyTraits(actor.items,actor.system)});
     if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
     const updates={};
     if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
