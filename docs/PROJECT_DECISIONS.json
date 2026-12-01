@@ -4790,6 +4790,40 @@
         "auditErrors": 0,
         "auditWarnings": 15,
         "foundryE2E": "BLOCKED"
+      },
+      "managedProvenanceReadinessImplementation": {
+        "status": "RELEASE_0.4.75_SUCCESS_546_TESTS_ZIP_PUBLISHED",
+        "asOf": "2026-12-01",
+        "purpose": "Explicitly surface unknown or partial HKRPG identity flags silently ignored by existing description and icon plans",
+        "module": "module/content/world-readiness.js",
+        "summaryModule": "module/content/world-readiness-summary.js",
+        "testFile": "tests/world-readiness-provenance.test.mjs",
+        "sourceContract": "MP-03/04 safe world preflight; no gameplay source values modified",
+        "addedProvenanceReasons": [
+          "unknown-managed-source-key",
+          "missing-managed-source-key",
+          "unanchored-managed-provenance"
+        ],
+        "additiveSummaryField": "world.unmatchedManagedItems",
+        "summaryFormat": "HKRPG_READINESS_SUMMARY_V1",
+        "knownLegacySourceKeyImportWithoutContentIdPreserved": true,
+        "provenManagedItemsRequireDocumentId": true,
+        "adoptUnmanagedByName": false,
+        "worldWrites": 0,
+        "testsAdded": 8,
+        "testsPassed": 546,
+        "sourceItemCards": 459,
+        "partialItemCards": 418,
+        "approvedIconsUnchanged": 281,
+        "sourceWarnings": 15,
+        "releaseVersion": "0.4.75",
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46601911840",
+        "releaseCommit": "551c3a4df5c35ac1c429f74ccb6747db1f42348f",
+        "zipFiles": 351,
+        "zipBytes": 13662545,
+        "auditErrors": 0,
+        "auditWarnings": 15,
+        "liveFoundry13E2E": "BLOCKED"
       }
     }
   }
