@@ -110,16 +110,18 @@ test("GM verifier rejects invented success totals, duplicate indices and tampere
   {rerollIndices:[0]},0),null);
  assert.equal(verifyDefenseRolls([],{},0),null);
 });
-test("integration uses target-owned prompt and explicit GM confirmation, not automatic HP loss",()=>{
+test("integration declares target after roll, verifies owned reaction and leaves HP to active GM",()=>{
  const repo=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  const hk=repo("module/hk.js"),ui=repo("module/ui/incoming-defense.js");
  assert(hk.includes("resolveRecordedDefense(targetActor,message,payload)"));
  assert(hk.includes("verifyDefenseRolls(answer.rolls??[],response,p.rerolls)"));
- assert(hk.includes("hk-chat-defend"));
+ assert(hk.includes("hk-attack-reaction-number"));
  assert(hk.includes("defaultYes:false"));
- assert(ui.includes('Hooks.on("createChatMessage"'));
- assert(ui.includes("fromUuid(attack.targetUuid)"));
- assert(ui.includes('rolls,'));
- assert(ui.includes('defenseResponse:response'));
+ assert(ui.includes("openAttackReactionMenu"));
+ assert(ui.includes("targetToken:token"));
+ assert(!ui.includes('Hooks.on("createChatMessage"'));
+ assert(ui.includes("fromUuid(attack.targetUuid)")); // legacy messages stay readable
+ assert(ui.includes("rolls,"));
+ assert(ui.includes("defenseResponse:response"));
  assert(!ui.includes("targetActor.update("));
 });
