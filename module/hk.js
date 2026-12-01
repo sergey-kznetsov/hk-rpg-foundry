@@ -1308,8 +1308,26 @@ export const HK = {
         if(!again.ok||again.techniqueId!==pre.techniqueId||again.technique!==pre.technique)
           return ui.notifications.warn("HKRPG: фокусировка изменилась; повторите настройку.");
       }
+      if(plan.combatManualSpeed){
+        // RUS v1.8 p.118: drawing/stowing gear is a minor action that
+        // spends Speed, not Stamina. We do not have a persisted movement
+        // budget, so a player/GM must account for it explicitly.
+        const cost=plan.combatManualSpeed.cost;
+        const accepted=await Dialog.confirm({
+          title:"Смена снаряжения в бою",
+          content:"<p><b>"+esc(item.name)+"</b>: "+(plan.after?"взять / надеть":"убрать / снять")+
+            " в ходе боя.</p><p>"+(cost===null
+              ?"Вес не задан однозначно: стоимость Скорости должен определить Мастер."
+              :"Малое действие: потратить <b>"+cost+" Скорости</b> (удвоенный Вес, минимум 1).")+
+            "</p><p>Это действие <b>не списывает Скорость автоматически</b>. Подтвердите, что Мастер разрешил действие и затрату Скорости вы учли вручную.</p>",
+          defaultYes:false
+        });
+        if(!accepted)return false;
+      }
       const again=planEquipmentToggle(item,actor,{combat:game.combat});
-      if(!again.ok||again.field!==plan.field||again.before!==plan.before)
+      if(!again.ok||again.field!==plan.field||again.before!==plan.before||
+        Boolean(again.combatManualSpeed)!==Boolean(plan.combatManualSpeed)||
+        (plan.combatManualSpeed&&again.combatManualSpeed.cost!==plan.combatManualSpeed.cost))
         return ui.notifications.warn("HKRPG: состояние экипировки изменилось; повторите выбор.");
       const updated=await item.update(plan.patch,item.type==="focus"?{hkRpgFocusAttune:true}:{});
       if(!confirmedEquipmentToggle(item,actor,plan,updated))
