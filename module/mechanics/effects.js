@@ -13,6 +13,7 @@ import { physiologyTraits } from "./physiology-traits.js";
 import { bodyTraits } from "./body-traits.js";
 import {movementDefenseTraits} from "./movement-defense-traits.js";
 import {pathPoolContribution} from "./path-advancement.js";
+import {minorAdvancementEffects} from "./path-minor-advancements.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -81,6 +82,7 @@ function legacyEffects(item, actorSystem, selection) {
     const poolBonus=pathPoolContribution(item);
     if (system.category === "martial" && poolBonus>0) effects.push({ key: "pools.stam.max", mode: "add", value: poolBonus, label: `${item.name}: воинский Ранг` });
     if (system.category === "mystic" && poolBonus>0) effects.push({ key: "pools.soul.max", mode: "add", value: poolBonus, label: `${item.name}: мистический Ранг` });
+    effects.push(...minorAdvancementEffects(actorSystem,item));
   }
 
   if (item.type === "condition") {
