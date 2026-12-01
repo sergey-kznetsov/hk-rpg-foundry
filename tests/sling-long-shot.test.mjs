@@ -58,19 +58,21 @@ test("more than double range is blocked; penalty does not create infinite range"
 });
 test("unknown or invalid measured distance never authorizes free extension",()=>{
  const a=actor();
- for(const distance of [null,undefined,"5",NaN,Infinity,-Infinity,-1]){
+ for(const distance of [null,"5",NaN,Infinity,-Infinity,-1]){
   const p=shot(a,4,distance);
   assert.equal(p.eligible,false,String(distance));
   assert.equal(p.reason,"distance-not-measured");
   assert.equal(p.penalty,null);
  }
+ assert.equal(previewSlingLongShot(a,{kind:"ranged",baseRange:4,distance:undefined}).reason,"distance-not-measured");
 });
 test("positive integer original range is required, never invent a fractional or unlimited range",()=>{
- for(const r of [0,-1,1.5,"3",NaN,Infinity,null,undefined]){
+ for(const r of [0,-1,1.5,"3",NaN,Infinity,null]){
   const p=shot(actor(),r,5);
   assert.equal(p.eligible,false,String(r));
   assert.equal(p.reason,"invalid-original-range");
  }
+ assert.equal(previewSlingLongShot(actor(),{kind:"ranged",baseRange:undefined,distance:5}).reason,"invalid-original-range");
  assert.equal(shot(actor(),Number.MAX_SAFE_INTEGER,5).reason,"invalid-extended-range");
 });
 test("partial grid square beyond base range is rounded up conservatively",()=>{
