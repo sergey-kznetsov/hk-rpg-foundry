@@ -44,6 +44,7 @@ import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-s
 import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
 import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
+import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
 import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
@@ -864,8 +865,8 @@ export const HK = {
     const surcharge=Math.max(0,n(actor.system?.derived?.staminaSurcharge));
     const taxPreview=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
     if(documented&&!taxPreview.allowed)
-      return ui.notifications.warn("Обычная атака не подтверждена в текущем ходу: "+
-        taxPreview.reason+". Реакции и провоцированные атаки разрешите отдельно с Мастером.");
+      return ui.notifications.warn("Сейчас не ход этого жука ("+taxPreview.reason+
+        "). Для обычной атаки дождитесь своего хода; для ответной — отправьте приватный запрос Мастеру из карточки атаки в чате.");
     const baseTax=Math.max(0,(documented?0:n(weapon.system?.cost?.stamTax))+surcharge);
     const stamTax=baseTax+(documented?taxPreview.tax:0);
     const investMax=documented?Math.max(0,n(actor.system?.pools?.stam?.value)):
@@ -1082,9 +1083,6 @@ export const HK = {
         <div class="hk-chat-actions">
           <button type="button" class="hk-attack-reaction-open">Ответить на атаку</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Мастер: применить к объявленной цели</button>
-          <button type="button" class="hk-chat-apply-damage" data-mode="choose-parry">Парировать щитом (выбрать цель)</button>
-          <button type="button" class="hk-chat-apply-damage" data-mode="targeted" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести текущим Target-целям</button>
-          <button type="button" class="hk-chat-apply-damage" data-mode="controlled" data-amount="${rawDamage}" data-damage-type="${esc(damageType)}" data-ignore-dr="${ignoreDR}" data-degrade-armor="${degradeArmor}" data-source-name="${esc(weapon.name)}">Нанести выбранному токену</button>
         </div>
       </div>`
     });
@@ -1390,6 +1388,7 @@ const foodUsesInFlight=new Set();
 const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
    const root=html?.querySelectorAll?html:html?.[0];
+   bindCounterattackApproval(message,root);
    // A native Foundry Roll total is a separate ChatMessage. Its persisted
    // link points to the attack card, not to an unverified current Target.
    const linkedId=message?.getFlag?.("hk-rpg","attackCardMessageId");
@@ -1520,6 +1519,14 @@ function exposeHKApi() {
 
 Hooks.once("init", () => {
   console.log("HK-RPG | init");
+  // Only a GM can change a world setting. The default implements the owner's
+  // requested simple campaign start, not a purported book restriction.
+  game.settings.register("hk-rpg","wizardStartMode",{
+    name:"Стартовый комплект при создании жука",
+    hint:"Простой старт Фарлума (домашнее правило): оружие до 100 Гео, без бесплатных амулетов, броня/щит необязательны, 100 Гео. Рекомендации среднего старта дополнения: полный список оружия, щит/броня и амулеты, 200 Гео.",
+    scope:"world",config:true,type:String,default:"campaign",
+    choices:{"campaign":"Фарлум — простой старт","book-medium":"Дополнение — средний старт"}
+  });
   registerApprovedIconBackups();
   registerApprovedDescriptionBackups();
   registerDocumentedEquipmentBackups();
