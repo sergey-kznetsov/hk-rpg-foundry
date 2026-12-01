@@ -56,7 +56,7 @@
     },
     "staminaOwnTurn": {
       "candidate": "0.4.93",
-      "status": "CANDIDATE_CI_PENDING",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pages 9 and 119–120",
       "scope": "GM-only automatic start-of-own-turn recovery when zero residual Stamina and verified zero Imbalance, or stamp when already full; idempotence persisted on Actor per combat and round",
       "manual": [
@@ -66,7 +66,14 @@
       ],
       "newTests": 12,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Turn-Stamina-0.4.93-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Turn-Stamina-0.4.93-2026-12-01.md",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46634924799",
+      "testsPassed": 730,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.93.zip",
+      "releaseZipFiles": 372,
+      "releaseZipBytes": 13811892,
+      "releaseCommit": "144164179cec516755c8ea9261b9970e0bfd645e"
     }
   },
   "ownerLatestUXDecision20261201": {
