@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: автоматический налог последовательных обычных атак и защита от устаревшего состояния; исправлена регрессия пращи.",
-  "version": "0.4.95",
+  "description": "HKRPG Foundry 13: источниковое восстановление Выносливости с Дисбалансом 1–3 и устойчивым к прерываниям снятием состояния; неоднозначные случаи передаются Мастеру.",
+  "version": "0.4.96",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.95.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.96.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
