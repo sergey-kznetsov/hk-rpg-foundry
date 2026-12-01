@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 QA исправления плана импорта, мастера жука, экипировки и контрольной атаки; 0.4.101.",
+  "description": "HKRPG Foundry 13: MP-03 (план импорта, создание жука, экипировка, нулевая атака); исправления 0.4.101.",
   "version": "0.4.101",
   "compatibility": {
     "minimum": 13,
