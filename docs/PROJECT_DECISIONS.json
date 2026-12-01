@@ -114,7 +114,7 @@
     },
     "staminaImbalance": {
       "candidate": "0.4.96",
-      "status": "CANDIDATE_CI_PENDING",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 9 and 119–120 (physical PDF 10, 120–121)",
       "scope": "Start of own turn: with zero residual Stamina and verified contentId condition-0001, Imbalance 1-3 reduces recovery by N and decreases by 1 after recovery; pending flag permits safe retry of separate embedded Item update",
       "examples": "Max 4; current 0; imbalance 0/1/2/3 => 4/3/2/1; after positive imbalance reduce stack by one",
@@ -128,7 +128,24 @@
       ],
       "newTests": 14,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Turn-Imbalance-0.4.96-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Turn-Imbalance-0.4.96-2026-12-01.md",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46638151761",
+      "testsPassed": 758,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.96.zip",
+      "releaseZipFiles": 373,
+      "releaseZipBytes": 13823758,
+      "releaseZipBlob": "1ac6dbdbbbebe391af284c8dba2021b7c963ec9b",
+      "releaseCommit": "17e9ca524b9c517be07885ea2cd86adce675d2e9",
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "approvedActiveIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "unresolved": "The two-document staged operation can stop pending after an interrupted turn; explicit GM reconciliation is needed. Nonzero current Stamina and death-door rules remain manual."
     }
   },
   "ownerLatestUXDecision20261201": {
