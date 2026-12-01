@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 const script = fileURLToPath(new URL('../scripts/world_userdata_backup.py', import.meta.url));
 function fixture(callback) {
   const root=mkdtempSync(join(tmpdir(),'hkrpg-world-backup-'));
@@ -136,4 +137,17 @@ test('rejects relative paths rather than risking backup outside the intended fol
   assert.notEqual(f.run('backup','--source','userdata','--archive',f.archive,'--confirm-stopped').status,0);
   assert.notEqual(f.run('backup','--source',f.source,'--archive','saved.zip','--confirm-stopped').status,0);
   assert(!existsSync(f.archive));
+}));
+
+
+test('external SHA-256 pin prevents a replaced archive from passing verify or restore',()=>fixture(f=>{
+  const result=backup(f);assert.equal(result.status,0,result.stderr);
+  const digest=createHash('sha256').update(readFileSync(f.archive)).digest('hex');
+  assert.match(result.stdout,new RegExp(digest));
+  assert.equal(f.run('verify','--archive',f.archive,'--expected-sha256',digest).status,0);
+  const other='0'.repeat(64);
+  assert.notEqual(f.run('verify','--archive',f.archive,'--expected-sha256',other).status,0);
+  const restored=f.run('restore','--archive',f.archive,'--destination',f.destination,'--confirm-stopped','--expected-sha256',other);
+  assert.notEqual(restored.status,0);assert(!existsSync(f.destination));
+  assert.equal(f.run('restore','--archive',f.archive,'--destination',f.destination,'--confirm-stopped','--expected-sha256',digest).status,0);
 }));
