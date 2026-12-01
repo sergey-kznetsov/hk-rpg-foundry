@@ -69,7 +69,7 @@ function itemList(items,draft,group,types,query=""){
   const detail=group==="trait"?(s.traitSpec?.requiresParent?"Подчерта · ":"Основная черта · ")+
    (s.traitSpec?.costMode==="variant"?"Голод зависит от варианта":"Голод "+(s.hunger??"по размеру")):
    group==="charm"?(s.rarity??"Редкость неизвестна")+" · "+(s.marks??"?")+" Метки":
-   group==="path"?(pathInfo?.categoryLabel??"Категория не проверена")+" · Ранг 1 · +1 Метка, +1 "+(pathInfo?.poolLabel??"")):
+   group==="path"?(pathInfo?.categoryLabel??"Категория не проверена")+" · Ранг 1 · +1 Метка, +1 "+(pathInfo?.poolLabel??""):
     group==="primary"?"Атака/фокусировка":"Броня/щит";
   const img=String(item.img??"");
   const image=img.startsWith("systems/hk-rpg/")?
