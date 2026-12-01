@@ -73,7 +73,7 @@ def scan_source(root):
             dirs.append((here_path / name).relative_to(root).as_posix())
         for name in sorted(filenames):
             child = here_path / name
-            info = child.stat(follow_symlinks=False)
+            info = child.lstat()
             if not stat.S_ISREG(info.st_mode):
                 raise BackupError(f"not a regular file: {child.relative_to(root)}")
             files.append((child.relative_to(root).as_posix(), info.st_size, info.st_mtime_ns))
@@ -82,7 +82,10 @@ def scan_source(root):
 
 def sha256_file(file):
     digest = hashlib.sha256()
-    with file.open("rb") as handle:
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(file, flags), "rb") as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise BackupError("source changed to a special file")
         while data := handle.read(CHUNK):
             digest.update(data)
     return digest.hexdigest()
@@ -174,13 +177,15 @@ def create_backup(source, output):
         with zipfile.ZipFile(temporary, "w", allowZip64=True, compression=zipfile.ZIP_STORED) as z:
             for relative, expected_size, expected_mtime in before:
                 path = root / relative
-                pre = path.stat(follow_symlinks=False)
+                pre = path.lstat()
                 if not stat.S_ISREG(pre.st_mode) or (pre.st_size, pre.st_mtime_ns) != (expected_size, expected_mtime):
                     raise BackupError(f"file changed before copy: {relative}")
                 digest = hashlib.sha256()
                 seen = 0
-                with path.open("rb") as src, z.open(PREFIX + relative, "w", force_zip64=True) as dst:
-                    if not stat.S_ISREG(os.fstat(src.fileno()).st_mode):
+                flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+                with os.fdopen(os.open(path, flags), "rb") as src, z.open(PREFIX + relative, "w", force_zip64=True) as dst:
+                    opened = os.fstat(src.fileno())
+                    if not stat.S_ISREG(opened.st_mode) or (opened.st_size, opened.st_mtime_ns) != (expected_size, expected_mtime):
                         raise BackupError(f"source was replaced during copy: {relative}")
                     while data := src.read(CHUNK):
                         dst.write(data)
