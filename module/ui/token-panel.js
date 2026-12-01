@@ -34,6 +34,7 @@ function renderPanel() {
   if (!selected) return;
 
   const { actor } = selected;
+  const groupInitiativeVisible=game.user?.isGM&&(canvas?.tokens?.controlled?.length??0)>=2;
   const weapons = actor.items.filter(i => i.type === "weapon" && i.system?.equipped === true);
   const prepared=preparedTechniques(actor.items);
   const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true);
@@ -71,6 +72,7 @@ function renderPanel() {
         <div class="hk-panel-tags">${equipped.map(i => `<span title="${escapeHtml(i.detail)}">${escapeHtml(i.name)} · ${escapeHtml(i.label)}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
+        ${groupInitiativeVisible?button("Инициатива группы", "hk-panel-group-initiative", null, "Бросить только выбранных без готовой инициативы")+button("Переброс группы", "hk-panel-group-init-overwrite", null, "С подтверждением перезаписать инициативу выбранных"):""}
         ${button("Вын.", "hk-panel-recover", null, "Восстановить Выносливость")}
         ${button("Фокус", "hk-panel-focus", null, "Фокусировка Души")}
         ${button("Лист", "hk-panel-open", null, "Открыть лист")}
@@ -87,6 +89,8 @@ function renderPanel() {
   html.find(".hk-panel-recover").on("click", async () => { await HK.recoverStamina(actor); renderPanel(); });
   html.find(".hk-panel-focus").on("click", async () => { await HK.focusSoul(actor); renderPanel(); });
   html.find(".hk-panel-open").on("click", () => actor.sheet?.render(true));
+  html.find(".hk-panel-group-initiative").on("click", async () => HK.rollSelectedInitiatives({overwrite:false}));
+  html.find(".hk-panel-group-init-overwrite").on("click", async () => HK.rollSelectedInitiatives({overwrite:true}));
 
   $(document.body).append(html);
 }

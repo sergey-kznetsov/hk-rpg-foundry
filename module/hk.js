@@ -12,6 +12,7 @@ import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
+import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
 import {previewSlingLongShot} from "./mechanics/sling-long-shot.js";
@@ -74,6 +75,7 @@ function uniqueActors(actors) {
 
 const pendingDamage = new Set();
 const pendingGrapple = new Set();
+let pendingGroupInitiative = false;
 function combatantFor(actor,token=null){
   const list=Array.from(game.combat?.combatants??[]);
   const tokenId=token?.document?.id??token?.id;
@@ -624,6 +626,63 @@ export const HK = {
     return result;
   },
 
+  async rollSelectedInitiatives({overwrite=false}={}){
+    if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
+      return ui.notifications.warn("Групповая инициатива доступна только активному Мастеру.");
+    if(pendingGroupInitiative)return ui.notifications.warn("Групповая инициатива уже выполняется.");
+    const combat=game.combat,sceneId=canvas?.scene?.id;
+    if(!combat||!sceneId||combat.scene?.id!==sceneId)
+      return ui.notifications.warn("Откройте активное сражение на текущей сцене.");
+    const selected=Array.from(canvas?.tokens?.controlled??[]);
+    if(selected.length<2)return ui.notifications.warn("Выделите не менее двух токенов на карте.");
+    const plan=planGroupInitiative(selected,combat.combatants,{overwrite});
+    if(!plan.eligible.length)
+      return ui.notifications.warn("Нет выбранных участников без инициативы. Для повторного броска используйте отдельную кнопку.");
+    const summary=plan.eligible.map(e=>"<li>"+esc(e.label)+
+      (e.previousInitiative!==null?" (текущая "+e.previousInitiative+")":" (ещё не бросал)")+"</li>").join("");
+    const skipped=plan.skipped.length?"<p>Не изменятся: "+plan.skipped.map(e=>esc(e.label)+" ("+
+      esc(e.reason)+")").join("; ")+"</p>":"";
+    pendingGroupInitiative=true;
+    try{
+      const confirmed=await Dialog.confirm({
+        title:overwrite?"Переброс инициативы выбранных токенов":"Инициатива выбранных токенов",
+        content:"<p><b>"+(overwrite?"Повторно бросить и ПЕРЕЗАПИСАТЬ":"Впервые бросить")+
+          " инициативу только перечисленным участникам?</b></p><ul>"+summary+
+          "</ul>"+skipped+"<p>Невыбранные токены не изменятся. Итог каждого броска — сумма граней d6, а не количество успехов.</p>",
+        defaultYes:false
+      });
+      if(!confirmed)return null;
+      if(!game.user?.isGM||game.combat?.id!==combat.id||canvas?.scene?.id!==sceneId)
+        return ui.notifications.warn("Сражение или права Мастера изменились. Повторите действие.");
+      const now=Array.from(canvas?.tokens?.controlled??[]);
+      const second=planGroupInitiative(now,game.combat.combatants,{overwrite});
+      if(groupInitiativeFingerprint(selected,plan)!==groupInitiativeFingerprint(now,second))
+        return ui.notifications.warn("Выбранные токены или их инициатива изменились. Повторите подтверждение.");
+      const results=[];
+      for(const entry of second.eligible){
+        // Another client's edit may arrive after confirmation. Never overwrite it silently.
+        const current=Array.from(game.combat?.combatants??[]).find(c=>String(c.id)===entry.combatantId);
+        const currentInit=current?.initiative==null?null:Number(current.initiative);
+        if(!current||current.actor?.uuid!==entry.actorUuid||currentInit!==entry.previousInitiative||
+          !entry.actor.isOwner||!current.isOwner||game.combat?.id!==combat.id){
+          ui.notifications.warn("Сражение изменилось во время бросков. Оставшиеся участники не затронуты.");
+          break;
+        }
+        const outcome=await HK.rollInitiative(entry.actor,{sourceToken:entry.token});
+        if(!outcome?.saved){
+          ui.notifications.warn("Не удалось записать инициативу токена: "+entry.label+".");
+          break;
+        }
+        results.push({name:entry.label,total:outcome.total,combatantId:entry.combatantId});
+      }
+      if(results.length)await ChatMessage.create({speaker:ChatMessage.getSpeaker(),
+        content:'<div class="hk-chat-card"><h3>Групповая инициатива</h3><p>Записано: '+
+          results.map(r=>esc(r.name)+" — "+r.total).join("; ")+
+          '.</p><p>'+esc(initiativeTieRuleText())+'</p></div>'});
+      return {rolled:results,skipped:second.skipped,completed:results.length===second.eligible.length};
+    }finally{pendingGroupInitiative=false;}
+  },
+
   async rollInitiative(actor,{sourceToken=null}={}){
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     const traitDice=initiativeTraitDice(actor);
@@ -1107,6 +1166,7 @@ function exposeHKApi() {
     useTechnique: (item, actor) => HK.useTechnique(item, actor),
     toggleEquip: item => HK.toggleEquip(item),
     rollInitiative: (actor, options) => HK.rollInitiative(actor, options),
+    rollSelectedInitiatives: options => HK.rollSelectedInitiatives(options),
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
     escapeGrapple: actor => HK.escapeGrapple(actor),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),

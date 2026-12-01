@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.91",
+  "releaseVersion": "0.4.92",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -36,7 +36,17 @@
     ],
     "codeChanged": false,
     "testsRun": false,
-    "liveFoundryE2E": "BLOCKED"
+    "liveFoundryE2E": "BLOCKED",
+    "selectedTokenInitiative": {
+      "candidate": "0.4.92",
+      "status": "CANDIDATE_CI_PENDING",
+      "source": "RUS v1.8, printed p.116",
+      "scope": "GM selected scene tokens, safe initiative preflight, explicit reroll, reuse per-actor summed d6 and low-die best reroll, no unselected changes",
+      "ties": "Source priority announced in chat; Foundry tracker category ties remain GM-managed until live Foundry E2E",
+      "testsAdded": 9,
+      "liveFoundryE2E": "BLOCKED",
+      "report": "docs/extensions/MP-07-Group-Initiative-0.4.92-2026-12-01.md"
+    }
   },
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
