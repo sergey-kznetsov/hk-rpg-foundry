@@ -150,6 +150,8 @@
     <div class="row"><label>{{localize "HKRPG.SkillSocial"}}</label><input type="number" name="system.skills.social.rank" value="{{system.skills.social.rank}}"/><span class="hk-muted">{{system.effective.skills.social.rank}}</span><button type="button" class="hk-roll-skill" data-stat="insight" data-skill="social">{{localize "HKRPG.RollCheck"}}</button></div>
   </div></section>
 
+  <section class="box hk-equipment-readiness"><h3>Как работает моё снаряжение</h3><p class="hk-muted">Вещь в инвентаре ещё не означает, что она надета или применяет способности автоматически. Ниже — реальное состояние её взаимодействия с персонажем.</p><div class="hk-readiness-list">{{#each playStatuses as |entry|}}<div class="hk-readiness-row"><b>{{entry.name}}</b><span>{{entry.label}}</span><small>{{entry.detail}}</small></div>{{else}}<p>Пока нет снаряжения. Добавьте Item из проверенного справочника или воспользуйтесь мастером создания жука.</p>{{/each}}</div></section>
+
   <section class="box items"><h3>{{localize "HKRPG.CreateItem"}}</h3><div class="hk-button-row">{{#each itemTypes as |entry|}}<button type="button" class="hk-create-item" data-type="{{entry.type}}" data-label="{{entry.label}}">+ {{entry.label}}</button>{{/each}}</div></section>
 
   <section class="grid-2">
