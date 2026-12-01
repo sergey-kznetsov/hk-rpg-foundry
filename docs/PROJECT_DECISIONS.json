@@ -8,7 +8,7 @@
   "releaseVersion": "0.4.70",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "bf0983da84c64d8599b9a510099ef2f383e81fd9",
+    "gitBlobSha": "0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -4630,12 +4630,12 @@
         "auditWarnings": 15
       },
       "worldReadinessImplementation": {
-        "status": "READ_ONLY_PREFLIGHT_0.4.70_CI_PENDING",
+        "status": "RELEASE_0.4.70_SUCCESS_500_TESTS_ZIP_PUBLISHED",
         "asOf": "2026-12-01",
         "releaseVersion": "0.4.70",
         "foundryVerified": false,
         "testsAdded": 7,
-        "testsPassed": null,
+        "testsPassed": 500,
         "module": "module/content/world-readiness.js",
         "gameAPI": "game.hk.previewWorldReadiness()",
         "testFile": "tests/world-readiness.test.mjs",
@@ -4658,8 +4658,13 @@
           "no automatic invocation at init or ready",
           "world backup and live Foundry 13 E2E still mandatory before applying changes"
         ],
-        "workflowUrl": null,
-        "zipPublished": false
+        "workflowUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46595563772",
+        "zipPublished": true,
+        "releaseCommit": "96f62c07563d7337dfc1c8fbb7b800a14799f2bc",
+        "zipBytes": 13643779,
+        "zipFiles": 348,
+        "auditErrors": 0,
+        "auditWarnings": 15
       }
     }
   }
