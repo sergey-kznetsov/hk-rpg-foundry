@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.104",
+  "releaseVersion": "0.4.105",
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",
@@ -5915,5 +5915,39 @@
     "zipCommit": "7f0ea49d8d0bd267b6c0855560506891c163de37",
     "foundry13LiveE2E": "NOT_RUN",
     "worldHnOriginalMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_REVIEW"
+  },
+  "mp03AttackWizardOwnerReview20261201": {
+    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "priorRelease": "0.4.104",
+    "scope": "Normal attack turn parity with viewed Foundry scene encounter, simpler targetless chat, private active GM-only counterattack approval, verified weapon picker, readable hunger, GM start profiles",
+    "sourceBooks": [
+      "The Unofficial Hollow Knight RPG - RUS v.1.8: printed pp 8, 11, 24, 95, 118-119",
+      "Начальная_экипировка_и_состояния_жуков.pdf: printed pp 1-2"
+    ],
+    "confirmedBookTraitsCap": 7,
+    "campaignHouseRule": {
+      "defaultMode": "campaign",
+      "starterWeaponMaxGeo": 100,
+      "initialGeo": 100,
+      "startingCharms": 0,
+      "maxMainTraitsDefault": 5,
+      "maxMainTraitsGMConfigurableTo": 7,
+      "optionalSecondary": true
+    },
+    "sourceRecommendation": {
+      "mode": "book-medium",
+      "initialGeo": 200,
+      "maxMainTraits": 7,
+      "secondaryRequired": true,
+      "charms": "1 uncommon OR 2 common"
+    },
+    "naturalArmor": "No invented blanket ban on ordinary armor; Soft Body/Outer Shell interactions remain source-specific",
+    "counterattack": "Owner whispers GM; active GM approve/deny buttons; NO automatic off-turn attack, resource spending, or damage",
+    "creatorContentWrites": "Only confirmed new Actor/Item; does not migrate world hn",
+    "currentFoundry13LiveE2E": "NOT_RUN",
+    "worldHn11Blockers": "UNRESOLVED",
+    "worldHn1044FieldConflicts": "UNRESOLVED",
+    "zipPublished": false,
+    "report": "docs/extensions/MP-03-2026-12-01-Attack-Wizard-Owner-QA.md"
   }
 }
