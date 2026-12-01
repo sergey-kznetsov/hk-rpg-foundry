@@ -7332,6 +7332,116 @@
       "locator": "RUS v1.8, с. 21, Черты — Облако Зловония",
       "state": "PARTIAL",
       "assets": []
+    },
+    {
+      "id": "trait-0083",
+      "type": "trait",
+      "name": "Слепой",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Слепой",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Слепой",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0084",
+      "type": "trait",
+      "name": "Фасеточное Зрение",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Фасеточное Зрение",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Фасеточное Зрение",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0085",
+      "type": "trait",
+      "name": "Тёмное Зрение",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Тёмное Зрение",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Тёмное Зрение",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0086",
+      "type": "trait",
+      "name": "Близорукий",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Близорукий",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Близорукий",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0087",
+      "type": "trait",
+      "name": "Чутье",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Чутье",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Чутье",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0088",
+      "type": "trait",
+      "name": "Чувство Вибрации",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Чувство Вибрации",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Чувство Вибрации",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0089",
+      "type": "trait",
+      "name": "Бесплотный",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Бесплотный",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 22, Черты — Бесплотный",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0090",
+      "type": "trait",
+      "name": "Бледный пух",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Бледный пух",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 23, Черты — Бледный пух",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0091",
+      "type": "trait",
+      "name": "Родственные души",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Родственные души",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 23, Черты — Родственные души",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0092",
+      "type": "trait",
+      "name": "Спиральная Метка",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Спиральная Метка",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 23, Черты — Спиральная Метка",
+      "state": "PARTIAL",
+      "assets": []
     }
   ],
   "assets": [
