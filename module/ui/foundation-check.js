@@ -5,6 +5,44 @@ const FORMAT="HKRPG_READINESS_SUMMARY_V1";
 const CONFLICT_FORMAT="HKRPG_LOCAL_CONFLICT_REVIEW_V1";
 const esc=value=>String(value??"").replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c]));
 const MENU_KEY="foundationReadiness";
+const DESCRIPTION_REASON_LABELS={
+ "custom-description-preserved":"Авторские описания сохранены",
+ "custom-rule-field-preserved":"Пользовательские изменения игровых полей сохранены",
+ "unproven-identity":"Не подтверждена идентичность",
+ "duplicate-world-identity":"Дублируются управляемые карточки",
+ "invalid-sync-baseline":"Неисправен снимок синхронизации",
+ "source-item-seed-mismatch":"Исходник не совпадает с реестром",
+ "missing-source-description":"Нет описания в исходнике",
+ "missing-approved-description":"Нет одобренного описания в исходнике",
+ "duplicate-approved-target":"Дублируются источниковые цели",
+ other:"Прочие расхождения"
+};
+const ICON_REASON_LABELS={
+ "custom-art-preserved":"Авторская иллюстрация сохранена",
+ "image-edited-after-sync":"Иллюстрация изменена после синхронизации",
+ "unproven-identity":"Не подтверждена идентичность",
+ "duplicate-identity":"Дублируется идентичность иконки",
+ "invalid-baseline":"Некорректен снимок изображения",
+ "approved-icon-seed-mismatch":"Иконка не совпадает с источником",
+ "duplicate-approved-target":"Дублируются источниковые цели",
+ other:"Прочие расхождения"
+};
+function fixedReasonHtml(reasonCounts,total,labels,tag){
+ if(reasonCounts===undefined)return "";
+ if(!reasonCounts||typeof reasonCounts!=="object"||Array.isArray(reasonCounts)||
+   Object.keys(reasonCounts).some(key=>!Object.hasOwn(labels,key)))
+  throw Error("HKRPG: invalid fixed reason counts "+tag);
+ let sum=0;
+ const rows=[];
+ for(const [key,label] of Object.entries(labels)){
+  const value=count(reasonCounts[key],"reasons."+tag+"."+key);
+  sum+=value;
+  if(value>0)rows.push("<li>"+label+": <b>"+value+"</b></li>");
+ }
+ if(sum!==count(total,"total."+tag))
+  throw Error("HKRPG: inconsistent fixed reason counts "+tag);
+ return rows.length?"<ul>"+rows.join("")+"</ul>":"<p>Расхождений этого типа нет.</p>";
+}
 const count=(value,label)=>{
  if(!Number.isSafeInteger(value)||value<0)throw Error("HKRPG: invalid readiness count: "+label);
  return value;
@@ -29,16 +67,25 @@ export function foundationReadinessHtml(summary){
   ["Подтверждённых управляемых Item",count(w.provenManagedItems,"provenManagedItems")],
   ["Item с неподтверждённым происхождением",count(w.unmatchedManagedItems,"unmatchedManagedItems")],
   ["Предлагаемых восстановлений описаний",count(m.descriptions.planned,"description.planned")],
-  ["Конфликтов описаний",count(m.descriptions.conflicts,"description.conflicts")],
+  ["Расхождений игровых полей и описаний",count(m.descriptions.conflicts,"description.conflicts")],
   ["Предлагаемых обновлений иконок",count(m.icons.planned,"icons.planned")],
   ["Конфликтов иконок",count(m.icons.conflicts,"icons.conflicts")],
   ["Блокирующих проблем",count(m.blockers,"blockers")]
  ];
  const hasBlockers=m.blockers>0||w.unmatchedManagedItems>0||m.descriptions.conflicts>0||m.icons.conflicts>0;
+ const details=m.descriptions.reasonCounts===undefined&&m.icons.reasonCounts===undefined?"":(
+  '<details><summary>Типы расхождений без имён и ID</summary>'+
+  '<p><b>Игровые поля и описания</b></p>'+
+  fixedReasonHtml(m.descriptions.reasonCounts,m.descriptions.conflicts,DESCRIPTION_REASON_LABELS,"descriptions")+
+  '<p><b>Иллюстрации</b></p>'+
+  fixedReasonHtml(m.icons.reasonCounts,m.icons.conflicts,ICON_REASON_LABELS,"icons")+
+  '<p>Сохранённые авторские изменения — не основание их перезаписывать. Суммарные количества не равны числу уникальных карточек.</p>'+
+  '</details>'
+ );
  return '<section class="hk-foundation-readiness" style="min-width:320px;max-width:640px">'+
   '<p><b>Режим: только чтение.</b> Никакие персонажи, Item и настройки мира не изменяются.</p>'+
   '<table style="width:100%"><tbody>'+rows.map(([label,value])=>
-   '<tr><th scope="row" style="text-align:left;padding:3px 8px 3px 0">'+label+'</th><td style="text-align:right">'+value+'</td></tr>').join('')+'</tbody></table>'+
+   '<tr><th scope="row" style="text-align:left;padding:3px 8px 3px 0">'+label+'</th><td style="text-align:right">'+value+'</td></tr>').join('')+'</tbody></table>'+details+
   (hasBlockers?'<p><b>Найдены вопросы для ручной проверки.</b> Не применяйте миграции до разбора конфликтов и полного архива мира.</p>':
    '<p><b>Явных блокирующих проблем в сводке нет.</b> Это не подтверждает успешную работу Foundry 13.</p>')+
   '<p>Перед любым изменением создайте резервную копию мира. Это предварительный анализ, а не итоговый тест Foundry и не разрешение на обновление.</p>'+
