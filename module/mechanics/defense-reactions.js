@@ -3,6 +3,7 @@
 // No document writes, forced token movement, dice rolls or target adoption.
 import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor,sumActiveConditionModifier} from "./effects.js";
 import {shieldUsable,shieldParryProfile} from "./equipment.js";
+import {effectiveWeaponStats} from "./weapon-modifications.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
@@ -34,6 +35,20 @@ export function defenseReactionPreview(actor={},attack={},request={}){
    rerolls:nat(effectiveStatHalf(actor,"grace")),
    description:"Уклонение (Грация): каждый успех снимает успех атаки. Перемещение на 1 клетку даёт Дисбаланс; для площадной атаки перемещение обязательно и выполняется вручную."};
  }
+ if(method==="weapon"){
+  if(attack.parryable!==true)return {...base,reason:"unparryable"};
+  const weapon=items.find(i=>i.id===request.weaponId&&i.type==="weapon"&&i.system?.equipped===true);
+  if(!weapon)return {...base,reason:"weapon-unavailable"};
+  const effective=effectiveWeaponStats(weapon.system??{});
+  if(!effective.valid||!Number.isSafeInteger(effective.quality)||invest>effective.quality)
+   return {...base,reason:"weapon-parry-investment-exceeds-quality"};
+  const rangedPenalty=attack.ranged===true?1:0;
+  const dice=Math.max(0,Math.floor(checkStatDice(actor,"pow")+effective.quality+2*invest+
+   penalty-rangedPenalty));
+  return {...base,allowed:true,invested:invest,cost:baseCost+invest,dice,
+   rerolls:nat(effectiveStatHalf(actor,"pow")),weaponId:weapon.id,
+   description:"Парирование оружием: Мощь + Качество; каждая дополнительно вложенная Выносливость даёт 2 кубика, максимум вложений равен Качеству. Дистанционные атаки: −1 кубик."};
+ }
  if(method==="shield"){
   if(attack.parryable!==true)return {...base,reason:"unparryable",description:"Площадные атаки и некоторые заклинания нельзя парировать обычным щитом."};
   const shield=items.find(i=>i.id===request.shieldId&&i.type==="shield"&&shieldUsable(i.system));
@@ -55,6 +70,10 @@ export function availableDefenseMethods(actor={},attack={}){
  const options=[{value:"none",label:"Не защищаться"}];
  const dodge=defenseReactionPreview(actor,attack,{method:"dodge",invested:0});
  if(dodge.allowed)options.push({value:"dodge",label:"Уклонение — Грация",cost:dodge.cost,dice:dodge.dice});
+ for(const weapon of Array.from(actor?.items??[]).filter(i=>i.type==="weapon"&&i.system?.equipped===true)){
+  const p=defenseReactionPreview(actor,attack,{method:"weapon",weaponId:weapon.id,invested:0});
+  if(p.allowed)options.push({value:"weapon",weaponId:weapon.id,label:"Парировать оружием: "+weapon.name,cost:p.cost,dice:p.dice});
+ }
  for(const shield of Array.from(actor?.items??[]).filter(i=>i.type==="shield"&&shieldUsable(i.system))){
   const p=defenseReactionPreview(actor,attack,{method:"shield",shieldId:shield.id,invested:0});
   if(p.allowed)options.push({value:"shield",shieldId:shield.id,label:"Парировать: "+shield.name,cost:p.cost,dice:p.dice});
