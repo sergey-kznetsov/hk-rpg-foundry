@@ -22,6 +22,7 @@ import {previewTurnStamina,sameTurnStaminaPreview,beginImbalanceTurn,completePen
 import {previewAttackTurnTax,sameAttackTurnTax,attackStaminaSpend,endedAttackTurnRecords} from "./mechanics/attack-turn-tax.js";
 import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
 import {resolveGroupCombat} from "./mechanics/group-initiative-combat.js";
+import {combatForAttacker,requiresOrdinaryAttackRules} from "./mechanics/attack-combat-context.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
 import {previewSlingLongShot} from "./mechanics/sling-long-shot.js";
@@ -826,6 +827,10 @@ export const HK = {
     const targetToken = targets.length === 1 ? targets[0] : null;
     const attackerToken = sourceToken ?? controlledTokenForActor(actor);
     const targetActor = targetToken?.actor ?? null;
+    const battle=()=>combatForAttacker({actor,token:attackerToken,
+      sceneId:canvas?.scene?.id,viewed:game.combats?.viewed,active:game.combat})??
+      game.combat??null;
+    const combatContext=battle();
 
     const w = weapon.system?.attack ?? {};
     const effective=effectiveWeaponStats(weapon.system??{});
@@ -834,7 +839,7 @@ export const HK = {
     let statKey = grappleAttackStat(w),attackKind=w.kind??"melee";
     const skillKey = w.skill ?? null;
     let baseDamage = effective.damageBase;
-    const documented=w.documentRules===true;
+    const documented=requiresOrdinaryAttackRules(weapon,combatContext);
     const grappleAttack=w.grappleAttack===true;
     const damageType = String(w.damageType ?? "physical");
     const damageSubtype=String(w.damageSubtype??"");
@@ -847,7 +852,9 @@ export const HK = {
         weight:effective.weight,weaponTypes:effective.weaponTypes,grapple:grappleAttack}):[])
     ];
     const pathStatChoices=[...new Map(pathAttackCandidates.map(choice=>[choice.pathName,choice])).values()];
-    const ownInitiative=combatantFor(actor,attackerToken)?.initiative;
+    const ownInitiative=Array.from(combatContext?.combatants??[]).find(c=>
+      c?.tokenId===(attackerToken?.document?.id??attackerToken?.id)&&
+      c?.actor?.uuid===actor.uuid)?.initiative;
     // The target is not declared yet: do not grant target-specific Initiative
     // rerolls using a provisional Target which might not receive this hit.
     const conditionalRerolls=0;
@@ -863,7 +870,7 @@ export const HK = {
       baseRange:dualMode?facetedRange(actor,effective.rangedRange,"ranged"):range,distance:distSq});
 
     const surcharge=Math.max(0,n(actor.system?.derived?.staminaSurcharge));
-    const taxPreview=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
+    const taxPreview=documented?previewAttackTurnTax(actor,combatContext,attackerToken):null;
     if(documented&&!taxPreview.allowed)
       return ui.notifications.warn("Сейчас не ход этого жука ("+taxPreview.reason+
         "). Для обычной атаки дождитесь своего хода; для ответной — отправьте приватный запрос Мастеру из карточки атаки в чате.");
@@ -874,7 +881,7 @@ export const HK = {
     const currentStam=actor.system?.pools?.stam?.value;
     if(!Number.isSafeInteger(currentStam)||currentStam<0)return ui.notifications.warn("HKRPG: некорректная Выносливость.");
     const weaponSnapshot=JSON.stringify(weapon.system??{});
-    const attackCombat=game.combat?.id??null;
+    const attackCombat=combatContext?.id??null;
     const maxInvest=Math.min(investMax,Math.max(0,currentStam-stamTax));
 
     if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
@@ -967,14 +974,14 @@ export const HK = {
       if(JSON.stringify(weapon.system??{})!==weaponSnapshot||
          Math.max(0,n(actor.system?.derived?.staminaSurcharge))!==surcharge||
          actor.system?.derived?.character?.encumbrance==="blocked"||
-         (game.combat?.id??null)!==attackCombat)
+         (battle()?.id??null)!==attackCombat)
         return ui.notifications.warn("HKRPG: оружие, нагрузка или бой изменились. Откройте атаку заново.");
       const available=actor.system?.pools?.stam?.value;
       if(available!==currentStam)
         return ui.notifications.warn("Выносливость изменилась во время выбора. Откройте атаку заново.");
       if(!Number.isSafeInteger(available)||available<0||spend>available)
         return ui.notifications.warn("Недостаточно Выносливости.");
-      const rechecked=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
+      const rechecked=documented?previewAttackTurnTax(actor,battle(),attackerToken):null;
       if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
         return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
       const update=planAttackDebitWrite(available,spend,{
