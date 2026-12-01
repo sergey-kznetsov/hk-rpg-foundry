@@ -8,7 +8,13 @@
   "releaseVersion": "0.4.77",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
-    "status": "IMPLEMENTING_FIRST_PLAYABLE_SLICE_NOT_LIVE_VERIFIED",
+    "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
+    "verifiedCI": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46612462232",
+    "testsPassed": 575,
+    "releaseZip": "dist/hk-rpg-0.4.77.zip",
+    "releaseZipBytes": 13713845,
+    "releaseZipEntries": 356,
+    "releaseCommit": "b4864164bf50c9d738714988a3e4dd83561125d7",
     "releaseCandidate": "0.4.77",
     "ownerNow": [
       "Build simpler in-Foundry character wizard",
