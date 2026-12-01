@@ -58,7 +58,7 @@ export async function openIncomingDefense(HK,message,{auto=false}={}){
   }
   if(responseFor(message,actor.uuid))return null;
   const rolls=[],rerollIndices=[];
-  if(answer.method!=="none"){
+  if(answer.method!=="none"&&plan.dice>0){
    const roll=await(new Roll(plan.dice>0?plan.dice+"d6":"0")).evaluate();
    rolls.push(roll);
    const values=HK._resultsFromRoll(roll);
