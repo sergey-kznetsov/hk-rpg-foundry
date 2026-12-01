@@ -4665,6 +4665,29 @@
         "zipFiles": 348,
         "auditErrors": 0,
         "auditWarnings": 15
+      },
+      "privacySafeWorldPreflightImplementation": {
+        "status": "RELEASE_0.4.71_SUCCESS_503_TESTS_ZIP_PUBLISHED",
+        "asOf": "2026-12-01",
+        "foundryVerified": false,
+        "gameAPI": "game.hk.previewWorldReadinessSummary()",
+        "module": "module/content/world-readiness-summary.js",
+        "testsAdded": 3,
+        "testsPassed": 503,
+        "sourceItemCards": 459,
+        "approvedIconsUnchanged": 281,
+        "unresolvedSourceWarnings": 15,
+        "outputPolicy": "fixed-label counts only; no world names, IDs, descriptions, paths, images, patches or custom content",
+        "authorization": "active GM only; read-only; no document or setting writes",
+        "priorDetailedPreviewPreserved": true,
+        "liveFoundry13E2E": "BLOCKED",
+        "releaseVersion": "0.4.71",
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46597013737",
+        "releaseCommit": "3fc95160f981c6cc6ceb4da3777f0ae6bb0d8a36",
+        "zipBytes": 13647776,
+        "zipFiles": 349,
+        "auditErrors": 0,
+        "auditWarnings": 15
       }
     }
   }
