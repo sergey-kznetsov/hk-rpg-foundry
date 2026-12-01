@@ -59,11 +59,14 @@ export function planPathAdvancement(actor,path,mode){
  const newWaived=preview.waivedPoolRanks+(option.minorManual?1:0);
  const pending=nat(prev.pendingMinorAdvancements??0);
  if(pending===null)return {...preview,allowed:false,mode,reason:"invalid-pending-minor"};
+ const pendingMystic=nat(prev.pendingMysticSecrets??0);
+ if(pendingMystic===null)return {...preview,allowed:false,mode,reason:"invalid-pending-mystic"};
  const update={
   "system.rank":preview.nextRank,
   "flags.hk-rpg.pathAdvancement":{
    ...prev,waivedPoolRanks:newWaived,
    pendingMinorAdvancements:pending+(option.minorManual?1:0),
+   pendingMysticSecrets:pendingMystic+(preview.pool==="soul"?1:0),
    history:[...history,{fromRank:preview.rank,toRank:preview.nextRank,
     mode,fromPoolMax:preview.poolMax,toPoolMax:Math.min(7,preview.poolMax+option.poolIncrease),
     minorManual:option.minorManual}]
