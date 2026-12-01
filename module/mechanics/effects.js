@@ -12,6 +12,7 @@ import { attributeTraitBase } from "./attribute-traits.js";
 import { physiologyTraits } from "./physiology-traits.js";
 import { bodyTraits } from "./body-traits.js";
 import {movementDefenseTraits} from "./movement-defense-traits.js";
+import {pathPoolContribution} from "./path-advancement.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -77,8 +78,9 @@ function legacyEffects(item, actorSystem, selection) {
   if (item.type === "path") {
     const rank = Math.max(0, n(system.rank, 0));
     if (rank > 0) effects.push({ key: "meta.marks.max", mode: "add", value: rank, label: `${item.name}: Метки за Ранг Пути` });
-    if (system.category === "martial") effects.push({ key: "pools.stam.max", mode: "add", value: rank, label: `${item.name}: воинский Ранг` });
-    if (system.category === "mystic") effects.push({ key: "pools.soul.max", mode: "add", value: rank, label: `${item.name}: мистический Ранг` });
+    const poolBonus=pathPoolContribution(item);
+    if (system.category === "martial" && poolBonus>0) effects.push({ key: "pools.stam.max", mode: "add", value: poolBonus, label: `${item.name}: воинский Ранг` });
+    if (system.category === "mystic" && poolBonus>0) effects.push({ key: "pools.soul.max", mode: "add", value: poolBonus, label: `${item.name}: мистический Ранг` });
   }
 
   if (item.type === "condition") {
@@ -196,7 +198,8 @@ export function calculateEffectiveSystem(actor) {
 
   for (const key of POOL_KEYS) {
     const base = system.pools?.[key] ?? {};
-    const max = applyNumberEffects(n(base.max), effects, `pools.${key}.max`);
+    const modifiedMax = applyNumberEffects(n(base.max), effects, `pools.${key}.max`);
+    const max = system.kind==="character"&&["soul","stam"].includes(key)?Math.min(7,Math.max(0,modifiedMax)):modifiedMax;
     effective.pools[key] = {
       value: Math.min(n(base.value), max),
       max
