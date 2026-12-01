@@ -126,8 +126,8 @@ test("only exact catalog choice is permitted and original Actor/World Item are u
 });
 test("copying a spell preserves source prose, is unprepared, strips unsafe world ownership and stamps Path",()=>{
  const p=path(),source=spell("spell-0001");
- const before=JSON.stringify(source);
  source.system.prepared=true;
+ const before=JSON.stringify(source);
  const copied=buildBloomSpellItem(source,p);
  assert.equal(copied.type,"spell");
  assert.equal(copied.name,source.name);
@@ -141,7 +141,7 @@ test("copying a spell preserves source prose, is unprepared, strips unsafe world
  assert.equal(copied.flags["hk-rpg"].mysticSecretAward.pathId,p.id);
  assert.equal(copied.flags["hk-rpg"].mysticSecretAward.contentId,"spell-0001");
  assert.equal(source.flags["hk-rpg"].mysticSecretAward,undefined);
- assert.equal(JSON.stringify(source),before.replace('"prepared":true','"prepared":true')); // no mutation
+ assert.equal(JSON.stringify(source),before); // no mutation
  assert.equal(buildBloomSpellItem(spell("spell-0007"),p),null);
 });
 test("successful grant completion decrements pending once and creates durable history only on Path",()=>{
