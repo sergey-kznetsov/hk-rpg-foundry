@@ -12,7 +12,7 @@ import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
-import {previewTurnStamina,sameTurnStaminaPreview} from "./mechanics/turn-stamina.js";
+import {previewTurnStamina,sameTurnStaminaPreview,beginImbalanceTurn,completePendingImbalanceTurn} from "./mechanics/turn-stamina.js";
 import {previewAttackTurnTax,sameAttackTurnTax,attackStaminaSpend,endedAttackTurnRecords} from "./mechanics/attack-turn-tax.js";
 import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
@@ -956,16 +956,18 @@ export const HK = {
     return { roll, succ, damage: rawDamage, targetActor };
   },
 
-  // Only own-turn, unambiguous (zero remainder, no imbalance) automation.
-  // No out-of-combat free refills; all unresolved cases require a GM decision.
+  // Own-turn, GM-only. Two-document imbalance decay uses a persisted
+  // recovery stamp plus a resumable pending record, never a blind double refill.
   async recoverStamina(actor,{combat=game.combat}={}){
     if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
       return ui.notifications.warn("Начало хода и восстановление Выносливости подтверждает активный Мастер.");
     if(!combat||game.combat?.id!==combat.id)
       return ui.notifications.warn("Нет активного сражения.");
     const plan=previewTurnStamina(actor,combat);
-    if(!plan.allowed){
-      if(plan.reason==="imbalance-needs-gm"||plan.reason==="nonzero-remainder-needs-gm")
+    const retry=plan.reason==="imbalance-decay-pending";
+    if(!plan.allowed&&!retry){
+      if(plan.reason==="imbalance-needs-gm"||plan.reason==="nonzero-remainder-needs-gm"||
+         plan.reason==="unsettled-imbalance")
         ui.notifications.info("Выносливость: требуется решение Мастера ("+plan.reason+"). Система ничего не изменила.");
       return plan;
     }
@@ -974,8 +976,27 @@ export const HK = {
     pendingTurnStamina.add(lock);
     try{
       const second=previewTurnStamina(actor,game.combat);
-      if(!sameTurnStaminaPreview(plan,second))
+      if(retry){
+        if(second.reason!=="imbalance-decay-pending"||second.stamp!==plan.stamp)
+          return {allowed:false,reason:"pending-imbalance-changed"};
+      }else if(!sameTurnStaminaPreview(plan,second))
         return {allowed:false,reason:"changed-after-preview"};
+      if(retry||second.mode==="imbalance-recover"){
+        const result=retry?
+          await completePendingImbalanceTurn(actor,game.combat):
+          await beginImbalanceTurn(actor,game.combat,second);
+        if(!result.ok){
+          ui.notifications.warn("Дисбаланс: операция не завершена ("+result.reason+"). Требуется проверка Мастера.");
+          return {...result,allowed:false};
+        }
+        try{
+          await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
+            content:"<p><b>"+esc(actor.name)+"</b>: начало своего хода, Выносливость "+
+              result.recoveredTo+" (Дисбаланс "+result.imbalanceBefore+
+              " → "+result.imbalanceAfter+"). Изменение состояния подтверждено.</p>"});
+        }catch(error){console.error("HKRPG | imbalance recovery chat failed",error);}
+        return {...result,allowed:true,applied:true};
+      }
       await actor.update(second.update);
       if(second.mode==="recover"){
         try{
@@ -985,6 +1006,10 @@ export const HK = {
         }catch(error){console.error("HKRPG | stamina recovery chat failed",error);}
       }
       return {...second,applied:true};
+    }catch(error){
+      console.error("HKRPG | stamina or imbalance write failed; inspect pending state",error);
+      ui.notifications.warn("Ошибка восстановления Выносливости/Дисбаланса. Проверьте состояние жука перед повтором.");
+      return {allowed:false,reason:"stamina-write-failed-check-pending",stamp:plan.stamp};
     }finally{pendingTurnStamina.delete(lock);}
   },
 
