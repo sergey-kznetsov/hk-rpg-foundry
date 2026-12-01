@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: Праща Ранг 1 «Длинный выстрел»: добровольное удвоение дальности дистанционной оружейной атаки с автоматическим штрафом −1 кубик за каждую дополнительную клетку, проверка до Выносливости.",
-  "version": "0.4.86",
+  "description": "HKRPG Foundry 13: Праща «Длинный выстрел» для измеренных ranged-атак — 2× исходная дальность, −1 кубик за клетку за пределами исходного диапазона; исправлен тестовый контроль неопределённых значений в кандидате 0.4.86.",
+  "version": "0.4.87",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.86.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.87.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
