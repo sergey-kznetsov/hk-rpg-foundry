@@ -11,7 +11,7 @@ const validStat=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
 const embedded=(actor,item)=>Array.from(actor?.items??[]).some(i=>i===item);
 export function isSourceBloomCharge(actor,spell){
  return actor?.system?.kind==="character"&&embedded(actor,spell)&&
-  spell?.name==="Заряд"&&isBookBloomSecret(spell)&&
+  spell?.name==="Заряд"&&spell.system?.manualResolution===true&&isBookBloomSecret(spell)&&
   Array.from(actor.items).some(path=>isBookBloomPath(path));
 }
 // Book "Близко" = ceil(Insight/2), based on the effective main stat,
