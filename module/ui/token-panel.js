@@ -6,6 +6,7 @@
 // module/ui/token-panel.js
 import { HK } from "../hk.js";
 import { preparedTechniques } from "../mechanics/technique-kind.js";
+import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -29,12 +30,12 @@ function renderPanel() {
   if (!selected) return;
 
   const { actor } = selected;
-  const weapons = actor.items.filter(i => i.type === "weapon").slice(0, 8);
+  const weapons = actor.items.filter(i => i.type === "weapon" && i.system?.equipped === true);
   const prepared=preparedTechniques(actor.items);
-  const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true).slice(0,6);
-  const spells=prepared.filter(i=>i.type==="spell"&&i.system?.manualResolution!==true).slice(0,6);
-  const consumables = actor.items.filter(i => i.type === "consumable" && n(i.system?.quantity, 1) > 0).slice(0, 6);
-  const equipped = actor.items.filter(i => ["armor", "shield", "focus", "charm", "gear"].includes(i.type) && (i.system?.equipped === true || i.system?.attuned === true)).slice(0, 8);
+  const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true);
+  const spells=prepared.filter(i=>i.type==="spell"&&i.system?.manualResolution!==true);
+  const consumables = actor.items.filter(i => i.type === "consumable" && n(i.system?.quantity, 1) > 0);
+  const equipped = actorPlayStatuses(actor).filter(p=>["armor","shield","focus","charm","gear"].includes(p.type)&&p.equipped||p.type==="focus"&&p.usable);
 
   const heart = actor.system?.pools?.heart ?? {};
   const soul = actor.system?.pools?.soul ?? {};
@@ -63,7 +64,7 @@ function renderPanel() {
       </section>
       <section>
         <h4>Снаряжение</h4>
-        <div class="hk-panel-tags">${equipped.map(i => `<span>${i.name}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
+        <div class="hk-panel-tags">${equipped.map(i => `<span title="${i.detail}">${i.name} · ${i.label}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
         ${button("Вын.", "hk-panel-recover", null, "Восстановить Выносливость")}
