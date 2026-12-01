@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.101",
+  "releaseVersion": "0.4.102",
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",
@@ -5837,5 +5837,21 @@
     "zipFiles": 384,
     "zipBytes": 13907235,
     "zipCommit": "96df792a82a6d2a2f741d66434a07f0885e6faac"
+  },
+  "mp03WorldConflictReview20261201": {
+    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "priorRelease": "0.4.101",
+    "purpose": "Active GM-only read-only per-document review for unresolved conflicts in test copy of world hn",
+    "source": "Actual source-backed world readiness report; no access to the private world contents in repository",
+    "interface": "Settings > Фарлум: проверка мира > Разобрать конфликты (локально)",
+    "privacy": "LOCAL_ONLY_NAMES_AND_IDS_NOT_SHAREABLE_NOT_LOGGED",
+    "pageSize": 60,
+    "worldWrites": 0,
+    "worldHnUnresolvedBlockers": 11,
+    "worldHnDescriptionConflicts": 1044,
+    "worldHnMigration": "PROHIBITED_WITHOUT_BACKUP_DOCUMENT_REVIEW_AND_OWNER_APPROVAL",
+    "foundry13E2E": "BLOCKED",
+    "zipPublished": false,
+    "report": "docs/extensions/MP-03-World-Conflict-Review-2026-12-01.md"
   }
 }
