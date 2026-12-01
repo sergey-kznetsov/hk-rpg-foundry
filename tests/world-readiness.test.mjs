@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {inspectWorldReadiness,previewWorldReadiness} from "../module/content/world-readiness.js";
+import {summarizeWorldReadiness} from "../module/content/world-readiness-summary.js";
 import {sourceDescriptionTargets} from "../module/content/approved-description-plan.js";
 const json=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
 const registry=json("data/content-registry.json");
@@ -116,5 +117,79 @@ test("invalid world snapshot fails closed without mutations",()=>{
 test("public Foundry API only exposes an explicit preview, not automatic startup preflight",()=>{
  const hk=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
  assert(hk.includes("previewWorldReadiness: () => previewWorldReadiness()"));
+ assert(hk.includes("previewWorldReadinessSummary: () => previewWorldReadiness({summaryOnly:true})"));
  assert(!hk.includes("await previewWorldReadiness({apply:true"));
+});
+
+test("shareable world readiness summary contains only counts and fixed reason labels",()=>{
+ const [key,target]=first;
+ const userItem=make(key,target,"SECRET_ITEM_ID");
+ userItem.system.description="PRIVATE MASTER NOTES";
+ userItem.img="private/campaign/portrait-secret.webp";
+ const report=inspectWorldReadiness(registry,seeds,{items:[userItem],actors:[]},{templates});
+ report.migration.blockers.push({id:"SECRET_ACTOR_ID",reason:"secret-custom-conflict"});
+ report.source.reviewQueue.push({name:"PRIVATE EXTRA SOURCE",reason:"private-reason"});
+ const summary=summarizeWorldReadiness(report),packed=JSON.stringify(summary);
+ assert.equal(summary.format,"HKRPG_READINESS_SUMMARY_V1");
+ assert.equal(summary.privacySafe,true);
+ assert.equal(summary.dryRun,true);
+ assert.equal(summary.writeOperations,0);
+ assert.equal(summary.foundryE2EVerified,false);
+ assert.equal(summary.source.itemCards,459);
+ assert.equal(summary.source.approvedIcons,281);
+ assert.equal(summary.source.reviewReasons["hunger-unprinted"],10);
+ assert.equal(summary.source.reviewReasons["rarity-unprinted"],4);
+ assert.equal(summary.source.reviewReasons["source-locator-unverified"],1);
+ assert.equal(summary.source.reviewReasons.other,1);
+ assert.equal(summary.migration.blockerReasons.other,1);
+ for(const secret of ["SECRET_ITEM_ID","SECRET_ACTOR_ID","PRIVATE MASTER NOTES",
+    "portrait-secret","PRIVATE EXTRA SOURCE","private-reason","secret-custom-conflict"])
+   assert.equal(packed.includes(secret),false,"must not disclose: "+secret);
+ assert.equal(packed.includes("reviewQueue"),false);
+ assert.equal(packed.includes("documentId"),false);
+ assert.equal(packed.includes("patch"),false);
+});
+test("shareable summary rejects non-dry-run, inconsistent or incomplete reports",()=>{
+ const report=inspectWorldReadiness(registry,seeds,{items:[],actors:[]},{templates});
+ assert.throws(()=>summarizeWorldReadiness({...report,writeOperations:1}),/read-only/);
+ assert.throws(()=>summarizeWorldReadiness({...report,foundryE2EVerified:true}),/unverified/);
+ assert.throws(()=>summarizeWorldReadiness({...report,world:{...report.world,actors:-1}}),/invalid readiness count/);
+ assert.throws(()=>summarizeWorldReadiness({...report,migration:{...report.migration,blockers:null}}),/missing readiness entries/);
+});
+test("GM shareable API never logs raw conflicts or changes world documents",async()=>{
+ const prior={game:globalThis.game,fetch:globalThis.fetch,log:console.log};
+ const [key,target]=first;
+ const item=make(key,target,"SECRET_ITEM_ID");
+ item.system.description="PRIVATE MASTER NOTES";
+ item.img="private/portrait-secret.webp";
+ let writes=0,fetches=0;
+ const logs=[];
+ globalThis.game={user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},
+  items:[{toObject(){return clone(item);},update(){writes++;throw Error("forbidden");}}],
+  actors:[],settings:{set(){writes++;throw Error("forbidden");}}};
+ globalThis.fetch=async url=>{
+  fetches++;
+  const name=String(url).match(/\/data\/([a-z-]+)\.json$/)?.[1];
+  const obj=name==="content-registry"?registry:name==="items-core"?seeds["items-core"]:
+    name==="rules-core"?seeds["rules-core"]:String(url).endsWith("/template.json")?templates:null;
+  return obj?{ok:true,json:async()=>clone(obj)}:{ok:false,status:404};
+ };
+ console.log=(...args)=>logs.push(args);
+ try{
+  const shared=await previewWorldReadiness({summaryOnly:true});
+  assert.equal(shared.privacySafe,true);
+  assert.equal(shared.writeOperations,0);
+  assert.equal(writes,0);
+  assert.equal(fetches,4);
+  assert.equal(JSON.stringify(logs).includes("PRIVATE MASTER NOTES"),false);
+  assert.equal(JSON.stringify(logs).includes("portrait-secret"),false);
+  assert.equal(JSON.stringify(logs).includes("SECRET_ITEM_ID"),false);
+  globalThis.game.user={id:"player",isGM:false};
+  globalThis.fetch=async()=>{throw Error("player must not load source");};
+  assert.equal((await previewWorldReadiness({summaryOnly:true})).skipped,"not-active-gm");
+ }finally{
+  if(prior.game===undefined)delete globalThis.game;else globalThis.game=prior.game;
+  if(prior.fetch===undefined)delete globalThis.fetch;else globalThis.fetch=prior.fetch;
+  console.log=prior.log;
+ }
 });
