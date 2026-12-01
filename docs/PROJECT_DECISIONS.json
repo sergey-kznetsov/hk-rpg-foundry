@@ -4717,6 +4717,41 @@
         "auditErrors": 0,
         "auditWarnings": 15,
         "foundryE2E": "BLOCKED"
+      },
+      "contextualActionsImplementation": {
+        "status": "RELEASE_0.4.73_SUCCESS_523_TESTS_ZIP_PUBLISHED",
+        "asOf": "2026-12-01",
+        "source": "RUS v1.8 printed pp. 24–25, 27",
+        "gameAPIs": [
+          "game.hk.previewJumpAction(actor, context)",
+          "game.hk.previewDefensiveRoll(actor, context)"
+        ],
+        "module": "module/mechanics/contextual-actions.js",
+        "testFile": "tests/contextual-actions.test.mjs",
+        "testsAdded": 13,
+        "testsPassed": 523,
+        "purePreview": true,
+        "worldWrites": 0,
+        "rollsPerformed": 0,
+        "staminaSpent": 0,
+        "sourceRules": [
+          "Jumping: max 10 cells, 3 Stamina, once per round; Speed instead of Grace for dodge",
+          "Raider: free landing melee on own turn with valid Jump parent",
+          "Defensive Ball: first action ends turn; temporary Absorption equals Shell",
+          "Rolling Dash: straight 5+effective Speed with Ball or valid External Shell parent; one optional natural strike"
+        ],
+        "documentItemCount": 459,
+        "partialItemCount": 418,
+        "approvedIconsUnchanged": 281,
+        "newArtRequiresApproval": 178,
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46599500929",
+        "releaseVersion": "0.4.73",
+        "releaseCommit": "fde26a5d249776040d58eaa70373dba6574fc6fe",
+        "zipFiles": 350,
+        "zipBytes": 13655313,
+        "auditErrors": 0,
+        "auditWarnings": 15,
+        "foundryE2E": "BLOCKED"
       }
     }
   }
