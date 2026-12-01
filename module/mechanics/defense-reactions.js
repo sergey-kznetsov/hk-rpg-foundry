@@ -21,9 +21,9 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  if(!owned)return {...base,reason:"not-owned"};
  if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
  if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
- const modifier=num(s.derived?.encumbrancePenalty)+num(s.effective?.attributeTraits?.attackDiceModifier);
  const conditions=items.filter(i=>i.type==="condition").reduce((sum,i)=>sum+num(i.system?.modifiers?.defenseDiceDelta),0);
- const penalty=conditions+modifier-(status.grappled?1:0);
+ // checkStatDice() already incorporates encumbrance for Grace/Power.
+ const penalty=conditions-(status.grappled?1:0);
  if(method==="dodge"){
   if(grappled)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
   const weight=num(attack.attackWeaponWeight);
