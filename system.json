@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.77: первый мастер жука, связь экипировки и боевой ответ защитника; интерфейс кубиков не изменён.",
-  "version": "0.4.77",
+  "description": "HKRPG Foundry VTT 13: источник-подтверждённый пошаговый конструктор с 113 из 131 черты, родительскими подчертыми, вариантами и социальными бонусами; объяснение стартового Ранга всех 15 Путей. Кубики и изображения без изменений.",
+  "version": "0.4.78",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.77.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.78.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
