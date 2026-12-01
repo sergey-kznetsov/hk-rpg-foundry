@@ -34,7 +34,7 @@
     "testsRun": false,
     "liveFoundryE2E": "BLOCKED",
     "damageRouting": {
-      "status": "CANDIDATE_CONTROLLED_CI_PENDING",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "RUS v1.8 printed pp. 9, 119-120",
       "scope": "Source-verified Death Door/unconscious damage redirects Heart hits to Stamina; optionally directed Stamina/Soul damage supported as independent pool; defense cost plus Stamina hit debited in one Actor.update",
       "completedSourceAudit": [
@@ -54,7 +54,23 @@
       "liveFoundryE2E": "BLOCKED",
       "report": "docs/extensions/MP-07-Damage-Pools-0.4.97-2026-12-01.md",
       "candidateVersion": "0.4.97",
-      "technicalRevision": "main 63ed94d9; code and tests published before version change"
+      "technicalRevision": "main 63ed94d9; code and tests published before version change",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46643176965",
+      "testsPassed": 783,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.97.zip",
+      "releaseZipFiles": 374,
+      "releaseZipBytes": 13830303,
+      "releaseZipBlob": "7de589e028370db53e298645982aaa7e64865871",
+      "releaseCommit": "72328dfdc05c09bb084020df406b833c43fb0180",
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeApprovedIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      }
     }
   },
   "ownerAutomationScopeAndCombatAudit20261201": {

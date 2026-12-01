@@ -46,3 +46,7 @@
 ## Контролируемая проверка
 
 Версия `0.4.97` согласована с `docs/PROJECT_DECISIONS.json`; релизный workflow запускается только при изменении `system.json`. До подтверждения `Actions SUCCESS`, количества тестов, аудита 459 Item и фактического ZIP — CANDIDATE.
+
+## Релиз 0.4.97: фактическая приёмка
+
+[GitHub Actions #46643176965](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46643176965) SUCCESS: **783/783 Node-тестов**, 0 failures. Аудит всех 459 Item: 41 DATA_READY, 418 PARTIAL, 0 ошибок, 15 предупреждений; 281 одобренная иконка. Архив `dist/hk-rpg-0.4.97.zip`: **374 файла / 13 830 303 байта**, Git blob `7de589e028370db53e298645982aaa7e64865871`, [опубликован коммитом 72328df](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/72328dfdc05c09bb084020df406b833c43fb0180). Governance/MP-1.0 contract пройден с owner-confirmed новым мастер-планом (`4a6309052e13abfe88394fb0f4d2aec05df0d2ca`). Статус **RELEASED_CI_VERIFIED / FOUNDRY_13_E2E_BLOCKED**. Изменения интерфейса кубиков, источников Item, графики и пользовательских миров отсутствуют; тест в живой Foundry и устойчивость нескольких клиентов ещё открыты.
