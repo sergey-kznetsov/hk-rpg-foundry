@@ -68,3 +68,12 @@ test("integration uses carry bonus and initiative-only dice",()=>{
  assert.match(init,/initiativeTraitDice\(actor\)/);
  assert.match(file("templates/item-generic-sheet.hbs"),/traitChoiceOptions/);
 });
+
+test("non-overlapping exchanges coexist; values above the target are not lowered",()=>{
+ const a=actor([item("Книжный Червь","a","Панцирь"),item("Сконцентрированная Мощь","b")]);
+ const e=calculateEffectiveSystem(a);assert.equal(e.stats.insight.value,4);assert.equal(e.stats.shell.value,2);assert.equal(e.stats.pow.value,4);assert.equal(e.stats.grace.value,2);
+ const b=actor([item("Ученый","s")],{insight:{value:5,half:1}});
+ assert.deepEqual(calculateEffectiveSystem(b).stats.insight,{value:5,half:1});
+ const c=actor([item("Книжный Червь","w","Панцирь")],{insight:{value:1,half:0},shell:{value:2,half:0}});
+ assert.equal(attributeTraitBase(c).warnings.length,1);assert.deepEqual(attributeTraitBase(c).stats,{});
+});

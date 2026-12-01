@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.62",
+  "releaseVersion": "0.4.63",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "5494894268899960487aa2f9d871f6ab336df945",
@@ -4061,6 +4061,14 @@
       "zipBlobSha": "85c18cce5cf6a49d4d2602b93b5fa3fbcbd7188f",
       "sourceFilesInZip": 342,
       "releaseCommit": "42562dc4aef73ce1bf2dcba0f8293273f385e191"
+    },
+    "pendingControlledRelease": {
+      "version": "0.4.63",
+      "status": "REQUESTED_NOT_VERIFIED",
+      "sourceCommit": "7e8f5a0011b6150b4d873214cf3e394562692e79",
+      "previousVerifiedVersion": "0.4.62",
+      "zipPath": "dist/hk-rpg-0.4.63.zip",
+      "foundryVerified": false
     }
   },
   "itemDescriptionContract": {
@@ -4261,7 +4269,7 @@
       "stagingStatus": "RELEASE_0.4.62_SUCCESS_442_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "MP-04: 12 новых черт характеристик/разума, 58/131. Чистая модель базового обмена, повторного Голода и Инициативы подготовлена; подключение к расчётам и тестовые ожидания ещё открыты. ZIP 0.4.62 прежний.",
+      "openWork": "Запрошен единый контролируемый выпуск 0.4.63: 12 новых черт характеристик и разума, всего 58/131, 386 Item / 345 PARTIAL; 281 утверждённая иконка. Проверить CI и ZIP. Далее 24 физиологические черты, контекстная механика и согласование 25 новых иконок. Последний подтверждённый ZIP — 0.4.62; Foundry E2E открыта.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4383,7 +4391,7 @@
         "testsPassed": 442
       },
       "attributeMindImplementation": {
-        "status": "SOURCE_STAGED_RUNTIME_NOT_CONNECTED",
+        "status": "RELEASE_0.4.63_REQUESTED_NOT_VERIFIED",
         "sourcePages": "15–18",
         "newIds": [
           "trait-0047",
@@ -4399,7 +4407,21 @@
           "trait-0057",
           "trait-0058"
         ],
-        "foundryVerified": false
+        "foundryVerified": false,
+        "automated": [
+          "five base attribute adjustments before ordinary effects",
+          "hauler carry +1, source Hunger 1/2/2",
+          "initiative dice −2/+2",
+          "dependent tool-user selection"
+        ],
+        "manual": [
+          "overlapping base exchange order",
+          "scholar social communication penalty",
+          "initial funds",
+          "tool-user attack and weapon constraints",
+          "phobia context and duration",
+          "body weight bonus displayed but not integrated into displacement"
+        ]
       }
     }
   }

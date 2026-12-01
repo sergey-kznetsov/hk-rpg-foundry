@@ -149,7 +149,9 @@
           "marksMax": 3,
           "marksFree": 3,
           "warnings": [],
-          "hungerComplete": true
+          "hungerComplete": true,
+          "carryBonus": 0,
+          "bodyWeightBonus": 0
         }
       },
       "combat": {
