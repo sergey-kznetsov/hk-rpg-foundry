@@ -77,9 +77,10 @@ test("invalid rank/category/source or non-Path card cannot grant martial alterna
 });
 test("missing and invalid weapon weight do not authorize light melee weapons",()=>{
  const a=actor("Игла","Крюк");
- for(const weight of [null,undefined,NaN,Infinity,-1,"1",3]){
+ for(const weight of [null,NaN,Infinity,-1,"1",3]){
   assert.equal(query(a,"melee",weight).length,0,String(weight));
  }
+ assert.equal(pathAttackStatChoices(a,{kind:"melee",baseStat:"pow",weight:undefined}).length,0);
  assert.deepEqual(query(a,"melee",null,["needle"]).map(c=>c.pathName),["Игла"]);
 });
 test("grapple and unsupported attack modes never inherit stat alternatives",()=>{
