@@ -1379,6 +1379,8 @@ function exposeHKApi() {
     // Read-only GM preflight. Never trigger writes, backup deletion, or migration.
     previewWorldReadiness: () => previewWorldReadiness(),
     previewWorldReadinessSummary: () => previewWorldReadiness({summaryOnly:true}),
+    // Private on-screen GM review; contains document names/IDs and is NEVER logged.
+    previewWorldConflictReview: () => previewWorldReadiness({localConflicts:true}),
     // Source-backed, pure scene preview: never applies GM terrain decisions or spends Stamina.
     previewTerrainMovement: (actor, context={}) => terrainMovementPreview(actor, context),
     previewJumpAction: (actor, context={}) => jumpActionPreview(actor, context),
