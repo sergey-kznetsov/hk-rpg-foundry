@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.85",
+  "releaseVersion": "0.4.86",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5258,6 +5258,31 @@
       "releaseZipFiles": 367,
       "releaseZipBytes": 13780924,
       "releaseCommit": "8c6a1db0cf7169a552bd68b343bf020e9a063fac"
+    },
+    "eighthExecutedTranche": {
+      "candidateVersion": "0.4.86",
+      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed p.35, martial Path Sling rank 1",
+      "technicalReport": "docs/extensions/MP-07-Sling-Long-Shot-0.4.86-2026-12-01.md",
+      "scope": "opt-in double original range at -1 attack die per extra square for source Sling ranged weapon attacks",
+      "implemented": [
+        "source/rank/actor/mode/distance-gated pure preview",
+        "optional attack dialog checkbox only when measured target lies outside original and within 2x range",
+        "mode-specific recheck before stamina; forced source penalty, not manual zero",
+        "existing rollPool, sling Rank-3 extra successes and base weapon/ranged modes preserved"
+      ],
+      "deferred": [
+        "ranged spells support",
+        "source analysis of thrown-kind attacks",
+        "Foundry 13 canvas live acceptance"
+      ],
+      "newTests": 17,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "verification": "PENDING",
+      "releaseZip": "PENDING"
     }
   }
 }
