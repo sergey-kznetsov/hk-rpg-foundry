@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.71: обезличенная сводка безопасной проверки мира; 131 черта, 459 карточек Item.",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.71: защищённая обезличенная сводка проверки мира (без изменений документов), 131 черта и 459 Item.",
   "version": "0.4.71",
   "compatibility": {
     "minimum": 13,
