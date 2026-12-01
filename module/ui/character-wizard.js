@@ -3,6 +3,7 @@
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
 import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
 import {verifiedWizardSourceItems} from "../mechanics/character-wizard-source-catalog.js";
+import {allowedStarterItem,wizardStartPolicy} from "../mechanics/wizard-start-policy.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
  ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь","Как вы развиваетесь"],
@@ -10,11 +11,11 @@ const steps=[
  ["История","Внешность и прошлое"],["Проверка","Перед созданием"]
 ];
 const explain={
- trait:"До семи основных черт; подчёрты не занимают этот лимит, но требуют родителя. Варианты Голода, конкретный выбор и социальные бонусы указываются в карточке. Черты без подтверждённого правила источника пока недоступны.",
+ trait:"Книга, с. 11: жук может иметь ДО СЕМИ основных черт, но это не обязательные семь. Подчерты требуют родителя. Каждая черта меняет Голод: при отдыхе это определяет необходимое количество еды. Низкий Голод выгоден для длительных походов; лимит Голода зависит от размера. Неизвестные значения черт не угадываем.",
  path:"Жук начинает с первого Ранга одного Пути. Воинский путь увеличивает максимум Выносливости, мистический — Души. Каждый Ранг добавляет Метку для амулетов.",
- primary:"Средний стартовый комплект: одно оружие либо фокусировка. Оружие уже можно использовать в бою; фокусировку надо настроить во время отдыха на известную технику.",
- secondary:"Выберите щит либо броню. Броня снижает получаемый урон, щит позволяет парировать. Износ и ограничения учитываются по реальным данным предмета.",
- charm:"Средний старт: один Необычный либо два Обычных амулета. Они занимают Метки. Многие особые эффекты требуют отдельного решения Мастера — надетый амулет не означает выполненную автоматизацию."
+ primary:"Стартовое оружие или фокусировка. В правилах среднего старта разрешено оружие из общего списка, а ограничение цены для простого старта — отдельное правило кампании. Изношенность низкого старта не добавляется автоматически без выбора Мастера.",
+ secondary:"По книге экипировка зависит от уровня кампании: Мастер может разрешить старт без щита и брони. Внешний Панцирь — часть тела и не заменяет автоматически броню, но находясь внутри панциря жук не может атаковать или защищаться (с. 24). Общего запрета надевать броню нет.",
+ charm:"По дополнению средний старт предлагает один Необычный или два Обычных амулета. Для простого старта Фарлума их НЕ выдают: игрок приобретает или находит амулеты во время приключения. Режим определяет Мастер в настройках мира."
 };
 function catalogItems(items,types,query=""){
  const term=query.trim().toLocaleLowerCase("ru-RU");
@@ -60,8 +61,10 @@ function traitInputs(item,draft,all){
 function itemList(items,draft,group,types,query=""){
  const chosen=group==="trait"?draft.traits:group==="charm"?draft.charms:
   [draft[group]].filter(Boolean);
- const matches=catalogItems(items,types,query);
- const pinned=items.filter(i=>types.includes(i.type)&&chosen.includes(i.id));
+ const policy=wizardStartPolicy(draft.startMode??"book-medium");
+ const eligible=items.filter(i=>group!=="primary"||allowedStarterItem(i,group,policy));
+ const matches=catalogItems(eligible,types,query);
+ const pinned=eligible.filter(i=>types.includes(i.type)&&chosen.includes(i.id));
  const shown=[...pinned,...matches.filter(i=>!chosen.includes(i.id))];
  return '<div class="hk-wz-catalog">'+shown.slice(0,45).map(item=>{
   const marked=chosen.includes(item.id);
@@ -105,10 +108,14 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
    '</small><small>Сердца '+t.pools.heart+' · Душа '+t.pools.soul+' · Выносливость '+t.pools.stam+
    ' · Скорость '+t.meta.speed+' · начальный Голод '+t.meta.hungerStart+
    '</small></label>').join("")+'</div>'+
-   '<p class="hk-wz-note">Параметры шаблона уже даны правилами. Черты изменят их позже; не нужно самостоятельно рассчитывать половинки характеристики.</p>';
+   '<p class="hk-wz-note">Стартовый комплект: <b>'+esc(preview.starterLabel)+'</b>. Его выбирает Мастер в настройках мира. Черты изменят начальный Голод, но не дают автоматических бесплатных предметов.</p>';
  }
  if(step===1){
-  return '<p>'+esc(explain.trait)+'</p><p><b>Выбрано основных черт: '+preview.traitCount+
+  return '<p>'+esc(explain.trait)+'</p><details class="hk-wz-hunger-help"><summary>Что такое Голод и Сытость? (книга, с. 8)</summary>'+
+   '<p><b>Голод</b> — потребность жука в пище, а не количество еды у него в животе. Итоговый Голод = показатель размера + сумма черт; нельзя превышать предел размера. Можно выбрать меньше семи черт.</p>'+
+   '<p><b>Сытость</b> — отдельный запас еды в организме. Её обычный максимум — большее из 10 и Голода. При продолжительном отдыхе жук теряет Сытость, равную большему из 10 и Голода (черты могут менять правило).</p>'+
+   '<p>Сытость 0 или выше: нормальный отдых. От −1 до −50: восстанавливается лишь половина Души. Ниже −50: также −1 к основным характеристикам. Ниже −100: жук погибает. Точные эффекты могут меняться чертами.</p></details>'+
+   '<p><b>Выбрано основных черт: '+preview.traitCount+
    '/7; подчерт: '+preview.subtraitCount+'. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
    '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
@@ -128,13 +135,22 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
  }
  if(step===3){
   return '<p>'+esc(explain.primary)+'</p>'+
+   '<p class="hk-wz-note"><b>Режим: '+esc(preview.starterLabel)+'</b>. '+(preview.starterWeaponMaxPrice!==null
+    ?'Доступно оружие стоимостью до '+preview.starterWeaponMaxPrice+' Гео (правило кампании).'
+    :'Оружие из общего списка по среднему старту дополнения.')+'</p>'+
    '<h3>1. Оружие или фокусировка</h3><label>Поиск<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"primary",["weapon","focus"],search[step])+
    '<h3>2. Броня или щит</h3><p>'+esc(explain.secondary)+'</p>'+
    itemList(items,draft,"secondary",["armor","shield"],search[step])+
+   (!preview.secondaryRequired?'<label class="hk-wz-no-secondary"><input class="hk-wz-field" type="checkbox" data-field="skipSecondary"'+
+     (draft.skipSecondary?' checked':'')+'/> Начать без щита и брони (подтверждаю выбор; источник разрешает Мастеру определять начальную экипировку)</label>':'')+
    '<p class="hk-wz-note">Вес выбранного: '+preview.carriedWeight+' / Нагрузка '+preview.carry+'. Эквипировка назначается при создании. Фокусировка требует отдельной настройки.</p>';
  }
  if(step===4){
+  if(preview.starterCharms==="none")
+   return '<p>'+esc(explain.charm)+'</p>'+
+    '<p class="hk-wz-note"><b>Стартовых амулетов нет.</b> Метки ('+preview.marks+
+    ') остаются свободными. Амулеты приобретаются или находятся во время игры; здесь нет обязательного выбора.</p>';
   return '<p>'+esc(explain.charm)+'</p><p><b>Занято Меток: '+preview.marksUsed+' / '+preview.marks+'.</b></p>'+
    '<label>Найти амулет<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"charm",["charm"],search[step])+
@@ -185,7 +201,14 @@ export async function openCharacterWizard(HK){
  const catalog=starterWizardCatalog(documentedItems);
  const blockedTraits=documentedItems.filter(item=>item.type==="trait"&&
    !catalog.some(allowed=>allowed.id===item.id)&&wizardBlockedTraitReason(item));
- const draft={name:"",size:"medium",traits:[],traitSelections:{},path:null,primary:null,secondary:null,charms:[],appearance:"",history:""};
+ // World configuration is GM-controlled; a player cannot grant themselves
+ // the higher-value starter simply by changing the wizard form.
+ let startMode="campaign";
+ try{const configured=game.settings?.get?.("hk-rpg","wizardStartMode");
+  if(wizardStartPolicy(configured))startMode=configured;
+ }catch(error){ /* registered setting is unavailable in older test harnesses */ }
+ const draft={name:"",size:"medium",startMode,traits:[],traitSelections:{},path:null,
+  primary:null,secondary:null,skipSecondary:false,charms:[],appearance:"",history:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
  const render=()=>{
@@ -205,7 +228,9 @@ export async function openCharacterWizard(HK){
    const redraw=()=>root.html(render());
    html.on("input change",".hk-wz-field",event=>{
     const field=event.currentTarget.dataset.field;
-    draft[field]=event.currentTarget.value;
+    draft[field]=field==="skipSecondary"?event.currentTarget.checked:event.currentTarget.value;
+    if(field==="skipSecondary"&&draft.skipSecondary)draft.secondary=null;
+    if(field==="skipSecondary")redraw();
    });
    html.on("input",".hk-wz-search",event=>{
     search[step]=event.currentTarget.value;
@@ -227,6 +252,7 @@ export async function openCharacterWizard(HK){
      if(group==="trait"&&!draft.traits.includes(id))delete draft.traitSelections[id];
     }else if(["path","primary","secondary"].includes(group)){
      draft[group]=draft[group]===id?null:id;
+     if(group==="secondary"&&draft.secondary)draft.skipSecondary=false;
     }
     redraw();
    });
