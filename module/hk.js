@@ -1363,6 +1363,23 @@ const foodUsesInFlight=new Set();
 const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
    const root=html?.querySelectorAll?html:html?.[0];
+   // A native Foundry Roll total is a separate ChatMessage. Its persisted
+   // link points to the attack card, not to an unverified current Target.
+   const linkedId=message?.getFlag?.("hk-rpg","attackCardMessageId");
+   if(typeof linkedId==="string"&&validDamageMessageId(linkedId)){
+     for(const total of root?.querySelectorAll(".dice-total")??[]){
+       if(boundDamageButtons.has(total))continue;
+       boundDamageButtons.add(total);
+       total.title="ПКМ: объявить цель и выбрать реакцию на эту атаку";
+       total.addEventListener("contextmenu",async event=>{
+         event.preventDefault();
+         event.stopPropagation();
+         const attackMessage=game.messages?.get?.(linkedId);
+         if(attackMessage?.getFlag?.("hk-rpg","attackDamage")?.attackerUuid)
+           await openAttackReactionMenu(HK,attackMessage);
+       });
+     }
+   }
    for(const button of root?.querySelectorAll(".hk-chat-resolve-escape")??[]){
      if(boundDamageButtons.has(button))continue;
      boundDamageButtons.add(button);
