@@ -1,16 +1,29 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import {planLibrary,planEmbeddedLibrary} from "./library-sync.js";
 import {validateRegistry,checkSeedCoverage} from "./registry.js";
-import {persistWorldSyncBackup} from "./library-sync-backup.js";
+import {persistWorldSyncBackup,worldSyncBackupPresent} from "./library-sync-backup.js";
+import {readPath,equal} from "./sync-plan.js";
 const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 const path="systems/hk-rpg/data/";
 let running=false;
 async function read(name){const r=await fetch(path+name+".json",{cache:"no-cache"});if(!r.ok)throw Error("HKRPG: "+name+" "+r.status);return r.json();}
 function snapshot(){return [...Array.from(game.items,d=>({documentName:"Item",raw:d.toObject(true)})),...Array.from(game.actors,d=>({documentName:"Actor",raw:d.toObject(true)}))];}
-function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function hasWorldSyncAuthority(context){
+  return Boolean(context?.gmId&&game.user?.isGM===true&&game.user.id===context.gmId&&
+    game.users?.activeGM?.id===context.gmId&&game.world?.id===context.world&&
+    game.system?.version===context.systemVersion);
+}
+function confirmedWorldSyncPatch(document,patch){
+  const current=document.toObject(true);
+  return Object.entries(patch).every(([path,value])=>{
+    const actual=readPath(current,path);
+    return actual.exists&&equal(actual.value,value);
+  });
+}
 export async function syncWorldContent({apply=false}={}){
   if(!game.user.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))return ui.notifications.warn("Синхронизация доступна активному Мастеру.");
   if(running)throw Error("Синхронизация уже выполняется.");
+  const context={gmId:game.user.id,world:game.world.id,systemVersion:game.system.version};
   running=true;
   try{
     const [registry,legacy,...data]=await Promise.all(["content-registry","legacy-item-baseline-0.4.12",...names].map(read));
@@ -21,8 +34,7 @@ export async function syncWorldContent({apply=false}={}){
     const world=snapshot();
     const plan=planLibrary(registry,seeds,legacy,world);
     const embedded=planEmbeddedLibrary(registry,seeds,legacy,world.filter(d=>d.documentName==="Actor").map(d=>d.raw));
-    // Embedded items first: their writes change actor snapshots; parent ID migration
-    // can safely wait for a later pass if the actor snapshot changed.
+    // Parent identity-only patches first, then independent embedded item snapshots.
     plan.operations.push(...embedded.operations);
     plan.conflicts.push(...embedded.conflicts);
     const report={dryRun:!apply,planned:plan.operations.length,updated:0,missing:plan.missing,conflicts:plan.conflicts,
@@ -32,18 +44,35 @@ export async function syncWorldContent({apply=false}={}){
     // Persist a field-level world-setting backup before the first document write.
     // Download-only backups cannot prove that the browser saved a file.
     // Abort the entire operation if the world setting is invalid or cannot be saved.
-    await persistWorldSyncBackup(game.settings,plan.operations,{
-      world:game.world.id,systemVersion:game.system.version,
+    if(!hasWorldSyncAuthority(context))throw Error("HKRPG: active GM or world changed before backup");
+    const backup=await persistWorldSyncBackup(game.settings,plan.operations,{
+      world:context.world,systemVersion:context.systemVersion,
       createdAt:new Date().toISOString()
     });
     for(const op of plan.operations){
+      if(!hasWorldSyncAuthority(context)||!worldSyncBackupPresent(game.settings,backup)){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,reason:!hasWorldSyncAuthority(context)?"active-gm-or-world-changed":"backup-no-longer-present"});
+        break;
+      }
       const doc=op.parentId?game.actors.get(op.parentId)?.items.get(op.documentId):(op.documentName==="Actor"?game.actors:game.items).get(op.documentId);
-      if(!doc||!same(doc.toObject(true),op.before)){report.conflicts.push({id:op.id,reason:"document-changed-during-sync"});continue;}
-      try{await doc.update(op.patch);report.updated++;}
-      catch(error){report.conflicts.push({id:op.id,reason:"update-failed",detail:String(error)});}
+      if(!doc||!equal(doc.toObject(true),op.before)){report.conflicts.push({id:op.id,reason:"document-changed-during-sync"});continue;}
+      try{
+        await doc.update(op.patch);
+        if(!confirmedWorldSyncPatch(doc,op.patch)){
+          report.stopped=true;
+          report.conflicts.push({id:op.id,reason:"update-not-confirmed"});
+          break;
+        }
+        report.updated++;
+      }catch(error){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,reason:"update-failed",detail:String(error)});
+        break;
+      }
     }
     console.log("HKRPG | world sync result",report);
-    ui.notifications.info("HKRPG: обновлено "+report.updated+", конфликтов "+report.conflicts.length+". Подробности в консоли.");
+    ui.notifications[report.stopped?"warn":"info"]("HKRPG: обновлено "+report.updated+", конфликтов "+report.conflicts.length+(report.stopped?". Синхронизация остановлена; проверьте резервную запись и конфликты.":". Подробности в консоли."));
     return report;
   }finally{running=false;}
 }

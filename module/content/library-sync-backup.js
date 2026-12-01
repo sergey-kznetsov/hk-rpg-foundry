@@ -2,7 +2,7 @@
 /* MP-03: durable, minimal rollback records for general world-library sync.
  * Back up EXACTLY the paths that would be written, including absent fields.
  * These records are for GM-led reconciliation, not automatic rollback. */
-import {readPath} from "./sync-plan.js";
+import {readPath,equal} from "./sync-plan.js";
 const NS="hk-rpg",KEY="worldContentBackups";
 const clone=value=>value===undefined?null:JSON.parse(JSON.stringify(value));
 export const WORLD_SYNC_BACKUP_KEY=KEY;
@@ -36,6 +36,15 @@ export async function persistWorldSyncBackup(settings,operations,context){
   if(!Array.isArray(stored))throw Error("HKRPG: invalid world sync backup history");
   const backup=createWorldSyncBackup(operations,context);
   // Persist FIRST: never allow library document writes on failed storage.
-  await settings.set(NS,KEY,[...stored,backup].slice(-5));
+  const expected=[...stored,backup].slice(-5);
+  await settings.set(NS,KEY,expected);
+  // A resolved write is not enough: verify the exact stored history before mutating documents.
+  if(!equal(settings.get(NS,KEY),expected))
+    throw Error("HKRPG: world sync backup readback mismatch");
   return backup;
+}
+
+export function worldSyncBackupPresent(settings,backup){
+  const stored=settings.get(NS,KEY);
+  return Array.isArray(stored)&&stored.some(entry=>equal(entry,backup));
 }

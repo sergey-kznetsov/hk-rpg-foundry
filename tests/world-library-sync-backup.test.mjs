@@ -193,3 +193,72 @@ test("world backup storage is registered in the Foundry init path",()=>{
  assert.match(file("module/content/library-sync-api.js"),/await persistWorldSyncBackup/);
  assert.doesNotMatch(file("module/content/library-sync-api.js"),/saveDataToFile/);
 });
+
+test("backup readback mismatch aborts without updating documents",async()=>{
+  const e=environment({onPersist:({storage})=>storage.set("hk-rpg."+WORLD_SYNC_BACKUP_KEY,[])});
+  try{
+    await assert.rejects(syncWorldContent({apply:true}),/backup readback mismatch/);
+    assert.equal(e.itemDocs[0].updates.length,0);
+  }finally{e.restore();}
+});
+test("active GM handover during backup stops before document writes",async()=>{
+  const e=environment({onPersist:()=>{game.users.activeGM={id:"other",isGM:true};}});
+  try{
+    const p=await syncWorldContent({apply:true});
+    assert.equal(p.updated,0);
+    assert.equal(p.stopped,true);
+    assert(p.conflicts.some(x=>x.reason==="active-gm-or-world-changed"));
+    assert.equal(e.itemDocs[0].updates.length,0);
+  }finally{e.restore();}
+});
+test("missing active GM cannot write or create a backup",async()=>{
+  const e=environment();
+  try{
+    e.game.users.activeGM=null;
+    await assert.rejects(syncWorldContent({apply:true}),/active GM or world changed before backup/);
+    assert.equal(e.setEvents.length,0);
+    assert.equal(e.itemDocs[0].updates.length,0);
+  }finally{e.restore();}
+});
+test("world change during backup prevents writes",async()=>{
+  const e=environment({onPersist:()=>{game.world.id="other-world";}});
+  try{
+    const p=await syncWorldContent({apply:true});
+    assert.equal(p.updated,0);
+    assert.equal(p.stopped,true);
+    assert(p.conflicts.some(x=>x.reason==="active-gm-or-world-changed"));
+  }finally{e.restore();}
+});
+test("resolved document update without changed fields is not counted as success",async()=>{
+  const e=environment();
+  try{
+    e.itemDocs[0].update=async function(patch){this.updates.push(clone(patch));return this;};
+    const p=await syncWorldContent({apply:true});
+    assert.equal(p.updated,0);
+    assert.equal(p.stopped,true);
+    assert(p.conflicts.some(x=>x.reason==="update-not-confirmed"));
+    assert.equal(e.setEvents.length,1);
+  }finally{e.restore();}
+});
+test("uncertain document update stops and retains the backup",async()=>{
+  const e=environment();
+  try{
+    const item=e.itemDocs[0];
+    const update=item.update.bind(item);
+    item.update=async patch=>{await update(patch);throw Error("uncertain result");};
+    const p=await syncWorldContent({apply:true});
+    assert.equal(p.updated,0);
+    assert.equal(p.stopped,true);
+    assert(p.conflicts.some(x=>x.reason==="update-failed"));
+    assert.equal(e.storage.get("hk-rpg."+WORLD_SYNC_BACKUP_KEY).length,1);
+    const next=await syncWorldContent({apply:false});
+    assert.equal(next.planned,0);
+  }finally{e.restore();}
+});
+test("key insertion order alone does not invalidate a document snapshot",async()=>{
+  const e=environment({onPersist:({items})=>{items[0].raw=Object.fromEntries(Object.entries(items[0].raw).reverse());}});
+  try{
+    const p=await syncWorldContent({apply:true});
+    assert.equal(p.updated,1);
+  }finally{e.restore();}
+});
