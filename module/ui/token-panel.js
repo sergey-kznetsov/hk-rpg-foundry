@@ -28,13 +28,38 @@ function button(label, cls, item = null, title = "") {
   return `<button type="button" class="${escapeHtml(cls)}"${itemAttr} title="${escapeHtml(title || label)}">${escapeHtml(label)}</button>`;
 }
 
+function groupButtons(count){
+ return '<section class="hk-panel-group-callout">'+
+  '<h4>Инициатива группы · '+count+' токена</h4>'+
+  '<div class="hk-panel-actions">'+
+  button("Бросить инициативу группы","hk-panel-group-initiative",null,
+    "Все выделенные участники без инициативы; изменение только после подтверждения Мастера")+
+  button("Перебросить группу","hk-panel-group-init-overwrite",null,
+    "Подтверждённая замена инициативы только выделенных участников")+
+  '</div></section>';
+}
+function bindGroupButtons(html){
+ html.find(".hk-panel-group-initiative").on("click",async()=>HK.rollSelectedInitiatives({overwrite:false}));
+ html.find(".hk-panel-group-init-overwrite").on("click",async()=>HK.rollSelectedInitiatives({overwrite:true}));
+}
 function renderPanel() {
   $("#hk-token-panel").remove();
+  const controlled=Array.from(canvas?.tokens?.controlled??[]);
+  const groupInitiativeVisible=game.user?.isGM===true&&controlled.length>=2;
   const selected = ownedControlledActor();
-  if (!selected) return;
+  // A GM can group-roll even when no selected token is individually
+  // owned (e.g. scene's linked NPC ownership is not assigned).
+  if(!selected){
+   if(!groupInitiativeVisible)return;
+   const html=$('<aside id="hk-token-panel" class="hk-token-panel">'+
+    '<header><b>Групповые действия</b></header>'+
+    groupButtons(controlled.length)+'</aside>');
+   bindGroupButtons(html);
+   $(document.body).append(html);
+   return;
+  }
 
   const { actor } = selected;
-  const groupInitiativeVisible=game.user?.isGM&&(canvas?.tokens?.controlled?.length??0)>=2;
   const weapons = actor.items.filter(i => i.type === "weapon" && i.system?.equipped === true);
   const prepared=preparedTechniques(actor.items);
   const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true);
@@ -55,6 +80,7 @@ function renderPanel() {
           <div class="hk-muted">Сердца ${heart.value}/${HK.effectivePoolMax(actor,"heart")} · Душа ${soul.value}/${HK.effectivePoolMax(actor,"soul")} · Вын. ${stam.value}/${HK.effectivePoolMax(actor,"stam")}</div>
         </div>
       </header>
+      ${groupInitiativeVisible?groupButtons(controlled.length):""}
       <section>
         <h4>Оружие</h4>
         <div class="hk-panel-actions">${weapons.map(w => button(w.name, "hk-panel-attack", w, "Атака оружием")).join("") || `<span class="hk-muted">Нет оружия</span>`}</div>
@@ -72,7 +98,6 @@ function renderPanel() {
         <div class="hk-panel-tags">${equipped.map(i => `<span title="${escapeHtml(i.detail)}">${escapeHtml(i.name)} · ${escapeHtml(i.label)}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
-        ${groupInitiativeVisible?button("Инициатива группы", "hk-panel-group-initiative", null, "Бросить только выбранных без готовой инициативы")+button("Переброс группы", "hk-panel-group-init-overwrite", null, "С подтверждением перезаписать инициативу выбранных"):""}
         ${game.user?.isGM?button("Вын. в начале хода", "hk-panel-recover", null, "Применить безопасное восстановление только в свой ход; спорные случаи разрешает Мастер"):""}
         ${button("Фокус", "hk-panel-focus", null, "Фокусировка Души")}
         ${button("Лист", "hk-panel-open", null, "Открыть лист")}
@@ -89,8 +114,7 @@ function renderPanel() {
   html.find(".hk-panel-recover").on("click", async () => { await HK.recoverStamina(actor); renderPanel(); });
   html.find(".hk-panel-focus").on("click", async () => { await HK.focusSoul(actor); renderPanel(); });
   html.find(".hk-panel-open").on("click", () => actor.sheet?.render(true));
-  html.find(".hk-panel-group-initiative").on("click", async () => HK.rollSelectedInitiatives({overwrite:false}));
-  html.find(".hk-panel-group-init-overwrite").on("click", async () => HK.rollSelectedInitiatives({overwrite:true}));
+  bindGroupButtons(html);
 
   $(document.body).append(html);
 }
@@ -120,7 +144,22 @@ Hooks.once("ready", () => {
   renderPanel();
 });
 
-Hooks.on("controlToken", renderPanel);
+// Box selection emits controlToken for each token; defer one UI refresh until
+// Foundry's controlled collection has settled. Immediate render could still
+// see just one token and hide the group action.
+let selectionRefreshQueued=false;
+function refreshAfterSelection(){
+ if(selectionRefreshQueued)return;
+ selectionRefreshQueued=true;
+ queueMicrotask(()=>{
+  selectionRefreshQueued=false;
+  renderPanel();
+ });
+}
+Hooks.on("controlToken", refreshAfterSelection);
+Hooks.on("deleteToken", refreshAfterSelection);
+Hooks.on("createCombatant", refreshAfterSelection);
+Hooks.on("deleteCombatant", refreshAfterSelection);
 Hooks.on("updateActor", renderPanel);
 Hooks.on("createItem", renderPanel);
 Hooks.on("updateItem", renderPanel);
