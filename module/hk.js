@@ -36,6 +36,7 @@ import {previewFoodUse,foodUseInActiveCombat} from "./mechanics/source-consumabl
 import {previewFocusAttunement} from "./mechanics/focus-rules.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
+import { HKCombat } from "./documents/combat.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
@@ -762,7 +763,7 @@ export const HK = {
     }finally{pendingGroupInitiative=false;}
   },
 
-  async rollInitiative(actor,{sourceToken=null}={}){
+  async rollInitiative(actor,{sourceToken=null,combatantOverride=null}={}){
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     const traitDice=initiativeTraitDice(actor);
     const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace"))+traitDice);
@@ -775,9 +776,15 @@ export const HK = {
       await rr.toMessage({speaker,flavor:"Переброс Инициативы: "+old+" → "+rr.total+"; сохранён "+values[idx]});
     }
     const total=initiativeTotal(values,bonus);
-    const combatant=combatantFor(actor,sourceToken??controlledTokenForActor(actor));
+    const candidate=combatantOverride??combatantFor(actor,sourceToken??controlledTokenForActor(actor));
+    const combatant=candidate?.actor?.uuid===actor.uuid&&
+      (!combatantOverride||candidate.parent?.id===game.combat?.id||candidate.combat?.id===game.combat?.id)
+      ?candidate:null;
     let saved=false;
-    if(combatant?.isOwner){await combatant.update({initiative:total});saved=true;}
+    if(combatant?.isOwner){
+      const updated=await combatant.update({initiative:total});
+      saved=combatant.initiative===total||updated?.initiative===total;
+    }
     await ChatMessage.create({speaker,content:`<p><b>${esc(actor.name)}</b>: Инициатива ${total} (сумма ${values.join(" + ")||"0"}, оружие +${bonus}). ${saved?"Записана в трекер боя.":"Результат в чате; подходящий доступный участник боя не найден."}</p>`});
     return {total,values,bonus,saved};
   },
@@ -1467,6 +1474,8 @@ Hooks.once("init", () => {
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
+  // Native Combat Tracker initiative button must use the HK d6 sum.
+  CONFIG.Combat.documentClass = HKCombat;
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("hk-rpg", HKBugSheet, { types: ["bug"], makeDefault: true });
   Items.unregisterSheet("core", ItemSheet);
