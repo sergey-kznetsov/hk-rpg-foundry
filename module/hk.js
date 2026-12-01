@@ -13,6 +13,7 @@ import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechan
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
+import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { physiologyTraits } from "./mechanics/physiology-traits.js";
@@ -772,7 +773,11 @@ export const HK = {
     });
 
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
-    const succ=rerolls?await HK.rerollFailedDice({roll,count:rerolls,speaker:ChatMessage.getSpeaker({actor}),label:"Атака"}):initialSucc;
+    const standardSucc=rerolls?await HK.rerollFailedDice({roll,count:rerolls,speaker:ChatMessage.getSpeaker({actor}),label:"Атака"}):initialSucc;
+    // Sling Guru (RUS v1.8 p.35): each final six scores a second success.
+    // Apply only after all attack rerolls; preserve natural six count for armor wear.
+    const slingBullseye=slingDoubleSixBonus(actor,HK._resultsFromRoll(roll));
+    const succ=standardSucc+slingBullseye.bonus;
 
     // Return is checked for any thrown boomerang attack, hit or miss.
     if(w.returnOnGrace===true&&attackKind==="ranged"){
@@ -819,6 +824,7 @@ export const HK = {
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
+        ${slingBullseye.bonus?`<p>Праща, Ранг 3 «В яблочко»: ${slingBullseye.sixes} шестёрок дают дополнительно ${slingBullseye.bonus} успех(ов). Базовый бросок: ${standardSucc}; итог: ${succ}.</p>`:""}
         ${ignoreArmorAbsorb?"<p>Бонусы Впитывания и перебросы от брони не действуют; собственный Панцирь цели сохраняется.</p>":""}
         ${weapon.system?.flags?.provokesAdjacent?"<p>Провоцируемая атака соседнего противника: проверить вручную.</p>":""}
         ${weapon.system?.flags?.fireFromCover?"<p>Допустима стрельба из укрытия по дуге (вручную).</p>":""}
