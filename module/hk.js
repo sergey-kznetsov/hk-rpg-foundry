@@ -1334,7 +1334,10 @@ export const HK = {
 
   async toggleEquip(item) {
     const actor=item?.actor??item?.parent;
-    const plan=planEquipmentToggle(item,actor,{combat:game.combat});
+    const equipmentCombat=()=>combatForAttacker({actor,
+      token:controlledTokenForActor(actor),sceneId:canvas?.scene?.id,
+      viewed:game.combats?.viewed,active:game.combat})??game.combat??null;
+    const plan=planEquipmentToggle(item,actor,{combat:equipmentCombat()});
     if(!plan.ok){
       const reason=plan.reason==="combat-armor-requires-gm"
         ?"Надевание/снятие брони в бою: Мастер учитывает стоимость 1/2/3 Выносливости по с. 96; бесплатного переключения нет."
@@ -1375,7 +1378,7 @@ export const HK = {
         });
         if(!accepted)return false;
       }
-      const again=planEquipmentToggle(item,actor,{combat:game.combat});
+      const again=planEquipmentToggle(item,actor,{combat:equipmentCombat()});
       if(!again.ok||again.field!==plan.field||again.before!==plan.before||
         Boolean(again.combatManualSpeed)!==Boolean(plan.combatManualSpeed)||
         (plan.combatManualSpeed&&again.combatManualSpeed.cost!==plan.combatManualSpeed.cost))
