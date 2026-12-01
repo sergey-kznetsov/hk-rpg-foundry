@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {previewTurnStamina,sameTurnStaminaPreview} from "../module/mechanics/turn-stamina.js";
+import {previewTurnStamina,sameTurnStaminaPreview,beginImbalanceTurn,completePendingImbalanceTurn} from "../module/mechanics/turn-stamina.js";
 const actor=(opts={})=>({
  uuid:opts.uuid??"Actor.bug",isOwner:opts.isOwner??true,
  name:"Жук",flags:{"hk-rpg":opts.stamp?{turnStaminaRecovery:opts.stamp}:{}},
@@ -15,8 +15,8 @@ const actor=(opts={})=>({
 const combat=(a,opts={})=>({id:opts.id??"Combat.1",round:opts.round??1,turn:opts.turn??0,
  combatant:{id:"Combatant.1",isOwner:opts.combatantOwned??true,defeated:opts.defeated??false,
   actor:opts.otherActor??a}});
-const cond=(id,name,value,provenance=true)=>({type:"condition",name,
- flags:{"hk-rpg":{contentId:provenance?id:"other"}},
+const cond=(id,name,value,provenance=true)=>({id:"Item.imbalance",type:"condition",name,
+ isOwner:true,flags:{"hk-rpg":{contentId:provenance?id:"other"}},
  system:{stacks:{value}}});
 test("only current owned combatant, never an unrelated/foreign actor",()=>{
  const a=actor();
@@ -52,14 +52,18 @@ test("nonzero remaining Stamina is not silently clobbered by an assumed recovery
  assert.equal(p.allowed,false);assert.equal(p.reason,"nonzero-remainder-needs-gm");
  assert.equal(Object.hasOwn(p,"update"),false);
 });
-test("imbalanced 0-stamina cases show exact source example and one stack decay without writing",()=>{
+test("zero remainder and verified Imbalance 1/2/3 yield 3/2/1 recovery and 1 stack decay",()=>{
  for(let level=1;level<=3;level++){
   const a=actor({items:[cond("condition-0001","Дисбаланс",level)],current:0,max:4});
   const p=previewTurnStamina(a,combat(a));
-  assert.equal(p.reason,"imbalance-needs-gm");
-  assert.equal(p.zeroStartExample,4-level);
-  assert.equal(p.decay,1);
-  assert.equal(Object.hasOwn(p,"update"),false);
+  assert.equal(p.allowed,true);
+  assert.equal(p.mode,"imbalance-recover");
+  assert.equal(p.recoveredTo,4-level);
+  assert.equal(p.afterImbalance,level-1);
+  assert.equal(p.update["system.pools.stam.value"],4-level);
+  assert.equal(p.update["flags.hk-rpg.turnStaminaImbalance"].before,level);
+  assert.equal(p.writeOperations,3);
+  assert.equal(a.items[0].system.stacks.value,level,"pure preview must not mutate");
  }
 });
 test("unknown, duplicate, out-of-range imbalance items fail closed",()=>{
@@ -111,4 +115,134 @@ test("Foundry integration is GM-only, gated by actual turn changes and Actor fla
  assert.doesNotMatch(hk,/const max = HK\.effectivePoolMax\(actor, "stam"\);\s*await actor\.update/);
  assert.match(ui,/game\.user\?\.isGM\?button\("Вын\. в начале хода"/);
  assert.match(hk,/previewTurnStamina: \(actor, options\) => HK\.previewTurnStamina/);
+});
+
+const writable=(stacks,opts={})=>{
+ const item=cond("condition-0001","Дисбаланс",stacks);
+ const a=actor({items:[item],max:opts.max??4,current:opts.current??0});
+ let itemWrites=0,actorWrites=0;
+ a.update=async patch=>{
+  actorWrites++;
+  if(opts.failAtActorWrite===actorWrites)
+   throw Error("simulated actor update failure");
+  if(Object.hasOwn(patch,"system.pools.stam.value"))
+   a.system.pools.stam.value=patch["system.pools.stam.value"];
+  if(Object.hasOwn(patch,"system.combat.reactionAvailable"))
+   a.system.combat.reactionAvailable=patch["system.combat.reactionAvailable"];
+  for(const [path,value] of Object.entries(patch)){
+   if(path.startsWith("flags.hk-rpg."))a.flags["hk-rpg"][path.slice("flags.hk-rpg.".length)]=value;
+  }
+ };
+ item.update=async patch=>{
+  itemWrites++;
+  if(opts.failItemBeforeWrite===itemWrites)throw Error("simulated item write failure");
+  item.system.stacks.value=patch["system.stacks.value"];
+  if(opts.failItemAfterWrite===itemWrites)throw Error("item update applied but response failed");
+ };
+ return {a,item,get itemWrites(){return itemWrites},get actorWrites(){return actorWrites}};
+};
+test("zero-stamina imbalance recovery commits stamp then Item decay then completes",async()=>{
+ const {a,item}=writable(2),c=combat(a),p=previewTurnStamina(a,c);
+ const result=await beginImbalanceTurn(a,c,p);
+ assert.deepEqual({ok:result.ok,stam:result.recoveredTo,before:result.imbalanceBefore,after:result.imbalanceAfter},
+  {ok:true,stam:2,before:2,after:1});
+ assert.equal(a.system.pools.stam.value,2);
+ assert.equal(item.system.stacks.value,1);
+ assert.equal(a.flags["hk-rpg"].turnStaminaImbalance,null);
+ assert.equal(a.flags["hk-rpg"].turnStaminaRecovery,p.stamp);
+ assert.equal(previewTurnStamina(a,c).reason,"already-processed");
+});
+test("repeat recover does not refill or decrement imbalance twice",async()=>{
+ const row=writable(3),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ assert.equal((await beginImbalanceTurn(row.a,c,p)).ok,true);
+ const first={stam:row.a.system.pools.stam.value,imbalance:row.item.system.stacks.value,
+  itemWrites:row.itemWrites,actorWrites:row.actorWrites};
+ assert.equal((await beginImbalanceTurn(row.a,c,p)).ok,false);
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).ok,false);
+ assert.deepEqual({stam:row.a.system.pools.stam.value,imbalance:row.item.system.stacks.value,
+  itemWrites:row.itemWrites,actorWrites:row.actorWrites},first);
+});
+test("if Item update fails before applying, retry settles without second refill",async()=>{
+ const row=writable(2,{failItemBeforeWrite:1}),c=combat(row.a);
+ const p=previewTurnStamina(row.a,c);
+ await assert.rejects(beginImbalanceTurn(row.a,c,p),/simulated item write failure/);
+ assert.equal(row.a.system.pools.stam.value,2);
+ assert.equal(row.item.system.stacks.value,2);
+ assert.equal(previewTurnStamina(row.a,c).reason,"imbalance-decay-pending");
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).ok,true);
+ assert.equal(row.a.system.pools.stam.value,2);
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal(row.itemWrites,2);
+});
+test("if Item update applied but error returned, retry skips its second decrement",async()=>{
+ const row=writable(2,{failItemAfterWrite:1}),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ await assert.rejects(beginImbalanceTurn(row.a,c,p),/item update applied/);
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).ok,true);
+ assert.equal(row.itemWrites,1);
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal(row.a.system.pools.stam.value,2);
+});
+test("if final Actor marker clear failed, a retry finalizes without changing Item",async()=>{
+ const row=writable(1,{failAtActorWrite:2}),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ await assert.rejects(beginImbalanceTurn(row.a,c,p),/simulated actor update failure/);
+ assert.equal(row.item.system.stacks.value,0);
+ assert.equal(row.a.flags["hk-rpg"].turnStaminaImbalance.before,1);
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).ok,true);
+ assert.equal(row.itemWrites,1);
+ assert.equal(row.a.flags["hk-rpg"].turnStaminaImbalance,null);
+});
+test("if first Actor write fails, stamina and Imbalance both stay untouched",async()=>{
+ const row=writable(1,{failAtActorWrite:1}),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ await assert.rejects(beginImbalanceTurn(row.a,c,p),/simulated actor update failure/);
+ assert.equal(row.a.system.pools.stam.value,0);
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal(row.a.flags["hk-rpg"].turnStaminaRecovery,undefined);
+});
+test("a new round refuses uncompleted imbalance decay instead of reapplying",async()=>{
+ const row=writable(2,{failItemBeforeWrite:1}),c=combat(row.a);
+ await assert.rejects(beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c)));
+ const next=combat(row.a,{round:2});
+ assert.equal(previewTurnStamina(row.a,next).reason,"unsettled-imbalance");
+ assert.equal((await completePendingImbalanceTurn(row.a,next)).ok,false);
+ assert.equal(row.itemWrites,1);
+});
+test("changed Stamina while pending blocks Item decay and leaves recovery marker",async()=>{
+ const row=writable(3,{failItemBeforeWrite:1}),c=combat(row.a);
+ await assert.rejects(beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c)));
+ row.a.system.pools.stam.value=0;
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).reason,"stamina-changed-during-decay");
+ assert.equal(row.item.system.stacks.value,3);
+ assert.notEqual(row.a.flags["hk-rpg"].turnStaminaImbalance,null);
+});
+test("GM edits imbalance between staged recovery and decay: fail closed",async()=>{
+ const row=writable(3,{failItemBeforeWrite:1}),c=combat(row.a);
+ await assert.rejects(beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c)));
+ row.item.system.stacks.value=1; // expected: 3 or 2; unexpected 1
+ assert.equal((await completePendingImbalanceTurn(row.a,c)).reason,"imbalance-changed-during-decay");
+ assert.equal(row.itemWrites,1);
+});
+test("nonzero remainder, or max too small for a positive recovery, stays GM-managed",()=>{
+ for(const [current,max,imbalance] of [[1,4,2],[2,4,1],[0,2,2],[0,2,3]]){
+  const row=writable(imbalance,{current,max});
+  const p=previewTurnStamina(row.a,combat(row.a));
+  assert.equal(p.reason,"imbalance-needs-gm");
+  assert.equal(Object.hasOwn(p,"update"),false);
+ }
+});
+test("item without a stable ID or with missing permission cannot auto-decay",()=>{
+ for(const invalid of ["missing","unowned"]){
+  const row=writable(2);
+  if(invalid==="missing")row.item.id="";
+  else row.item.isOwner=false;
+  assert.equal(previewTurnStamina(row.a,combat(row.a)).reason,"imbalance-item-unavailable");
+ }
+});
+test("the live integration preserves GM authority and retries pending stages",()=>{
+ const hk=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
+ assert.match(hk,/completePendingImbalanceTurn\(actor,game\.combat\)/);
+ assert.match(hk,/beginImbalanceTurn\(actor,game\.combat,second\)/);
+ assert.match(hk,/const retry=plan\.reason==="imbalance-decay-pending"/);
+ assert.match(hk,/pendingTurnStamina\.add\(lock\)/);
+ assert.match(hk,/game\.users\?\.activeGM/);
 });
