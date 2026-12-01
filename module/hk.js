@@ -7,7 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
-import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources} from "./mechanics/resource-plans.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,planAttackDebitWrite} from "./mechanics/resource-plans.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
@@ -940,12 +940,17 @@ export const HK = {
       const rechecked=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
       if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
         return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
-      const update={"system.pools.stam.value":available-spend};
-      if(documented&&rechecked.writeCounter)
-        update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
-      await actor.update(update);
-      if(!resourceWriteConfirmed(actor,update))
-        return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
+      const update=planAttackDebitWrite(available,spend,{
+        turnRecord:documented&&rechecked.writeCounter?rechecked.record:null
+      });
+      if(!update)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
+      // No write is necessary for a no-cost attack with no new turn counter.
+      // All actual resource or turn-counter writes still demand readback.
+      if(Object.keys(update).length){
+        await actor.update(update);
+        if(!resourceWriteConfirmed(actor,update))
+          return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
+      }
     }catch(error){
       console.error("HKRPG | attack debit uncertain",error);
       return ui.notifications.warn("HKRPG: результат списания атаки не подтверждён. Проверьте запасы перед повтором.");
