@@ -32,7 +32,7 @@ const run=({rolled=null,owned=true,confirm=true}={})=>{
   used.push({act,opts});opts.combatantOverride.initiative=act===a?11:12;
   return {saved:true,total:opts.combatantOverride.initiative};
  }}};
- globalThis.canvas={tokens:{get:id=>tokenMap.get(id)}};
+ globalThis.canvas={scene:{id:"scene1"},tokens:{get:id=>tokenMap.get(id)}};
  globalThis.ui={notifications:{warn:m=>warnings.push(m),error:m=>warnings.push(m)}};
  globalThis.Dialog={confirm:async opts=>{confirmations.push(opts);return confirm;}};
  return {a,b,rows,combat,used,warnings,confirmations,restore(){
