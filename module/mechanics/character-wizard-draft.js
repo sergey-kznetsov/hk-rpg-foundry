@@ -4,6 +4,7 @@
 // Pure, source-only preview. The UI decides when to create an Actor.
 import {inspectTraitSelections} from "./trait-selection.js";
 import {carriedItemWeight} from "./equipment.js";
+import {wizardStartPolicy,allowedStarterItem} from "./wizard-start-policy.js";
 import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary} from "./character-wizard-trait-choices.js";
 
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -29,6 +30,8 @@ export function starterWizardCatalog(items=[]){
 }
 export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const errors=[],notes=[],t=templates[draft.size];
+ const startMode=draft.startMode??"book-medium",policy=wizardStartPolicy(startMode);
+ if(!policy)errors.push("Режим стартового комплекта не подтверждён Мастером.");
  const all=Array.from(catalog),byId=new Map(all.map(i=>[i.id,i]));
  const traitIds=Array.isArray(draft.traits)?draft.traits:[];
  const charmIds=Array.isArray(draft.charms)?draft.charms:[];
@@ -55,12 +58,22 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  if(maxHunger!==null&&hunger>maxHunger)errors.push("Голод превышает предел выбранного размера.");
  if(!draft.path)errors.push("В начале персонаж выбирает один Путь с Рангом 1 (с. 28).");
  if(!draft.primary)errors.push("Выберите оружие или фокусировку из стартового комплекта.");
- if(!draft.secondary)errors.push("Выберите броню или щит из стартового комплекта.");
+ if(draft.primary&&policy&&!allowedStarterItem(byId.get(draft.primary),"primary",policy))
+  errors.push("Начальное оружие не соответствует выбранному Мастером ограничению цены.");
+ if(policy?.secondaryRequired&&!draft.secondary)
+  errors.push("Выберите броню или щит из стартового комплекта.");
+ if(policy&&!policy.secondaryRequired&&!draft.secondary&&draft.skipSecondary!==true)
+  errors.push("Подтвердите старт без брони и щита. Это выбор кампании, а не запрет брони по правилам.");
+ if(draft.secondary&&draft.skipSecondary===true)
+  errors.push("Нельзя одновременно выбрать защитный предмет и старт без брони/щита.");
  const rarities=charmIds.map(id=>str(byId.get(id)?.system?.rarity).toLowerCase());
  const normal=rarities.filter(x=>["common","обычный"].includes(x)).length;
  const uncommon=rarities.filter(x=>["uncommon","необычный"].includes(x)).length;
- if(!(normal===2&&charmIds.length===2||uncommon===1&&charmIds.length===1))
+ if(policy?.starterCharms==="medium"&&
+    !(normal===2&&charmIds.length===2||uncommon===1&&charmIds.length===1))
   errors.push("Средний старт: один Необычный амулет либо два Обычных (дополнение, с. 1).");
+ if(policy?.starterCharms==="none"&&charmIds.length)
+  errors.push("На простом старте Фарлума амулеты приобретаются в игре (правило кампании).");
  const pathSummary=wizardPathSummary(byId.get(draft.path));
  if(draft.path&&!pathSummary)errors.push("Путь не имеет подтверждённой категории (воинский/мистический).");
  const marks=3+(pathSummary?pathSummary.marksIncrease:0);
@@ -72,12 +85,17 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  if(weight>carry*2)errors.push("Стартовые предметы превышают удвоенную Нагрузку.");
  if(weight>carry)notes.push("Нагрузка превышена: некоторые действия потребуют больше Выносливости.");
  notes.push("Подчерты с неизвестным Голодом или неявным родителем пока выбираются только с Мастером. Техники и рецепты — следующие этапы.");
- notes.push("Средний стартовый комплект — пример из дополнения: 200 Гео; не обязательный для всех кампаний.");
+ notes.push(startMode==="campaign"
+  ?"Простой старт Фарлума — правило кампании: оружие до 100 Гео, без бесплатных амулетов, броня или щит по желанию; 100 Гео. Не путать с комплектацией из дополнения."
+  :"Средний стартовый комплект — пример из дополнения: 200 Гео; не обязательный для всех кампаний.");
  return {valid:errors.length===0,errors:[...new Set(errors)],notes,
   name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,subtraitCount:selection.subCount,pathSummary,
   hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
   preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
-  pathRank:draft.path?1:0,starterGeo:200};
+  pathRank:draft.path?1:0,starterGeo:policy?.starterGeo??0,
+  startMode,starterLabel:policy?.label??"Неизвестный режим",
+  starterWeaponMaxPrice:policy?.weaponPriceMax??null,starterCharms:policy?.starterCharms??null,
+  secondaryRequired:policy?.secondaryRequired??true};
 }
 export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
  const preview=wizardDraftPreview(draft,templates,catalog);
@@ -92,7 +110,7 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
    throw Error("HKRPG wizard: invalid or duplicate embedded trait ID");
   newIds.set(worldId,embeddedId);
  }
- const selected=[...draft.traits,draft.path,draft.primary,draft.secondary,...draft.charms];
+ const selected=[...draft.traits,draft.path,draft.primary,draft.secondary,...draft.charms].filter(Boolean);
  const items=selected.map(id=>{
   const src=byId.get(id),copy=src.toObject?src.toObject(true):structuredClone(src);
   delete copy._id;delete copy.id;delete copy.folder;delete copy.sort;delete copy.ownership;
@@ -131,8 +149,8 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
    stats:Object.fromEntries(Object.entries(t.stats).map(([k,v])=>[k,{value:v,half:0}])),
    pools:{heart:{value:t.pools.heart,max:t.pools.heart},soul:{value:t.pools.soul,max:t.pools.soul},
     stam:{value:t.pools.stam,max:t.pools.stam},
-    satiety:{value:Math.max(10,t.meta.hungerStart),max:Math.max(10,t.meta.hungerStart)}},
-   currency:{geo:200},
+    satiety:{value:Math.max(10,preview.hunger),max:Math.max(10,preview.hunger)}},
+   currency:{geo:preview.starterGeo},
    profile:{appearance:str(draft.appearance),history:str(draft.history)}
   },items
  };
