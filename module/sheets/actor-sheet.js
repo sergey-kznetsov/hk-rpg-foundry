@@ -66,6 +66,7 @@ export class HKBugSheet extends ActorSheet {
       this.render(false);
     });
 
+    html.find(".hk-open-character-wizard").on("click", () => game.hk?.openCharacterWizard?.());
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
 
