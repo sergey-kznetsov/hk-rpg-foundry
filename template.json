@@ -371,7 +371,9 @@
         "allowedParentIds": [],
         "compatibleIds": [],
         "combinationHunger": 0,
-        "hungerAdjustment": null
+        "hungerAdjustment": null,
+        "choiceOptions": [],
+        "repeatHunger": null
       },
       "traitSelection": {
         "parentId": "",

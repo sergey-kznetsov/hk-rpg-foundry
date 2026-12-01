@@ -6936,6 +6936,138 @@
       "locator": "RUS v1.8, с. 15, Черты — Цепкий Хвост",
       "state": "PARTIAL",
       "assets": []
+    },
+    {
+      "id": "trait-0047",
+      "type": "trait",
+      "name": "Книжный Червь",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Книжный Червь",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 15, Черты — Книжный Червь",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0048",
+      "type": "trait",
+      "name": "Жук-тягач",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Жук-тягач",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 15, Черты — Жук-тягач",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0049",
+      "type": "trait",
+      "name": "Тяжелый Панцирь",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Тяжелый Панцирь",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 15, Черты — Тяжелый Панцирь",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0050",
+      "type": "trait",
+      "name": "Сконцентрированная Мощь",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Сконцентрированная Мощь",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 15, Черты — Сконцентрированная Мощь",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0051",
+      "type": "trait",
+      "name": "Мечтатель",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Мечтатель",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 15, Черты — Мечтатель",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0052",
+      "type": "trait",
+      "name": "Увлеченный",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Увлеченный",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 16, Черты — Увлеченный",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0053",
+      "type": "trait",
+      "name": "Ученый",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Ученый",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 16, Черты — Ученый",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0054",
+      "type": "trait",
+      "name": "Тонкая Грация",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Тонкая Грация",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 16, Черты — Тонкая Грация",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0055",
+      "type": "trait",
+      "name": "Обездоленный",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Обездоленный",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 17, Черты — Обездоленный",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0056",
+      "type": "trait",
+      "name": "Инструментолог",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Инструментолог",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 17, Черты — Инструментолог",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0057",
+      "type": "trait",
+      "name": "Избалованный",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Избалованный",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 18, Черты — Избалованный",
+      "state": "PARTIAL",
+      "assets": []
+    },
+    {
+      "id": "trait-0058",
+      "type": "trait",
+      "name": "Фобия",
+      "legacyKey": "trait:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:Фобия",
+      "source": "core-rus",
+      "seed": "rules-core",
+      "locator": "RUS v1.8, с. 18, Черты — Фобия",
+      "state": "PARTIAL",
+      "assets": []
     }
   ],
   "assets": [

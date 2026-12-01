@@ -11,8 +11,8 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 46,
-  "missing": 85,
+  "existing": 58,
+  "missing": 73,
   "sections": [
     {
       "id": "natural",
@@ -25,15 +25,15 @@
       "id": "attributes",
       "label": "Черты Характеристик",
       "total": 22,
-      "existing": 14,
-      "missing": 8
+      "existing": 22,
+      "missing": 0
     },
     {
       "id": "mind",
       "label": "Черты Разума",
       "total": 10,
-      "existing": 6,
-      "missing": 4
+      "existing": 10,
+      "missing": 0
     },
     {
       "id": "physiology",
@@ -488,8 +488,9 @@
       "hunger": 1,
       "summary": "До других черт поднять Проницательность до 4, на величину прироста уменьшить Мощь или Панцирь.",
       "choice": "Мощь или Панцирь",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0047",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Книжный Червь"
     },
     {
       "indexId": "trait-src-028",
@@ -500,8 +501,9 @@
       "summary": "Нагрузка +1 при каждом взятии; второй и третий экземпляры стоят +2 Голода.",
       "maxCopies": 3,
       "repeatHunger": 2,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0048",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Жук-тягач"
     },
     {
       "indexId": "trait-src-029",
@@ -511,8 +513,9 @@
       "hunger": 1,
       "summary": "До других черт поднять Панцирь до 4, вычесть прирост из Грации или Скорости; Вес +1.",
       "choice": "Грация или Скорость",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0049",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Тяжелый Панцирь"
     },
     {
       "indexId": "trait-src-030",
@@ -534,8 +537,9 @@
       "pages": "15",
       "hunger": 1,
       "summary": "До других черт поднять Мощь до 4; Грация уменьшается на прирост.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0050",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Сконцентрированная Мощь"
     },
     {
       "indexId": "trait-src-032",
@@ -545,8 +549,9 @@
       "hunger": -2,
       "summary": "−2 кубика Инициативы.",
       "appeal": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0051",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Мечтатель"
     },
     {
       "indexId": "trait-src-033",
@@ -639,8 +644,9 @@
       "pages": "16",
       "hunger": 2,
       "summary": "+2 кубика Инициативы.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0052",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Увлеченный"
     },
     {
       "indexId": "trait-src-041",
@@ -662,8 +668,9 @@
       "pages": "16",
       "hunger": 1,
       "summary": "Проницательность до 4 перед другими модификациями; −3 к социальным проверкам с общением.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0053",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Ученый"
     },
     {
       "indexId": "trait-src-043",
@@ -684,8 +691,9 @@
       "pages": "16",
       "hunger": 1,
       "summary": "До других черт поднять Грацию до 4; Мощь уменьшается на прирост.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0054",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Тонкая Грация"
     },
     {
       "indexId": "trait-src-045",
@@ -769,8 +777,9 @@
       "hunger": -2,
       "summary": "Стартовые деньги 50% обычных; требуется меньше пищи.",
       "fright": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0055",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Обездоленный"
     },
     {
       "indexId": "trait-src-052",
@@ -793,8 +802,9 @@
       "parent": [
         "Дикий"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0056",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Инструментолог"
     },
     {
       "indexId": "trait-src-054",
@@ -816,8 +826,9 @@
       "hunger": 2,
       "summary": "Начальные средства +50%; повышенная потребность в пище.",
       "appeal": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0057",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Избалованный"
     },
     {
       "indexId": "trait-src-056",
@@ -828,8 +839,9 @@
       "summary": "Встреча с предметом страха: проверка Проницательности по сложности Мастера; при провале −1 кубик кроме Впитывания, нельзя приближаться/противостоять, длительность после прекращения воздействия по недостающим успехам.",
       "appeal": 0.5,
       "choice": "Предмет страха",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0058",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Фобия"
     },
     {
       "indexId": "trait-src-057",

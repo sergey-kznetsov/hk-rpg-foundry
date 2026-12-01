@@ -98,7 +98,13 @@ export function inspectTraitSelections(actor={}){
      if(!r.parent)hunger=null;
      else if(rows.some(c=>c!==r&&c.parent===r.parent&&shots.has(c.spec.sourceId)))hunger+=s.combinationHunger;
     }
-   }else if(s.costMode==="fixed"&&!number(raw))hunger=null;
+   }else if(s.costMode==="fixed"){
+    if(!number(raw))hunger=null;
+    // Each further hauler costs 2, not an additional 2 on top of the first cost.
+    // Manually edited numeric contributions retain their value.
+    else if(r.item.system?.traitRuleKey==="hauler"&&raw===1&&number(s.repeatHunger)&&
+      (bySource.get(s.sourceId)??[]).indexOf(r)>0)hunger=s.repeatHunger;
+   }
    if(hunger===null)warn(r,"unresolved-hunger","Голод не определён: выберите вариант/родителя или подтвердите базовое значение у Мастера.");
    if(s.socialChoice){
     if(r.fright!==0||r.appeal!==0){

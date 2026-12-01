@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 572,
+      "records": 584,
       "dataReady": 41,
-      "partial": 373,
+      "partial": 385,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 374,
+      "sourceBackedTargets": 386,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4110,7 +4110,7 @@
         "focus"
       ],
       "alsoRepairsApprovedLegacyFields": true,
-      "scope": "All 374 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
+      "scope": "All 386 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
       "modulePlan": "module/content/approved-description-plan.js",
       "moduleSync": "module/content/approved-description-sync.js",
       "moduleHook": "module/hk.js → ready → syncApprovedDescriptions({apply:true,auto:true})",
@@ -4216,12 +4216,12 @@
       "staticAudit": "scripts/audit_all_item_fields.mjs",
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
-        "asOf": "2026-11-30",
-        "documentedItems": 374,
-        "sourceBackedDescriptionsPresent": 374,
+        "asOf": "2026-12-01",
+        "documentedItems": 386,
+        "sourceBackedDescriptionsPresent": 386,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 333,
+        "partial": 345,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
@@ -4261,7 +4261,7 @@
       "stagingStatus": "RELEASE_0.4.62_SUCCESS_442_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "ZIP 0.4.62 подтверждён: 442/442 тестов, 374 Item, 281 утверждённая иконка, 333 PARTIAL, 0 структурных ошибок, 12 предупреждений (7 неопределённых базовых цен Голода, 1 отсутствующий точный локатор, 4 неизвестных редкости). 46/131 черт, природные 26/26, 85 отсутствуют. Далее 12 черт характеристик/разума (8+4), новые условные эффекты и остальные группы; 13 новых природных карточек ждут согласования иконок. Живая проверка мира и обновление Foundry — владелец.",
+      "openWork": "MP-04: 12 новых черт характеристик/разума, 58/131. Чистая модель базового обмена, повторного Голода и Инициативы подготовлена; подключение к расчётам и тестовые ожидания ещё открыты. ZIP 0.4.62 прежний.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4279,13 +4279,13 @@
         "testsPassed": 430
       },
       "traitSourceInventory": {
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "source": "core-rus",
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 46,
-        "missing": 85,
+        "existing": 58,
+        "missing": 73,
         "sections": [
           {
             "id": "natural",
@@ -4298,15 +4298,15 @@
             "id": "attributes",
             "label": "Черты Характеристик",
             "total": 22,
-            "existing": 14,
-            "missing": 8
+            "existing": 22,
+            "missing": 0
           },
           {
             "id": "mind",
             "label": "Черты Разума",
             "total": 10,
-            "existing": 6,
-            "missing": 4
+            "existing": 10,
+            "missing": 0
           },
           {
             "id": "physiology",
@@ -4351,8 +4351,8 @@
             "missing": 11
           }
         ],
-        "importedNew": 13,
-        "status": "NATURAL_TRAITS_PARTIAL_SEEDS_RELEASED",
+        "importedNew": 25,
+        "status": "ATTRIBUTES_MIND_SEEDS_STAGED",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4381,6 +4381,25 @@
         "manualNaturalAttacks": true,
         "zipVersion": "0.4.62",
         "testsPassed": 442
+      },
+      "attributeMindImplementation": {
+        "status": "SOURCE_STAGED_RUNTIME_NOT_CONNECTED",
+        "sourcePages": "15–18",
+        "newIds": [
+          "trait-0047",
+          "trait-0048",
+          "trait-0049",
+          "trait-0050",
+          "trait-0051",
+          "trait-0052",
+          "trait-0053",
+          "trait-0054",
+          "trait-0055",
+          "trait-0056",
+          "trait-0057",
+          "trait-0058"
+        ],
+        "foundryVerified": false
       }
     }
   }
