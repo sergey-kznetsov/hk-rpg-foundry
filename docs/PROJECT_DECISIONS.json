@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.94",
+  "releaseVersion": "0.4.95",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -76,8 +76,8 @@
       "releaseCommit": "144164179cec516755c8ea9261b9970e0bfd645e"
     },
     "attackTax": {
-      "candidate": "0.4.94",
-      "status": "CANDIDATE_CI_PENDING",
+      "candidate": "0.4.95",
+      "status": "CANDIDATE_CI_PENDING_AFTER_TEST_REPAIR",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 116-117",
       "scope": "Documented normal attacks in active own turn: tax 0/1/2..., not invested; Actor update saves remaining Stamina and count together; reset on Combat/round/combatant change; active GM cleanup at end of turn",
       "exceptions": "Out-of-combat rolls have no fictional turn tax. Legacy non-document attacks keep old costs. Provoked/reaction attacks and special-path exceptions remain GM managed.",
@@ -90,7 +90,11 @@
       ],
       "testsAdded": 14,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Attack-Tax-0.4.94-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Attack-Tax-0.4.94-2026-12-01.md",
+      "previousFailedCI": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46636264503",
+      "previousTestsPassed": 743,
+      "previousTestsFailed": 1,
+      "regressionFix": "Sling long-shot source preflight is checked before attackStaminaSpend and Actor.update; old literal cost expression no longer applies."
     }
   },
   "ownerLatestUXDecision20261201": {
