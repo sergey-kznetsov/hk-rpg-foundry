@@ -5,11 +5,11 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.76",
+  "releaseVersion": "0.4.77",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "IMPLEMENTING_FIRST_PLAYABLE_SLICE_NOT_LIVE_VERIFIED",
-    "releaseCandidate": "0.4.76",
+    "releaseCandidate": "0.4.77",
     "ownerNow": [
       "Build simpler in-Foundry character wizard",
       "Show clear Item-to-character-to-turn behavior",
