@@ -89,7 +89,7 @@ test("unknown IDs, duplicates, wrong Item types and unknown sizes fail closed",(
  const draft=base();draft.charms=[one.id,"unknown"];
  assert.equal(wizardDraftPreview(draft,templates,catalog).valid,false);
  draft.charms=[one.id,one.id];
- assert(wizardDraftPreview(draft,templates,catalog).errors.some(x=>x.includes("дважды")));
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(x=>x.includes("несколько раз")));
  draft.charms=[one.id];draft.primary=armor.id;
  assert.equal(wizardDraftPreview(draft,templates,catalog).valid,false);
  draft.primary=weapon.id;draft.size="giant";
