@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.79",
+  "releaseVersion": "0.4.81",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5060,7 +5060,7 @@
       "remainingScope": "Active/contextual individual trait and Path abilities and awarding selected pending Minor Advancements and Mystic Secrets"
     },
     "thirdExecutedTranche": {
-      "candidateVersion": "0.4.80",
+      "candidateVersion": "0.4.81",
       "status": "SOURCE_CODE_COMMITTED_CI_PENDING_LIVE_E2E_BLOCKED",
       "source": "RUS v1.8 printed pp. 30, 32, 35, 36",
       "technicalReport": "docs/extensions/MP-07-Path-attack-stat-0.4.80-2026-12-01.md",
@@ -5076,7 +5076,19 @@
       "approvedActiveIconsUnchanged": 281,
       "preserveDiceUi": true,
       "liveFoundryE2E": "DEFERRED_TO_EVENING",
-      "pending": "single controlled test run + ZIP build via system.json; no success asserted yet"
+      "pending": "single controlled test run + ZIP build via system.json; no success asserted yet",
+      "previousFailedCandidate": {
+        "version": "0.4.80",
+        "runId": 46619171704,
+        "passed": 607,
+        "failed": 4,
+        "reasons": [
+          "fixture test default argument",
+          "immutable MP-1.0 was accidentally edited and must be restored",
+          "decision releaseVersion not yet advanced (2 governance assertions)"
+        ],
+        "publishedZip": false
+      }
     }
   }
 }
