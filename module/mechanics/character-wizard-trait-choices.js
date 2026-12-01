@@ -14,6 +14,22 @@ export function wizardEligibleTrait(item){
  if(cost==="variant")return arr(s.variants).length>0&&arr(s.variants).every(v=>text(v.name)&&finite(v.hunger));
  return finite(item.system.hunger);
 }
+// Explain why a rulebook trait is still unavailable, rather than hiding it
+// from a first-time player. This is a description, never a bypass token.
+export function wizardBlockedTraitReason(item){
+ if(item?.type!=="trait"||wizardEligibleTrait(item))return null;
+ const s=item.system?.traitSpec??{},mode=s.costMode;
+ if(mode==="unprinted"||!["fixed","size","variant"].includes(mode)||
+   mode!=="variant"&&!(typeof item.system?.hunger==="number"&&Number.isFinite(item.system.hunger)))
+  return "Точная стоимость Голода не подтверждена первоисточником; нужна проверка Мастера.";
+ if(s.parentRule||s.optionalParentRule||arr(s.optionalParentIds).length)
+  return "Правило родительской/необязательной подчёрты требует отдельного решения Мастера.";
+ if(s.hungerAdjustment)return "Вариант зависит от типа родительской черты и изменяет Голод.";
+ if(s.requiresParent&&!arr(s.parentIds).length)return "В книге указан обязательный родитель, но нет однозначного перечня ID.";
+ if(mode==="variant"&&!arr(s.variants).every(v=>text(v.name)&&finite(v.hunger)))
+  return "Не все варианты имеют подтверждённую стоимость Голода.";
+ return "Для безопасного выбора необходима уточняющая проверка источника.";
+}
 // Preview Item IDs must match the chosen *catalog* IDs so inspectTraitSelections
 // can verify parent references. They are replaced by fresh embedded IDs only
 // in the final Actor creation plan.
