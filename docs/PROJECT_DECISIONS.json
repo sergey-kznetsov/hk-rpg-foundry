@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.87",
+  "releaseVersion": "0.4.88",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5305,6 +5305,32 @@
       "releaseZipFiles": 368,
       "releaseZipBytes": 13785320,
       "releaseCommit": "8d3e710c2ce1aa09a312be1c7632e2f2d599d59b"
+    },
+    "ninthExecutedTranche": {
+      "candidateVersion": "0.4.88",
+      "status": "CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 35, 57-59, 67",
+      "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.88-2026-12-01.md",
+      "scope": "read-only player-visible preview of Sling Long Shot doubling for source Bloom Charge mystery, 1-2 Target tokens",
+      "implemented": [
+        "source-verified Bloom Charge spell & Sling/Bloom Paths",
+        "effective Insight close spell range ceil((value+half/2)/2)",
+        "1 or 2 targeted tokens with individually measured spell penalties",
+        "prepared vs unprepared ritual note and sufficient Soul preflight",
+        "player confirmation, second snapshot check, safe advisory chat only; no casting, rolls or resource writes"
+      ],
+      "deferred": [
+        "actual opposed spellcasting/check for Charge and other mysteries",
+        "spell effects, Soul spending, Glory Stamina, single-spell-per-turn rules",
+        "other source mysteries, Foundry 13 token/map E2E"
+      ],
+      "newTests": 20,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "verification": "PENDING",
+      "releaseZip": "PENDING"
     }
   }
 }
