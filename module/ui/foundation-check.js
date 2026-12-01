@@ -2,6 +2,8 @@
 // MP-03: Foundry 13 Settings UI for the existing read-only readiness summary.
 // This UI deliberately has no apply, migration, import, setting write, or restore action.
 const FORMAT="HKRPG_READINESS_SUMMARY_V1";
+const CONFLICT_FORMAT="HKRPG_LOCAL_CONFLICT_REVIEW_V1";
+const esc=value=>String(value??"").replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c]));
 const MENU_KEY="foundationReadiness";
 const count=(value,label)=>{
  if(!Number.isSafeInteger(value)||value<0)throw Error("HKRPG: invalid readiness count: "+label);
@@ -120,6 +122,84 @@ export async function openFoundationReadiness(){
  }
 }
 
+
+const CONFLICT_PAGE_SIZE=60;
+const stages={blocker:"Блокер",description:"Поля карточки",icon:"Иллюстрация"};
+export function foundationConflictHtml(review,{page=0}={}){
+ if(review?.format!==CONFLICT_FORMAT||review?.localOnly!==true||
+    review?.privacySafeToShare!==false||review?.dryRun!==true||
+    review?.writeOperations!==0||review?.foundryE2EVerified!==false||
+    review?.requiresWorldBackupBeforeApply!==true||
+    !Array.isArray(review.rows)||!review.counts||
+    !Number.isSafeInteger(page)||page<0)
+  throw Error("HKRPG: expected a private read-only local conflict review");
+ const c=review.counts;
+ for(const k of ["blockers","descriptions","icons","totalRows"])count(c[k],"conflicts."+k);
+ if(c.totalRows!==review.rows.length||
+    c.totalRows!==c.blockers+c.descriptions+c.icons)
+  throw Error("HKRPG: incomplete private conflict report");
+ const pages=Math.max(1,Math.ceil(c.totalRows/CONFLICT_PAGE_SIZE));
+ if(page>=pages)throw Error("HKRPG: conflict page outside report");
+ const first=page*CONFLICT_PAGE_SIZE,rows=review.rows.slice(first,first+CONFLICT_PAGE_SIZE);
+ const reasons=Object.entries(review.byReason??{}).sort((a,b)=>b[1]-a[1]);
+ const summary='<details><summary>Причины расхождений (по категориям)</summary><ul>'+
+  reasons.map(([reason,n])=>'<li>'+esc(reason)+': '+count(n,"conflict reason")+'</li>').join("")+'</ul></details>';
+ return '<section class="hk-conflict-review" style="min-width:520px;max-width:950px">'+
+  '<p><b>Локальный разбор, только чтение.</b> Никаких миграций, импортов или исправлений не выполняется.</p>'+
+  '<p><b>Конфиденциально:</b> здесь есть имена и ID предметов/актёров. Не публикуйте полный экран или данные без проверки.</p>'+
+  '<p>Блокирующих сообщений: <b>'+c.blockers+'</b>; расхождений полей: <b>'+c.descriptions+
+  '</b>; расхождений иконок: <b>'+c.icons+'</b>. Одна карточка может встречаться несколько раз и в нескольких категориях.</p>'+
+  summary+
+  '<p>Страница '+(page+1)+' / '+pages+'; строки '+(c.totalRows?first+1:0)+'–'+Math.min(first+CONFLICT_PAGE_SIZE,c.totalRows)+' из '+c.totalRows+'.</p>'+
+  '<div style="max-height:440px;overflow:auto"><table style="width:100%;font-size:0.9em"><thead><tr>'+
+  '<th>Тип</th><th>Документ и владелец</th><th>Источник / ID</th><th>Поле</th><th>Причина</th>'+
+  '</tr></thead><tbody>'+rows.map(r=>{
+   const title=r.documentName||"(не найден в снимке)";
+   const owner=r.parentName?" · у "+r.parentName:"";
+   const provenance=r.contentId||"—";
+   const location=r.documentId||"—";
+   return '<tr><td>'+esc(stages[r.stage]??"Неизвестный тип")+'</td>'+
+    '<td><b>'+esc(title)+'</b>'+esc(owner)+'<small style="display:block">Документ: '+esc(location)+'</small></td>'+
+    '<td>'+esc(provenance)+'</td><td>'+esc(r.field??"—")+'</td><td>'+esc(r.reason)+'</td></tr>';
+  }).join("")+'</tbody></table></div>'+
+  '<p>Это диагностика происхождения и пользовательских правок, не список разрешённых автоматических изменений. Для изменений мира необходимы отдельная резервная копия, анализ каждого документа и решение Мастера.</p></section>';
+}
+
+export async function openFoundationConflictReview(){
+ if(!globalThis.game?.user?.isGM){
+  globalThis.ui?.notifications?.warn("HKRPG: локальный разбор доступен только Мастеру.");
+  return {skipped:"not-gm"};
+ }
+ try{
+  const review=await game.hk?.previewWorldConflictReview?.();
+  if(review?.skipped){
+   ui.notifications.warn("HKRPG: разбор доступен только активному Мастеру мира.");
+   return review;
+  }
+  // Validate fully before rendering any private document information.
+  foundationConflictHtml(review);
+  const pages=Math.max(1,Math.ceil(review.rows.length/CONFLICT_PAGE_SIZE));
+  const show=page=>{
+   const buttons=[];
+   if(page>0)buttons.push({action:"previous",label:"Предыдущие 60",callback:()=>show(page-1)});
+   if(page+1<pages)buttons.push({action:"next",label:"Следующие 60",callback:()=>show(page+1)});
+   buttons.push({action:"close",label:"Закрыть",default:true});
+   new foundry.applications.api.DialogV2({
+    window:{title:"Фарлум — разбор конфликтов ("+(page+1)+"/"+pages+")"},
+    content:foundationConflictHtml(review,{page}),
+    buttons
+   }).render({force:true});
+  };
+  show(0);
+  return {dryRun:true,writeOperations:0,counts:review.counts,localOnly:true};
+ }catch(error){
+  // Never log a private conflict payload, names, IDs or user-authored text.
+  console.error("HKRPG | private conflict review failed",error?.message??"unknown error");
+  ui.notifications.error("HKRPG: не удалось построить локальный разбор. Данные не изменены.");
+  return {error:"conflict-review-failed"};
+ }
+}
+
 export function registerFoundationReadinessMenu(){
  const DialogV2=globalThis.foundry?.applications?.api?.DialogV2;
  if(!DialogV2||!globalThis.game?.settings?.registerMenu)
@@ -133,6 +213,7 @@ export function registerFoundationReadinessMenu(){
     buttons:[
      {action:"run",label:"Проверить мир",default:true,callback:()=>openFoundationReadiness()},
      {action:"preview-import",label:"План импорта",callback:()=>openFoundationImportPreview()},
+     {action:"review-conflicts",label:"Разобрать конфликты (локально)",callback:()=>openFoundationConflictReview()},
      {action:"close",label:"Закрыть"}
     ]
    });
