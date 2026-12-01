@@ -42,3 +42,33 @@ export function resilientSoakPreview(actor={},damageType="") {
  const chosen=resilience?.system?.traitSelection?.choice;
  return norm(chosen)&&norm(chosen)===norm(damageType)?4:0;
 }
+
+
+// RUS v1.8 printed pp. 24–26. Explicit terrain context supplied by the GM.
+// Never infer a liquid/surface condition from a scene or overwrite base Speed.
+// "Хвост Плавник" removes a *water* dodge penalty, not the separate generic
+// −1 dodge of "Безногий"; terrain and attack rolls remain GM-resolved.
+export function terrainMovementPreview(actor={},{
+ activity="",calmWater=false,specialSurface=false,attackerSwimming=false
+}={}) {
+ const mode=String(activity??"").trim().toLowerCase();
+ const recognized=["swim","climb","liquid-surface"].includes(mode);
+ const fixed=["npc","creature"].includes(actor?.system?.kind);
+ const rows=!fixed&&recognized?inspectTraitSelections(actor).rows:[];
+ const has=id=>rows.some(row=>row.sourceId===id);
+ const tailFin=rows.some(row=>row.sourceId==="trait-src-101"&&row.parentId!==null);
+ const swim=mode==="swim",climb=mode==="climb",surface=mode==="liquid-surface";
+ return {
+  activity:recognized?mode:null,
+  supported:recognized,
+  fullSpeed:swim?has("trait-src-117"):climb?has("trait-src-110"):false,
+  swimSpeedBonus:swim&&tailFin?3:0,
+  waterDodgePenaltyIgnored:swim&&tailFin,
+  calmWaterStayAfloatWithoutCheck:swim&&calmWater===true&&has("trait-src-117"),
+  ordinaryClimbingWithoutCheck:climb&&specialSurface!==true&&has("trait-src-110"),
+  liquidSurfaceWalking:surface&&has("trait-src-119"),
+  incomingSwimmingAttackerAccuracyDelta:surface&&attackerSwimming===true&&has("trait-src-119")?-2:0,
+  gmResolvesContext:true,
+  writeOperations:0
+ };
+}
