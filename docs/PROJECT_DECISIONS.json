@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.97",
+  "releaseVersion": "0.4.98",
   "ownerEquipmentDamageFindingsAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -71,6 +71,26 @@
         "errors": 0,
         "warnings": 15
       }
+    },
+    "resistanceAndVulnerability": {
+      "version": "0.4.98",
+      "status": "CANDIDATE_CI_PENDING",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8 printed pp.25, 27, 97, 119-120",
+      "scope": "Player trait Resilient (source trait-src-131) and source Resistant equipped armor grant exactly 4d6 Soak for a confirmed selected matching damage variety or category, including normally nonsoakable magical/natural; identical sources do not double count. Vulnerability trait-src-109 adds +1 unsoakable AFTER ordinary reduction if any actual damage remains.",
+      "categoryAndSubtype": "Keep original category/subtype in attack payload and Item weapon sheet, match explicit source labels with a narrow synonym table (e.g. огонь/fire, рубящий/slashing), never infer damage types from natural weapons",
+      "armorWear": "Resistant armor must match the selected category or subtype for two natural sixes threshold; else existing threshold one",
+      "excluded": [
+        "Associated negative status resistance remains GM managed",
+        "Trait source check restricted to PCs; NPC/Monster special rules pending",
+        "Vulnerability with zero final damage does not automatically trigger",
+        "Unrecognized custom labels only match exactly and are not invented",
+        "Multiple-client Foundry 13 E2E pending",
+        "No blanket vulnerability/resistance half or double damage"
+      ],
+      "testsAdded": 20,
+      "expectedTests": 803,
+      "liveFoundryE2E": "BLOCKED",
+      "report": "docs/extensions/MP-07-Resistances-0.4.98-2026-12-01.md"
     }
   },
   "ownerAutomationScopeAndCombatAudit20261201": {
