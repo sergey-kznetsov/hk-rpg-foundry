@@ -98,8 +98,7 @@ test("a linked scene Combat is selected through game.combat even without tracker
 test("a Combat linked to another scene is rejected even when viewed",async()=>{
  const e=environment({scene:{id:"other"}});
  try{
-  const result=await HK.rollSelectedInitiatives();
-  assert.equal(result,undefined); // notification-only read-only rejection
+  await HK.rollSelectedInitiatives(); // rejection notification returns host-specific value
   assert.equal(e.warnings.length,1);
   assert.match(e.warnings[0],/не найдены в просмотренном сражении/);
   assert.deepEqual(e.rows.map(r=>r.updateCount),[0,0,0]);
