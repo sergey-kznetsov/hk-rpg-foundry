@@ -184,7 +184,7 @@ test("seven traits remain the book's upper limit, not a mandatory number",()=>{
  assert.equal(p.traitCount,0);
  assert.equal(p.valid,true,p.errors.join("; "));
  const ui=read("module/ui/character-wizard.js"),sheet=read("templates/actor-bug-sheet.hbs");
- assert(ui.includes("до СЕМИ основных черт"));
+ assert(ui.includes("Лимит этой кампании"));
  assert(ui.includes("Что такое Голод и Сытость"));
  assert(sheet.includes("Как работает Голод и Сытость"));
  assert(ui.includes("data-field=\"skipSecondary\""));
