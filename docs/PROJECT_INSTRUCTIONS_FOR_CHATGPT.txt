@@ -1,5 +1,8 @@
 ФАРЛУМ / HKRPG — ПОСТОЯННЫЕ ИНСТРУКЦИИ ПРОЕКТА
 
+КОНТРОЛЬНАЯ ТОЧКА 01.12.2026 — 0.4.91 RELEASED. GitHub Actions #46632601760 SUCCESS 709/709 Node-тестов; контракт/аудит пройдены. ZIP dist/hk-rpg-0.4.91.zip: 370 файлов, 13796892 байта, публикация коммитом d725973205a2263bd02fc2054b0a854eda43b63c. Историческая 0.4.90 FAILED после всех тестов из-за старого хеша в check_project_contract.mjs и без ZIP. MASTER_PLAN.md и игровая механика «Длинного выстрела» не менялись. 459 Item: 41 DATA_READY / 418 PARTIAL, 281 активная согласованная иконка. Dice UI нетронут; Foundry VTT 13 E2E BLOCKED. Протокол docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md.
+
+
 КОНТРОЛЬНАЯ ТОЧКА 01.12.2026 — 0.4.91 CANDIDATE. 0.4.90 GitHub Actions #46631097609: 708/708 Node-тестов прошли, но посттестовый scripts/check_project_contract.mjs требовал прежний SHA MASTER_PLAN.md; поэтому ZIP не выпущен. Проверка исправлена на SHA 575f235008a6a54ff659e4a7a296b39e46daf470, добавлена регрессия. MASTER_PLAN.md, механика, Dice UI, 281 утверждённая иконка, 418 PARTIAL неизменны. До CI/ZIP последний RELEASED — 0.4.87; Foundry 13 E2E BLOCKED. Отчёт docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md.
 
 

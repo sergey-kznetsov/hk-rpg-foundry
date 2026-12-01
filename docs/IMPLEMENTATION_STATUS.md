@@ -1,5 +1,10 @@
 # Журнал реализации
 
+## 2026-12-01 — MP-07: 0.4.91 RELEASED — проверенный восстановленный выпуск
+
+[GitHub Actions #46632601760](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46632601760) SUCCESS: **709/709 Node-тестов**, полный контракт/аудиты и локальная упаковка через workflow, 459 Item (41 DATA_READY / 418 PARTIAL), 281 утверждённая активная иконка, 0 ошибок / 15 предупреждений. Проверенный архив `dist/hk-rpg-0.4.91.zip` — **370 файлов, 13 796 892 байта**; [коммит публикации](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/d725973205a2263bd02fc2054b0a854eda43b63c). 0.4.90 не выпускалась из-за устаревшего SHA в post-test контракте. `MASTER_PLAN.md` и игровая механика не менялись. [Протокол](extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md). **Foundry 13 E2E BLOCKED**: Node/CI не заменяют проверку в работающем мире.
+
+
 ## 2026-12-01 — MP-07: 0.4.91 CANDIDATE — исправление посттестового сбоя выпуска 0.4.90
 
 [Actions #46631097609](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46631097609): все 708/708 тестов прошли и аудит 459 Item (41 DATA_READY / 418 PARTIAL, 0 ошибок / 15 предупреждений, 281 иконка), но `scripts/check_project_contract.mjs` содержал старый SHA мастер-плана. ZIP 0.4.90 не выпущен. Кандидат 0.4.91: контракт обновлён на `575f235008a6a54ff659e4a7a296b39e46daf470`, добавлена отдельная регрессия; MASTER_PLAN.md, механика, Dice UI, ресурсы, ассеты и состояния миров не менялись. [Протокол](extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md). До подтверждённой упаковки последний RELEASED — 0.4.87; Foundry 13 E2E BLOCKED.

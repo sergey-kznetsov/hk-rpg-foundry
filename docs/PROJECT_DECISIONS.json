@@ -5349,7 +5349,7 @@
     },
     "ninthExecutedTranche": {
       "candidateVersion": "0.4.91",
-      "status": "GOVERNANCE_RELEASE_CONTRACT_FIX_CI_PENDING_E2E_BLOCKED",
+      "status": "RELEASED_0_4_91_CI_SUCCESS_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 35, 57-59, 67",
       "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md",
       "scope": "read-only player-visible preview of Sling Long Shot doubling for source Bloom Charge mystery, 1-2 Target tokens",
@@ -5369,9 +5369,9 @@
       "artUnchanged": 281,
       "partialUnchanged": 418,
       "diceUiUnchanged": true,
-      "liveFoundryE2E": "DEFERRED_TO_EVENING",
-      "verification": "PENDING",
-      "releaseZip": "PENDING",
+      "liveFoundryE2E": "BLOCKED",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46632601760",
+      "releaseZip": "dist/hk-rpg-0.4.91.zip",
       "failedCandidate": {
         "version": "0.4.90",
         "status": "CI_FAILED_NO_RELEASE_ZIP",
@@ -5415,7 +5415,20 @@
         "gitBlobSha": "575f235008a6a54ff659e4a7a296b39e46daf470",
         "handled": "update governance test and decision hash without rewriting OWNER MASTER_PLAN"
       },
-      "extraGovernanceRegressionTests": 1
+      "extraGovernanceRegressionTests": 1,
+      "releaseZipFiles": 370,
+      "releaseZipBytes": 13796892,
+      "releaseCommit": "d725973205a2263bd02fc2054b0a854eda43b63c",
+      "testsPassed": 709,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      }
     }
   }
 }

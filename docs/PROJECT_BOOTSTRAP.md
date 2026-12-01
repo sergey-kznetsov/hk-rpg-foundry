@@ -1,5 +1,8 @@
 # Фарлум — точка входа для любого нового чата проекта
 
+**Контрольная точка 01.12.2026 — 0.4.91 RELEASED:** [Actions #46632601760](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46632601760) **SUCCESS: 709/709 Node-тестов**, проектный контракт и упаковка прошли. Аудит **459 Item: 41 DATA_READY / 418 PARTIAL, 0 ошибок / 15 предупреждений**; 281 активная утверждённая иконка. ZIP `dist/hk-rpg-0.4.91.zip`: **370 файлов / 13 796 892 байта**, [опубликован коммитом d725973](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/d725973205a2263bd02fc2054b0a854eda43b63c). Исправлена лишь посттестовая проверка SHA после неудачного 0.4.90; игра и `MASTER_PLAN.md` не менялись. [Отчёт](docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md). **Foundry VTT 13 E2E BLOCKED**; Dice UI и пользовательские миры не изменялись.
+
+
 **Контрольная точка 01.12.2026 — 0.4.91 CANDIDATE (MP-07):** [Actions #46631097609](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46631097609) для 0.4.90: **708/708 Node-тестов прошли**, но отдельный контракт `scripts/check_project_contract.mjs` завершился FAILED из-за устаревшего SHA `MASTER_PLAN.md`. ZIP 0.4.90 не опубликован. В 0.4.91 исправлен SHA на `575f235008a6a54ff659e4a7a296b39e46daf470`, добавлена одна регрессия. `MASTER_PLAN.md` и игровые механики не менялись. [Протокол](docs/extensions/MP-07-Spell-Long-Shot-0.4.91-2026-12-01.md). До CI/ZIP последний подтверждённый RELEASED — 0.4.87. 418 PARTIAL, 281 иконка, Dice UI неизменны, Foundry 13 E2E BLOCKED.
 
 
