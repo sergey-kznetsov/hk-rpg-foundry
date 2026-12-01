@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.84",
+  "releaseVersion": "0.4.85",
   "ownerLatestUXDecision20261201": {
     "date": "2026-12-01",
     "status": "RELEASED_FIRST_PLAYABLE_SLICE_LIVE_E2E_BLOCKED",
@@ -5223,6 +5223,28 @@
       "releaseZipFiles": 366,
       "releaseZipBytes": 13777725,
       "releaseCommit": "d68c8d0a589b115a5399ddf4e339a398dd9e6fc6"
+    },
+    "seventhExecutedTranche": {
+      "candidateVersion": "0.4.85",
+      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "source": "RUS v1.8 printed pp. 32, 35, 36",
+      "technicalReport": "docs/extensions/MP-04-Martial-Path-bonuses-0.4.85-2026-12-01.md",
+      "implemented": [
+        "Hook and Flask: rank-scaled +1 Supplies maximum each rank 1-3",
+        "exact de-duplication of existing Flask seed effect; preserve user effects",
+        "Sling rank 3: each final attack six scores one extra success, before damage and defender reaction",
+        "no extra dice or stamina, keep physical sixes for armor wear unchanged"
+      ],
+      "deferred": [
+        "trap/flask recipes, active Path abilities, separate Arts or spells, Foundry E2E"
+      ],
+      "newTests": 15,
+      "artUnchanged": 281,
+      "partialUnchanged": 418,
+      "diceUiUnchanged": true,
+      "verification": "PENDING",
+      "releaseZip": "PENDING",
+      "liveFoundryE2E": "DEFERRED_TO_EVENING"
     }
   }
 }
