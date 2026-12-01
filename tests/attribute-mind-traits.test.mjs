@@ -9,7 +9,7 @@ const seeds=read("data/rules-core.json").items.trait,index=read("data/trait-sour
 const item=(name,id,choice="",extra={})=>{const row=structuredClone(seeds.find(r=>r.name===name));return {id,name,type:"trait",system:{...row.system,traitSelection:{choice},...extra}};};
 const actor=(items,stats={})=>({items,system:{stats:{pow:{value:3,half:0},grace:{value:3,half:0},shell:{value:3,half:0},insight:{value:3,half:0},...stats},meta:{size:"medium",speed:6,hunger:4,fright:1,appeal:1},pools:{heart:{value:7,max:7},satiety:{value:0,max:10}}}});
 test("source coverage: all three first groups have stable PARTIAL cards",()=>{
- assert.equal(seeds.length,92);assert.equal(index.missing,39);
+ assert.equal(seeds.length,109);assert.equal(index.missing,22);
  for(const [section,count] of [["natural",26],["attributes",22],["mind",10]])assert.equal(seeds.filter(r=>r.system.traitSpec.section===section).length,count);
  const added=registry.records.filter(r=>/^trait-00(4[7-9]|5[0-8])$/.test(r.id));
  assert.equal(added.length,12);assert(added.every(r=>r.state==="PARTIAL"&&r.assets.length===0&&r.locator));
