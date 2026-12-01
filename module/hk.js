@@ -485,8 +485,9 @@ export const HK = {
       pendingDamage.add(lock);
       try{
         // Target-linked owner response wins over the old GM-only shield option.
-        const recorded=payload.targetUuid===actor.uuid?
-          await HK.resolveRecordedDefense(actor,message,payload):{kind:"none"};
+        // Post-roll target declaration: the response belongs to its Actor,
+        // never to the attacker\'s provisional Target at roll time.
+        const recorded=await HK.resolveRecordedDefense(actor,message,payload);
         if(recorded.kind==="invalid"){
           ui.notifications.warn("HKRPG: ответ защиты требует проверки Мастера ("+recorded.reason+"). Урон не применён.");
           continue;
@@ -495,10 +496,10 @@ export const HK = {
         if(recorded.kind==="resolved")resolved=recorded.payload;
         else if(mode==="choose-parry")resolved=await HK.resolveShieldParry(actor,payload);
         else{
-          if(payload.targetUuid===actor.uuid){
+          {
             const confirm=await Dialog.confirm({
              title:"HKRPG: реакция не получена",
-             content:"<p>Цель ещё не прислала защиту. Применить атаку без неё?</p><p>Отмена сохранит персонажа без изменений. Защиту можно отправить из карточки чата.</p>",
+             content:"<p>Для этой цели не найден ответ защиты. Применить атаку без реакции?</p><p>Отмена оставит запасы без изменений. Защищающийся может открыть меню правой кнопкой по числу успехов атаки.</p>",
              defaultYes:false});
             if(!confirm)continue;
           }
@@ -1354,6 +1355,20 @@ function bindDamageButtons(message,html){
       finally{button.disabled=false;}
     });
   }
+  for(const element of root?.querySelectorAll(".hk-attack-reaction-number, .hk-attack-reaction-open")??[]){
+    if(boundDamageButtons.has(element))continue;
+    boundDamageButtons.add(element);
+    const open=async event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      if(element.disabled)return;
+      element.disabled=true;
+      try{await openAttackReactionMenu(HK,message);}
+      finally{element.disabled=false;}
+    };
+    element.addEventListener("contextmenu",open);
+    element.addEventListener("click",open);
+  }
   for(const button of root?.querySelectorAll(".hk-chat-apply-damage")??[]){
     if(boundDamageButtons.has(button))continue;
     boundDamageButtons.add(button);
@@ -1374,6 +1389,7 @@ function exposeHKApi() {
     importContent: () => HKContentImporter.importAll(),
     openCharacterWizard: () => openCharacterWizard(HK),
     respondToAttackFromChat: (message, options={}) => openIncomingDefense(HK,message,options),
+    chooseAttackReactionFromChat: message => openAttackReactionMenu(HK,message),
     previewImportContent: () => HKContentImporter.previewAll(),
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
