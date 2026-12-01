@@ -11,8 +11,8 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 82,
-  "missing": 49,
+  "existing": 92,
+  "missing": 39,
   "sections": [
     {
       "id": "natural",
@@ -46,15 +46,15 @@
       "id": "senses",
       "label": "Черты Чувств",
       "total": 6,
-      "existing": 0,
-      "missing": 6
+      "existing": 6,
+      "missing": 0
     },
     {
       "id": "mystic",
       "label": "Мистические Черты",
       "total": 4,
-      "existing": 0,
-      "missing": 4
+      "existing": 4,
+      "missing": 0
     },
     {
       "id": "body",
@@ -1182,8 +1182,9 @@
       "pages": "22",
       "hunger": -5,
       "summary": "Отсутствует зрение; Чутье и Чувство Вибрации могут стать подчертами.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0083",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Слепой"
     },
     {
       "indexId": "trait-src-084",
@@ -1192,8 +1193,9 @@
       "pages": "22",
       "hunger": 4,
       "summary": "+1 переброс визуального поиска, дальность дальнобойной атаки +1 клетка.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0084",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Фасеточное Зрение"
     },
     {
       "indexId": "trait-src-085",
@@ -1203,8 +1205,9 @@
       "hunger": 2,
       "summary": "Видит в темноте как при свете; светящиеся глаза выдают его в полной темноте.",
       "fright": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0085",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Тёмное Зрение"
     },
     {
       "indexId": "trait-src-086",
@@ -1213,8 +1216,9 @@
       "pages": "22",
       "hunger": -2,
       "summary": "Зрение не дальше 10 клеток.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0086",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Близорукий"
     },
     {
       "indexId": "trait-src-087",
@@ -1226,8 +1230,9 @@
       "optionalParent": [
         "Слепой"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0087",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Чутье"
     },
     {
       "indexId": "trait-src-088",
@@ -1239,8 +1244,9 @@
       "optionalParent": [
         "Слепой"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0088",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Чувство Вибрации"
     },
     {
       "indexId": "trait-src-089",
@@ -1255,8 +1261,9 @@
         "Мягкое Тело"
       ],
       "review": "Заголовок «Бесплотный», внутри текста «бесплодный»; название не унифицировано без решения.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0089",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Бесплотный"
     },
     {
       "indexId": "trait-src-090",
@@ -1266,8 +1273,9 @@
       "hunger": 3,
       "summary": "После отдыха +1 Душа, при полном запасе — Душа Славы; ощущает духов и сильную магию, точность по проверке Проницательности/решению Мастера.",
       "appeal": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0090",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Бледный пух"
     },
     {
       "indexId": "trait-src-091",
@@ -1277,8 +1285,9 @@
       "hunger": 3,
       "summary": "Два жука делят Запас Душ, могут запрещать друг другу свою долю и ощущают связь.",
       "choice": "Второй жук с той же чертой",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0091",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Родственные души"
     },
     {
       "indexId": "trait-src-092",
@@ -1287,8 +1296,9 @@
       "pages": "23",
       "hunger": 4,
       "summary": "За 1 Душу при магическом уроне разрешён бросок Впитывания; при наличии Поглощения оно может использоваться вместо Панциря.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0092",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Спиральная Метка"
     },
     {
       "indexId": "trait-src-093",
@@ -1760,6 +1770,7 @@
     "Числовой Голод отсутствует у некоторых заголовков; null обозначает отсутствие отдельной напечатанной цены или цену, определяемую выбором, а не утверждённый ноль. Руки-Косы уже имеют поле 0 в старой карточке; это отдельный вопрос сверки.",
     "Строки примеров Мелкого Недостатка не считаются самостоятельными чертами; повтор повреждённого блока Шелкопряда на с. 21 не считается вторым заголовком.",
     "Заголовок Полипод на с. 23 вместо прежнего упоминания Многоногий; Бесплотный/бесплодный — расхождение внутри текста. Сохранять названия источника и отдельно фиксировать варианты.",
-    "Зависимости и варианты представлены как сведения книги, не как валидатор персонажа; часть требований требует решения Мастера и выбора конкретного экземпляра родительской черты."
+    "Зависимости и варианты представлены как сведения книги, не как валидатор персонажа; часть требований требует решения Мастера и выбора конкретного экземпляра родительской черты.",
+    "2026-12-01, MP-04: Бесплотный в заголовке и «бесплодный» в тексте (с. 22); автоматическое исправление и изменение Поглощения без решения Мастера запрещено."
   ]
 }
