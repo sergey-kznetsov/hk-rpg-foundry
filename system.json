@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 боевые исправления, приватное одобрение контратаки, GM-настройки старта и наглядный Голод; 0.4.105.",
+  "description": "HKRPG Foundry 13: MP-03 боевые исправления, выбор снаряжения, частные запросы Мастеру и GM-настройки старта; 0.4.105.",
   "version": "0.4.105",
   "compatibility": {
     "minimum": 13,
