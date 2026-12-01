@@ -42,6 +42,15 @@ export function minorAdvancementEffects(actorSystem,path){
  });
 }
 
+export function describeMinorAward(award){
+  if(award?.kind==="stat"&&Object.hasOwn(stats,award.stat))
+   return "+0,5 к характеристике «"+stats[award.stat]+"»";
+  if(award?.kind==="speed")return "+1 Скорость";
+  if(award?.kind==="carry")return "+1 Нагрузка";
+  if(award?.kind==="tech")return "+1 Ячейка Техники";
+  return "Неизвестное продвижение";
+}
+
 export function minorAdvancementDerivedBonuses(actor){
  if(actor?.system?.kind!=="character")return {carry:0,techSlots:0};
  let carry=0,techSlots=0;
