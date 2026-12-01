@@ -15,6 +15,8 @@ import {pathPoolContribution} from "../mechanics/path-advancement.js";
 import {minorAdvancementState,describeMinorAward} from "../mechanics/path-minor-advancements.js";
 import {nightmareFlameState} from "../mechanics/mystic-path-passives.js";
 import {toggleNightmareFlame} from "../ui/nightmare-flame-ui.js";
+import {isBookBloomPath,previewBloomSecretAward} from "../mechanics/mystic-secret-awards.js";
+import {openBloomSecretAward} from "../ui/mystic-secret-awards-ui.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -45,6 +47,9 @@ export class HKBugSheet extends ActorSheet {
       poolBonus:pathPoolContribution(i),
       pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0,
       pendingMystic:i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0,
+      bloomSecretCanManage:isBookBloomPath(i)&&
+       (i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0)>0,
+      bloomSecretPreview:previewBloomSecretAward(this.actor,i,game.items),
       minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; "),
       nightmareFlame:nightmareFlameState(this.actor,i)
     }));
@@ -90,6 +95,10 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-resolve-minor-advancement").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openMinorAdvancement(this.actor,path);
+    });
+    html.find(".hk-learn-bloom-secret").on("click", async ev => {
+      const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
+      if(path?.type==="path")await openBloomSecretAward(this.actor,path);
     });
     html.find(".hk-toggle-nightmare-flame").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
