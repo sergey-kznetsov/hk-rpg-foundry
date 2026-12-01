@@ -5,10 +5,10 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.69",
+  "releaseVersion": "0.4.70",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "d77612e016168873cf3923fd873fa94faf0f5241",
+    "gitBlobSha": "bf0983da84c64d8599b9a510099ef2f383e81fd9",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -4628,6 +4628,38 @@
         "zipFiles": 347,
         "auditErrors": 0,
         "auditWarnings": 15
+      },
+      "worldReadinessImplementation": {
+        "status": "READ_ONLY_PREFLIGHT_0.4.70_CI_PENDING",
+        "asOf": "2026-12-01",
+        "releaseVersion": "0.4.70",
+        "foundryVerified": false,
+        "testsAdded": 7,
+        "testsPassed": null,
+        "module": "module/content/world-readiness.js",
+        "gameAPI": "game.hk.previewWorldReadiness()",
+        "testFile": "tests/world-readiness.test.mjs",
+        "sourceItemCards": 459,
+        "approvedIcons": 281,
+        "activeApprovedIconsMustRemainUnchanged": true,
+        "warnings": {
+          "total": 15,
+          "unprintedHunger": 10,
+          "unspecifiedRarity": 4,
+          "unknownConditionLocator": 1
+        },
+        "safety": [
+          "GM-only, active master authorization before fetch",
+          "read-only snapshot, zero document/settings writes",
+          "strict contentId/sourceKey/type/name/import provenance",
+          "reuses conservative source description and approved icon plans",
+          "flagged-versus-proven identities are separate counts",
+          "author descriptions and custom images preserved",
+          "no automatic invocation at init or ready",
+          "world backup and live Foundry 13 E2E still mandatory before applying changes"
+        ],
+        "workflowUrl": null,
+        "zipPublished": false
       }
     }
   }
