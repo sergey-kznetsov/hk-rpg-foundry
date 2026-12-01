@@ -45,6 +45,7 @@ import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-rea
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import {previewWorldReadiness} from "./content/world-readiness.js";
+import {registerFoundationReadinessMenu} from "./ui/foundation-check.js";
 import {terrainMovementPreview} from "./mechanics/movement-defense-traits.js";
 import {jumpActionPreview,defensiveRollPreview} from "./mechanics/contextual-actions.js";
 import {outerLayerDefensePreview,resilientStatusPreview,poisonDefensePreview} from "./mechanics/defense-status-previews.js";
@@ -1418,6 +1419,7 @@ Hooks.once("init", () => {
   registerWorldContentBackups();
   registerManualActorBackups();
   registerImportCreationBackups();
+  registerFoundationReadinessMenu();
   exposeHKApi();
   CONFIG.Actor.documentClass = HKActor;
   CONFIG.Item.documentClass = HKItem;
