@@ -3819,8 +3819,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {},
           "effects": []
@@ -3859,8 +3858,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "squeezeOneSizeSmaller": true
@@ -3904,7 +3902,6 @@
             "compatibleIds": [],
             "combinationHunger": 0,
             "hungerAdjustment": null,
-            "minShell": 2,
             "requiredSize": "large"
           },
           "bodyRules": {
@@ -3949,8 +3946,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "extraArms": 2
@@ -3991,8 +3987,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "carryBonus": 1,
@@ -4038,8 +4033,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "difficultTerrainSpeedCost": 1,
@@ -4083,7 +4077,6 @@
             "compatibleIds": [],
             "combinationHunger": 0,
             "hungerAdjustment": null,
-            "minShell": 2,
             "requiredSize": "small"
           },
           "bodyRules": {
@@ -4130,8 +4123,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "speedDelta": -1,
@@ -4177,8 +4169,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "swimSpeedBonus": 3,
@@ -4221,8 +4212,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "passengerCarryBonus": 2
@@ -4265,8 +4255,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "usableHands": 1,
@@ -4308,8 +4297,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "heartMaxBonus": 4,
@@ -4354,8 +4342,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "absorptionEqualsBaseShell": true,
@@ -4405,8 +4392,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "durabilityCost": 1,
@@ -4457,8 +4443,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "minimumOwnerSizeDifference": 1,
@@ -4507,8 +4492,7 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "triggerHeartZero": true,
@@ -4551,11 +4535,986 @@
             "allowedParentIds": [],
             "compatibleIds": [],
             "combinationHunger": 0,
-            "hungerAdjustment": null,
-            "minShell": 2
+            "hungerAdjustment": null
           },
           "bodyRules": {
             "extraUnsoakableDamage": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Карабкающийся",
+        "system": {
+          "description": "+2 Голода. Лазает по поверхностям и потолку с полной Скоростью. Проверки лазания не нужны, кроме скользких, промасленных или движущихся поверхностей. Источник: RUS v1.8, с. 25, Черты — Карабкающийся.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Карабкающийся",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "climbing",
+          "traitSpec": {
+            "sourceId": "trait-src-110",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "fullClimbSpeed": true,
+            "specialSurfaceCheck": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Прыгающий",
+        "system": {
+          "description": "+4 Голода. Один раз за раунд может потратить 3 Выносливости, чтобы прыгнуть не дальше 10 клеток. Прыжок может заменить уклонение с использованием Скорости вместо Грации; хотя бы один успех предотвращает провоцируемые атаки. Может ударить летающую цель во время прыжка; жук с чертой Кроха не провоцирует атаку при прыжке. Источник: RUS v1.8, с. 25, Черты — Прыгающий.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Прыгающий",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "jumping",
+          "traitSpec": {
+            "sourceId": "trait-src-111",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "maxCells": 10,
+            "staminaCost": 3,
+            "maxPerRound": 1,
+            "speedInsteadOfGrace": true,
+            "noOpportunityAttackOnSuccess": true,
+            "tinyNoOpportunityAttack": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Налетчик",
+        "system": {
+          "description": "+2 Голода. Подчерта Прыгающего. После прыжка в свой ход сразу выполняет рукопашную атаку при приземлении; дополнительная Выносливость за удар не тратится, затраты на прыжок применяются и к атаке. Источник: RUS v1.8, с. 25, Черты — Налетчик.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Налетчик",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "jump-raider",
+          "traitSpec": {
+            "sourceId": "trait-src-112",
+            "section": "movement",
+            "parentIds": [
+              "trait-src-111"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Прыгающий",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "landingMeleeAttack": true,
+            "extraAttackStamina": 0,
+            "shareJumpStamina": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Малый Полёт",
+        "system": {
+          "description": "+4 Голода. Взлетает за 1 Выносливость и должен приземлиться в конце хода. За дополнительную 1 Выносливость может остаться в воздухе в пределах 5 клеток от земли. Другие траты Души или Выносливости во время полёта требуют посадки, если нет соответствующей подчерты. Источник: RUS v1.8, с. 25, Черты — Малый Полёт.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Малый Полёт",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "short-flight",
+          "traitSpec": {
+            "sourceId": "trait-src-113",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "takeoffStamina": 1,
+            "hoverStamina": 1,
+            "hoverHeightCells": 5,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Надкрылья",
+        "system": {
+          "description": "-3 Голода. Подчерта Малого Полёта. Крылья раскрываются Действием Фокуса; при раскрытых крыльях Панцирь временно уменьшается на 1. Состояние раскрытия определяется явным игровым действием. Источник: RUS v1.8, с. 26, Черты — Надкрылья.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Надкрылья",
+          "hunger": -3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "elytra",
+          "traitSpec": {
+            "sourceId": "trait-src-114",
+            "section": "movement",
+            "parentIds": [
+              "trait-src-113"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Малый Полёт",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "focusActionToDeploy": true,
+            "shellWhileDeployedDelta": -1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Полет",
+        "system": {
+          "description": "+4 Голода. Подчерта Малого Полёта. Траты Выносливости или Души в воздухе больше не заставляют автоматически приземляться. Потраченная Выносливость не сбрасывается до нуля, пока жук не приземлится. Источник: RUS v1.8, с. 26, Черты — Полет.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Полет",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "sustained-flight",
+          "traitSpec": {
+            "sourceId": "trait-src-115",
+            "section": "movement",
+            "parentIds": [
+              "trait-src-113"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Малый Полёт",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "spendingDoesNotForceLanding": true,
+            "spentStaminaPersistsUntilLanding": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Воздушный",
+        "system": {
+          "description": "Голод не указан в первоисточнике. Подчерта Малого Полёта. Наземная Скорость жука уменьшается на 2, Скорость полёта увеличивается на 2. Отдельная числовая цена Голода в исходном тексте не указана; её определяет Мастер. Источник: RUS v1.8, с. 26, Черты — Воздушный.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Воздушный",
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "aerial",
+          "traitSpec": {
+            "sourceId": "trait-src-116",
+            "section": "movement",
+            "parentIds": [
+              "trait-src-113"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Малый Полёт",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "groundSpeedDelta": -2,
+            "flightSpeedBonus": 2,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Плавание",
+        "system": {
+          "description": "+2 Голода. Может плыть с полной Скоростью и не нуждается в проверках, чтобы оставаться на плаву в спокойной воде. Перемещение в конкретной жидкости требует проверки условий сцены. Источник: RUS v1.8, с. 26, Черты — Плавание.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Плавание",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "swimming",
+          "traitSpec": {
+            "sourceId": "trait-src-117",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "fullSwimSpeed": true,
+            "calmWaterNoCheck": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Туннельный Змей",
+        "system": {
+          "description": "+5 Голода. Может рыть почву со скоростью 1 клетка за 2 единицы Скорости, по выбору оставляя проход. Находясь под землёй без источника воздуха, подвержен Удушению. Источник: RUS v1.8, с. 26, Черты — Туннельный Змей.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Туннельный Змей",
+          "hunger": 5,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "burrower",
+          "traitSpec": {
+            "sourceId": "trait-src-118",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "digCellsPerTwoSpeed": 1,
+            "leaveTunnelChoice": true,
+            "noAirSuffocation": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Водомерка",
+        "system": {
+          "description": "+3 Голода. Ходит и прыгает по поверхности жидкостей, не погружаясь и не занимая руки. Плавающий жук, пытающийся атаковать его в воде, получает штраф −2 к попаданию; сцену и состояние воды определяет Мастер. Источник: RUS v1.8, с. 26, Черты — Водомерка.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Водомерка",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "water-walker",
+          "traitSpec": {
+            "sourceId": "trait-src-119",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "liquidSurfaceWalking": true,
+            "swimmingAttackerHitPenalty": -2,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Дыхание Под Водой",
+        "system": {
+          "description": "+2 Голода. Может дышать под водой. Допускается как отдельная черта или необязательная подчерта Плавания. Особые опасности жидкости рассматриваются отдельно. Источник: RUS v1.8, с. 26, Черты — Дыхание Под Водой.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Дыхание Под Водой",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "underwater-breathing",
+          "traitSpec": {
+            "sourceId": "trait-src-120",
+            "section": "movement",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [
+              "trait-src-117"
+            ],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "movementRules": {
+            "breatheUnderwater": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Блокирующие Руки",
+        "system": {
+          "description": "+2 Голода. Когда укреплённые руки свободны, каждая считается щитом с Качеством, равным половине Панциря с округлением вверх. Разрешены улучшения щита, в том числе при природном оружии, заменяющем руку. При наличии черты Шипастый улучшение Шипованный можно получить без траты Характеристик. Источник: RUS v1.8, с. 26, Черты — Блокирующие Руки.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Блокирующие Руки",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "blocking-arms",
+          "traitSpec": {
+            "sourceId": "trait-src-121",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "shieldQualityHalfShellRoundedUp": true,
+            "requiresFreeHand": true,
+            "spikedUpgradeWithSpinyNoStatCost": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Руки-Панцири",
+        "system": {
+          "description": "+4 Голода. Подчерта Блокирующих Рук. Может поднять обе массивные руки, получив защиту панцирного щита. При совместном использовании урон наносится обеим рукам; прочность и последовательность блокирования разрешаются по правилам щита. Источник: RUS v1.8, с. 26, Черты — Руки-Панцири.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Руки-Панцири",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "carapace-arms",
+          "traitSpec": {
+            "sourceId": "trait-src-122",
+            "section": "defense",
+            "parentIds": [
+              "trait-src-121"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Блокирующие Руки",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "requiresBothArms": true,
+            "carapaceShieldEquivalent": true,
+            "damageBothArms": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Камуфляж",
+        "system": {
+          "description": "+1 Голода. Жук окрашен под выбранную местность и получает +2 повторных броска при проверке Скрытности именно там. Местность выбирается явно вместе с Мастером. Источник: RUS v1.8, с. 26, Черты — Камуфляж.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Камуфляж",
+          "hunger": 1,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "camouflage",
+          "traitSpec": {
+            "sourceId": "trait-src-123",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Местность",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "stealthRerolls": 2,
+            "chosenTerrainOnly": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Активный Камуфляж",
+        "system": {
+          "description": "+3 Голода. Подчерта Камуфляжа. Окраска приспосабливается к окружающей среде: бонус Скрытности от Камуфляжа доступен в любой подходящей местности без фиксированного выбора. Источник: RUS v1.8, с. 26, Черты — Активный Камуфляж.",
+          "sourceLocator": "RUS v1.8, с. 26, Черты — Активный Камуфляж",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "active-camouflage",
+          "traitSpec": {
+            "sourceId": "trait-src-124",
+            "section": "defense",
+            "parentIds": [
+              "trait-src-123"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Камуфляж",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "worksInAllTerrains": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Защитный Клубок",
+        "system": {
+          "description": "+4 Голода. Первым действием своего хода сворачивается в защитную позицию и сразу завершает ход. До начала следующего хода показатель Поглощения равен Панцирю. Активность позиции и момент окончания контролирует Мастер. Источник: RUS v1.8, с. 27, Черты — Защитный Клубок.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Защитный Клубок",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "defensive-ball",
+          "traitSpec": {
+            "sourceId": "trait-src-125",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "firstActionEndsTurn": true,
+            "temporaryAbsorptionEqualsShell": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Катящийся Рывок",
+        "system": {
+          "description": "+3 Голода. Подчерта Защитного Клубка; также может быть выбрана как подчерта Внешнего Панциря. Перед завершением хода со сворачиванием может прокатиться по прямой до 5 клеток плюс Скорость и при наличии Шипастого или Удара выполнить одну атаку таким природным оружием. Для Внешнего Панциря применяется при укрытии в оболочке. Источник: RUS v1.8, с. 27, Черты — Катящийся Рывок.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Катящийся Рывок",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "rolling-dash",
+          "traitSpec": {
+            "sourceId": "trait-src-126",
+            "section": "defense",
+            "parentIds": [
+              "trait-src-125",
+              "trait-src-105"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Защитный Клубок / Внешний Панцирь",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "straightMoveBonusCells": 5,
+            "movePlusSpeed": true,
+            "oneNaturalAttackIfSpinyOrSlam": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Внешний Слой",
+        "system": {
+          "description": "+2 Голода; выбор +0,5 Жути или Привлекательности. Внешний слой позволяет пытаться Впитывать урон от окружения и магический урон одним кубиком. По выбору даёт +0,5 Жути либо +0,5 Привлекательности. Источник: RUS v1.8, с. 27, Черты — Внешний Слой.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Внешний Слой",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "outer-layer",
+          "traitSpec": {
+            "sourceId": "trait-src-127",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "environmentSoakAllowed": true,
+            "magicSoakDice": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Мимикрия",
+        "system": {
+          "description": "+3 Голода; выбор +0,5 Жути или Привлекательности. Внешность и запах напоминают выбранный неодушевлённый предмет или иной вид жука. В подходящей среде особое правило скрытности считает кубики шестёрками против неосведомлённого наблюдателя при описанном в книге условии поиска; вне подходящей среды преимущества нет. Условие распознавания в переводе неоднозначно и требует решения Мастера. Даёт выбор +0,5 Жути или Привлекательности. Источник: RUS v1.8, с. 27, Черты — Мимикрия.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Мимикрия",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "mimicry",
+          "traitSpec": {
+            "sourceId": "trait-src-128",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Объект или тип жука",
+            "choiceOptions": [],
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "objectOrBugTypeChoice": true,
+            "contextualStealthRule": true,
+            "manualResolution": true,
+            "sourceReviewRequired": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Ядовитый",
+        "system": {
+          "description": "+3 Голода. При укусе, причиняющем жуку урон, укусивший получает статус с 1 единицей урона от окружения за ход и числом стаков по полученному урону. Мясо такого жука ядовито: 1 урон на каждые 10 восстановленных единиц Сытости. Применение статуса и расхода еды вручную. Источник: RUS v1.8, с. 27, Черты — Ядовитый.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Ядовитый",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "poisonous",
+          "traitSpec": {
+            "sourceId": "trait-src-129",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "biteRetaliationPerTurn": 1,
+            "biteStatusStacksEqualReceivedDamage": true,
+            "meatDamagePerTenSatiety": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Токсичная Кровь",
+        "system": {
+          "description": "+3 Голода. Подчерта Ядовитого. Получив урон от атаки, жук разбрызгивает кровь на соседнюю клетку, ближайшую к атакующему; при равенстве клетку выбирает жук. Попавшие под брызги получают статус: 1 урон от окружения за ход со стаками по нанесённому жуку урону. Источник: RUS v1.8, с. 27, Черты — Токсичная Кровь.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Токсичная Кровь",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "toxic-blood",
+          "traitSpec": {
+            "sourceId": "trait-src-130",
+            "section": "defense",
+            "parentIds": [
+              "trait-src-129"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Ядовитый",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "splashesOnHit": true,
+            "adjacentClosestToAttacker": true,
+            "perTurnEnvironmentalDamage": 1,
+            "stacksEqualReceivedDamage": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Устойчивый",
+        "system": {
+          "description": "+4 Голода. Выберите с Мастером тип урона, которому жук сопротивляется. Против него доступны 4 кубика Впитывания даже при обычно невпитываемом уроне. Против связанного отрицательного статуса бросает 4к6 и успехами уменьшает запас статуса либо его длительность; выбор типа и временных эффектов остаётся ручным. Источник: RUS v1.8, с. 27, Черты — Устойчивый.",
+          "sourceLocator": "RUS v1.8, с. 27, Черты — Устойчивый",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "resilient",
+          "traitSpec": {
+            "sourceId": "trait-src-131",
+            "section": "defense",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Тип урона с Мастером",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null
+          },
+          "defenseRules": {
+            "chosenDamageSoakDice": 4,
+            "associatedStatusResistDice": 4,
             "manualResolution": true
           },
           "effects": []
