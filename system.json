@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: воинские Пути Крюк и Склянка получают максимум Припасов по Рангу; Праща Ранг 3 удваивает успех каждой шестёрки на оружейной атаке после переброса.",
-  "version": "0.4.85",
+  "description": "HKRPG Foundry 13: Праща Ранг 1 «Длинный выстрел»: добровольное удвоение дальности дистанционной оружейной атаки с автоматическим штрафом −1 кубик за каждую дополнительную клетку, проверка до Выносливости.",
+  "version": "0.4.86",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.85.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.86.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
