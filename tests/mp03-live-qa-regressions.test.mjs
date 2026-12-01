@@ -81,5 +81,5 @@ test("MP03-04: unconfirmed, stale or foreign equipment updates still fail closed
 });
 test("MP03-03: equipment card choose control has a bounded width",()=>{
  const css=readFileSync(new URL("../styles/hk.css",import.meta.url),"utf8");
- assert.match(css,/\\.hk-wizard-root \\.hk-wz-item > \\.hk-wz-pick \\{[^}]*width:94px/);
+ assert.match(css,/\.hk-wizard-root \.hk-wz-item > \.hk-wz-pick \{[^}]*width:94px/);
 });
