@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.70: безопасная проверка готовности мира Foundry, 131 исходниковая черта и 459 карточек Item.",
-  "version": "0.4.70",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.71: обезличенная сводка безопасной проверки мира; 131 черта, 459 карточек Item.",
+  "version": "0.4.71",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.70.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.71.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
