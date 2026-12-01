@@ -5186,7 +5186,7 @@
     },
     "sixthExecutedTranche": {
       "candidateVersion": "0.4.84",
-      "status": "CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "status": "RELEASED_0_4_84_CI_SUCCESS_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 47, 57-58 and 67",
       "report": "docs/extensions/MP-04-Bloom-Mystic-Secrets-0.4.84-2026-12-01.md",
       "scope": "GM-only source-backed granting of 3 standalone Bloom Mysteries from already pending Path rank awards",
@@ -5208,8 +5208,21 @@
       "partialUnchanged": 418,
       "diceUiUnchanged": true,
       "liveFoundryE2E": "DEFERRED_TO_EVENING",
-      "verification": "PENDING",
-      "releaseZip": "PENDING"
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46625531605",
+      "releaseZip": "dist/hk-rpg-0.4.84.zip",
+      "testsPassed": 657,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "releaseZipFiles": 366,
+      "releaseZipBytes": 13777725,
+      "releaseCommit": "d68c8d0a589b115a5399ddf4e339a398dd9e6fc6"
     }
   }
 }
