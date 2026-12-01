@@ -64,7 +64,7 @@ test("Flying subtraits need actual Small Flight parent; Underwater Breathing doe
 test("Rolling Dash permits either Defensive Ball or External Shell, not unchosen both",()=>{
  const a=actor([item("Катящийся Рывок","dash")]);
  assert(inspectTraitSelections(a).warnings.some(w=>w.code==="missing-parent"));
- a.items.push(item("Защитный Клубок","ball"),item("Внешний Панцирь","shell"));
+ a.items.push(item("Защитный Клубок","ball"),item("Мягкое Тело","soft"),item("Внешний Панцирь","shell",{parentId:"soft"}));
  const mixed=inspectTraitSelections(a);
  assert(mixed.warnings.some(w=>w.name==="Катящийся Рывок"&&w.code==="ambiguous-parent"));
  a.items[0].system.traitSelection.parentId="ball";
