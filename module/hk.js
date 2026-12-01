@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
+import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
@@ -252,6 +253,7 @@ export const HK = {
     if(!beforePool.allowed)
       return ui.notifications.warn("Урон не применён: "+beforePool.reason+". Требуется проверка Мастера.");
     const damageType = String(payload.damageType ?? "physical");
+    const damageSubtype=String(payload.damageSubtype??"");
     const ignoreDR = Math.max(0, n(payload.ignoreDR));
     const sourceName = String(payload.sourceName ?? "атака");
     const degradeArmor = asBool(payload.degradeArmor);
@@ -260,7 +262,8 @@ export const HK = {
 
     const armor = HK.getEquippedArmor(targetActor);
     const softBody=bodyTraits(targetActor.items,targetActor.system).softBody;
-    const defense=defenseProfile({damageType,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
+    const resistance=previewDamageResistances(targetActor,{category:damageType,subtype:damageSubtype,armor:armor?.system});
+    const defense=defenseProfile({damageType,damageSubtype,resistanceDice:resistance.resistanceDice,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
       modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
     const targetDR=defense.dr;
     let absorbSucc=0;
@@ -272,7 +275,9 @@ export const HK = {
     }
     const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
     const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
-    const plan=previewDamagePools(targetActor,{damage:finalDamage,defenseCost,requestedPool});
+    const dealtDamage=damageAfterVulnerability(finalDamage,resistance);
+    if(dealtDamage===null)return ui.notifications.warn("Урон не применён: неправильный итог защиты.");
+    const plan=previewDamagePools(targetActor,{damage:dealtDamage,defenseCost,requestedPool});
     if(!plan.allowed||!sameDamagePoolSnapshot(beforePool,plan))
       return ui.notifications.warn("Урон не применён: целевой запас или состояние изменились ("+
         (plan.reason??"stale-pool-snapshot")+"). Повторите после проверки Мастера.");
@@ -282,7 +287,7 @@ export const HK = {
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     await targetActor.update(update);
 
-    if (rawDamage>0 && degradeArmor && armor && modifiedArmorWear({armor:armor.system,damageType,attackSixes}).wear) {
+    if (rawDamage>0 && degradeArmor && armor && modifiedArmorWear({armor:armor.system,damageType,damageSubtype,attackSixes}).wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
         if(dv>0){
@@ -296,17 +301,22 @@ export const HK = {
     }
 
     const poolLabel={heart:"Сердца",stam:"Выносливость",soul:"Душа"}[plan.pool];
+    const resistanceNote=resistance.resistanceDice?
+      " Сопротивление "+resistance.resistanceDice+"d6 (совпавший вид урона).":"";
+    const vulnerabilityNote=dealtDamage>finalDamage?
+      " Уязвимость +"+(dealtDamage-finalDamage)+" невпитываемого урона.":"";
     const criticalNote=plan.critical&&plan.next===0?
       " По правилам жук у Врат Смерти/без сознания погибает при 0 Выносливости; статус подтверждает Мастер.":
       plan.pool==="heart"&&plan.next===0&&finalDamage>0?
       " Сердца достигли 0: решение о Вратах Смерти, потере сознания или смерти принимает Мастер.":"";
     try{await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${finalDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); ${poolLabel}: ${plan.previous} → ${plan.next}.${criticalNote}</p></div>`
+      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${dealtDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); ${poolLabel}: ${plan.previous} → ${plan.next}.${resistanceNote}${vulnerabilityNote}${criticalNote}</p></div>`
     });}catch(error){console.error("HKRPG | damage chat failed after saved Actor debit",error);}
 
     return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption,
-      finalDamage,targetPool:plan.pool,previous:plan.previous,next:plan.next };
+      finalDamage:dealtDamage,vulnerabilityExtra:dealtDamage-finalDamage,
+      resistanceDice:resistance.resistanceDice,damageSubtype,targetPool:plan.pool,previous:plan.previous,next:plan.next };
     }finally{pendingActorDamage.delete(lock);}
   },
 
@@ -753,6 +763,7 @@ export const HK = {
     const documented=w.documentRules===true;
     const grappleAttack=w.grappleAttack===true;
     const damageType = String(w.damageType ?? "physical");
+    const damageSubtype=String(w.damageSubtype??"");
     let range = facetedRange(actor,effective.range,attackKind);
     const dualMode=documented&&effective.rangedRange>0;
     const pathAttackCandidates=[
@@ -948,7 +959,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackWeaponWeight:effective.weight}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackWeaponWeight:effective.weight}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -967,7 +978,7 @@ export const HK = {
         ${n(w.bleedOnDamage)>0?`<p>После нанесения урона: за ${n(w.bleedStamCost)} Выносливость добавить ${n(w.bleedOnDamage)} кровотечения (вручную).</p>`:""}
         ${n(w.nextAttackOrDefensePenalty)>0?`<p>Следующий бросок атаки или защиты цели −${n(w.nextAttackOrDefensePenalty)} кость (вручную).</p>`:""}
         ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
-        <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
+        <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}${damageSubtype?"; разновидность "+esc(damageSubtype):""}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
           ${targetUuid?'<button type="button" class="hk-chat-defend">Защититься (владелец цели)</button>':""}
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
