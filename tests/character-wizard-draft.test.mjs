@@ -30,7 +30,7 @@ const one=lookup("charm",x=>x.system.rarity==="uncommon"&&x.system.marks<=4);
 const commons=catalog.filter(x=>x.type==="charm"&&x.system.rarity==="common"&&x.system.marks<=2);
 const base=()=>({name:"Мотылёк",size:"medium",traits:[],path:path.id,primary:weapon.id,
  secondary:armor.id,charms:[one.id],appearance:"Белые крылья",history:"Странник"});
-test("catalogue uses source flags and excludes traits needing unresolved parent/variant/social choices",()=>{
+test("catalogue uses provenance flags and excludes traits with unprinted Hunger",()=>{
  assert.equal(catalog.length>100,true);
  assert(catalog.every(x=>!!x.flags["hk-rpg"].contentId));
  const complex=book.find(x=>x.type==="trait"&&x.system.traitSpec?.costMode==="unprinted");
@@ -127,7 +127,7 @@ test("trait with missing required choices is never silently assigned or copied",
  draft.traits=[strange.id];
  const p=wizardDraftPreview(draft,templates,catalog);
  assert.equal(p.valid,false);
- assert(p.errors.some(x=>x.includes("каталоге")||x.includes("выборов")));
+ assert(p.errors.some(x=>x.includes("родительскую")||x.includes("каталоге")));
 });
 test("public wizard entry point and Foundry sheet control exist, dice subsystem unchanged",()=>{
  const hk=read("module/hk.js"),sheet=read("module/sheets/actor-sheet.js");
