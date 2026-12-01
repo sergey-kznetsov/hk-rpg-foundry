@@ -212,11 +212,19 @@ def create_backup(source, output):
         temporary.unlink(missing_ok=True)
 
 
-def restore_backup(archive, destination):
+def ensure_expected_sha256(archive, expected):
+    if expected is None:
+        return
+    if not SHA256_RE.fullmatch(expected) or sha256_file(archive) != expected:
+        raise BackupError("archive SHA-256 does not match the independently recorded digest")
+
+
+def restore_backup(archive, destination, expected_sha256=None):
     archive = require_absolute(archive, "archive")
     dest = require_absolute(destination, "destination")
     if not archive.is_file():
         raise BackupError("archive not found")
+    ensure_expected_sha256(archive, expected_sha256)
     destination = dest.resolve(strict=False)
     if dest.exists() or dest.is_symlink():
         raise BackupError("destination already exists; refusing overwrite")
@@ -266,9 +274,11 @@ def main(argv=None):
     backup.add_argument("--confirm-stopped", action="store_true", help="assert Foundry server and ALL clients are stopped")
     verify = commands.add_parser("verify", help="independently verify all archive bytes and SHA-256 values")
     verify.add_argument("--archive", required=True)
+    verify.add_argument("--expected-sha256", help="compare with SHA-256 saved outside this archive")
     restore = commands.add_parser("restore", help="restore into a NEW empty path only; never overwrite a world")
     restore.add_argument("--archive", required=True)
     restore.add_argument("--destination", required=True, help="absolute path to NEW User Data directory")
+    restore.add_argument("--expected-sha256", help="compare with SHA-256 saved outside this archive")
     restore.add_argument("--confirm-stopped", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -277,10 +287,13 @@ def main(argv=None):
         if args.command == "backup":
             result = create_backup(args.source, args.archive)
         elif args.command == "restore":
-            result = restore_backup(args.archive, args.destination)
+            result = restore_backup(args.archive, args.destination, args.expected_sha256)
         else:
-            result = verify_archive(require_absolute(args.archive, "archive"))
+            location = require_absolute(args.archive, "archive")
+            ensure_expected_sha256(location, args.expected_sha256)
+            result = verify_archive(location)
         print(f"PASS: {args.command}: verified {result[0]} files, {result[1]} bytes")
+        print(f"Archive SHA-256: {sha256_file(require_absolute(args.archive, 'archive'))}")
         return 0
     except (BackupError, OSError, zipfile.BadZipFile, zipfile.LargeZipFile, EOFError) as exc:
         print(f"BLOCKED: {exc}", file=sys.stderr)
