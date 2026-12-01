@@ -19,6 +19,16 @@ export function planResourceDebit(actor,costs={}){
   }
   return {ok:true,reason:null,before,updates};
 }
+// A zero-cost custom weapon may roll without writing unchanged actor data.
+export function planAttackDebitWrite(current,amount,{turnRecord=null}={}){
+  if(!whole(current)||!whole(amount)||amount>current||
+    (turnRecord!==null&&(!turnRecord||typeof turnRecord!=="object"||Array.isArray(turnRecord))))
+    return null;
+  const updates={};
+  if(amount>0)updates["system.pools.stam.value"]=current-amount;
+  if(turnRecord!==null)updates["flags.hk-rpg.turnAttackTax"]=turnRecord;
+  return updates;
+}
 export function planPoolReconciliation(actor){
   if(!actor?.uuid||actor.isOwner!==true)return blocked("actor-unavailable");
   const before={},maxima={},updates={};
