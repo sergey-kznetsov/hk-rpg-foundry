@@ -10,6 +10,7 @@ import { traitHunger, traitCombatModifiers } from "./trait-rules.js";
 import { inspectTraitSelections } from "./trait-selection.js";
 import { attributeTraitBase } from "./attribute-traits.js";
 import { physiologyTraits } from "./physiology-traits.js";
+import { bodyTraits } from "./body-traits.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -155,7 +156,10 @@ export function calculateEffectiveSystem(actor) {
   const traitSelections=inspectTraitSelections(actor);
   const attributeTraits=attributeTraitBase(actor);
   const physiology=physiologyTraits(actor.items,system);
+  const body=bodyTraits(actor.items,system);
   const effects = collectItemEffects(actor,traitSelections);
+  if(body.softBody)effects.push({key:"pools.heart.max",mode:"add",value:4,label:"Мягкое Тело: +4 Сердца",sourceType:"trait"});
+  if(body.legless)effects.push({key:"meta.speed",mode:"add",value:-1,label:"Безногий: −1 Скорость",sourceType:"trait"});
   const hunger = hungerState(system.pools?.satiety?.value);
   if(hunger.statPenalty)for(const key of STAT_KEYS)effects.push({key:`stats.${key}.value`,mode:"add",value:hunger.statPenalty,label:"Голод",sourceType:"hunger"});
   const effective = {
@@ -166,6 +170,7 @@ export function calculateEffectiveSystem(actor) {
     traitSelections,
     attributeTraits,
     physiology,
+    body,
     effects
   };
 
@@ -224,7 +229,7 @@ export function calculateEffectiveSystem(actor) {
 export function conditionalTraitModifiers(actor){
   const heart=actor?.system?.pools?.heart;
   if(!heart||heart.max===null||heart.max===undefined)return traitCombatModifiers([]);
-  const max=applyNumberEffects(heart.max,collectItemEffects(actor),"pools.heart.max");
+  const max=applyNumberEffects(heart.max,collectItemEffects(actor),"pools.heart.max")+(bodyTraits(actor?.items,actor?.system).softBody?4:0);
   return traitCombatModifiers(actor.items,{heart:heart.value,heartMax:max});
 }
 export function effectiveStat(actor, key) {
