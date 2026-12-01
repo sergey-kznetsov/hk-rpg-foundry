@@ -5917,7 +5917,7 @@
     "worldHnOriginalMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_REVIEW"
   },
   "mp03AttackWizardOwnerReview20261201": {
-    "status": "RELEASE_CANDIDATE_CI_PENDING",
+    "status": "RELEASED_CI_PASS_LIVE_FOUNDRY_BLOCKED",
     "priorRelease": "0.4.104",
     "scope": "Normal attack turn parity with viewed Foundry scene encounter, simpler targetless chat, private active GM-only counterattack approval, verified weapon picker, readable hunger, GM start profiles",
     "sourceBooks": [
@@ -5947,7 +5947,26 @@
     "currentFoundry13LiveE2E": "NOT_RUN",
     "worldHn11Blockers": "UNRESOLVED",
     "worldHn1044FieldConflicts": "UNRESOLVED",
-    "zipPublished": false,
-    "report": "docs/extensions/MP-03-2026-12-01-Attack-Wizard-Owner-QA.md"
+    "zipPublished": true,
+    "report": "docs/extensions/MP-03-2026-12-01-Attack-Wizard-Owner-QA.md",
+    "ciRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46731444890",
+    "testsPassed": 1010,
+    "testsFailed": 0,
+    "itemCount": 459,
+    "approvedIconCount": 281,
+    "itemContentStates": {
+      "DATA_READY": 41,
+      "PARTIAL": 418
+    },
+    "contentAudit": {
+      "errors": 0,
+      "warnings": 15
+    },
+    "zipPath": "dist/hk-rpg-0.4.105.zip",
+    "zipFiles": 392,
+    "zipBytes": 13971414,
+    "zipCommit": "159c6df06c4ea041ecf069c441a2b2af396e9da7",
+    "liveFoundry13E2E": "NOT_RUN",
+    "worldHnMigration": "PROHIBITED_WITHOUT_VERIFIED_BACKUP_AND_DOCUMENT_REVIEW"
   }
 }
