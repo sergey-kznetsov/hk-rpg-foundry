@@ -69,7 +69,8 @@ test("world preflight counts untrusted custom Items, duplicate identities and cu
  const r=inspectWorldReadiness(registry,seeds,world,{templates});
  assert.equal(r.world.libraryItems,2);
  assert.equal(r.world.embeddedItems,2);
- assert.equal(r.world.provenManagedItems,3);
+ assert.equal(r.world.flaggedContentItems,3);
+ assert.equal(r.world.provenManagedItems,2); // forged contentId is never treated as proven
  assert(r.migration.descriptions.protectedDescriptions>=1);
  assert(r.migration.blockers.some(c=>c.reason==="unproven-identity"));
  assert.equal(JSON.stringify(world),before);
