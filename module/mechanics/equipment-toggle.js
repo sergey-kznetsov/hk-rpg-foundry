@@ -13,10 +13,14 @@ export function planEquipmentToggle(item,actor,{combat=null}={}){
     return {ok:false,reason:"not-owned-embedded-item"};
   if(!supported.has(item.type))return {ok:false,reason:"unsupported-equipment"};
   const field=item.type==="focus"?"attuned":"equipped",stored=item.system?.[field];
-  // Foundry 13 or old hand-made embedded Items may omit the schema default.
-  // An absent boolean means "not equipped"; explicit malformed values do not.
-  const before=stored===undefined&&item.type!=="armor"?false:stored;
-  if(typeof before!=="boolean")return {ok:false,reason:"invalid-equipment-state"};
+  // Hand-made / legacy Foundry Items may store a form boolean as a string,
+  // number, null or omit the field. Normalize only explicit true/false values;
+  // never infer "equipped" from a nonempty string (e.g. "no").
+  const normalized=stored===true||stored===1||stored==="true"?true:
+   stored===false||stored===0||stored==="false"||stored===undefined||
+   stored===null||stored===""?false:null;
+  if(typeof normalized!=="boolean")return {ok:false,reason:"invalid-equipment-state"};
+  const before=normalized;
   const inCombat=Boolean(combat?.started&&Array.from(combat.combatants??[]).some(c=>c.actor?.uuid===actor.uuid));
   if(item.type==="armor"&&inCombat)
     return {ok:false,reason:"combat-armor-requires-gm",cost:item.system?.defense?.equipStamCost??null};
