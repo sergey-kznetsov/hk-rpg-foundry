@@ -5809,8 +5809,8 @@
       "server-side multi-client write serialization"
     ]
   },
-  "mp03QaReleaseCandidate20261201": {
-    "status": "RELEASE_CANDIDATE_CI_RECHECK_REQUIRED",
+  "mp03QaRelease20261201": {
+    "status": "RELEASED_CI_PASS_LIVE_FOUNDRY_RECHECK_REQUIRED",
     "source": "MP03-QA-Report.md (Foundry 13 build 347; world hn; 2026-12-01)",
     "report": "docs/extensions/MP-03-Foundry-QA-Fixes-2026-12-01.md",
     "fixes": [
@@ -5820,12 +5820,22 @@
       "MP03-04 equipment readback",
       "MP03-05 zero-cost attack no-op write removed"
     ],
-    "zipPublished": false,
+    "zipPublished": true,
     "liveFoundry13E2E": "BLOCKED",
     "worldHnMigration": "PROHIBITED_PENDING_DOCUMENT_REVIEW_AND_BACKUP",
     "worldHnUnresolvedBlockers": 11,
     "worldHnDescriptionConflicts": 1044,
     "developmentBranch": "main",
-    "noPR": true
+    "noPR": true,
+    "ciRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46703831779",
+    "testsPassed": 956,
+    "testsFailed": 0,
+    "itemCount": 459,
+    "approvedIconCount": 281,
+    "unresolvedBookFacts": 15,
+    "zipPath": "dist/hk-rpg-0.4.101.zip",
+    "zipFiles": 384,
+    "zipBytes": 13907235,
+    "zipCommit": "96df792a82a6d2a2f741d66434a07f0885e6faac"
   }
 }
