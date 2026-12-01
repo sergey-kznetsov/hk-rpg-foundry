@@ -5702,5 +5702,16 @@
     "fullNodeSuite": "NOT_RUN",
     "foundryE2E": "BLOCKED",
     "lastReleasedVersion": "0.4.98"
+  },
+  "foundationResourcePlans20261201": {
+    "status": "RESOURCE_PLANS_CANDIDATE",
+    "source": "RUS v1.8 pp.8,99,121",
+    "scope": "signed Satiety; one verified resource debit; explicit current-pool reconciliation; unsafe instant Focus disabled pending source lifecycle",
+    "report": "docs/extensions/MP-03-Resource-Plans-2026-12-01.md",
+    "isolatedChecksPassed": 12,
+    "newNodeTests": 12,
+    "fullNodeSuite": "NOT_RUN",
+    "foundryE2E": "BLOCKED",
+    "lastReleasedVersion": "0.4.98"
   }
 }

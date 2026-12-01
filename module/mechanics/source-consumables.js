@@ -19,9 +19,11 @@ export function previewFoodUse(item,actor,{inCombat=false,satietyMax=null}={}){
   const satietyNow=pools?.satiety?.value;
   const satietyLimit=satietyMax??pools?.satiety?.max;
   const staminaNow=pools?.stam?.value;
-  if(!integer(satiety)||!integer(satietyNow)||!integer(satietyLimit)||
+  if(!integer(satiety)||!Number.isSafeInteger(satietyNow)||!integer(satietyLimit)||
     satietyLimit<satietyNow||!integer(staminaNow))
     return {ok:false,reason:"invalid-resource-state"};
+  // RUS v1.8 pp.8,99: negative Satiety is legitimate; below -100 the bug is dead.
+  if(satietyNow< -100)return {ok:false,reason:"dead-from-starvation"};
   const staminaCost=inCombat?1:0;
   if(staminaNow<staminaCost)return {ok:false,reason:"insufficient-stamina"};
   return {ok:true,portionUsed:1,quantityBefore:quantity,quantityAfter:quantity-1,
@@ -32,5 +34,6 @@ export function previewFoodUse(item,actor,{inCombat=false,satietyMax=null}={}){
 }
 export function foodUseInActiveCombat(actor,combat){
   if(!combat?.started||!actor)return false;
-  return Array.from(combat.combatants??[]).some(c=>c.actor?.id===actor.id);
+  return Array.from(combat.combatants??[]).some(c=>c.actor&&
+    (actor.uuid&&c.actor.uuid?c.actor.uuid===actor.uuid:c.actor.id===actor.id));
 }

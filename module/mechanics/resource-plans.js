@@ -1,0 +1,51 @@
+/* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+// MP-03: pure resource plans and verified same-document writes.
+// Local serialization only; never claim server atomicity or replay safety.
+const whole=v=>Number.isSafeInteger(v)&&v>=0;
+const keys=["heart","soul","stam","satiety","supplies","essence"];
+const blocked=reason=>({ok:false,reason,updates:null});
+export function planResourceDebit(actor,costs={}){
+  if(!actor?.uuid||actor.isOwner!==true)return blocked("actor-unavailable");
+  if(!costs||typeof costs!=="object"||Array.isArray(costs))return blocked("invalid-cost");
+  const before={},updates={};
+  for(const [key,cost]of Object.entries(costs)){
+    if(!["soul","stam"].includes(key)||!whole(cost))return blocked("invalid-cost");
+    if(cost===0)continue;
+    const value=actor.system?.pools?.[key]?.value;
+    if(!whole(value))return blocked("invalid-resource");
+    if(value<cost)return blocked("insufficient-"+key);
+    before[key]=value;
+    updates["system.pools."+key+".value"]=value-cost;
+  }
+  return {ok:true,reason:null,before,updates};
+}
+export function planPoolReconciliation(actor){
+  if(!actor?.uuid||actor.isOwner!==true)return blocked("actor-unavailable");
+  const before={},maxima={},updates={};
+  for(const key of keys){
+    const value=actor.system?.pools?.[key]?.value;
+    const max=actor.system?.effective?.pools?.[key]?.max;
+    if(!Number.isSafeInteger(value)||(key!=="satiety"&&value<0)||!whole(max))
+      return blocked("invalid-resource-"+key);
+    before[key]=value;maxima[key]=max;
+    if(value>max)updates["system.pools."+key+".value"]=max;
+  }
+  return {ok:true,reason:null,before,maxima,updates};
+}
+export function resourcePlanCurrent(actor,plan){
+  if(!plan?.ok||actor?.isOwner!==true)return false;
+  return Object.entries(plan.before).every(([key,v])=>actor.system?.pools?.[key]?.value===v)
+    &&Object.entries(plan.maxima??{}).every(([key,v])=>actor.system?.effective?.pools?.[key]?.max===v);
+}
+export function resourceWriteConfirmed(actor,updates){
+  return Object.entries(updates).every(([path,v])=>path.split(".").reduce((o,k)=>o?.[k],actor)===v);
+}
+export async function commitResourcePlan(actor,plan){
+  if(!resourcePlanCurrent(actor,plan))return {ok:false,reason:"stale-resource-plan"};
+  if(!Object.keys(plan.updates).length)return {ok:true,reason:null};
+  try{
+    await actor.update(plan.updates);
+    if(!resourceWriteConfirmed(actor,plan.updates))return {ok:false,reason:"write-not-confirmed"};
+    return {ok:true,reason:null};
+  }catch(error){return {ok:false,reason:"write-uncertain",error};}
+}

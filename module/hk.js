@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan} from "./mechanics/resource-plans.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
@@ -81,6 +82,12 @@ function uniqueActors(actors) {
 
 const pendingDamage = new Set();
 const pendingActorDamage = new Set();
+const pendingResourceWrites = new Set();
+function acquireResourceWrite(actor){
+  const key=actor?.uuid;
+  if(!key||actor.isOwner!==true||pendingResourceWrites.has(key)||pendingActorDamage.has(key)||pendingAttackStamina.has(key))return null;
+  pendingResourceWrites.add(key);return key;
+}
 const pendingTurnStamina = new Set();
 const pendingAttackStamina = new Set();
 const pendingGrapple = new Set();
@@ -162,25 +169,28 @@ export const HK = {
   },
 
   async syncActorMaximums(actor) {
+    if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     if(!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: определите Голод всех черт, прежде чем синхронизировать запасы.");
-    const heartMax = HK.effectivePoolMax(actor, "heart");
-    const soulMax = HK.effectivePoolMax(actor, "soul");
-    const stamMax = HK.effectivePoolMax(actor, "stam");
-    const suppliesMax = HK.effectivePoolMax(actor, "supplies");
-    const essenceMax = HK.effectivePoolMax(actor, "essence");
-    const satietyMax = actor.system?.derived?.character?.satietyMax ?? Math.max(10, HK.effectiveMeta(actor, "hunger"));
-    const updates = {
-      "system.pools.satiety.max": satietyMax,
-      "system.pools.heart.value": Math.min(n(actor.system?.pools?.heart?.value), heartMax),
-      "system.pools.soul.value": Math.min(n(actor.system?.pools?.soul?.value), soulMax),
-      "system.pools.stam.value": Math.min(n(actor.system?.pools?.stam?.value), stamMax),
-      "system.pools.supplies.value": Math.min(n(actor.system?.pools?.supplies?.value), suppliesMax),
-      "system.pools.essence.value": Math.min(n(actor.system?.pools?.essence?.value), essenceMax),
-      "system.pools.satiety.value": Math.min(n(actor.system?.pools?.satiety?.value), satietyMax)
-    };
-    await actor.update(updates);
-    ui.notifications.info("HKRPG: текущие значения запасов обрезаны по эффективным максимумам.");
-    return updates;
+    const key=acquireResourceWrite(actor);
+    if(!key)return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
+    try{
+      const plan=planPoolReconciliation(actor);
+      if(!plan.ok)return ui.notifications.warn("HKRPG: запасы не проверены ("+plan.reason+").");
+      if(!Object.keys(plan.updates).length)return {};
+      const details=Object.entries(plan.updates).map(([path,value])=>{
+        const pool=path.split(".")[2],labels={heart:"Сердца",soul:"Душа",stam:"Выносливость",satiety:"Сытость",supplies:"Припасы",essence:"Эссенция"};
+        return labels[pool]+": "+plan.before[pool]+" → "+value;
+      }).join("; ");
+      const accepted=await Dialog.confirm({title:"HKRPG: уменьшение текущих запасов",
+        content:"<p>"+esc(details)+"</p><p>Проверьте, не является ли превышение временным запасом или особым эффектом. Базовые максимумы не меняются. Отмена ничего не списывает.</p>",defaultYes:false});
+      if(!accepted)return false;
+      if(!inspectTraitSelections(actor).hungerComplete||!resourcePlanCurrent(actor,plan))
+        return ui.notifications.warn("HKRPG: запасы или максимумы изменились. Повторите предпросмотр.");
+      const result=await commitResourcePlan(actor,plan);
+      if(!result.ok)return ui.notifications.warn("HKRPG: изменение запасов не подтверждено ("+result.reason+"). Проверьте данные перед повтором.");
+      ui.notifications.info("HKRPG: подтверждённое уменьшение запасов выполнено.");
+      return plan.updates;
+    }finally{pendingResourceWrites.delete(key);}
   },
 
   _resultsFromRoll(roll) { const term = roll.terms?.find(t => Array.isArray(t?.results)); return term?.results?.map(r => r.result) ?? []; },
@@ -243,7 +253,7 @@ export const HK = {
     if(damageAlreadyApplied(targetActor,payload.messageId))return ui.notifications.warn("Урон из этой карточки уже применён.");
     const lock=String(targetActor.uuid??"");
     if(!lock)return ui.notifications.warn("У цели нет устойчивого UUID; урон не применён.");
-    if(pendingActorDamage.has(lock))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
+    if(pendingActorDamage.has(lock)||pendingResourceWrites.has(lock))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
     pendingActorDamage.add(lock);
     try{
 
@@ -1080,30 +1090,34 @@ export const HK = {
     return previewTurnStamina(actor,combat);
   },
 
+  async spendResources(actor,costs) {
+    const key=acquireResourceWrite(actor);
+    if(!key)return false;
+    try{
+      const plan=planResourceDebit(actor,costs);
+      if(!plan.ok)return false;
+      const result=await commitResourcePlan(actor,plan);
+      if(!result.ok){
+        console.error("HKRPG | resource debit not confirmed",result);
+        ui.notifications.warn("HKRPG: списание не подтверждено. Проверьте запасы перед повтором.");
+      }
+      return result.ok;
+    }finally{pendingResourceWrites.delete(key);}
+  },
+
   async spendSoul(actor, amount = 1) {
-    const current = n(actor.system?.pools?.soul?.value);
-    const cost = Math.max(0, n(amount));
-    if (current < cost) return false;
-    await actor.update({ "system.pools.soul.value": current - cost });
-    return true;
+    return HK.spendResources(actor,{soul:amount});
   },
 
   async spendStamina(actor, amount = 1) {
-    const current = n(actor.system?.pools?.stam?.value);
-    const cost = Math.max(0, n(amount));
-    if (current < cost) return false;
-    await actor.update({ "system.pools.stam.value": current - cost });
-    return true;
+    return HK.spendResources(actor,{stam:amount});
   },
 
-  async focusSoul(actor, { soulCost = 1, heal = 1 } = {}) {
-    const ok = await HK.spendSoul(actor, soulCost);
-    if (!ok) return ui.notifications.warn("Недостаточно Души для Фокусировки.");
-    const hp = n(actor.system?.pools?.heart?.value);
-    const max = HK.effectivePoolMax(actor, "heart");
-    await actor.update({ "system.pools.heart.value": Math.min(max, hp + heal) });
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<b>${esc(actor.name)}</b> фокусирует Душу и восстанавливает ${heal} Сердце.` });
-    return true;
+  async focusSoul(actor, options = {}) {
+    // RUS v1.8 p.121: the former instant 1 Soul -> 1 Heart shortcut was incorrect.
+    // A real focus needs a roll, deferred resolution and interruption handling.
+    // Until that lifecycle is implemented, never spend or heal on this shortcut.
+    return ui.notifications.warn("HKRPG: Фокусировку Души разрешает Мастер по с. 121: бросок, начало следующего хода и возможное прерывание. Автоматического списания и лечения нет.");
   },
 
   async rest(actor, { long = false, sleepActions = null } = {}) {
@@ -1138,6 +1152,8 @@ export const HK = {
     const key=item.uuid??actor.uuid+":"+item.id;
     if(foodUsesInFlight.has(key))
       return ui.notifications.warn("HKRPG: применение этой порции уже выполняется.");
+    const resourceKey=acquireResourceWrite(actor);
+    if(!resourceKey)return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
     foodUsesInFlight.add(key);
     try{
       const combat=foodUseInActiveCombat(actor,game.combat);
@@ -1167,7 +1183,15 @@ export const HK = {
           throw Error("HKRPG: item quantity update was not applied");
       }catch(error){
         console.error("HKRPG | could not consume food portion",error);
-        return ui.notifications.error("HKRPG: порция не списана; изменения запасов не выполнялись.");
+        return ui.notifications.error("HKRPG: списание порции не подтверждено; запасы не изменялись. Проверьте количество перед повтором.");
+      }
+      // Item.update awaited: verify the original resource and combat snapshot again.
+      // Do not refund on a concurrent change; let the GM reconcile the consumed portion.
+      if(!actor.isOwner||item.parent!==actor||item.system?.quantity!==plan.quantityAfter||
+        actor.system?.pools?.satiety?.value!==plan.satietyBefore||actor.system?.pools?.stam?.value!==plan.staminaBefore||
+        (HK.effectivePoolMax(actor,"satiety")||actor.system?.pools?.satiety?.max)!==maximum||
+        foodUseInActiveCombat(actor,game.combat)!==combat||!inspectTraitSelections(actor).hungerComplete){
+        return ui.notifications.error("HKRPG: порция списана, но условия изменились. Мастер должен сверить количество и запасы; повтор не выполняйте.");
       }
       try{
         if(Object.keys(fields).length)await actor.update(fields);
@@ -1189,20 +1213,20 @@ export const HK = {
           content:`<b>${esc(actor.name)}</b> съедает порцию «${esc(item.name)}». Сытость: ${plan.satietyBefore} → ${plan.satietyAfter}; Выносливость: ${plan.staminaBefore} → ${plan.staminaAfter}.${plan.manualNotes?" <i>Порча при хранении проверяется Мастером.</i>":""}`});
       }catch(error){console.error("HKRPG | food chat message not sent",error);}
       return true;
-    }finally{foodUsesInFlight.delete(key);}
+    }finally{foodUsesInFlight.delete(key);pendingResourceWrites.delete(resourceKey);}
   },
 
   async useTechnique(item, actor = item?.actor) {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
     if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
-    const soulCost = n(item.system?.cost?.soul);
-    const stamCost = n(item.system?.cost?.stam);
-    if (n(actor.system?.pools?.soul?.value) < soulCost) return ui.notifications.warn("Недостаточно Души.");
-    if (n(actor.system?.pools?.stam?.value) < stamCost) return ui.notifications.warn("Недостаточно Выносливости.");
-    if (soulCost) await HK.spendSoul(actor, soulCost);
-    if (stamCost) await HK.spendStamina(actor, stamCost);
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<b>${esc(actor.name)}</b> применяет <b>${esc(item.name)}</b>.<p>Стоимость: ${stamCost} Выносливости, ${soulCost} Души.</p>${item.system?.description ? `<p>${esc(item.system.description)}</p>` : ""}` });
+    if(!actor.isOwner||item.parent!==actor)return ui.notifications.warn("HKRPG: техника не принадлежит этому персонажу.");
+    const soulCost=item.system?.cost?.soul===undefined?0:item.system.cost.soul;
+    const stamCost=item.system?.cost?.stam===undefined?0:item.system.cost.stam;
+    if(!await HK.spendResources(actor,{soul:soulCost,stam:stamCost}))
+      return ui.notifications.warn("HKRPG: стоимость техники не списана или результат не подтверждён; проверьте запасы.");
+    try{await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<b>${esc(actor.name)}</b> применяет <b>${esc(item.name)}</b>.<p>Стоимость: ${stamCost} Выносливости, ${soulCost} Души.</p>${item.system?.description ? `<p>${esc(item.system.description)}</p>` : ""}` });}
+    catch(error){console.error("HKRPG | technique chat failed after confirmed debit",error);}
     return true;
   },
 
