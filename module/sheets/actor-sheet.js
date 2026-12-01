@@ -20,6 +20,7 @@ import {openBloomSecretAward} from "../ui/mystic-secret-awards-ui.js";
 import {isSourceBloomCharge} from "../mechanics/spell-long-shot.js";
 import {slingLongShotPath} from "../mechanics/sling-long-shot.js";
 import {openBloomChargeLongShot} from "../ui/spell-long-shot-ui.js";
+import {chooseWeaponFromSourceCatalog} from "../ui/source-weapon-picker.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -95,6 +96,10 @@ export class HKBugSheet extends ActorSheet {
     });
 
     html.find(".hk-open-character-wizard").on("click", () => game.hk?.openCharacterWizard?.());
+    html.find(".hk-choose-source-weapon").on("click",async()=>{
+      await chooseWeaponFromSourceCatalog(this.actor);
+      this.render(false);
+    });
     html.find(".hk-preview-path-rank").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openPathAdvancement(this.actor,path);
