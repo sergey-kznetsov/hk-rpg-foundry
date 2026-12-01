@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // RUS v1.8 pp. 11–18. Source identities and embedded item IDs are distinct.
 // Pure preview: warnings never delete, rewrite or disable a character's Items.
-import {traitHunger} from "./trait-rules.js";
+import {traitHunger,mechanicalSize} from "./trait-rules.js";
 const specOf=i=>i.system?.traitSpec??{};
 const selected=i=>i.system?.traitSelection??{};
 const number=v=>typeof v==="number"&&Number.isFinite(v);
@@ -44,6 +44,15 @@ export function inspectTraitSelections(actor={}){
     warn(r,"incompatible","Присутствует несовместимая черта: "+bySource.get(excluded)[0].item.name+".");
    if(s.choiceLabel&&!text(q.choice))warn(r,"missing-choice","Укажите выбор: "+s.choiceLabel+".");
    if(number(s.minShell)&&number(system.stats?.shell?.value)&&system.stats.shell.value<s.minShell)warn(r,"minimum-shell","Требуется Панцирь не ниже "+s.minShell+".");
+   if(s.requiredSize&&mechanicalSize(system)!==s.requiredSize)
+    warn(r,"invalid-size","Для этой черты нужен размер "+(s.requiredSize==="small"?"Маленький":"Большой")+".");
+   if(r.item.system?.traitRuleKey==="tiny"){
+    const modifiesPow=t=>t!==r.item&&t.type==="trait"&&(
+     ["concentrated-power","fine-grace"].includes(t.system?.traitRuleKey)||
+     (t.system?.traitRuleKey==="bookworm"&&String(t.system?.traitSelection?.choice??"").trim().toLowerCase()==="мощь")||
+     Array.isArray(t.system?.effects)&&t.system.effects.some(e=>String(e?.key??e?.path??"").startsWith("stats.pow.")));
+    if(traits.some(modifiesPow))warn(r,"incompatible-power","Кроха несовместим с другими чертами, изменяющими Мощь.");
+   }
   }
   for(const r of rows){
    const seen=new Set([r.id]);let p=r.parent,chain=[],invalid=false;
