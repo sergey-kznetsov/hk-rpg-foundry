@@ -40,6 +40,7 @@ export async function openAttackReactionMenu(HK,message){
    '<div class="form-group"><label>Жук, которому объявлена атака</label>'+
    '<select id="hkReactionTarget">'+options+'</select></div>'+
    '<div class="form-group"><label>Действие</label><select id="hkReactionChoice">'+
+   '<option value="defense">Защита — выбрать способ</option>'+
    '<option value="dodge">Уклонение</option>'+
    '<option value="shield">Парирование щитом</option>'+
    '<option value="none">Не защищаться</option>'+
@@ -54,7 +55,7 @@ export async function openAttackReactionMenu(HK,message){
   }
  });
  if(!picked||!Number.isSafeInteger(picked.index)||picked.index<0||
-  picked.index>=tokens.length||!["dodge","shield","none","attack"].includes(picked.method))
+  picked.index>=tokens.length||!["defense","dodge","shield","none","attack"].includes(picked.method))
   return null;
  const token=tokens[picked.index];
  if(!token.actor?.isOwner||mustUseGM(token.actor)||
@@ -69,7 +70,8 @@ export async function openAttackReactionMenu(HK,message){
     '. Возможность ответного действия, стоимость и порядок разрешает Мастер. Исходный урон ещё не применён.</p></div>'});
   return {manual:true,method:"attack",targetUuid:token.actor.uuid};
  }
- return openIncomingDefense(HK,message,{targetToken:token,preferredMethod:picked.method});
+ return openIncomingDefense(HK,message,{targetToken:token,
+  preferredMethod:picked.method==="defense"?null:picked.method});
 }
 
 export async function openIncomingDefense(HK,message,{auto=false,targetToken=null,preferredMethod=null}={}){
