@@ -5,6 +5,7 @@
 import {collectExplicitItems} from "./library-sync.js";
 import {sourceDescriptionTargets,planApprovedDescriptionRestore} from "./approved-description-plan.js";
 import {planApprovedIconRepair} from "./approved-icon-plan.js";
+import {summarizeWorldReadiness} from "./world-readiness-summary.js";
 const DATA="systems/hk-rpg/data/";
 
 function sourceReviewQueue(registry,seeds) {
@@ -70,7 +71,7 @@ async function read(name) {
  if(!res.ok)throw Error("HKRPG preflight: "+name+" "+res.status);
  return res.json();
 }
-export async function previewWorldReadiness() {
+export async function previewWorldReadiness({summaryOnly=false}={}) {
  if(!globalThis.game?.user?.isGM||
     (game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
   return {dryRun:true,skipped:"not-active-gm",writeOperations:0};
@@ -83,6 +84,11 @@ export async function previewWorldReadiness() {
  const world={items:Array.from(game.items,i=>i.toObject(true)),
   actors:Array.from(game.actors,a=>a.toObject(true))};
  const report=inspectWorldReadiness(registry,{"items-core":items,"rules-core":rules},world,{templates});
+ if(summaryOnly){
+  const summary=summarizeWorldReadiness(report);
+  console.log("HKRPG | shareable read-only world readiness summary",summary);
+  return summary;
+ }
  console.log("HKRPG | read-only world readiness preflight",report);
  return report;
 }
