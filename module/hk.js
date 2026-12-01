@@ -8,7 +8,7 @@ import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effecti
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
 import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources} from "./mechanics/resource-plans.js";
-import {planEquipmentToggle} from "./mechanics/equipment-toggle.js";
+import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
@@ -1302,8 +1302,8 @@ export const HK = {
       const again=planEquipmentToggle(item,actor,{combat:game.combat});
       if(!again.ok||again.field!==plan.field||again.before!==plan.before)
         return ui.notifications.warn("HKRPG: состояние экипировки изменилось; повторите выбор.");
-      await item.update(plan.patch,item.type==="focus"?{hkRpgFocusAttune:true}:{});
-      if(!resourceWriteConfirmed(item,plan.patch))
+      const updated=await item.update(plan.patch,item.type==="focus"?{hkRpgFocusAttune:true}:{});
+      if(!confirmedEquipmentToggle(item,actor,plan,updated))
         return ui.notifications.warn("HKRPG: экипировка не подтверждена; проверьте состояние предмета.");
       return true;
     }catch(error){
