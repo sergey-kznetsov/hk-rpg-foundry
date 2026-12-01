@@ -15,6 +15,7 @@ import {movementDefenseTraits} from "./movement-defense-traits.js";
 import {pathPoolContribution} from "./path-advancement.js";
 import {minorAdvancementEffects} from "./path-minor-advancements.js";
 import {mysticPathPassiveEffects,isReplacedMysticSeedEffect} from "./mystic-path-passives.js";
+import {martialPathSupplies,isReplacedMartialSupplySeed} from "./martial-path-bonuses.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -85,6 +86,7 @@ function legacyEffects(item, actorSystem, selection) {
     if (system.category === "mystic" && poolBonus>0) effects.push({ key: "pools.soul.max", mode: "add", value: poolBonus, label: `${item.name}: мистический Ранг` });
     effects.push(...minorAdvancementEffects(actorSystem,item));
     effects.push(...mysticPathPassiveEffects(actorSystem,item));
+    effects.push(...martialPathSupplies(actorSystem,item));
   }
 
   if (item.type === "condition") {
@@ -107,7 +109,7 @@ export function collectItemEffects(actor,traitSelections=inspectTraitSelections(
 
     const explicit = Array.isArray(item.system?.effects) ? item.system.effects : [];
     for (const raw of explicit) {
-      if(isReplacedMysticSeedEffect(actor.system,item,raw))continue;
+      if(isReplacedMysticSeedEffect(actor.system,item,raw)||isReplacedMartialSupplySeed(actor.system,item,raw))continue;
       const effect = normalizeEffect(item, raw);
       if (effect) collected.push(effect);
     }
