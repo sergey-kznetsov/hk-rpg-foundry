@@ -132,9 +132,9 @@
     "sourcePageRequiredForNewData": true,
     "safety": "Клиентские hooks и Node mocks не означают атомарность или верификацию Foundry 13",
     "currentContentRegistry": {
-      "records": 584,
+      "records": 608,
       "dataReady": 41,
-      "partial": 385,
+      "partial": 409,
       "indexOnly": 158,
       "done": 0
     },
@@ -4099,7 +4099,7 @@
     "restorationImplementation": {
       "status": "RELEASE_0.4.58_PUBLISHED_CI_SUCCESS_WORLD_QA_PENDING",
       "asOf": "2026-11-30",
-      "sourceBackedTargets": 386,
+      "sourceBackedTargets": 410,
       "affectedItemTypes": [
         "charm",
         "weapon",
@@ -4110,7 +4110,7 @@
         "focus"
       ],
       "alsoRepairsApprovedLegacyFields": true,
-      "scope": "All 386 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
+      "scope": "All 410 source-backed Item categories, whether illustrated or not; restores known descriptions/structural rules to proved imported World/Actor Items; preserves manual edits.",
       "modulePlan": "module/content/approved-description-plan.js",
       "moduleSync": "module/content/approved-description-sync.js",
       "moduleHook": "module/hk.js → ready → syncApprovedDescriptions({apply:true,auto:true})",
@@ -4217,11 +4217,11 @@
       "approvedIconAudit": "scripts/audit_icon_descriptions.mjs",
       "checkpoints": {
         "asOf": "2026-12-01",
-        "documentedItems": 386,
-        "sourceBackedDescriptionsPresent": 386,
+        "documentedItems": 410,
+        "sourceBackedDescriptionsPresent": 410,
         "approvedIllustratedItems": 281,
         "dataReady": 41,
-        "partial": 345,
+        "partial": 369,
         "missingPreciseSourceLocators": 1,
         "descriptionsRequiringExplicitFurtherBookVerification": 0,
         "unspecifiedCharmRarity": 4,
@@ -4261,7 +4261,7 @@
       "stagingStatus": "RELEASE_0.4.63_SUCCESS_451_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "ZIP 0.4.63 подтверждён: 451/451 тестов, 386 Item, 281 утверждённая иконка, 345 PARTIAL, 0 структурных ошибок, 12 предупреждений (7 неподтверждённых базовых цен Голода, 1 отсутствующий локатор, 4 неизвестных редкости). 58/131 черт, природные 26/26, характеристики 22/22, разум 10/10. Далее 24 физиологические черты (с. 18–21), контекстные эффекты, оставшиеся группы и согласование 25 новых иконок. Живая проверка мира и обновление Foundry — владелец.",
+      "openWork": "24 физиологические карточки добавлены в исходники, 82/131. Подключение автоматики отдыха, Сытости и диеты и обновление тестов ещё открыты; ZIP 0.4.63 прежний.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4284,8 +4284,8 @@
         "printedPages": "11–27",
         "path": "data/trait-source-index.json",
         "total": 131,
-        "existing": 58,
-        "missing": 73,
+        "existing": 82,
+        "missing": 49,
         "sections": [
           {
             "id": "natural",
@@ -4312,8 +4312,8 @@
             "id": "physiology",
             "label": "Физиологические Черты",
             "total": 24,
-            "existing": 0,
-            "missing": 24
+            "existing": 24,
+            "missing": 0
           },
           {
             "id": "senses",
@@ -4351,8 +4351,8 @@
             "missing": 11
           }
         ],
-        "importedNew": 25,
-        "status": "NATURAL_ATTRIBUTES_MIND_PARTIAL_SEEDS_RELEASED",
+        "importedNew": 49,
+        "status": "PHYSIOLOGY_SEEDS_STAGED",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4416,6 +4416,37 @@
         ],
         "zipVersion": "0.4.63",
         "testsPassed": 451
+      },
+      "physiologyImplementation": {
+        "status": "SOURCE_STAGED_RUNTIME_PENDING",
+        "sourcePages": "18–21",
+        "newIds": [
+          "trait-0059",
+          "trait-0060",
+          "trait-0061",
+          "trait-0062",
+          "trait-0063",
+          "trait-0064",
+          "trait-0065",
+          "trait-0066",
+          "trait-0067",
+          "trait-0068",
+          "trait-0069",
+          "trait-0070",
+          "trait-0071",
+          "trait-0072",
+          "trait-0073",
+          "trait-0074",
+          "trait-0075",
+          "trait-0076",
+          "trait-0077",
+          "trait-0078",
+          "trait-0079",
+          "trait-0080",
+          "trait-0081",
+          "trait-0082"
+        ],
+        "foundryVerified": false
       }
     }
   }

@@ -383,7 +383,9 @@
         "choice": "",
         "social": "",
         "hungerConfirmed": false,
-        "parentConfirmed": false
+        "parentConfirmed": false,
+        "active": false,
+        "socialExchange": null
       }
     },
     "path": {

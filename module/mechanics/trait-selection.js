@@ -59,6 +59,10 @@ export function inspectTraitSelections(actor={}){
    }else if(list.length>1&&!s.repeatMode&&!s.requiresParent)
     warn(list[0],"repeat-review","Повторный выбор не подтверждён отдельным правилом источника.");
   }
+  for(const r of rows)if(r.item.system?.traitRuleKey==="minor-flaw"){
+   const children=rows.filter(c=>c.parent===r&&c.spec.sourceId===r.spec.sourceId);
+   if(children.length>2)warn(r,"repeat-limit","Не более двух собственных подчерт Мелкого Недостатка.");
+  }
   const subtraitPairs=new Set();
   for(const r of rows)if(r.parent&&r.spec.sourceId&&!r.spec.repeatMode){
    const key=r.parent.id+"|"+r.spec.sourceId;
@@ -106,6 +110,17 @@ export function inspectTraitSelections(actor={}){
       (bySource.get(s.sourceId)??[]).indexOf(r)>0)hunger=s.repeatHunger;
    }
    if(hunger===null)warn(r,"unresolved-hunger","Голод не определён: выберите вариант/родителя или подтвердите базовое значение у Мастера.");
+   const key=r.item.system?.traitRuleKey;
+   if(key==="alien-body"){
+    const x=q.socialExchange;
+    if(r.fright!==0||r.appeal!==0){if(number(x))warn(r,"manual-social","Ручные социальные поля сохранены; обмен не дублируется.");}
+    else if(number(x)&&x>=0&&x<=2){r.fright=x;r.appeal=-x;}
+    else warn(r,"missing-social-exchange","Укажите величину обмена Жути и Привлекательности от 0 до 2.");
+   }
+   if(q.active===true&&(key==="hidden-beauty"||key==="hidden-threat")){
+    if(r.fright===0&&r.appeal===0){if(key==="hidden-beauty")r.appeal=1;else r.fright=1;}
+    else warn(r,"manual-social","Ручные социальные поля сохранены; бонус раскрытия не дублируется.");
+   }
    if(s.socialChoice){
     if(r.fright!==0||r.appeal!==0){
      if(text(q.social))warn(r,"manual-social","Социальные поля уже заполнены вручную; выбранный бонус повторно не прибавлен.");

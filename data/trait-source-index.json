@@ -11,8 +11,8 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 58,
-  "missing": 73,
+  "existing": 82,
+  "missing": 49,
   "sections": [
     {
       "id": "natural",
@@ -39,8 +39,8 @@
       "id": "physiology",
       "label": "Физиологические Черты",
       "total": 24,
-      "existing": 0,
-      "missing": 24
+      "existing": 24,
+      "missing": 0
     },
     {
       "id": "senses",
@@ -876,8 +876,9 @@
       "hunger": -4,
       "summary": "До +2 Жути с равным снижением Привлекательности; лечение теряет 1 успех. Неспециализированные лекарства: d6 1–2 нет эффекта, 3–4 обычный, 5–6 двойной.",
       "choice": "Выраженность различий, социальный обмен",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0059",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Чужеродное Тело"
     },
     {
       "indexId": "trait-src-060",
@@ -886,8 +887,9 @@
       "pages": "18",
       "hunger": 2,
       "summary": "Одна порция браги за отдых ценой 10 Сытости. Большой Желудок хранит до двух порций вместо пищи; они не считаются переносимым весом.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0060",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Автоварка"
     },
     {
       "indexId": "trait-src-061",
@@ -896,8 +898,9 @@
       "pages": "18–19",
       "hunger": 1,
       "summary": "Выпив кровь на 1 Сердце, другой жук получает 1 Сердце Живокрови; Кровосос получает преимущество раз за отдых.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0061",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Кровь Древних"
     },
     {
       "indexId": "trait-src-062",
@@ -909,8 +912,9 @@
       "parent": [
         "Кровь Древних"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0062",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Первобытный Ихор"
     },
     {
       "indexId": "trait-src-063",
@@ -920,8 +924,9 @@
       "hunger": 4,
       "summary": "Успешный укус без урона даёт 5 Сытости, жертва теряет 10; по бессознательной/недавно убитой цели вдвое больше, повторения по 1 Выносливости.",
       "optionalParentRule": "Природное оружие для укуса (тогда только этим оружием)",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0063",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Кровосос"
     },
     {
       "indexId": "trait-src-064",
@@ -931,8 +936,9 @@
       "hunger": -4,
       "summary": "Растительная пища не даёт Сытости и полезных эффектов.",
       "fright": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0064",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Плотоядный"
     },
     {
       "indexId": "trait-src-065",
@@ -955,8 +961,9 @@
           "hunger": 1
         }
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0065",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Пожиратель"
     },
     {
       "indexId": "trait-src-066",
@@ -966,8 +973,9 @@
       "hunger": -4,
       "summary": "Мясо не даёт Сытости и полезных эффектов.",
       "appeal": 0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0066",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Травоядный"
     },
     {
       "indexId": "trait-src-067",
@@ -976,8 +984,9 @@
       "pages": "19",
       "hunger": 3,
       "summary": "В неподвижной спячке нет удушения; потери Сытости за отдых 5; −2 к обнаружению окружения, первый ход теряется при резком пробуждении.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0067",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Спячка"
     },
     {
       "indexId": "trait-src-068",
@@ -987,8 +996,9 @@
       "hunger": 2,
       "summary": "Раскрываемая внешность даёт +1 Привлекательность; при выборе подчерты скрывает родительскую черту до раскрытия.",
       "optionalParentRule": "Любая другая черта",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0068",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Скрытая Красота"
     },
     {
       "indexId": "trait-src-069",
@@ -998,8 +1008,9 @@
       "hunger": 2,
       "summary": "Раскрываемая внешность даёт +1 Жуть; при выборе подчерты скрывает родительскую черту до раскрытия.",
       "optionalParentRule": "Любая другая черта",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0069",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Скрытая Угроза"
     },
     {
       "indexId": "trait-src-070",
@@ -1008,8 +1019,9 @@
       "pages": "20",
       "hunger": 5,
       "summary": "Вместимость Сытости до +20 сверх Голода; этот дополнительный запас можно обменивать по 10 Сытости за 1 Выносливость.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0070",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Большой Желудок"
     },
     {
       "indexId": "trait-src-071",
@@ -1019,8 +1031,9 @@
       "hunger": 1,
       "summary": "Освещение до 7 клеток; при прямой видимости светящегося всегда обнаруживают зрением.",
       "socialChoice": "Жуть или Привлекательность +0,5",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0071",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Светящийся"
     },
     {
       "indexId": "trait-src-072",
@@ -1037,8 +1050,9 @@
         "Плохая память",
         "Неумеха"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0072",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Мелкий Недостаток"
     },
     {
       "indexId": "trait-src-073",
@@ -1047,8 +1061,9 @@
       "pages": "20",
       "hunger": 1,
       "summary": "За отдых регенерирует конечность, Качество природного оружия или Сердце за 5 Сытости; отдых при Сытости ≥0 лечит весь урон характеристик.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0073",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Линька"
     },
     {
       "indexId": "trait-src-074",
@@ -1060,8 +1075,9 @@
       "parent": [
         "Линька"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0074",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Сброс Хвоста"
     },
     {
       "indexId": "trait-src-075",
@@ -1074,8 +1090,9 @@
         "Линька"
       ],
       "review": "Фраза «может не добавлять» сохранена как неопределённость перевода; не автоматизировать обязательный запрет.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0075",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Быстрая Линька"
     },
     {
       "indexId": "trait-src-076",
@@ -1084,8 +1101,9 @@
       "pages": "20",
       "hunger": 2,
       "summary": "Жук и отдыхающие рядом восстанавливают дополнительное Сердце.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0076",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Осмотическая Помощь"
     },
     {
       "indexId": "trait-src-077",
@@ -1094,8 +1112,9 @@
       "pages": "20–21",
       "hunger": 3,
       "summary": "Раз за сцену облако за 1 Выносливость в пределах 5 клеток; +1 кубик социальных проверок по затронутым, скрывает запах до конца сцены.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0077",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Феромоны"
     },
     {
       "indexId": "trait-src-078",
@@ -1104,8 +1123,9 @@
       "pages": "21",
       "hunger": 2,
       "summary": "Во время отдыха преобразует пищу/Сытость в пригодную всем пищу; не опускается ниже 0. Продукт портится без употребления/сохранения; Большой Желудок — до 20 Сытости.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0078",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Переваривание"
     },
     {
       "indexId": "trait-src-079",
@@ -1115,8 +1135,9 @@
       "hunger": 4,
       "summary": "+2 сопротивления передозировке и поиска гнилой пищи; гниль не теряет Сытость и не отравляет; два кубика Поиска Припасов автоматически успешны.",
       "appeal": -0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0079",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Падальщик"
     },
     {
       "indexId": "trait-src-080",
@@ -1126,8 +1147,9 @@
       "hunger": 5,
       "summary": "Шёлк как верёвка +2 к лазанию, паутина до 2 клеток раз за ход за Выносливость; для выхода более 2 успехов Мощи, можно вложить Выносливость. Иммунитет у игнорирующих пересечённую местность; прямая атака природной Сетью.",
       "review": "На странице продублирован повреждённый текст; учтён один заголовок и читаемое продолжение.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0080",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Шелкопряд"
     },
     {
       "indexId": "trait-src-081",
@@ -1137,8 +1159,9 @@
       "hunger": 1,
       "summary": "Выбрать успокаивающую (+1 Привлекательность) либо пугающую (+1 Жуть) песню при взаимодействии со слышавшими; может привлечь духов.",
       "choice": "Успокаивающая или пугающая",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0081",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Песнь"
     },
     {
       "indexId": "trait-src-082",
@@ -1148,8 +1171,9 @@
       "hunger": 1,
       "summary": "На соседних клетках чуждые виду и непривыкшие получают −1 кубик; скрывает запах от полагающихся на него без этой черты. Включение/выключение Действием Фокуса.",
       "appeal": -0.5,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0082",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Облако Зловония"
     },
     {
       "indexId": "trait-src-083",
