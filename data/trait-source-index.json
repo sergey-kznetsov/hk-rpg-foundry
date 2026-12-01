@@ -11,8 +11,8 @@
     "unknownHunger": null
   },
   "count": 131,
-  "existing": 92,
-  "missing": 39,
+  "existing": 109,
+  "missing": 22,
   "sections": [
     {
       "id": "natural",
@@ -60,8 +60,8 @@
       "id": "body",
       "label": "Черты Тела",
       "total": 17,
-      "existing": 0,
-      "missing": 17
+      "existing": 17,
+      "missing": 0
     },
     {
       "id": "movement",
@@ -1307,8 +1307,9 @@
       "pages": "23",
       "hunger": -10,
       "summary": "Нельзя владеть оружием и щитами; задачи руками от −1 до невозможности по Мастеру.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0093",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Безрукий"
     },
     {
       "indexId": "trait-src-094",
@@ -1317,8 +1318,9 @@
       "pages": "23",
       "hunger": 1,
       "summary": "Проходит без штрафа через пространство для жука на размер меньше.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0094",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Акробат"
     },
     {
       "indexId": "trait-src-095",
@@ -1331,8 +1333,9 @@
         "Акробат"
       ],
       "size": "large",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0095",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Развёртывание"
     },
     {
       "indexId": "trait-src-096",
@@ -1341,8 +1344,9 @@
       "pages": "23",
       "hunger": 4,
       "summary": "Дополнительная функциональная пара рук.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0096",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Больше Рук"
     },
     {
       "indexId": "trait-src-097",
@@ -1351,8 +1355,9 @@
       "pages": "23",
       "hunger": 3,
       "summary": "Одна или две дополнительные пары ног; +3 кубика сопротивления смещению/сбиванию, Нагрузка +1. Без предусмотренной проверки бросает 3d6, одного успеха достаточно.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0097",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Больше Ног"
     },
     {
       "indexId": "trait-src-098",
@@ -1364,8 +1369,9 @@
       "parent": [
         "Больше Ног"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0098",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Полипод"
     },
     {
       "indexId": "trait-src-099",
@@ -1377,8 +1383,9 @@
       "appeal": 1,
       "size": "small",
       "exclusionRule": "Черты, меняющие Мощь",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0099",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Кроха"
     },
     {
       "indexId": "trait-src-100",
@@ -1387,8 +1394,9 @@
       "pages": "24",
       "hunger": -2,
       "summary": "−1 к уклонению и Скорости; +1 к сопротивлению смещению/Дисбалансу, 1d6 если бросок не предусмотрен.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0100",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Безногий"
     },
     {
       "indexId": "trait-src-101",
@@ -1400,8 +1408,9 @@
       "parent": [
         "Безногий"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0101",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Хвост Плавник"
     },
     {
       "indexId": "trait-src-102",
@@ -1410,8 +1419,9 @@
       "pages": "24",
       "hunger": 1,
       "summary": "+2 Нагрузки для перевозки пассажиров.",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0102",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Природное Седло"
     },
     {
       "indexId": "trait-src-103",
@@ -1423,8 +1433,9 @@
       "excludes": [
         "Безрукий"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0103",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Одна Рука"
     },
     {
       "indexId": "trait-src-104",
@@ -1434,8 +1445,9 @@
       "hunger": null,
       "summary": "Нет кубиков Панциря при Впитывании, максимум Сердца +4 и +2 Сердца лечения за отдых.",
       "socialChoice": "Жуть или Привлекательность +0,5",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0104",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Мягкое Тело"
     },
     {
       "indexId": "trait-src-105",
@@ -1447,8 +1459,9 @@
       "parent": [
         "Мягкое Тело"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0105",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Внешний Панцирь"
     },
     {
       "indexId": "trait-src-106",
@@ -1464,8 +1477,9 @@
         "Мягкое Тело"
       ],
       "level": 2,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0106",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Скряга"
     },
     {
       "indexId": "trait-src-107",
@@ -1481,8 +1495,9 @@
         "Мягкое Тело"
       ],
       "level": 2,
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0107",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Похититель Панциря"
     },
     {
       "indexId": "trait-src-108",
@@ -1497,8 +1512,9 @@
       "excludes": [
         "Внешний Панцирь"
       ],
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0108",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Регенерация"
     },
     {
       "indexId": "trait-src-109",
@@ -1508,8 +1524,9 @@
       "hunger": -6,
       "summary": "При выбранной общей категории урона либо аллергии — ещё 1 невпитываемый урон; выбор с Мастером.",
       "choice": "Тип урона / вещество",
-      "contentId": null,
-      "status": "SOURCE_INDEXED_NOT_IMPORTED"
+      "contentId": "trait-0109",
+      "status": "EXISTING_PARTIAL",
+      "seedName": "Уязвимость"
     },
     {
       "indexId": "trait-src-110",
@@ -1771,6 +1788,7 @@
     "Строки примеров Мелкого Недостатка не считаются самостоятельными чертами; повтор повреждённого блока Шелкопряда на с. 21 не считается вторым заголовком.",
     "Заголовок Полипод на с. 23 вместо прежнего упоминания Многоногий; Бесплотный/бесплодный — расхождение внутри текста. Сохранять названия источника и отдельно фиксировать варианты.",
     "Зависимости и варианты представлены как сведения книги, не как валидатор персонажа; часть требований требует решения Мастера и выбора конкретного экземпляра родительской черты.",
-    "2026-12-01, MP-04: Бесплотный в заголовке и «бесплодный» в тексте (с. 22); автоматическое исправление и изменение Поглощения без решения Мастера запрещено."
+    "2026-12-01, MP-04: Бесплотный в заголовке и «бесплодный» в тексте (с. 22); автоматическое исправление и изменение Поглощения без решения Мастера запрещено.",
+    "MP-04 (01.12.2026): у «Мягкое Тело» (trait-src-104) и «Похититель Панциря» (trait-src-107) не напечатана отдельная числовая цена Голода; null/ручное подтверждение. «Скряга» и «Похититель Панциря» — второй уровень подчерт через Внешний Панцирь/Мягкое Тело. Старые реестровые/графические записи неизменны."
   ]
 }
