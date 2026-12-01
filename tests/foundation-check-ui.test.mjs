@@ -111,9 +111,12 @@ test("MP03-01: filled world with 318 skipped Items still opens a read-only impor
  assert.match(html,/План импорта: только чтение/);
  assert.doesNotMatch(html,/apply:true|game\\.settings\\.set|Actor\\.create|Item\\.create/);
  const calls=install();
- // The two UI previews render from the same existing read-only API.
+ game.hk.previewImportContent=async()=>{calls.importPreviews++;return p;};
+ // Exercise the real UI callback with the precise populated-world counters.
  await openFoundationImportPreview();await openFoundationImportPreview();
  assert.equal(calls.importPreviews,2);assert.equal(calls.dialogs.length,2);
+ assert.match(calls.dialogs[0].content,/141/);
+ assert.match(calls.dialogs[1].content,/141/);
  assert.equal(calls.writes,0);
 });
 test("MP03-01: preview refuses nonnumeric skipped reasons and any write counters",()=>{
