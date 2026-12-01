@@ -240,8 +240,8 @@ test("item without a stable ID or with missing permission cannot auto-decay",()=
 });
 test("the live integration preserves GM authority and retries pending stages",()=>{
  const hk=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
- assert.match(hk,/completePendingImbalanceTurn\(actor,game\.combat\)/);
- assert.match(hk,/beginImbalanceTurn\(actor,game\.combat,second\)/);
+ assert.match(hk,/completePendingImbalanceTurn\(actor,game\.combat,stageOptions\)/);
+ assert.match(hk,/beginImbalanceTurn\(actor,game\.combat,second,stageOptions\)/);
  assert.match(hk,/const retry=plan\.reason==="imbalance-decay-pending"/);
  assert.match(hk,/pendingTurnStamina\.add\(lock\)/);
  assert.match(hk,/game\.users\?\.activeGM/);
@@ -260,4 +260,38 @@ test("verified source content ID survives a renamed local condition card",async(
  row.item.name="Дисбаланс моего жука";
  assert.equal((await beginImbalanceTurn(row.a,c,previewTurnStamina(row.a,c))).ok,true);
  assert.equal(row.item.system.stacks.value,0);
+});
+
+test("explicitly stopped combat cannot trigger recovery",()=>{
+ const a=actor(),c=combat(a);c.started=false;
+ assert.equal(previewTurnStamina(a,c).reason,"no-active-turn");
+});
+test("unconfirmed initial Actor write never decrements imbalance",async()=>{
+ const row=writable(2),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ row.a.update=async()=>{};
+ assert.equal((await beginImbalanceTurn(row.a,c,p)).reason,"recovery-write-not-confirmed");
+ assert.equal(row.itemWrites,0);
+});
+test("authority loss after initial recovery leaves staged record for GM",async()=>{
+ const row=writable(2),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ let allowed=true;const original=row.a.update;
+ row.a.update=async patch=>{await original(patch);allowed=false;};
+ assert.equal((await beginImbalanceTurn(row.a,c,p,{canContinue:()=>allowed})).reason,"turn-authority-changed");
+ assert.equal(row.itemWrites,0);assert.equal(row.a.system.pools.stam.value,2);
+ assert.equal(previewTurnStamina(row.a,c).reason,"imbalance-decay-pending");
+});
+test("authority loss after item decay preserves pending record",async()=>{
+ const row=writable(2),c=combat(row.a),p=previewTurnStamina(row.a,c);
+ let allowed=true;const original=row.item.update;
+ row.item.update=async patch=>{await original(patch);allowed=false;};
+ assert.equal((await beginImbalanceTurn(row.a,c,p,{canContinue:()=>allowed})).ok,false);
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal(previewTurnStamina(row.a,c).reason,"imbalance-decay-pending");
+});
+test("unconfirmed pending clear is not counted as complete",async()=>{
+ const row=writable(2),c=combat(row.a),p=previewTurnStamina(row.a,c),original=row.a.update;
+ row.a.update=async patch=>{if(patch["flags.hk-rpg.turnStaminaImbalance"]!==null)await original(patch);};
+ assert.equal((await beginImbalanceTurn(row.a,c,p)).reason,"pending-clear-not-confirmed");
+ assert.equal(row.item.system.stacks.value,1);
+ assert.equal(previewTurnStamina(row.a,c).reason,"imbalance-decay-pending");
 });

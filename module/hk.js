@@ -7,7 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
-import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan} from "./mechanics/resource-plans.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources} from "./mechanics/resource-plans.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
@@ -85,7 +85,7 @@ const pendingActorDamage = new Set();
 const pendingResourceWrites = new Set();
 function acquireResourceWrite(actor){
   const key=actor?.uuid;
-  if(!key||actor.isOwner!==true||pendingResourceWrites.has(key)||pendingActorDamage.has(key)||pendingAttackStamina.has(key))return null;
+  if(actor?.isOwner!==true||resourceWriteBusy(key,pendingResourceWrites,pendingActorDamage,pendingAttackStamina,pendingTurnStamina))return null;
   pendingResourceWrites.add(key);return key;
 }
 const pendingTurnStamina = new Set();
@@ -253,7 +253,7 @@ export const HK = {
     if(damageAlreadyApplied(targetActor,payload.messageId))return ui.notifications.warn("Урон из этой карточки уже применён.");
     const lock=String(targetActor.uuid??"");
     if(!lock)return ui.notifications.warn("У цели нет устойчивого UUID; урон не применён.");
-    if(pendingActorDamage.has(lock)||pendingResourceWrites.has(lock))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
+    if(resourceWriteBusy(lock,pendingActorDamage,pendingResourceWrites,pendingAttackStamina,pendingTurnStamina))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
     pendingActorDamage.add(lock);
     try{
 
@@ -832,7 +832,10 @@ export const HK = {
     const stamTax=baseTax+(documented?taxPreview.tax:0);
     const investMax=documented?Math.max(0,n(actor.system?.pools?.stam?.value)):
       Math.max(0,n(weapon.system?.cost?.stamInvestMax));
-    const currentStam=Math.max(0,n(actor.system?.pools?.stam?.value));
+    const currentStam=actor.system?.pools?.stam?.value;
+    if(!Number.isSafeInteger(currentStam)||currentStam<0)return ui.notifications.warn("HKRPG: некорректная Выносливость.");
+    const weaponSnapshot=JSON.stringify(weapon.system??{});
+    const attackCombat=game.combat?.id??null;
     const maxInvest=Math.min(investMax,Math.max(0,currentStam-stamTax));
 
     if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
@@ -915,17 +918,22 @@ export const HK = {
     const spend=attackStaminaSpend({invested,turnTax:stamTax});
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
     const lock=String(actor.uuid);
-    if(pendingAttackStamina.has(lock))
-      return ui.notifications.warn("Атака этого жука уже списывает Выносливость.");
+    if(resourceWriteBusy(lock,pendingAttackStamina,pendingActorDamage,pendingResourceWrites,pendingTurnStamina))
+      return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
     pendingAttackStamina.add(lock);
     try{
       if(weapon.type==="weapon"&&weapon.system?.equipped!==true)
         return ui.notifications.warn("Оружие снято во время выбора атаки. Выносливость не списана.");
       if(!actor.isOwner)return ui.notifications.warn("Нет прав на жука.");
-      const available=n(actor.system?.pools?.stam?.value);
-      if(documented&&available!==currentStam)
+      if(JSON.stringify(weapon.system??{})!==weaponSnapshot||
+         Math.max(0,n(actor.system?.derived?.staminaSurcharge))!==surcharge||
+         actor.system?.derived?.character?.encumbrance==="blocked"||
+         (game.combat?.id??null)!==attackCombat)
+        return ui.notifications.warn("HKRPG: оружие, нагрузка или бой изменились. Откройте атаку заново.");
+      const available=actor.system?.pools?.stam?.value;
+      if(available!==currentStam)
         return ui.notifications.warn("Выносливость изменилась во время выбора. Откройте атаку заново.");
-      if(!Number.isInteger(available)||available<0||spend>available)
+      if(!Number.isSafeInteger(available)||available<0||spend>available)
         return ui.notifications.warn("Недостаточно Выносливости.");
       const rechecked=documented?previewAttackTurnTax(actor,game.combat,attackerToken):null;
       if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
@@ -934,6 +942,11 @@ export const HK = {
       if(documented&&rechecked.writeCounter)
         update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
       await actor.update(update);
+      if(!resourceWriteConfirmed(actor,update))
+        return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
+    }catch(error){
+      console.error("HKRPG | attack debit uncertain",error);
+      return ui.notifications.warn("HKRPG: результат списания атаки не подтверждён. Проверьте запасы перед повтором.");
     }finally{pendingAttackStamina.delete(lock);}
 
     const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
@@ -1032,7 +1045,7 @@ export const HK = {
   // Own-turn, GM-only. Two-document imbalance decay uses a persisted
   // recovery stamp plus a resumable pending record, never a blind double refill.
   async recoverStamina(actor,{combat=game.combat}={}){
-    if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
+    if(!game.user?.isGM||game.users?.activeGM?.id!==game.user.id)
       return ui.notifications.warn("Начало хода и восстановление Выносливости подтверждает активный Мастер.");
     if(!combat||game.combat?.id!==combat.id)
       return ui.notifications.warn("Нет активного сражения.");
@@ -1044,8 +1057,16 @@ export const HK = {
         ui.notifications.info("Выносливость: требуется решение Мастера ("+plan.reason+"). Система ничего не изменила.");
       return plan;
     }
-    const lock=String(actor.uuid)+":"+plan.stamp;
-    if(pendingTurnStamina.has(lock))return {allowed:false,reason:"in-progress"};
+    const lock=actor.uuid;
+    if(resourceWriteBusy(lock,pendingTurnStamina,pendingAttackStamina,pendingActorDamage,pendingResourceWrites)){
+      ui.notifications.warn("HKRPG: запасы заняты другой операцией. Проверьте восстановление Выносливости в начале хода вручную.");
+      return {allowed:false,reason:"in-progress"};
+    }
+    const gmId=game.user.id,combatId=combat.id,round=combat.round,turn=combat.turn,combatantId=combat.combatant?.id;
+    const canContinue=()=>game.user?.isGM===true&&game.user.id===gmId&&game.users?.activeGM?.id===gmId&&
+      game.combat?.id===combatId&&game.combat?.round===round&&game.combat?.turn===turn&&
+      game.combat?.combatant?.id===combatantId&&game.combat?.combatant?.actor?.uuid===actor.uuid&&actor.isOwner===true;
+    const stageOptions={canContinue,currentCombat:()=>game.combat};
     pendingTurnStamina.add(lock);
     try{
       const second=previewTurnStamina(actor,game.combat);
@@ -1054,10 +1075,11 @@ export const HK = {
           return {allowed:false,reason:"pending-imbalance-changed"};
       }else if(!sameTurnStaminaPreview(plan,second))
         return {allowed:false,reason:"changed-after-preview"};
+      if(!canContinue())return {allowed:false,reason:"turn-authority-changed"};
       if(retry||second.mode==="imbalance-recover"){
         const result=retry?
-          await completePendingImbalanceTurn(actor,game.combat):
-          await beginImbalanceTurn(actor,game.combat,second);
+          await completePendingImbalanceTurn(actor,game.combat,stageOptions):
+          await beginImbalanceTurn(actor,game.combat,second,stageOptions);
         if(!result.ok){
           ui.notifications.warn("Дисбаланс: операция не завершена ("+result.reason+"). Требуется проверка Мастера.");
           return {...result,allowed:false};
@@ -1071,6 +1093,10 @@ export const HK = {
         return {...result,allowed:true,applied:true};
       }
       await actor.update(second.update);
+      if(!resourceWriteConfirmed(actor,second.update)){
+        ui.notifications.warn("HKRPG: восстановление или отметка хода не подтверждены; проверьте запасы.");
+        return {allowed:false,reason:"recovery-write-not-confirmed",stamp:second.stamp};
+      }
       if(second.mode==="recover"){
         try{
           await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
@@ -1123,6 +1149,9 @@ export const HK = {
   async rest(actor, { long = false, sleepActions = null } = {}) {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Продолжительный отдых разрешите вручную или заполните варианты черт.");
+    const lock=acquireResourceWrite(actor);
+    if(!lock)return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
+    try{
     if(sleepActions===null){
       let choice=null;
       await Dialog.prompt({title:long?"Продолжительный отдых":"Перерыв",
@@ -1133,16 +1162,27 @@ export const HK = {
     }
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
-    const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
-      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system),body:bodyTraits(actor.items,actor.system)});
+    if(!actor.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    const input={long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
+      heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system),body:bodyTraits(actor.items,actor.system)};
+    if(!validRestResources(input))return ui.notifications.warn("HKRPG: некорректные запасы или число действий Сна; отдых не выполнен.");
+    const p=planRest(input);
     if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
     const updates={};
     if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
     if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
     if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
-    if(Object.keys(updates).length)await actor.update(updates);
-    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.glorySoulManual?" Бледный пух: запас Души полон; +1 Душа Славы — учтите вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
+    try{
+      if(Object.keys(updates).length)await actor.update(updates);
+      if(!resourceWriteConfirmed(actor,updates))throw Error("rest write not confirmed");
+    }catch(error){
+      console.error("HKRPG | rest write uncertain",error);
+      return ui.notifications.warn("HKRPG: отдых не подтверждён. Проверьте запасы перед повтором.");
+    }
+    try{await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.glorySoulManual?" Бледный пух: запас Души полон; +1 Душа Славы — учтите вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});}
+    catch(error){console.error("HKRPG | rest chat failed after confirmed write",error);}
     return updates;
+    }finally{pendingResourceWrites.delete(lock);}
   },
 
   async useConsumable(item, actor = item?.actor) {
@@ -1406,7 +1446,7 @@ Hooks.once("ready", () => {
 // The active GM is the sole writer. updateCombat fires only on a real turn/round
 // transition; duplicate events are ignored using the Actor's persisted turn stamp.
 Hooks.on("updateCombat",(combat,change)=>{
-  if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))return;
+  if(!game.user?.isGM||game.users?.activeGM?.id!==game.user.id)return;
   if(!Object.prototype.hasOwnProperty.call(change??{},"turn")&&
      !Object.prototype.hasOwnProperty.call(change??{},"round")&&
      !Object.prototype.hasOwnProperty.call(change??{},"started"))return;
@@ -1418,7 +1458,10 @@ Hooks.on("updateCombat",(combat,change)=>{
       if(row.actor.flags?.["hk-rpg"]?.turnAttackTax?.scope!==row.scope)return;
       if(game.combat?.id!==combat.id||
          game.combat?.combatant?.actor?.uuid===row.actor.uuid)return;
-      await row.actor.update({"flags.hk-rpg.turnAttackTax":null});
+      const lock=acquireResourceWrite(row.actor);
+      if(!lock)return; // Old scope is already inapplicable; cleanup is optional.
+      try{await row.actor.update({"flags.hk-rpg.turnAttackTax":null});}
+      finally{pendingResourceWrites.delete(lock);}
     })().catch(error=>console.error("HKRPG | attack-tax reset failed; next turn remains isolated",error));
   }
   const actor=combat.combatant?.actor;

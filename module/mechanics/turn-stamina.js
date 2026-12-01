@@ -3,6 +3,7 @@
  * Zero-remainder recovery is derived from maximum - verified Imbalance N.
  * Nonzero residual resources and undocumented exceptions stay GM-managed.
  * Embedded Item decay uses a resumable staged operation, never a fake atomic write. */
+import {resourceWriteConfirmed} from "./resource-plans.js";
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>finite(v)&&Number.isInteger(v);
 const itemId=i=>i?.flags?.["hk-rpg"]?.contentId??null;
@@ -37,7 +38,7 @@ function criticalStatus(actor){
 export function previewTurnStamina(actor,combat){
  const manual=(reason,extra={})=>({allowed:false,mode:"manual",reason,...extra});
  if(!actor?.uuid||!actor.isOwner)return manual("actor-unavailable");
- if(!combat?.id||!integer(combat.round)||combat.round<1||!integer(combat.turn)||combat.turn<0)
+ if(!combat?.id||combat.started===false||!integer(combat.round)||combat.round<1||!integer(combat.turn)||combat.turn<0)
   return manual("no-active-turn");
  const combatant=combat.combatant;
  if(!combatant?.id||!combatant.actor?.uuid||combatant.actor.uuid!==actor.uuid)
@@ -102,8 +103,9 @@ export function sameTurnStaminaPreview(a,b){
  * recovery stamp and an exact pending operation on Actor BEFORE touching the
  * embedded condition. If a later write fails, a GM can safely retry without
  * another stamina refill or another imbalance decrement. */
-export async function completePendingImbalanceTurn(actor,combat){
- const snapshot=previewTurnStamina(actor,combat);
+export async function completePendingImbalanceTurn(actor,combat,{canContinue=()=>true,currentCombat=()=>combat}={}){
+ if(!canContinue())return {ok:false,reason:"turn-authority-changed"};
+ const snapshot=previewTurnStamina(actor,currentCombat());
  if(snapshot.reason!=="imbalance-decay-pending")
   return {ok:false,reason:snapshot.reason??"no-pending-imbalance"};
  const pending=snapshot.pending;
@@ -126,24 +128,32 @@ export async function completePendingImbalanceTurn(actor,combat){
  if(current!==pending.before&&current!==pending.after)
   return {ok:false,reason:"imbalance-changed-during-decay"};
  // The item may already have been updated before an interrupted final write.
+ if(!canContinue())return {ok:false,reason:"turn-authority-changed"};
  if(current===pending.before)
   await item.update({"system.stacks.value":pending.after});
  // Verify actual embedded state before marking the operation complete.
  if(item.system?.stacks?.value!==pending.after)
   return {ok:false,reason:"imbalance-decay-not-confirmed"};
- if(actor.flags?.["hk-rpg"]?.turnStaminaRecovery!==pending.stamp||
+ if(!canContinue()||previewTurnStamina(actor,currentCombat()).reason!=="imbalance-decay-pending"||
+    actor.system?.pools?.stam?.value!==pending.recoveredTo||
+    actor.flags?.["hk-rpg"]?.turnStaminaRecovery!==pending.stamp||
     actor.flags?.["hk-rpg"]?.turnStaminaImbalance?.stamp!==pending.stamp)
   return {ok:false,reason:"pending-stamp-changed"};
  await actor.update({"flags.hk-rpg.turnStaminaImbalance":null});
+ if(actor.flags?.["hk-rpg"]?.turnStaminaImbalance!=null||
+    actor.flags?.["hk-rpg"]?.turnStaminaRecovery!==pending.stamp)
+  return {ok:false,reason:"pending-clear-not-confirmed"};
  return {ok:true,mode:"imbalance-recovered",stamp:pending.stamp,
   recoveredTo:pending.recoveredTo,imbalanceBefore:pending.before,
   imbalanceAfter:pending.after,finalized:true};
 }
-export async function beginImbalanceTurn(actor,combat,expected){
- const actual=previewTurnStamina(actor,combat);
+export async function beginImbalanceTurn(actor,combat,expected,{canContinue=()=>true,currentCombat=()=>combat}={}){
+ if(!canContinue())return {ok:false,reason:"turn-authority-changed"};
+ const actual=previewTurnStamina(actor,currentCombat());
  if(expected?.mode!=="imbalance-recover"||
     !sameTurnStaminaPreview(expected,actual))
   return {ok:false,reason:"changed-before-imbalance-recovery"};
  await actor.update(actual.update);
- return completePendingImbalanceTurn(actor,combat);
+ if(!resourceWriteConfirmed(actor,actual.update))return {ok:false,reason:"recovery-write-not-confirmed"};
+ return completePendingImbalanceTurn(actor,combat,{canContinue,currentCombat});
 }

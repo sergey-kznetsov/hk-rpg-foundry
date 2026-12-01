@@ -37,8 +37,21 @@ export function resourcePlanCurrent(actor,plan){
   return Object.entries(plan.before).every(([key,v])=>actor.system?.pools?.[key]?.value===v)
     &&Object.entries(plan.maxima??{}).every(([key,v])=>actor.system?.effective?.pools?.[key]?.max===v);
 }
+function sameValue(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+  return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&sameValue(a[k],b[k]));
+}
 export function resourceWriteConfirmed(actor,updates){
-  return Object.entries(updates).every(([path,v])=>path.split(".").reduce((o,k)=>o?.[k],actor)===v);
+  return Object.entries(updates).every(([path,v])=>sameValue(path.split(".").reduce((o,k)=>o?.[k],actor),v));
+}
+export function resourceWriteBusy(uuid,...locks){
+  return !uuid||locks.some(lock=>lock.has(uuid));
+}
+export function validRestResources({long,sleepActions,satiety,hunger,minimum,heart,heartMax,soul,soulMax}){
+  return typeof long==="boolean"&&whole(sleepActions)&&sleepActions<=(long?2:1)&&
+    Number.isSafeInteger(satiety)&&Number.isSafeInteger(hunger)&&whole(minimum)&&
+    whole(heart)&&whole(heartMax)&&whole(soul)&&whole(soulMax);
 }
 export async function commitResourcePlan(actor,plan){
   if(!resourcePlanCurrent(actor,plan))return {ok:false,reason:"stale-resource-plan"};
