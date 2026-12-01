@@ -5779,5 +5779,15 @@
     "fullNodeSuite": "NOT_RUN",
     "foundryE2E": "BLOCKED",
     "lastReleasedVersion": "0.4.98"
+  },
+  "foundationImportCreationGuards20261201": {
+    "status": "IMPORT_CREATION_GUARDS_CANDIDATE",
+    "scope": "journal before folder creation, active GM and world/version, confirmed Item/Actor bulk results, strict apply",
+    "report": "docs/extensions/MP-03-Import-Creation-Guards-2026-12-01.md",
+    "isolatedImporterScenariosPassed": 19,
+    "newNodeTests": 6,
+    "fullNodeSuite": "NOT_RUN",
+    "foundryE2E": "BLOCKED",
+    "lastReleasedVersion": "0.4.98"
   }
 }
