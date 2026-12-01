@@ -8,6 +8,7 @@ import { HK } from "../hk.js";
 import { inspectTraitSelections } from "../mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
+import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -40,6 +41,7 @@ export class HKBugSheet extends ActorSheet {
     data.consumables = byType("consumable");
     data.gear = [...byType("gear"), ...byType("shield"), ...byType("focus")];
     data.itemTypes = HK.itemTypes.map(type => ({ type, label: game.i18n.localize(HK.itemTypeLabels[type] ?? type) }));
+    data.playStatuses=actorPlayStatuses(this.actor).filter(r=>["weapon","armor","shield","focus","charm","gear","consumable"].includes(r.type));
     const activeSize = data.system?.derived?.character?.sizeKey ?? data.system?.builder?.sizeTemplate ?? "medium";
     data.sizeOptions = HK.sizeTemplateOptions().map(option => ({ ...option, selected: option.key === activeSize }));
     data.characterWarnings = data.system?.derived?.character?.warnings ?? [];
