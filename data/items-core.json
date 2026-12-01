@@ -1392,7 +1392,8 @@
           "foodRules": {
             "spoilAfterCamps": 5,
             "spoilSatietyHalves": true,
-            "poisonOnD6One": true
+            "poisonOnD6One": true,
+            "dietCategory": "plant"
           },
           "description": "Сырой растительный рацион; при хранении пять привалов требуется пересчёт Сытости и проверка порчи.",
           "sourceLocator": "RUS v1.8, с. 99, Еда"
@@ -1412,7 +1413,8 @@
           "foodRules": {
             "spoilAfterCamps": 5,
             "spoilSatietyHalves": true,
-            "poisonOnD6One": true
+            "poisonOnD6One": true,
+            "dietCategory": "meat"
           },
           "description": "Сырое мясо портится при длительном хранении; проверка и возможный отложенный яд остаются на усмотрении Мастера.",
           "sourceLocator": "RUS v1.8, с. 99, Еда"
@@ -1450,7 +1452,8 @@
           "reusable": false,
           "manualResolution": false,
           "foodRules": {
-            "nonPerishable": true
+            "nonPerishable": true,
+            "dietCategory": "plant"
           },
           "description": "Растительный паёк: не портится при обычном хранении.",
           "sourceLocator": "RUS v1.8, с. 99, Еда"
@@ -1468,7 +1471,8 @@
           "reusable": false,
           "manualResolution": false,
           "foodRules": {
-            "nonPerishable": true
+            "nonPerishable": true,
+            "dietCategory": "meat"
           },
           "description": "Мясной паёк: не портится при обычном хранении.",
           "sourceLocator": "RUS v1.8, с. 99, Еда"

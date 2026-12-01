@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* Core RUS v1.8 pp.99-100: food consumption. All ambiguous effects stay manual.
  * This pure preview performs no Foundry writes. */
+import { dietaryRestriction } from "./physiology-traits.js";
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 export function previewFoodUse(item,actor,{inCombat=false,satietyMax=null}={}){
   if(item?.type!=="consumable"||item?.system?.kind!=="food")
@@ -8,6 +9,8 @@ export function previewFoodUse(item,actor,{inCombat=false,satietyMax=null}={}){
   if(!actor||item.parent!==actor)return {ok:false,reason:"not-embedded-in-actor"};
   if(item.system.manualResolution||item.system.foodRules?.manualResolution)
     return {ok:false,reason:"manual-food-resolution"};
+  const restriction=dietaryRestriction(actor,item.system.foodRules?.dietCategory);
+  if(restriction)return {ok:false,reason:restriction};
   const quantity=item.system.quantity;
   if(!integer(quantity)||quantity===0)return {ok:false,reason:"no-valid-portions"};
   if(item.system.reusable===true)return {ok:false,reason:"invalid-reusable-food"};

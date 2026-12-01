@@ -92,6 +92,8 @@
     <div class="row"><label>{{localize "HKRPG.Appeal"}}</label><input type="number" step="0.5" name="system.appeal" value="{{system.appeal}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Subtrait"}}</label><input type="checkbox" name="system.isSubtrait" {{checked system.isSubtrait}}/></div>
     {{#if hasTraitSpec}}
+      {{#if traitActiveLabel}}<div class="row"><label>{{traitActiveLabel}}</label><input type="checkbox" name="system.traitSelection.active" {{checked system.traitSelection.active}}/></div>{{/if}}
+      {{#if traitSocialExchange}}<div class="row"><label>Обмен: +Жуть / −Привлекательность (0–2)</label><input type="text" inputmode="decimal" name="system.traitSelection.socialExchange" value="{{system.traitSelection.socialExchange}}" placeholder="Не выбран"/></div>{{/if}}
       {{#if traitVariant}}<p class="hk-muted">Голод рассчитывается по выбранному варианту и родителю.</p>{{/if}}
       {{#if traitUnprinted}}<p class="hk-muted">Источник не печатает отдельную базовую цену. Укажите базу (без дополнительных надбавок) только после решения Мастера.</p><div class="row"><label>Базовый Голод подтверждён</label><input type="checkbox" name="system.traitSelection.hungerConfirmed" {{checked system.traitSelection.hungerConfirmed}}/></div>{{/if}}
       {{#if traitHasParent}}

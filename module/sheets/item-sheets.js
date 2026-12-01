@@ -25,6 +25,9 @@ class HKBaseItemSheet extends ItemSheet {
       data.hasTraitSpec=!!spec.sourceId;
       data.traitUnprinted=spec.costMode==="unprinted";
       data.traitVariant=spec.costMode==="variant";
+      const ruleKey=this.item.system?.traitRuleKey;
+      data.traitActiveLabel=({"hibernation":"В спячке","hidden-beauty":"Красота раскрыта","hidden-threat":"Угроза раскрыта"})[ruleKey]??"";
+      data.traitSocialExchange=ruleKey==="alien-body";
       data.traitChoiceOptions=(spec.choiceOptions??[]).map(value=>({value,selected:value===selection.choice}));
       if(selection.choice&&data.traitChoiceOptions.length&&!data.traitChoiceOptions.some(o=>o.selected))data.traitChoiceOptions.push({value:selection.choice,selected:true});
       data.traitVariantOptions=(spec.variants??[]).map(v=>({value:v.name,label:v.name+(Number.isFinite(v.hunger)?" ("+v.hunger+" Голода)":Number.isFinite(v.additionalHunger)?" (+"+v.additionalHunger+" к базе)":""),selected:v.name===selection.variant}));
@@ -120,6 +123,12 @@ class HKBaseItemSheet extends ItemSheet {
       const value=raw===null||String(raw).trim()===""?null:Number(raw);
       if(value!==null&&!Number.isSafeInteger(value)){ui.notifications.warn("Голод должен быть целым числом или оставаться неопределённым.");return false;}
       formData["system.hunger"]=value;
+    }
+    if(this.item.type==="trait"&&Object.hasOwn(formData,"system.traitSelection.socialExchange")){
+      const raw=formData["system.traitSelection.socialExchange"];
+      const value=raw===null||String(raw).trim()===""?null:Number(raw);
+      if(value!==null&&(!Number.isFinite(value)||value<0||value>2)){ui.notifications.warn("Обмен Жути и Привлекательности: число от 0 до 2.");return false;}
+      formData["system.traitSelection.socialExchange"]=value;
     }
     const effectsJson = formData["system.effectsJson"];
     if (effectsJson !== undefined) {

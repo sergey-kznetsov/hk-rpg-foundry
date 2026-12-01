@@ -107,7 +107,7 @@ export class HKActor extends Actor {
     const hunger = n(s.effective?.meta?.hunger ?? s.meta?.hunger, 0);
     const hungerMax = n(template?.meta?.hungerMax, 20);
     const hungerStart = n(template?.meta?.hungerStart, 4);
-    const foodRules=satietyRules(hunger,restFoodMinimum(this.items));
+    const foodRules=satietyRules(hunger,restFoodMinimum(this.items),s.effective.physiology);
     const satietyMax=selection.hungerComplete?foodRules.max:s.effective.pools.satiety.max;
     const satietyLoss=selection.hungerComplete?foodRules.loss:null;
     s.derived.hungerState=hungerState(s.pools?.satiety?.value);
@@ -140,6 +140,8 @@ export class HKActor extends Actor {
       hungerMax,
       hungerStart,
       satietyMax,
+      largeStomach:s.effective.physiology.largeStomach,
+      hibernating:s.effective.physiology.hibernating,
       satietyLoss,
       marksUsed: equippedMarks,
       marksMax,

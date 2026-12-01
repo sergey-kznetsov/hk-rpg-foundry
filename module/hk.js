@@ -14,6 +14,7 @@ import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrap
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
+import { physiologyTraits } from "./mechanics/physiology-traits.js";
 import { inspectTraitSelections } from "./mechanics/trait-selection.js";
 import { initiativeTraitDice } from "./mechanics/attribute-traits.js";
 import { isStandaloneTechnique } from "./mechanics/technique-kind.js";
@@ -793,7 +794,7 @@ export const HK = {
     }
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
-    const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),
+    const p=planRest({long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
       heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul")});
     if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
     const updates={};
@@ -801,7 +802,7 @@ export const HK = {
     if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
     if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
     if(Object.keys(updates).length)await actor.update(updates);
-    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
+    await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});
     return updates;
   },
 
@@ -821,6 +822,8 @@ export const HK = {
       if(!plan.ok){
         const reason=plan.reason==="manual-food-resolution"
           ?"Нектар, мёд и амброзия требуют ручного разрешения особых эффектов Мастером."
+          :["plant-diet-restricted","meat-diet-restricted"].includes(plan.reason)
+            ?"Эта пища не даёт Сытости из-за черты рациона. Порция не списана; при необходимости разрешите вручную."
           :plan.reason==="not-food"
             ?"Автоматически разрешается только обычная еда; зелья, яды и другие расходники требуют отдельного правила."
             :"Приём пищи недоступен ("+plan.reason+").";
