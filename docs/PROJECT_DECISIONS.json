@@ -5,10 +5,10 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.65",
+  "releaseVersion": "0.4.66",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "d5e894c61ac815716915edbf1106d7f3bbbfaa39",
+    "gitBlobSha": "3e2f4c5c28b7a8754968be53a442309f66a44cb6",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -4474,7 +4474,7 @@
         "testsPassed": 460
       },
       "sensesMysticImplementation": {
-        "status": "SOURCE_IMPORTED_CI_PENDING",
+        "status": "RELEASE_0.4.65_FAILED_11_OUTDATED_COUNTS_0.4.66_RETRY_PENDING",
         "sourcePages": "22–23",
         "newIds": [
           "trait-0083",
@@ -4502,8 +4502,11 @@
           "Spiral Mark magic soak"
         ],
         "selectionProtected": true,
-        "zipVersion": "0.4.65",
-        "testsPassed": null
+        "zipVersion": "0.4.66",
+        "testsPassed": null,
+        "previousFailedRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46590605865",
+        "previousFailedTests": 11,
+        "previousPassedTests": 458
       }
     }
   }
