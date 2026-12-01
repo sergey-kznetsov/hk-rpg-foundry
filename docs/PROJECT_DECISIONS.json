@@ -4688,6 +4688,35 @@
         "zipFiles": 349,
         "auditErrors": 0,
         "auditWarnings": 15
+      },
+      "terrainMovementPreviewImplementation": {
+        "status": "RELEASE_0.4.72_SUCCESS_510_TESTS_ZIP_PUBLISHED",
+        "asOf": "2026-12-01",
+        "sourcePages": "RUS v1.8 printed pp. 24–26",
+        "gameAPI": "game.hk.previewTerrainMovement(actor, context)",
+        "module": "module/mechanics/movement-defense-traits.js",
+        "testFile": "tests/terrain-movement-preview.test.mjs",
+        "testsAdded": 7,
+        "testsPassed": 510,
+        "purePreview": true,
+        "noWorldWritesOrAutomaticStaminaSpending": true,
+        "sourceRules": [
+          "Swimming full speed and calm-water stay afloat without check",
+          "Climbing full speed without check except special surfaces",
+          "Tail Fin valid Legless parent: +3 swimming speed and ignore water dodge penalty only",
+          "Water Walker liquid surface and -2 incoming swimming attack accuracy"
+        ],
+        "documentItemCount": 459,
+        "partialItemCount": 418,
+        "approvedIconsUnchanged": 281,
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46598120802",
+        "releaseVersion": "0.4.72",
+        "releaseCommit": "853dabcc3949402309b48e8c4e5c18dacebacf08",
+        "zipFiles": 349,
+        "zipBytes": 13649528,
+        "auditErrors": 0,
+        "auditWarnings": 15,
+        "foundryE2E": "BLOCKED"
       }
     }
   }
