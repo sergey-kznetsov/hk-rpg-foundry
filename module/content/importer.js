@@ -4,7 +4,7 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/content/importer.js
-import {migrationContext,migrationAuthorized,persistMigrationHistory,migrationBackupPresent} from "./world-migration-guards.js";
+import {migrationContext,migrationAuthorized,persistMigrationHistory,migrationBackupPresent,acquireWorldMutation} from "./world-migration-guards.js";
 const NS="hk-rpg",IMPORT_BACKUP_KEY="importCreationBackups";
 export function registerImportCreationBackups(){
   game.settings.register(NS,IMPORT_BACKUP_KEY,{
@@ -365,6 +365,9 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     skipped:docs.length-pending.length-conflicts,moved:0,conflicts};
   if(apply!==true||!pending.length)return report;
   if(organizeExisting)return {...report,stopped:true,reason:"folder-move-requires-separate-backup"};
+  const release=acquireWorldMutation("initial-import-"+documentName);
+  if(!release)return {...report,stopped:true,reason:"world-mutation-busy"};
+  try{
   const context=migrationContext(game);
   if(!context)return {...report,stopped:true,reason:"active-gm-or-world-changed"};
   const previous=game.settings.get(NS,IMPORT_BACKUP_KEY);
@@ -376,6 +379,20 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
   await persistMigrationHistory(game.settings,NS,IMPORT_BACKUP_KEY,previous,backup);
   const canWrite=()=>migrationAuthorized(game,context)&&
     migrationBackupPresent(game.settings,NS,IMPORT_BACKUP_KEY,backup);
+  // Another client may have created or moved managed records while we
+  // awaited the settings write. Revalidate source identities *before*
+  // creating any folder, and once more immediately before bulk creation.
+  const sourceWorldChanged=()=>{
+    const live=Array.from(collection);
+    return pending.some(entry=>{
+      const flags=entry.copy.flags?.[NS]??{};
+      return live.some(d=>
+        d.getFlag?.(NS,"sourceKey")===flags.sourceKey||
+        d.getFlag?.(NS,"contentId")===flags.contentId||
+        (d.type===entry.copy.type&&d.name===entry.copy.name&&!d.getFlag?.(NS,"sourceKey")));
+    });
+  };
+  if(sourceWorldChanged())return {...report,stopped:true,reason:"world-changed-after-preview"};
   const creations=[];
   for(const entry of pending){
     if(!canWrite())return {...report,stopped:true,reason:"import-authority-or-backup-changed"};
@@ -387,6 +404,7 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     creations.push(entry.copy);
   }
   if(!canWrite())return {...report,stopped:true,reason:"import-authority-or-backup-changed"};
+  if(sourceWorldChanged())return {...report,stopped:true,reason:"world-changed-after-preview"};
   try{
     const returned=await cls.createDocuments(creations,{keepId:false});
     const rows=Array.from(returned??[]),expected=new Map(creations.map(d=>[d.flags?.[NS]?.sourceKey,d]));
@@ -402,6 +420,7 @@ async function createMissingDocuments(documentName, docs, { folderName, folderFo
     console.error("HKRPG | import creation uncertain; inspect journal before retry",error);
     return {...report,stopped:true,reason:"import-create-uncertain",detail:String(error)};
   }
+  }finally{release();}
 }
 
 async function loadAllItems() {

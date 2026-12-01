@@ -348,3 +348,19 @@ test("string apply never creates records or folders",async()=>{
   assert.equal(e.settingsWrites.length,0);
  }finally{e.restore();}
 });
+
+test("an Item created by another client after journal persistence stops our import before folders",async()=>{
+ const e=environment({onBackup:({items})=>{
+  const r=fixtures["content-registry"].records.find(x=>x.id==="weapon-0001");
+  items.push(wrap({_id:"concurrent-nail",name:r.name,type:r.type,
+    flags:{"hk-rpg":{sourceKey:r.legacyKey,contentId:r.id}},system:{}}));
+ }});
+ try{
+  const result=await HKContentImporter.importItems();
+  assert.equal(result.stopped,true);
+  assert.equal(result.reason,"world-changed-after-preview");
+  assert.equal(result.created,0);
+  assert.equal(e.folders.length,0);
+  assert.equal(e.items.length,1);
+ }finally{e.restore();}
+});
