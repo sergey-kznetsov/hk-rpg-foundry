@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-06: first safe, guided creator; no changes before final confirmation.
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
-import {wizardPathSummary} from "../mechanics/character-wizard-trait-choices.js";
+import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
  ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь","Как вы развиваетесь"],
@@ -92,7 +92,7 @@ function traitStepWarnings(preview,draft,items){
  return issues.length?'<div class="hk-wz-step-errors"><b>Проверьте черты:</b><ul>'+
   issues.map(issue=>'<li>'+esc(issue)+'</li>').join('')+'</ul></div>':'';
 }
-function stepBody(draft,templates,items,step,search){
+function stepBody(draft,templates,items,step,search,blockedTraits=[]){
  const preview=wizardDraftPreview(draft,templates,items);
  if(step===0){
   return '<p>Создадим нового жука по книге. Выбор сохраняется только после последнего шага. Уже существующие персонажи не изменятся.</p>'+
@@ -112,6 +112,11 @@ function stepBody(draft,templates,items,step,search){
    '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
    traitStepWarnings(preview,draft,items)+
+   (blockedTraits.length?'<details class="hk-wz-blocked"><summary>Ещё '+blockedTraits.length+
+    ' черт из книги — пока только с Мастером</summary><p>Они не потеряны: карточки уже есть, но условия нельзя подтвердить автоматически.</p><ul>'+
+    blockedTraits.map(i=>'<li><b>'+esc(i.name)+'</b>: '+esc(wizardBlockedTraitReason(i))+
+     (i.system?.sourceLocator?' <small>('+esc(i.system.sourceLocator)+')</small>':'')+'</li>').join('')+
+    '</ul></details>':'')+
    '<p class="hk-wz-note">Черты с ненапечатанной ценой Голода или неявными родительскими правилами пока остаются для решения Мастера. После выбора варианта или родителя ограничения пересчитываются.</p>';
  }
  if(step===2){
@@ -167,11 +172,14 @@ export async function openCharacterWizard(HK){
  }
  const registry=await response.json();
  const byKey=new Map((registry.records??[]).map(r=>[r.legacyKey,r]));
- const catalog=starterWizardCatalog(game.items??[]).filter(item=>{
+ const documentedItems=Array.from(game.items??[]).filter(item=>{
   const flags=item.flags?.["hk-rpg"]??{},record=byKey.get(flags.sourceKey);
   return record&&record.id===flags.contentId&&record.name===item.name&&record.type===item.type&&
    ["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(record.state);
  });
+ const catalog=starterWizardCatalog(documentedItems);
+ const blockedTraits=documentedItems.filter(item=>item.type==="trait"&&
+   !catalog.some(allowed=>allowed.id===item.id)&&wizardBlockedTraitReason(item));
  const draft={name:"",size:"medium",traits:[],traitSelections:{},path:null,primary:null,secondary:null,charms:[],appearance:"",history:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
@@ -179,7 +187,7 @@ export async function openCharacterWizard(HK){
   const preview=wizardDraftPreview(draft,templates,catalog);
   return '<div class="hk-wz-top"><b>Шаг '+(step+1)+' из '+steps.length+': '+esc(steps[step][0])+
    '</b><span>'+esc(steps[step][1])+'</span></div>'+
-   '<div class="hk-wz-content">'+stepBody(draft,templates,catalog,step,search)+'</div>'+
+   '<div class="hk-wz-content">'+stepBody(draft,templates,catalog,step,search,blockedTraits)+'</div>'+
    '<div class="hk-wz-nav"><button type="button" class="hk-wz-back"'+(!step?' disabled':'')+'>Назад</button>'+
    '<button type="button" class="'+(step===steps.length-1?"hk-wz-create":"hk-wz-next")+'"'+
    ((step===steps.length-1&&!preview.valid)||creating?' disabled':'')+'>'+
