@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.74: безопасные предпросмотры ядовитых статусов, Внешнего Слоя и Устойчивого; 459 Item.",
-  "version": "0.4.74",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.75: проверка неполных и неизвестных флагов HKRPG Item в безопасном предпросмотре мира.",
+  "version": "0.4.75",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.74.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.75.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
