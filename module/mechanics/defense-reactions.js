@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-07: RUS v1.8 printed pp. 118–119. Pure reaction previews.
 // No document writes, forced token movement, dice rolls or target adoption.
-import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor} from "./effects.js";
+import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor,sumActiveConditionModifier} from "./effects.js";
 import {shieldUsable,shieldParryProfile} from "./equipment.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
@@ -21,7 +21,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  if(!owned)return {...base,reason:"not-owned"};
  if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
  if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
- const conditions=items.filter(i=>i.type==="condition").reduce((sum,i)=>sum+num(i.system?.modifiers?.defenseDiceDelta),0);
+ const conditions=sumActiveConditionModifier(items,"defenseDiceDelta");
  // checkStatDice() already incorporates encumbrance for Grace/Power.
  const penalty=conditions-(status.grappled?1:0);
  if(method==="dodge"){

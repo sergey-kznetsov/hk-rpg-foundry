@@ -41,24 +41,55 @@ function effectLabel(item, effect) {
   return effect?.label || item?.name || "HKRPG effect";
 }
 
-function isItemEnabled(item) {
+// RUS v1.8 pp.96,120. Legacy conditions without a stack field remain
+// manually active; duration=0 alone does not establish expiration.
+export function isConditionActive(item){
+  if(item?.type!=="condition")return false;
+  const stacks=item.system?.stacks;
+  if(!stacks||!Object.hasOwn(stacks,"value"))return true;
+  return Number.isSafeInteger(stacks.value)&&stacks.value>0;
+}
+export function sumActiveConditionModifier(items,key){
+  return Array.from(items??[]).filter(isConditionActive).reduce((sum,item)=>{
+    const value=item.system?.modifiers?.[key];
+    return sum+(typeof value==="number"&&Number.isFinite(value)?value:0);
+  },0);
+}
+function armorProvidesProtection(item){
+  const durability=item?.system?.defense?.durability?.value;
+  return item?.type==="armor"&&item.system.equipped===true&&
+    typeof durability==="number"&&Number.isFinite(durability)&&durability>0;
+}
+export function isItemEnabled(item) {
   if (!item) return false;
+  if(item.type==="condition")return isConditionActive(item);
   if (ALWAYS_ON_TYPES.has(item.type)) return true;
-
   const field = EQUIPPED_FIELD_BY_TYPE[item.type];
-  if (!field) return false;
-  return item.system?.[field] === true;
+  if (!field||item.system?.[field]!==true) return false;
+  if(item.type==="armor")return armorProvidesProtection(item);
+  return true;
 }
 
-function normalizeEffect(item, effect) {
+const EFFECT_KEYS=new Set([
+  ...STAT_KEYS.flatMap(k=>["stats."+k+".value","stats."+k+".half"]),
+  ...SKILL_KEYS.map(k=>"skills."+k+".rank"),
+  ...POOL_KEYS.map(k=>"pools."+k+".max"),
+  ...META_KEYS.map(k=>"meta."+k),"meta.marks.max"
+]);
+const EFFECT_MODES=new Set(["add","override","multiply","mul","min","max"]);
+function normalizeEffect(item, effect, warnings) {
   if (!effect || effect.enabled === false) return null;
   const key = effect.key || effect.path;
-  if (!key) return null;
-
+  const mode=effect.mode??"add";
+  if(!EFFECT_KEYS.has(key)||!EFFECT_MODES.has(mode)||
+      typeof effect.value!=="number"||!Number.isFinite(effect.value)){
+    warnings?.push((item?.name??"Предмет")+": неподдерживаемый модификатор ("+String(key??"без ключа")+", "+String(mode)+").");
+    return null;
+  }
   return {
     key,
-    mode: effect.mode || "add",
-    value: n(effect.value, 0),
+    mode,
+    value: effect.value,
     label: effectLabel(item, effect),
     sourceId: item?.id ?? null,
     sourceName: item?.name ?? "",
@@ -90,14 +121,14 @@ function legacyEffects(item, actorSystem, selection) {
   }
 
   if (item.type === "condition") {
-    const speedDelta = n(system.modifiers?.speedDelta, 0);
-    if (speedDelta !== 0) effects.push({ key: "meta.speed", mode: "add", value: speedDelta, label: `${item.name}: скорость` });
+    const speedDelta = sumActiveConditionModifier([item],"speedDelta");
+    if (speedDelta !== 0) effects.push({ key: "meta.speed", mode: "add", value: speedDelta, label: `${item.name}: скорость`,sourceType:"condition" });
   }
 
   return effects;
 }
 
-export function collectItemEffects(actor,traitSelections=inspectTraitSelections(actor)) {
+export function collectItemEffects(actor,traitSelections=inspectTraitSelections(actor),warnings=[]) {
   const collected = [];
   let traitIndex=0;
 
@@ -110,7 +141,7 @@ export function collectItemEffects(actor,traitSelections=inspectTraitSelections(
     const explicit = Array.isArray(item.system?.effects) ? item.system.effects : [];
     for (const raw of explicit) {
       if(isReplacedMysticSeedEffect(actor.system,item,raw)||isReplacedMartialSupplySeed(actor.system,item,raw))continue;
-      const effect = normalizeEffect(item, raw);
+      const effect = normalizeEffect(item, raw,warnings);
       if (effect) collected.push(effect);
     }
   }
@@ -166,8 +197,7 @@ export function checkStatDice(actor, key) {
 }
 
 export function selectEquippedArmor(items) {
-  return Array.from(items ?? []).find(i => i.type === "armor" && i.system?.equipped === true &&
-    n(i.system?.defense?.durability?.value) > 0) ?? null;
+  return Array.from(items ?? []).find(armorProvidesProtection) ?? null;
 }
 
 export function damageAfterAbsorption(damage, absorption) {
@@ -184,7 +214,8 @@ export function calculateEffectiveSystem(actor) {
   const physiology=physiologyTraits(actor.items,system);
   const body=bodyTraits(actor.items,system);
   const movementDefense=movementDefenseTraits(actor);
-  const effects = collectItemEffects(actor,traitSelections);
+  const effectWarnings=[];
+  const effects = collectItemEffects(actor,traitSelections,effectWarnings);
   if(body.softBody)effects.push({key:"pools.heart.max",mode:"add",value:4,label:"Мягкое Тело: +4 Сердца",sourceType:"trait"});
   if(body.legless)effects.push({key:"meta.speed",mode:"add",value:-1,label:"Безногий: −1 Скорость",sourceType:"trait"});
   if(movementDefense.groundSpeedDelta)effects.push({key:"meta.speed",mode:"add",value:movementDefense.groundSpeedDelta,label:"Воздушный: наземная Скорость",sourceType:"trait"});
@@ -201,7 +232,8 @@ export function calculateEffectiveSystem(actor) {
     physiology,
     body,
     movementDefense,
-    effects
+    effects,
+    effectWarnings
   };
 
   for (const key of STAT_KEYS) {
@@ -222,7 +254,9 @@ export function calculateEffectiveSystem(actor) {
   for (const key of POOL_KEYS) {
     const base = system.pools?.[key] ?? {};
     const modifiedMax = applyNumberEffects(n(base.max), effects, `pools.${key}.max`);
-    const max = limitPoolMax(system,key,modifiedMax);
+    const max = Math.max(0,limitPoolMax(system,key,modifiedMax));
+    if(n(base.value)>max&&key!=="satiety")
+      effectWarnings.push("Запас "+key+" превышает эффективный максимум; сохранённое значение не изменено.");
     effective.pools[key] = {
       value: Math.min(n(base.value), max),
       max
@@ -240,6 +274,7 @@ export function calculateEffectiveSystem(actor) {
     const satietyMax = satietyRules(effective.meta.hunger,10,physiology).max;
     effective.pools.satiety.max = satietyMax;
     effective.pools.satiety.value = Math.min(n(system.pools?.satiety?.value),satietyMax);
+    if(n(system.pools?.satiety?.value)>satietyMax)effectWarnings.push("Сытость превышает эффективный максимум; сохранённое значение не изменено.");
   }else{
     // Never use an incomplete sum to clamp or consume an existing resource.
     effective.pools.satiety.max=n(system.pools?.satiety?.max);
@@ -260,7 +295,9 @@ export function calculateEffectiveSystem(actor) {
 export function conditionalTraitModifiers(actor){
   const heart=actor?.system?.pools?.heart;
   if(!heart||heart.max===null||heart.max===undefined)return traitCombatModifiers([]);
-  const max=applyNumberEffects(heart.max,collectItemEffects(actor),"pools.heart.max")+(bodyTraits(actor?.items,actor?.system).softBody?4:0);
+  const effects=collectItemEffects(actor);
+  if(bodyTraits(actor?.items,actor?.system).softBody)effects.push({key:"pools.heart.max",mode:"add",value:4});
+  const max=Math.max(0,applyNumberEffects(heart.max,effects,"pools.heart.max"));
   return traitCombatModifiers(actor.items,{heart:heart.value,heartMax:max});
 }
 function readEffectiveStat(actor,key){
@@ -285,7 +322,7 @@ export function effectiveSkill(actor, key) {
 
 export function effectivePoolMax(actor, key) {
   const system=actor?.system??{};
-  return limitPoolMax(system,key,n(system.effective?.pools?.[key]?.max ?? system.pools?.[key]?.max,0));
+  return Math.max(0,limitPoolMax(system,key,n(system.effective?.pools?.[key]?.max ?? system.pools?.[key]?.max,0)));
 }
 
 export function effectiveMeta(actor, key) {

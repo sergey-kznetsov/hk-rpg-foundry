@@ -148,7 +148,7 @@ export class HKActor extends Actor {
       marksUsed: equippedMarks,
       marksMax,
       marksFree: Math.max(0, marksMax - equippedMarks),
-      warnings: [...buildWarnings({ system: s, traitCount: mainCount, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance }),...traitSelectionWarnings(selection),...s.effective.attributeTraits.warnings]
+      warnings: [...buildWarnings({ system: s, traitCount: mainCount, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance }),...traitSelectionWarnings(selection),...s.effective.attributeTraits.warnings,...s.effective.effectWarnings]
     };
 
     s.derived.encumbrancePenalty = encumbrancePenalty;

@@ -5723,5 +5723,18 @@
     "fullNodeSuite": "NOT_RUN",
     "foundryE2E": "BLOCKED",
     "lastReleasedVersion": "0.4.98"
+  },
+  "foundationEffectEquipmentGuards20261201": {
+    "status": "EFFECT_EQUIPMENT_GUARDS_CANDIDATE",
+    "source": "RUS v1.8 pp.96,120",
+    "scope": "shared condition/armor activity, explicit effect validation and warnings, confirmed equipment intent; combat armor change manual until staged debit",
+    "report": "docs/extensions/MP-03-Effect-Equipment-Guards-2026-12-01.md",
+    "isolatedChecksPassed": 9,
+    "additionalEffectValidationPassed": 1,
+    "newNodeTests": 12,
+    "integrationTestsNotRun": 3,
+    "fullNodeSuite": "NOT_RUN",
+    "foundryE2E": "BLOCKED",
+    "lastReleasedVersion": "0.4.98"
   }
 }

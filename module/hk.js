@@ -4,10 +4,11 @@
  * Original source: https://github.com/sergey-kznetsov/hk-rpg-foundry
  */
 // module/hk.js
-import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
+import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
 import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources} from "./mechanics/resource-plans.js";
+import {planEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
@@ -240,7 +241,7 @@ export const HK = {
   },
 
   sumConditionModifier(actor, key) {
-    return actor.items.filter(i => i.type === "condition").reduce((total, condition) => total + n(condition.system?.modifiers?.[key]), 0)
+    return sumActiveConditionModifier(actor.items,key)
       + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
@@ -1271,31 +1272,43 @@ export const HK = {
   },
 
   async toggleEquip(item) {
-    if(!item)return;
-    if(item.type==="focus"){
-      const actor=item.actor??item.parent;
-      if(!actor?.isOwner)return ui.notifications.warn("HKRPG: фокусировка должна принадлежать жукам персонажа.");
-      if(item.system?.attuned){
-        await item.update({"system.attuned":false},{hkRpgFocusAttune:true});
-        return true;
-      }
-      const pre=previewFocusAttunement(actor,item,{duringRest:true});
-      if(!pre.ok)return ui.notifications.warn("HKRPG: настройка невозможна ("+pre.reason+").");
-      const accepted=await Dialog.confirm({
-        title:"HKRPG: настройка магической фокусировки",
-        content:"<p>По книге (с. 98) настройка проводится во время Отдыха. Подтвердите, что персонаж отдыхает и выбранная известная Техника «"+
-          esc(pre.technique)+"» действительно ему доступна. Одновременно можно быть настроенным только на одну фокусировку.</p>",
-        defaultYes:false
-      });
-      if(!accepted)return false;
-      const again=previewFocusAttunement(actor,item,{duringRest:true});
-      if(!again.ok)return ui.notifications.warn("HKRPG: фокусировка изменилась ("+again.reason+").");
-      await item.update({"system.attuned":true},{hkRpgFocusAttune:true});
-      return true;
+    const actor=item?.actor??item?.parent;
+    const plan=planEquipmentToggle(item,actor,{combat:game.combat});
+    if(!plan.ok){
+      const reason=plan.reason==="combat-armor-requires-gm"
+        ?"Надевание/снятие брони в бою: Мастер учитывает стоимость 1/2/3 Выносливости по с. 96; бесплатного переключения нет."
+        :plan.reason==="other-armor-equipped"?"Сначала снимите другую броню."
+        :"Экипировка недоступна ("+plan.reason+").";
+      return ui.notifications.warn("HKRPG: "+reason);
     }
-    if(!Object.hasOwn(item.system??{},"equipped"))
-      return ui.notifications.warn("У этого предмета нет переключателя экипировки.");
-    await item.update({"system.equipped":!item.system.equipped});
+    const lock=acquireResourceWrite(actor);
+    if(!lock)return ui.notifications.warn("HKRPG: другая операция с запасами или экипировкой уже выполняется.");
+    try{
+      if(item.type==="focus"&&plan.after){
+        const pre=previewFocusAttunement(actor,item,{duringRest:true});
+        if(!pre.ok)return ui.notifications.warn("HKRPG: настройка невозможна ("+pre.reason+").");
+        const accepted=await Dialog.confirm({
+          title:"HKRPG: настройка магической фокусировки",
+          content:"<p>По книге (с. 98) настройка проводится во время Отдыха. Подтвердите, что персонаж отдыхает и выбранная известная Техника «"+
+            esc(pre.technique)+"» действительно ему доступна. Одновременно можно быть настроенным только на одну фокусировку.</p>",
+          defaultYes:false
+        });
+        if(!accepted)return false;
+        const again=previewFocusAttunement(actor,item,{duringRest:true});
+        if(!again.ok||again.techniqueId!==pre.techniqueId||again.technique!==pre.technique)
+          return ui.notifications.warn("HKRPG: фокусировка изменилась; повторите настройку.");
+      }
+      const again=planEquipmentToggle(item,actor,{combat:game.combat});
+      if(!again.ok||again.field!==plan.field||again.before!==plan.before)
+        return ui.notifications.warn("HKRPG: состояние экипировки изменилось; повторите выбор.");
+      await item.update(plan.patch,item.type==="focus"?{hkRpgFocusAttune:true}:{});
+      if(!resourceWriteConfirmed(item,plan.patch))
+        return ui.notifications.warn("HKRPG: экипировка не подтверждена; проверьте состояние предмета.");
+      return true;
+    }catch(error){
+      console.error("HKRPG | equipment write uncertain",error);
+      return ui.notifications.warn("HKRPG: результат экипировки не подтверждён; проверьте предмет перед повтором.");
+    }finally{pendingResourceWrites.delete(lock);}
   }
 };
 
