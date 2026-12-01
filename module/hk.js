@@ -12,6 +12,7 @@ import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
+import {previewTurnStamina,sameTurnStaminaPreview} from "./mechanics/turn-stamina.js";
 import {planGroupInitiative,groupInitiativeFingerprint,initiativeTieRuleText} from "./mechanics/group-initiative.js";
 import {pathAttackStatChoices} from "./mechanics/path-attack-stat.js";
 import {slingDoubleSixBonus} from "./mechanics/martial-path-bonuses.js";
@@ -74,6 +75,7 @@ function uniqueActors(actors) {
 }
 
 const pendingDamage = new Set();
+const pendingTurnStamina = new Set();
 const pendingGrapple = new Set();
 let pendingGroupInitiative = false;
 function combatantFor(actor,token=null){
@@ -927,10 +929,40 @@ export const HK = {
     return { roll, succ, damage: rawDamage, targetActor };
   },
 
-  async recoverStamina(actor) {
-    const max = HK.effectivePoolMax(actor, "stam");
-    await actor.update({ "system.pools.stam.value": max, "system.combat.reactionAvailable": true });
-    return max;
+  // Only own-turn, unambiguous (zero remainder, no imbalance) automation.
+  // No out-of-combat free refills; all unresolved cases require a GM decision.
+  async recoverStamina(actor,{combat=game.combat}={}){
+    if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))
+      return ui.notifications.warn("Начало хода и восстановление Выносливости подтверждает активный Мастер.");
+    if(!combat||game.combat?.id!==combat.id)
+      return ui.notifications.warn("Нет активного сражения.");
+    const plan=previewTurnStamina(actor,combat);
+    if(!plan.allowed){
+      if(plan.reason==="imbalance-needs-gm"||plan.reason==="nonzero-remainder-needs-gm")
+        ui.notifications.info("Выносливость: требуется решение Мастера ("+plan.reason+"). Система ничего не изменила.");
+      return plan;
+    }
+    const lock=String(actor.uuid)+":"+plan.stamp;
+    if(pendingTurnStamina.has(lock))return {allowed:false,reason:"in-progress"};
+    pendingTurnStamina.add(lock);
+    try{
+      const second=previewTurnStamina(actor,game.combat);
+      if(!sameTurnStaminaPreview(plan,second))
+        return {allowed:false,reason:"changed-after-preview"};
+      await actor.update(second.update);
+      if(second.mode==="recover"){
+        try{
+          await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
+            content:"<p><b>"+esc(actor.name)+"</b>: начало собственного хода, Выносливость "+
+              second.current+" → "+second.maximum+" (Дисбаланс 0; RUS v1.8, с. 9, 119–120).</p>"});
+        }catch(error){console.error("HKRPG | stamina recovery chat failed",error);}
+      }
+      return {...second,applied:true};
+    }finally{pendingTurnStamina.delete(lock);}
+  },
+
+  previewTurnStamina(actor,{combat=game.combat}={}){
+    return previewTurnStamina(actor,combat);
   },
 
   async spendSoul(actor, amount = 1) {
@@ -1159,7 +1191,8 @@ function exposeHKApi() {
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
-    recoverStamina: actor => HK.recoverStamina(actor),
+    recoverStamina: (actor, options) => HK.recoverStamina(actor, options),
+    previewTurnStamina: (actor, options) => HK.previewTurnStamina(actor, options),
     focusSoul: (actor, options) => HK.focusSoul(actor, options),
     rest: (actor, options) => HK.rest(actor, options),
     useConsumable: (item, actor) => HK.useConsumable(item, actor),
@@ -1224,3 +1257,17 @@ Hooks.once("ready", () => {
     }
   })();
 });
+
+// The active GM is the sole writer. updateCombat fires only on a real turn/round
+// transition; duplicate events are ignored using the Actor's persisted turn stamp.
+Hooks.on("updateCombat",(combat,change)=>{
+  if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id))return;
+  if(!Object.prototype.hasOwnProperty.call(change??{},"turn")&&
+     !Object.prototype.hasOwnProperty.call(change??{},"round")&&
+     !Object.prototype.hasOwnProperty.call(change??{},"started"))return;
+  if(game.combat?.id!==combat?.id)return;
+  const actor=combat.combatant?.actor;
+  if(actor?.isOwner)void HK.recoverStamina(actor,{combat}).catch(error=>
+    console.error("HKRPG | own-turn Stamina recovery failed; GM must inspect",error));
+});
+

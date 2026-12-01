@@ -73,7 +73,7 @@ function renderPanel() {
       </section>
       <footer>
         ${groupInitiativeVisible?button("Инициатива группы", "hk-panel-group-initiative", null, "Бросить только выбранных без готовой инициативы")+button("Переброс группы", "hk-panel-group-init-overwrite", null, "С подтверждением перезаписать инициативу выбранных"):""}
-        ${button("Вын.", "hk-panel-recover", null, "Восстановить Выносливость")}
+        ${game.user?.isGM?button("Вын. в начале хода", "hk-panel-recover", null, "Применить безопасное восстановление только в свой ход; спорные случаи разрешает Мастер"):""}
         ${button("Фокус", "hk-panel-focus", null, "Фокусировка Души")}
         ${button("Лист", "hk-panel-open", null, "Открыть лист")}
       </footer>

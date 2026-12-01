@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.92",
+  "releaseVersion": "0.4.93",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -53,6 +53,20 @@
       "releaseZipFiles": 371,
       "releaseZipBytes": 13804713,
       "releaseCommit": "413802ff885ca02bddd0cf65860d8ff34f3eb048"
+    },
+    "staminaOwnTurn": {
+      "candidate": "0.4.93",
+      "status": "CANDIDATE_CI_PENDING",
+      "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pages 9 and 119–120",
+      "scope": "GM-only automatic start-of-own-turn recovery when zero residual Stamina and verified zero Imbalance, or stamp when already full; idempotence persisted on Actor per combat and round",
+      "manual": [
+        "Nonzero residual Stamina: rule interpretation pending",
+        "Any Imbalance stacks: status decay and two-document atomic update pending",
+        "Death Door, unconscious, deferred turns and unknown provenance: no automatic refill"
+      ],
+      "newTests": 12,
+      "liveFoundryE2E": "BLOCKED",
+      "report": "docs/extensions/MP-07-Turn-Stamina-0.4.93-2026-12-01.md"
     }
   },
   "ownerLatestUXDecision20261201": {
