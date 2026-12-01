@@ -7,6 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
+import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
 import {previewDamageResistances,damageAfterVulnerability} from "./mechanics/damage-resistances.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
@@ -1283,6 +1284,10 @@ function exposeHKApi() {
     recoverStamina: (actor, options) => HK.recoverStamina(actor, options),
     previewTurnStamina: (actor, options) => HK.previewTurnStamina(actor, options),
     previewDamagePools: (actor, options={}) => previewDamagePools(actor,options),
+    // Advisory plans only; operation keys must be persisted by a future resolver.
+    previewBleedingTurn: (actor, options={}) => previewBleedingTurn(actor,options.combat??game.combat,options),
+    previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,
+    previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd,
     previewAttackTurnTax: (actor, options={}) => previewAttackTurnTax(actor,options.combat===undefined?game.combat:options.combat,options.sourceToken??null),
     focusSoul: (actor, options) => HK.focusSoul(actor, options),
     rest: (actor, options) => HK.rest(actor, options),

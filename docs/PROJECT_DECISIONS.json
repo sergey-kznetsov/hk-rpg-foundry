@@ -6,6 +6,18 @@
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
   "releaseVersion": "0.4.98",
+  "delayedDamagePoisonPreview20261201": {
+    "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
+    "source": "RUS v1.8 printed pp. 106–107, 120",
+    "report": "docs/extensions/MP-07-Delayed-Damage-Poison-2026-12-01.md",
+    "scope": "Read-only normal delayed damage/status and poison coating/dose/duration plans; GM bleeding preview",
+    "newNodeTests": 20,
+    "pureJavaScriptScenariosPassed": 20,
+    "fullNodeSuite": "NOT_RUN",
+    "persistentOperationCommit": "NOT_IMPLEMENTED",
+    "liveFoundryE2E": "BLOCKED",
+    "lastReleasedVersion": "0.4.98"
+  },
   "ownerEquipmentDamageFindingsAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
