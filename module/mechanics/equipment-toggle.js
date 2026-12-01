@@ -1,12 +1,21 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-03: armor changes during combat cost Stamina (RUS v1.8 p.96).
-// Until the two-document debit is resumable, use GM resolution.
+// Armor Stamina requires a confirmed GM operation. Weapon/sheath small actions
+// cost Speed (p.118), tracked manually rather than guessed from token movement.
 const supported=new Set(["weapon","shield","armor","focus","charm","gear"]);
+const speedCost=raw=>{
+ if(["л","легкий","лёгкий","light"].includes(String(raw??"").trim().toLowerCase()))return 1;
+ return typeof raw==="number"&&Number.isSafeInteger(raw)&&raw>=0
+  ?Math.max(1,2*raw):null;
+};
 export function planEquipmentToggle(item,actor,{combat=null}={}){
   if(!item||!actor?.uuid||actor.isOwner!==true||item.parent!==actor||item.isOwner===false)
     return {ok:false,reason:"not-owned-embedded-item"};
   if(!supported.has(item.type))return {ok:false,reason:"unsupported-equipment"};
-  const field=item.type==="focus"?"attuned":"equipped",before=item.system?.[field];
+  const field=item.type==="focus"?"attuned":"equipped",stored=item.system?.[field];
+  // Foundry 13 or old hand-made embedded Items may omit the schema default.
+  // An absent boolean means "not equipped"; explicit malformed values do not.
+  const before=stored===undefined&&item.type!=="armor"?false:stored;
   if(typeof before!=="boolean")return {ok:false,reason:"invalid-equipment-state"};
   const inCombat=Boolean(combat?.started&&Array.from(combat.combatants??[]).some(c=>c.actor?.uuid===actor.uuid));
   if(item.type==="armor"&&inCombat)
@@ -14,7 +23,10 @@ export function planEquipmentToggle(item,actor,{combat=null}={}){
   if(item.type==="armor"&&!before&&Array.from(actor.items??[]).some(other=>
     other!==item&&other.type==="armor"&&other.system?.equipped===true))
     return {ok:false,reason:"other-armor-equipped"};
-  return {ok:true,field,before,after:!before,patch:{["system."+field]:!before}};
+  const combatManualSpeed=inCombat&&["weapon","shield","gear"].includes(item.type)
+   ?{cost:speedCost(item.system?.weight),requiresGMAccounting:true}:null;
+  return {ok:true,field,before,after:!before,combatManualSpeed,
+   patch:{["system."+field]:!before}};
 }
 
 // Foundry may return a refreshed embedded Document rather than mutating the
