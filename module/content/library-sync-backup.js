@@ -12,22 +12,26 @@ export function createWorldSyncBackup(operations,{world,systemVersion,createdAt}
   const documents=operations.map(op=>{
     if(!op||!op.before||!op.documentId||!["Item","Actor"].includes(op.documentName)||
       !op.patch||!Object.keys(op.patch).length)throw Error("HKRPG: invalid sync operation");
-    const previous={};
+    const previous={},expected={};
     for(const path of Object.keys(op.patch)){
       const old=readPath(op.before,path);
       previous[path]={exists:old.exists,value:old.exists?clone(old.value):null};
+      expected[path]={exists:true,value:clone(op.patch[path])};
     }
     return {
       contentId:op.id,documentId:op.documentId,
-      parentId:op.parentId??null,documentName:op.documentName,previous
+      parentId:op.parentId??null,documentName:op.documentName,
+      documentType:op.before.type??null,
+      sourceKey:op.before.flags?.["hk-rpg"]?.sourceKey??null,
+      previous,expected
     };
   });
-  return {schema:1,world,systemVersion,createdAt,documents};
+  return {schema:2,world,systemVersion,createdAt,documents};
 }
 export function registerWorldContentBackups(){
   game.settings.register(NS,KEY,{
     name:"HKRPG — резервные записи полной синхронизации библиотеки",
-    hint:"До пяти подтверждённо сохранённых перед обновлением наборов предыдущих полей мира. Не включают создание или удаление документов.",
+    hint:"До пяти наборов предыдущих и ожидаемых полей мира. Формат 2 допускает консервативный откат; старый формат — только ручную сверку. Не является полной копией мира.",
     scope:"world",config:false,type:Array,default:[]
   });
 }

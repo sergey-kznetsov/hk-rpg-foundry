@@ -3,6 +3,8 @@ import {planLibrary,planEmbeddedLibrary} from "./library-sync.js";
 import {validateRegistry,checkSeedCoverage} from "./registry.js";
 import {persistWorldSyncBackup,worldSyncBackupPresent} from "./library-sync-backup.js";
 import {readPath,equal} from "./sync-plan.js";
+import {planWorldSyncRestore,restorePatchConfirmed} from "./library-sync-restore.js";
+import {WORLD_SYNC_BACKUP_KEY} from "./library-sync-backup.js";
 const names=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 const path="systems/hk-rpg/data/";
 let running=false;
@@ -76,4 +78,52 @@ export async function syncWorldContent({apply=false}={}){
     return report;
   }finally{running=false;}
 }
-Hooks.once("ready",()=>{game.hk=game.hk??{};game.hk.syncWorldContent=syncWorldContent;});
+function restoreSnapshot(){
+  const rows=snapshot().map(d=>({...d,documentId:d.raw._id,parentId:null}));
+  for(const row of rows.filter(d=>d.documentName==="Actor"))
+    for(const raw of row.raw.items??[])rows.push({documentName:"Item",documentId:raw._id,parentId:row.raw._id,raw});
+  return rows;
+}
+export async function restoreWorldContent({createdAt,apply=false}={}){
+  const context={gmId:game.user?.id,world:game.world?.id,systemVersion:game.system?.version};
+  if(!hasWorldSyncAuthority(context))return {blocked:"active-gm-required",updated:0};
+  if(running)throw Error("Синхронизация или восстановление уже выполняется.");
+  running=true;
+  try{
+    const history=game.settings.get("hk-rpg",WORLD_SYNC_BACKUP_KEY);
+    if(typeof createdAt!=="string"||!createdAt||!Array.isArray(history))
+      return {blocked:"explicit-backup-required",updated:0};
+    const matches=history.filter(b=>b?.createdAt===createdAt);
+    if(matches.length!==1)return {blocked:"missing-or-ambiguous-backup",updated:0};
+    const backup=matches[0];
+    const plan=planWorldSyncRestore(backup,restoreSnapshot(),context);
+    const report={dryRun:!apply,planned:plan.operations.length,updated:0,unchanged:plan.unchanged,
+      blocked:plan.blocked,conflicts:plan.conflicts,
+      changes:plan.operations.map(({before,...op})=>op)};
+    if(!apply||report.blocked||!report.planned)return report;
+    for(const op of plan.operations){
+      if(!hasWorldSyncAuthority(context)||!worldSyncBackupPresent(game.settings,backup)){
+        report.stopped=true;report.conflicts.push({documentId:op.documentId,reason:"authority-or-backup-changed"});break;
+      }
+      const doc=op.parentId?game.actors.get(op.parentId)?.items.get(op.documentId):
+        (op.documentName==="Actor"?game.actors:op.documentName==="Item"?game.items:null)?.get(op.documentId);
+      if(!doc||!equal(doc.toObject(true),op.before)){
+        report.conflicts.push({documentId:op.documentId,reason:"document-changed-during-restore"});continue;
+      }
+      try{
+        await doc.update(op.patch);
+        if(!restorePatchConfirmed(doc.toObject(true),op.checks)){
+          report.stopped=true;report.conflicts.push({documentId:op.documentId,reason:"restore-not-confirmed"});break;
+        }
+        report.updated++;
+      }catch(error){
+        report.stopped=true;report.conflicts.push({documentId:op.documentId,reason:"restore-write-uncertain",detail:String(error)});break;
+      }
+    }
+    console.log("HKRPG | world restore result",report);
+    return report;
+  }finally{running=false;}
+}
+Hooks.once("ready",()=>{
+  game.hk=game.hk??{};game.hk.syncWorldContent=syncWorldContent;game.hk.restoreWorldContent=restoreWorldContent;
+});

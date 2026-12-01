@@ -96,7 +96,7 @@ test("a field-level backup includes previous and previously absent fields, not c
     patch:{"system.attack.damageBase":4,"system.newField":9,"flags.hk-rpg.contentId":"weapon-0001"},
     before:{_id:"i1",system:{attack:{damageBase:2}},flags:{"hk-rpg":{}},privateNotes:"GM secret"}};
   const back=createWorldSyncBackup([op],{world:"w1",systemVersion:"0.4.41",createdAt:"now"});
-  assert.equal(back.schema,1);
+  assert.equal(back.schema,2);
   assert.deepEqual(back.documents[0].previous["system.attack.damageBase"],{exists:true,value:2});
   assert.deepEqual(back.documents[0].previous["system.newField"],{exists:false,value:null});
   assert.equal(back.documents[0].previous["flags.hk-rpg.contentId"].exists,false);
