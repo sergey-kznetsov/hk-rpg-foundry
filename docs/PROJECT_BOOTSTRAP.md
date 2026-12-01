@@ -1,5 +1,8 @@
 # Фарлум — точка входа для любого нового чата проекта
 
+**Контрольная точка 01.12.2026 — MP-03 FOUNDY_UI_PREFLIGHT_CANDIDATE / LIVE_TEST_NEXT.** В `main` добавлено GM-меню `Фарлум: проверка мира` (`module/ui/foundation-check.js`, подключено в `module/hk.js`): два действия только чтения — обезличенная сводка мира и план импорта. Не применяют миграций, не создают Item/Actor/папок. **12/12** Node-тестов нового UI PASS, плюс **12/12** тестов полного офлайн-резервирования PASS (всего 24/24 изолированных). [Сценарий проверки в интерфейсе Foundry 13](extensions/MP-03-Foundry-UI-Acceptance-2026-12-01.md). По решению владельца согласование параллельных миграций двух GM **не критерий выхода MP-03**, ответственность за совместную работу остаётся у GM; существующий локальный lock сохранён. Полная сборка и живой Foundry E2E пока NOT_RUN. MP-03 НЕ DONE; 459 Item / 281 одобренная иконка / MASTER_PLAN / Dice UI не изменялись.
+
+
 **Контрольная точка 01.12.2026 — MP-03 OFFLINE_BACKUP_TOOL_TESTED / FOUNDRY_LIVE_BLOCKED.** В `main` добавлены `scripts/world_userdata_backup.py`, `tests/world-userdata-backup.test.mjs` и [процедура полного офлайн-резервирования Foundry User Data](extensions/MP-03-Offline-Foundry-Backup-2026-12-01.md). 12/12 новых синтетических Node-регрессий PASS (Python 3.13.5, Node 22.16.0): backup/verify/restore с SHA-256, отказ от перезаписи, повреждений и небезопасных ZIP. Сам сервер Foundry, реальные миры, 2 клиента и полный `bash scripts/verify_local.sh --build` NOT_RUN/BLOCKED: Git checkout недоступен из-за DNS. Это не доказывает полноценный restore реального мира и не устраняет межклиентные гонки. Версия 0.4.98, MP-03 НЕ DONE; MASTER_PLAN, Dice UI и ассеты не менялись.
 
 
