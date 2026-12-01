@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 /* GM-only, one-time-per-legacy-icon upgrade with persisted rollback records. */
 import {planApprovedIconRepair} from "./approved-icon-plan.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
 const BASE="systems/hk-rpg/data/";
 const NS="hk-rpg";
 const BACKUPS="approvedIconBackups";
@@ -23,8 +24,9 @@ function unchanged(doc,op){
   return (doc.getFlag(NS,"syncBaseline")??null)===op.before.syncBaseline;
 }
 export async function syncApprovedIcons({apply=false,auto=false}={}){
-  if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
-    return {skipped:"not-active-gm",updated:0};
+  if(typeof apply!=="boolean")return {skipped:"invalid-apply",dryRun:true,updated:0};
+  const context=migrationContext(game);
+  if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
   running=true;
   try{
@@ -45,20 +47,38 @@ export async function syncApprovedIcons({apply=false,auto=false}={}){
       oldImg:o.before.img,oldSyncBaseline:o.before.syncBaseline,
       newImg:o.img
     }));
-    const history=Array.isArray(previous)?previous:[];
-    const next=[...history,{date:new Date().toISOString(),
-      systemVersion:game.system.version,world:game.world.id,entries}].slice(-10);
-    await game.settings.set(NS,BACKUPS,next);
+    const backup={date:new Date().toISOString(),
+      systemVersion:context.systemVersion,world:context.world,entries};
+    if(!migrationAuthorized(game,context))
+      throw Error("HKRPG: active GM or world changed before icon backup");
+    await persistMigrationHistory(game.settings,NS,BACKUPS,previous,backup,{limit:10});
     for(const op of plan.operations){
+      if(!migrationAuthorized(game,context)||!migrationBackupPresent(game.settings,NS,BACKUPS,backup)){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,reason:"migration-authority-or-backup-changed"});
+        break;
+      }
       const doc=liveItem(op);
       if(!unchanged(doc,op)){
         report.conflicts.push({id:op.id,documentId:op.documentId,
           parentId:op.parentId,reason:"document-changed-during-icon-sync"});
         continue;
       }
-      try{await doc.update(op.patch);report.updated++;}
-      catch(e){report.conflicts.push({id:op.id,documentId:op.documentId,
-        parentId:op.parentId,reason:"update-failed",detail:String(e)});}
+      try{
+        await doc.update(op.patch);
+        if(!migrationPatchConfirmed(doc,op.patch)){
+          report.stopped=true;
+          report.conflicts.push({id:op.id,documentId:op.documentId,
+            parentId:op.parentId,reason:"icon-update-not-confirmed"});
+          break;
+        }
+        report.updated++;
+      }catch(e){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,documentId:op.documentId,
+          parentId:op.parentId,reason:"update-uncertain",detail:String(e)});
+        break;
+      }
     }
     console.log("HKRPG | approved icon sync completed",report);
     if(report.updated)ui.notifications.info("HKRPG: восстановлены согласованные изображения: "+

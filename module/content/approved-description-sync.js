@@ -4,6 +4,7 @@
  */
 import {planApprovedDescriptionRestore} from "./approved-description-plan.js";
 import {readPath,equal} from "./sync-plan.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
 const BASE="systems/hk-rpg/data/",NS="hk-rpg",BACKUPS="approvedDescriptionBackups";
 let running=false;
 async function read(name){
@@ -38,8 +39,9 @@ export function registerApprovedDescriptionBackups(){
   });
 }
 export async function syncApprovedDescriptions({apply=false,auto=false}={}){
-  if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
-    return {skipped:"not-active-gm",updated:0};
+  if(typeof apply!=="boolean")return {skipped:"invalid-apply",dryRun:true,updated:0};
+  const context=migrationContext(game);
+  if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
   running=true;
   try{
@@ -76,10 +78,15 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
       newFields:Object.fromEntries(Object.entries(op.patch).filter(([path])=>path!=="flags.hk-rpg.syncBaseline"))
     }));
     // Persist the entire rollback snapshot before the first write.
-    const backup={world:game.world.id,systemVersion:game.system.version,
+    const backup={world:context.world,systemVersion:context.systemVersion,
       createdAt:new Date().toISOString(),entries};
-    await game.settings.set(NS,BACKUPS,[...history,backup].slice(-5));
+    if(!migrationAuthorized(game,context))
+      throw Error("HKRPG: active GM or world changed before description backup");
+    await persistMigrationHistory(game.settings,NS,BACKUPS,history,backup);
     for(const op of plan.operations){
+      if(!migrationAuthorized(game,context)||!migrationBackupPresent(game.settings,NS,BACKUPS,backup)){
+        report.stopped=true;report.conflicts.push({reason:"migration-authority-or-backup-changed",id:op.id});break;
+      }
       const live=liveItem(op);
       if(!unchanged(live,op)){
         report.conflicts.push({id:op.id,documentId:op.documentId,
@@ -88,17 +95,18 @@ export async function syncApprovedDescriptions({apply=false,auto=false}={}){
       }
       try{
         await live.update(op.patch);
-        const current=live.toObject(true);
-        for(const [path,value] of Object.entries(op.patch)){
-          if(path==="flags.hk-rpg.syncBaseline")continue;
-          const now=readPath(current,path);
-          if(!now.exists||!equal(now.value,value))
-            throw Error("source-field-write-not-persisted: "+path);
+        if(!migrationPatchConfirmed(live,op.patch)){
+          report.stopped=true;
+          report.conflicts.push({id:op.id,documentId:op.documentId,
+            parentId:op.parentId,reason:"description-update-not-confirmed"});
+          break;
         }
         report.updated++;
       }catch(error){
+        report.stopped=true;
         report.conflicts.push({id:op.id,documentId:op.documentId,
-          parentId:op.parentId,reason:"description-update-failed",detail:String(error)});
+          parentId:op.parentId,reason:"description-update-uncertain",detail:String(error)});
+        break;
       }
     }
     console.log("HKRPG | approved descriptions result",report);

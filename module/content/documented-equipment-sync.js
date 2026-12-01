@@ -3,6 +3,7 @@
  * successfully persisted before any update. Custom edits are never forced. */
 import {planDocumentedEquipmentUpgrade,backupDocumentedPatch} from "./documented-equipment-plan.js";
 import {validateRegistry,checkSeedCoverage} from "./registry.js";
+import {migrationContext,migrationAuthorized,migrationBackupPresent,persistMigrationHistory,migrationPatchConfirmed,migrationSnapshotMatches} from "./world-migration-guards.js";
 const NS="hk-rpg",KEY="documentedEquipmentBackups",BASE="systems/hk-rpg/data/";
 const FILES=["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"];
 let running=false;
@@ -21,7 +22,7 @@ function itemFor(op){
   if(op.parentId)return game.actors.get(op.parentId)?.items.get(op.documentId);
   return game.items.get(op.documentId);
 }
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const same=migrationSnapshotMatches;
 export function registerDocumentedEquipmentBackups(){
   game.settings.register(NS,KEY,{
     name:"HKRPG — резервные копии обновлений документной экипировки",
@@ -30,8 +31,9 @@ export function registerDocumentedEquipmentBackups(){
   });
 }
 export async function syncDocumentedEquipment({apply=false,auto=false}={}){
-  if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
-    return {skipped:"not-active-gm",updated:0};
+  if(typeof apply!=="boolean")return {skipped:"invalid-apply",dryRun:true,updated:0};
+  const context=migrationContext(game);
+  if(!context)return {skipped:"not-active-gm",updated:0};
   if(running)return {skipped:"already-running",updated:0};
   running=true;
   try{
@@ -56,20 +58,39 @@ export async function syncDocumentedEquipment({apply=false,auto=false}={}){
     // when the backup operation fails.
     const history=game.settings.get(NS,KEY);
     if(!Array.isArray(history))throw Error("HKRPG: неверный формат резервных копий.");
-    const backup={world:game.world.id,systemVersion:game.system.version,
+    const backup={world:context.world,systemVersion:context.systemVersion,
       createdAt:new Date().toISOString(),
       documents:plan.operations.map(backupDocumentedPatch)};
-    await game.settings.set(NS,KEY,[...history,backup].slice(-5));
+    if(!migrationAuthorized(game,context))
+      throw Error("HKRPG: active GM or world changed before documented equipment backup");
+    await persistMigrationHistory(game.settings,NS,KEY,history,backup);
     for(const op of plan.operations){
+      if(!migrationAuthorized(game,context)||!migrationBackupPresent(game.settings,NS,KEY,backup)){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,reason:"migration-authority-or-backup-changed"});
+        break;
+      }
       const live=itemFor(op);
       if(!live||!same(live.toObject(true),op.before)){
         report.conflicts.push({id:op.id,documentId:op.documentId,
           parentId:op.parentId??null,reason:"document-changed-during-sync"});
         continue;
       }
-      try{await live.update(op.patch);report.updated++;}
-      catch(error){report.conflicts.push({id:op.id,documentId:op.documentId,
-        parentId:op.parentId??null,reason:"update-failed",detail:String(error)});}
+      try{
+        await live.update(op.patch);
+        if(!migrationPatchConfirmed(live,op.patch)){
+          report.stopped=true;
+          report.conflicts.push({id:op.id,documentId:op.documentId,
+            parentId:op.parentId??null,reason:"equipment-update-not-confirmed"});
+          break;
+        }
+        report.updated++;
+      }catch(error){
+        report.stopped=true;
+        report.conflicts.push({id:op.id,documentId:op.documentId,
+          parentId:op.parentId??null,reason:"update-uncertain",detail:String(error)});
+        break;
+      }
     }
     console.log("HKRPG | documented equipment sync result",report);
     if(report.updated)ui.notifications.info("HKRPG: восстановлены документные описания и правила: "+

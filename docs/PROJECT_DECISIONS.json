@@ -5759,5 +5759,15 @@
     "foundryE2E": "BLOCKED",
     "lastReleasedVersion": "0.4.98",
     "isolatedIntegrationScenariosPassed": 20
+  },
+  "foundationAutomaticMigrationGuards20261201": {
+    "status": "AUTO_MIGRATION_GUARDS_CANDIDATE",
+    "scope": "three approved icon/description/equipment migrations: active GM, backup readback, each write confirmed, abort on uncertainty",
+    "report": "docs/extensions/MP-03-Auto-Migration-Guards-2026-12-01.md",
+    "newNodeTests": 9,
+    "isolatedHelpersPassed": 5,
+    "fullNodeSuite": "NOT_RUN",
+    "foundryE2E": "BLOCKED",
+    "lastReleasedVersion": "0.4.98"
   }
 }
