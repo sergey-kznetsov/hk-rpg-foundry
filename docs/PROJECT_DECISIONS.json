@@ -5,7 +5,27 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.75",
+  "releaseVersion": "0.4.76",
+  "ownerLatestUXDecision20261201": {
+    "date": "2026-12-01",
+    "status": "IMPLEMENTING_FIRST_PLAYABLE_SLICE_NOT_LIVE_VERIFIED",
+    "releaseCandidate": "0.4.76",
+    "ownerNow": [
+      "Build simpler in-Foundry character wizard",
+      "Show clear Item-to-character-to-turn behavior",
+      "Offer target-owned defense reaction to attack",
+      "Do not change any dice UI"
+    ],
+    "deferredToEvening": [
+      "Real Foundry 13 verification on copy of owner's home world",
+      "Work-guided E2E and wider content checking"
+    ],
+    "characterWizard": "Starter-size/main-trait/path/medium-start gear/charm/story preview with one Actor.create after confirmation; complex choices remain next tasks",
+    "equipment": "Read-only status labels + complete HUD lists; require equipped normal weapon; 116 manual charms still manual",
+    "incomingDefense": "Target-owner dodge/shield/none dialog, recorded d6 outcome, GM-authorized confirmation",
+    "diceUI": "UNCHANGED_BY_LATEST_OWNER_DECISION",
+    "liveFoundryE2E": "BLOCKED"
+  },
   "ownerUXRequirements20261201": {
     "status": "OWNER_REQUIREMENTS_RECORDED_NOT_IMPLEMENTED",
     "date": "2026-12-01",
@@ -32,7 +52,7 @@
       "acceptance": "Equip, remove, attack, react, resolve damage and inspect status/backup without a developer console"
     },
     "dice": {
-      "requirement": "Only game-required denominations are visible in HKRPG user interface",
+      "requirement": "SUPERSEDED by later owner instruction: do not change existing dice UI",
       "supportedByCheckedBaseRules": [
         "d6"
       ],
