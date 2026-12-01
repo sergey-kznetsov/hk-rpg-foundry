@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Фарлум — действующие решения владельца и неизменяемые границы",
-  "updatedOn": "2026-11-30",
+  "updatedOn": "2026-12-01",
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
@@ -4828,7 +4828,12 @@
         "status": "RELEASE_0.4.74_SUCCESS_538_TESTS_ZIP_PUBLISHED",
         "asOf": "2026-12-01",
         "source": "The Unofficial Hollow Knight RPG RUS v1.8 printed p. 27 (PDF p. 28)",
-        "sourceIds": ["trait-src-127", "trait-src-129", "trait-src-130", "trait-src-131"],
+        "sourceIds": [
+          "trait-src-127",
+          "trait-src-129",
+          "trait-src-130",
+          "trait-src-131"
+        ],
         "gameAPIs": [
           "game.hk.previewOuterLayerDefense(actor, context)",
           "game.hk.previewResilientStatus(actor, context)",
@@ -4897,5 +4902,87 @@
         "liveFoundry13E2E": "BLOCKED"
       }
     }
+  },
+  "ownerPartialItemCompletionOrder20261201": {
+    "decisionDate": "2026-12-01",
+    "status": "OWNER_APPROVED_ACTIVE_EXECUTION_PRIORITY",
+    "source": "Owner's explicit instruction to fix and begin this order",
+    "extension": "docs/extensions/MP-04-partial-418-owner-priority-2026-12-01.md",
+    "totalPartial": 418,
+    "stages": [
+      {
+        "order": 1,
+        "groups": [
+          {
+            "type": "trait",
+            "count": 131
+          },
+          {
+            "type": "path",
+            "count": 15
+          }
+        ],
+        "goal": "Character creation and accessible abilities"
+      },
+      {
+        "order": 2,
+        "groups": [
+          {
+            "type": "charm",
+            "count": 116
+          },
+          {
+            "type": "condition",
+            "count": 11
+          },
+          {
+            "type": "art",
+            "count": 11
+          },
+          {
+            "type": "spell",
+            "count": 10
+          }
+        ],
+        "goal": "Items, conditions and 21 techniques"
+      },
+      {
+        "order": 3,
+        "groups": [
+          {
+            "type": "consumable",
+            "count": 77
+          },
+          {
+            "type": "gear",
+            "count": 43
+          },
+          {
+            "type": "focus",
+            "count": 4
+          }
+        ],
+        "goal": "Consumables, gear and focus"
+      }
+    ],
+    "parallelVerification": [
+      {
+        "type": "weapon",
+        "count": 34
+      },
+      {
+        "type": "shield",
+        "count": 4
+      },
+      {
+        "type": "armor",
+        "count": 3
+      }
+    ],
+    "preserveMasterPlan": true,
+    "noBulkPromotion": true,
+    "unchangedDiceUi": true,
+    "preserveApprovedArt": true,
+    "liveFoundryE2E": "DEFERRED_UNTIL_EVENING"
   }
 }
