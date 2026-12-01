@@ -6,6 +6,7 @@
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
+import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
@@ -76,6 +77,7 @@ function uniqueActors(actors) {
 }
 
 const pendingDamage = new Set();
+const pendingActorDamage = new Set();
 const pendingTurnStamina = new Set();
 const pendingAttackStamina = new Set();
 const pendingGrapple = new Set();
@@ -234,10 +236,21 @@ export const HK = {
     if (!targetActor.isOwner && !game.user.isGM) return ui.notifications.warn("Нет прав изменять Сердца этой цели.");
     if(payload.restrictedTargetUuid&&payload.restrictedTargetUuid!==targetActor.uuid)return ui.notifications.warn("Этот бросок получил особый переброс против другой цели.");
     if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])return ui.notifications.warn("Урон из этой карточки уже применён.");
+    const lock=String(targetActor.uuid??"");
+    if(!lock)return ui.notifications.warn("У цели нет устойчивого UUID; урон не применён.");
+    if(pendingActorDamage.has(lock))return ui.notifications.warn("Этот жук уже получает урон; дождитесь завершения обработки предыдущей атаки.");
+    pendingActorDamage.add(lock);
+    try{
 
     const rawDamage = Math.max(0, n(payload.amount));
     const defenseCost=Math.max(0,Math.floor(n(payload.defenseCost)));
     if(defenseCost>n(targetActor.system?.pools?.stam?.value))return ui.notifications.warn("Недостаточно Выносливости для защиты.");
+    const requestedPool=payload.targetPool??"heart";
+    if(requestedPool!=="heart"&&!game.user?.isGM)
+      return ui.notifications.warn("Урон по отдельному запасу подтверждает Мастер.");
+    const beforePool=previewDamagePools(targetActor,{damage:0,defenseCost,requestedPool});
+    if(!beforePool.allowed)
+      return ui.notifications.warn("Урон не применён: "+beforePool.reason+". Требуется проверка Мастера.");
     const damageType = String(payload.damageType ?? "physical");
     const ignoreDR = Math.max(0, n(payload.ignoreDR));
     const sourceName = String(payload.sourceName ?? "атака");
@@ -259,29 +272,42 @@ export const HK = {
     }
     const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
     const {afterDR,finalDamage,absorbed}=resolveDamage({amount:rawDamage,dr:targetDR,successes:absorbSucc,absorption});
-    const hp = Math.max(0, n(targetActor.system?.pools?.heart?.value));
-    const update={"system.pools.heart.value":Math.max(0,hp-finalDamage)};
-    if(defenseCost){
-      const available=n(targetActor.system?.pools?.stam?.value);
-      if(available<defenseCost)return ui.notifications.warn("Выносливость изменилась во время защиты; урон не применён.");
-      update["system.pools.stam.value"]=available-defenseCost;
-    }
+    const plan=previewDamagePools(targetActor,{damage:finalDamage,defenseCost,requestedPool});
+    if(!plan.allowed||!sameDamagePoolSnapshot(beforePool,plan))
+      return ui.notifications.warn("Урон не применён: целевой запас или состояние изменились ("+
+        (plan.reason??"stale-pool-snapshot")+"). Повторите после проверки Мастера.");
+    if(payload.messageId&&targetActor.getFlag("hk-rpg","appliedDamage")?.[payload.messageId])
+      return ui.notifications.warn("Урон из этой карточки уже применён.");
+    const update={...plan.updates};
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     await targetActor.update(update);
 
     if (rawDamage>0 && degradeArmor && armor && modifiedArmorWear({armor:armor.system,damageType,attackSixes}).wear) {
       if (armor) {
         const dv = Math.max(0, n(armor.system?.defense?.durability?.value));
-        if (dv > 0) await armor.update({ "system.defense.durability.value": dv - 1 });
+        if(dv>0){
+          try{await armor.update({"system.defense.durability.value":dv-1});}
+          catch(error){
+            console.error("HKRPG | armor wear failed after stamped damage; GM must check durability",error);
+            ui.notifications.warn("Урон уже применён, но Прочность брони не удалось обновить. Проверьте вручную; не повторяйте урон.");
+          }
+        }
       }
     }
 
-    await ChatMessage.create({
+    const poolLabel={heart:"Сердца",stam:"Выносливость",soul:"Душа"}[plan.pool];
+    const criticalNote=plan.critical&&plan.next===0?
+      " По правилам жук у Врат Смерти/без сознания погибает при 0 Выносливости; статус подтверждает Мастер.":
+      plan.pool==="heart"&&plan.next===0&&finalDamage>0?
+      " Сердца достигли 0: решение о Вратах Смерти, потере сознания или смерти принимает Мастер.":"";
+    try{await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${finalDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); Сердца: ${hp} → ${Math.max(0, hp - finalDamage)}.</p></div>`
-    });
+      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${finalDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); ${poolLabel}: ${plan.previous} → ${plan.next}.${criticalNote}</p></div>`
+    });}catch(error){console.error("HKRPG | damage chat failed after saved Actor debit",error);}
 
-    return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption, finalDamage };
+    return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption,
+      finalDamage,targetPool:plan.pool,previous:plan.previous,next:plan.next };
+    }finally{pendingActorDamage.delete(lock);}
   },
 
   async applyAttackDamageToActors(targetActors, payload = {}) {
@@ -1245,6 +1271,7 @@ function exposeHKApi() {
     importNpcs: () => HKContentImporter.importNpcs(),
     recoverStamina: (actor, options) => HK.recoverStamina(actor, options),
     previewTurnStamina: (actor, options) => HK.previewTurnStamina(actor, options),
+    previewDamagePools: (actor, options={}) => previewDamagePools(actor,options),
     previewAttackTurnTax: (actor, options={}) => previewAttackTurnTax(actor,options.combat===undefined?game.combat:options.combat,options.sourceToken??null),
     focusSoul: (actor, options) => HK.focusSoul(actor, options),
     rest: (actor, options) => HK.rest(actor, options),
