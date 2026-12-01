@@ -156,7 +156,12 @@ test("dialog displays an optional checkbox and revalidates after selecting weapo
  assert(hk.includes('rangePenalty=longShotCheck.penalty;'));
  const v=hk.indexOf('if(requestedLongShot){');
  const mode=hk.indexOf('const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());');
- const spend=hk.indexOf('const spend = stamTax + invested;',v);
+ // Validate the requested Sling range before charging the tracked attack cost.
+ const spend=hk.indexOf('const spend=attackStaminaSpend({invested,turnTax:stamTax});',v);
+ const update=hk.indexOf('await actor.update(update);',spend);
+ assert(spend>v);
+ assert(update>spend);
+ assert(hk.includes('if(documented&&!sameAttackTurnTax(taxPreview,rechecked))'));
  assert(mode<v);
  assert(v<spend);
  assert(hk.includes("Выносливость не потрачена."));
