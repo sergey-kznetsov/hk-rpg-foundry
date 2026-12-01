@@ -28,6 +28,8 @@ import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter } from "./content/importer.js";
 import {openCharacterWizard} from "./ui/character-wizard.js";
+import {openIncomingDefense} from "./ui/incoming-defense.js";
+import {defenseReactionPreview,verifyDefenseRolls} from "./mechanics/defense-reactions.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import {previewWorldReadiness} from "./content/world-readiness.js";
@@ -310,6 +312,52 @@ export const HK = {
     return {...payload,amount:damage.amount,degradeArmor:remaining>0&&payload.degradeArmor,defenseCost:p.cost};
   },
 
+  // GM checks owner-authored reaction rolls from the same attack and target.
+  // No second roll, silent cost or automatic movement. On invalid data, fail
+  // closed rather than silently applying the attack.
+  async resolveRecordedDefense(targetActor,message,payload){
+    const candidates=Array.from(game.messages??[]).filter(m=>{
+      const f=m.getFlag?.("hk-rpg","defenseResponse");
+      return f?.attackMessageId===message.id&&f.targetUuid===targetActor.uuid;
+    });
+    if(!candidates.length)return {kind:"none"};
+    if(candidates.length!==1)return {kind:"invalid",reason:"multiple-replies"};
+    const answer=candidates[0],response=answer.getFlag("hk-rpg","defenseResponse");
+    const author=answer.author??game.users?.get?.(answer.user?.id??answer.user);
+    if(!author||!targetActor.testUserPermission?.(author,"OWNER"))
+      return {kind:"invalid",reason:"reply-not-owner"};
+    if(response.attackSuccesses!==payload.successes||
+       !Number.isSafeInteger(response.invested)||response.invested<0)
+      return {kind:"invalid",reason:"stale-attack-or-investment"};
+    const request={method:response.method,shieldId:response.shieldId,
+      invested:response.invested};
+    const p=defenseReactionPreview(targetActor,payload,request);
+    if(!p.allowed||p.cost!==response.cost||p.dice!==response.dice)
+      return {kind:"invalid",reason:"reaction-no-longer-available"};
+    if(p.cost>n(targetActor.system?.pools?.stam?.value))
+      return {kind:"invalid",reason:"stamina-changed"};
+    let successes=0;
+    if(response.method==="none"){
+      if(response.successes!==0||response.cost!==0||(answer.rolls?.length??0)!==0)
+       return {kind:"invalid",reason:"malformed-decline"};
+    }else{
+      if(answer.rolls?.[0]?.terms?.find?.(t=>Array.isArray(t?.results))?.results?.length!==p.dice)
+       return {kind:"invalid",reason:"wrong-dice-pool"};
+      const verified=verifyDefenseRolls(answer.rolls??[],response,p.rerolls);
+      if(verified===null||verified!==response.successes)
+       return {kind:"invalid",reason:"unverified-defense-roll"};
+      successes=verified;
+    }
+    const calculated=resolvedParryDamage({baseDamage:payload.baseDamage,
+      attackSuccesses:payload.successes,parrySuccesses:successes,
+      attackerInvestment:payload.invested,capBonus:payload.damageCapBonus,
+      cruel:response.method==="shield"&&payload.cruel===true,
+      defenderExtraStamina:response.method==="shield"?response.invested:0});
+    return {kind:"resolved",payload:{...payload,amount:calculated.amount,
+      degradeArmor:calculated.remaining>0&&payload.degradeArmor,
+      defenseCost:p.cost},successes,method:response.method};
+  },
+
   async handleChatDamageButton(button, message) {
     // One authoritative GM client; players may still roll attacks.
     if(!game.user.isGM || (game.users.activeGM && game.users.activeGM.id!==game.user.id))
@@ -350,7 +398,26 @@ export const HK = {
       }
       pendingDamage.add(lock);
       try{
-        const resolved=mode==="choose-parry"?await HK.resolveShieldParry(actor,payload):payload;
+        // Target-linked owner response wins over the old GM-only shield option.
+        const recorded=payload.targetUuid===actor.uuid?
+          await HK.resolveRecordedDefense(actor,message,payload):{kind:"none"};
+        if(recorded.kind==="invalid"){
+          ui.notifications.warn("HKRPG: ответ защиты требует проверки Мастера ("+recorded.reason+"). Урон не применён.");
+          continue;
+        }
+        let resolved;
+        if(recorded.kind==="resolved")resolved=recorded.payload;
+        else if(mode==="choose-parry")resolved=await HK.resolveShieldParry(actor,payload);
+        else{
+          if(payload.targetUuid===actor.uuid){
+            const confirm=await Dialog.confirm({
+             title:"HKRPG: реакция не получена",
+             content:"<p>Цель ещё не прислала защиту. Применить атаку без неё?</p><p>Отмена сохранит персонажа без изменений. Защиту можно отправить из карточки чата.</p>",
+             defaultYes:false});
+            if(!confirm)continue;
+          }
+          resolved=payload;
+        }
         if(!resolved||typeof resolved!=="object"||!Number.isFinite(resolved.amount))continue;
         results.push(await HK.applyAttackDamageToActor(actor,resolved));
       }
@@ -726,7 +793,7 @@ export const HK = {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid}}},
+      flags:{"hk-rpg":{attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackWeaponWeight:effective.weight}}},
       content: `<div class="hk-chat-card hk-attack-card">
         <h3>${esc(actor.name)} — атака: ${esc(weapon.name)}</h3>
         <p><b>Попадание:</b> ${succ} успех(ов). <b>Сырой урон до защиты цели:</b> ${rawDamage}.</p>
@@ -745,6 +812,7 @@ export const HK = {
         ${n(w.extraSelfImbalance)>0?`<p>Доп. Дисбаланс атакующего ${n(w.extraSelfImbalance)}; Дисбаланс цели ${n(w.targetImbalanceUnlessDodged)} без уклонения; Скорость цели и соседей −${n(w.nearbyNextTurnSpeedLoss)} на следующий ход (вручную).</p>`:""}
         <p class="hk-muted">База ${baseDamage}; доп. урон от успехов ${addDamage}/${addCap}; тип ${esc(damageType)}; игнор ПУ ${ignoreDR}; ${degradeArmor ? "шестёрок: "+attackSixes+"; обычная броня теряет 1 Прочность, Устойчивая к этому урону — только при двух шестёрках" : "шестёрок нет — броня не портится"}.</p>
         <div class="hk-chat-actions">
+          ${targetUuid?'<button type="button" class="hk-chat-defend">Защититься (владелец цели)</button>':""}
           <button type="button" class="hk-chat-apply-damage" data-mode="choose">Выбрать получателя на сцене</button>
           <button type="button" class="hk-chat-apply-damage" data-mode="choose-parry">Парировать щитом (выбрать цель)</button>
           ${targetButton}
@@ -941,6 +1009,16 @@ function bindDamageButtons(message,html){
      });
    }
   
+  for(const button of root?.querySelectorAll(".hk-chat-defend")??[]){
+    if(boundDamageButtons.has(button))continue;
+    boundDamageButtons.add(button);
+    button.addEventListener("click",async event=>{
+      event.preventDefault();
+      button.disabled=true;
+      try{await game.hk?.respondToAttackFromChat?.(message);}
+      finally{button.disabled=false;}
+    });
+  }
   for(const button of root?.querySelectorAll(".hk-chat-apply-damage")??[]){
     if(boundDamageButtons.has(button))continue;
     boundDamageButtons.add(button);
@@ -960,6 +1038,7 @@ function exposeHKApi() {
     content: HKContentImporter,
     importContent: () => HKContentImporter.importAll(),
     openCharacterWizard: () => openCharacterWizard(HK),
+    respondToAttackFromChat: (message, options={}) => openIncomingDefense(HK,message,options),
     previewImportContent: () => HKContentImporter.previewAll(),
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
