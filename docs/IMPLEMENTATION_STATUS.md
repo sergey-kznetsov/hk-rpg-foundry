@@ -1,5 +1,10 @@
 # Журнал реализации
 
+## 2026-12-01 — MP-06/07: аудит удобства и новое требование владельца (без релиза)
+
+**OWNER_REQUIREMENTS_RECORDED / NO_CODE_RELEASE / FOUNDRY_13_E2E_BLOCKED.** По запросу владельца повторно сверены [MP-06/MP-07](../MASTER_PLAN.md) с текущими `module/sheets/actor-sheet.js`, `templates/actor-bug-sheet.hbs`, `module/mechanics/effects.js`, `module/hk.js`, `module/ui/token-panel.js`, `module/content/library-sync-api.js`, `module/content/approved-description-sync.js` и источниковыми данными 0.4.75. Подтверждено: отдельного пошагового конструктора нет, текущий лист длинный и позволяет создавать пустые Item; автоматизация и синхронизация разделены на несколько API и авто-процедур с непонятным для обычного игрока жизненным циклом; все 116 источниковых амулетов имеют `manualResolution:true` и пустые `system.effects:[]`; HUD имеет искусственные ограничения количества выводимых действий; базовый dice engine использует только `d6`, Lands Beyond требует отдельного представления таблиц `d66` двумя `d6`. Требования владельца к простому пошаговому созданию, понятной связности `Item → Actor → экипировка → действие/бой` и интерфейсу **только реально используемых костей** зафиксированы в [дополнении MP-06/07](extensions/MP-06-07-player-ux-equipment-d6-2026-12-01.md) и `PROJECT_DECISIONS.json`. Это **требования, не реализованные функции**; базовый MP-1.0 и числовые/контентные данные не изменены. Существующий релиз 0.4.75, 546/546 CI и 418 PARTIAL сохраняются; Foundry 13 E2E ещё BLOCKED.
+
+
 ## 2026-12-01 — MP-03/04: 0.4.75 RELEASED, безопасная проверка скрытых проблем provenance
 
 **CI_SUCCESS_546_OF_546 / FOUNDRY_13_E2E_BLOCKED.** [GitHub Actions #46601911840](https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46601911840) SUCCESS — **546/546 тестов**, аудит **459 Item** (41 DATA_READY, 418 PARTIAL), **0 структурных ошибок / 15 неразрешённых вопросов книги**, 281 прежняя утверждённая иконка неизменна. Проверенный ZIP `dist/hk-rpg-0.4.75.zip` содержит **351 файл / 13 662 545 байт**, опубликован в main [коммитом 551c3a4](https://github.com/sergey-kznetsov/hk-rpg-foundry/commit/551c3a4df5c35ac1c429f74ccb6747db1f42348f).
