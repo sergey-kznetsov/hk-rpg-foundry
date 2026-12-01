@@ -6,6 +6,34 @@
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
   "releaseVersion": "0.4.96",
+  "ownerEquipmentDamageFindingsAudit20261201": {
+    "date": "2026-12-01",
+    "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
+    "canonical": "MASTER_PLAN.md — обязательный аудит снаряжения, урона и Находок (MP-03/04/07/10/11)",
+    "masterPlanCommit": "dac52033fd81365737d82ae95770e2013f470c06",
+    "required": [
+      "Weapon/shield upgrade tiers, prerequisites, Geo and Pale Ore consumption",
+      "Modification compatibility and derived properties",
+      "Equipment magical effects",
+      "Separate damage category, subtype, resource, timing and exceptions",
+      "Resistance and vulnerability",
+      "Delayed damage, poison doses and duration",
+      "Armor durability, weapon wear and repair",
+      "Findings and permanent maximum resource increases"
+    ],
+    "npcMonsterSheet": "Standard editable NPC/Monster sheet only; separate monster builder explicitly rejected by owner; narrative and tactics remain GM decisions",
+    "acceptance": "Compare current implementation and tests with RUS v1.8, exact pages and numerical cases in master plan; resolve only source-confirmed rules, missing/ambiguous remain PARTIAL/MANUAL; Foundry 13 live verification required before DONE",
+    "preserve": [
+      "Current MP-04/07 execution order",
+      "MP-1.0 foundation",
+      "Dice UI",
+      "Approved art",
+      "Existing world data and current resources"
+    ],
+    "codeChanged": false,
+    "testsRun": false,
+    "liveFoundryE2E": "BLOCKED"
+  },
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
