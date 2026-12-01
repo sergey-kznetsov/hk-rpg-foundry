@@ -137,7 +137,7 @@ test("real source-backed GM preview yields local report without logging or docum
   const result=await previewWorldReadiness({localConflicts:true});
   assert.equal(result.localOnly,true);assert.equal(result.writeOperations,0);
   assert(result.counts.blockers>=1);assert.equal(logs,0);assert.equal(writes,0);
-  assert.throws(()=>previewWorldReadiness({summaryOnly:true,localConflicts:true}),/conflicting readiness/);
+  await assert.rejects(previewWorldReadiness({summaryOnly:true,localConflicts:true}),/conflicting readiness/);
   globalThis.game.user={id:"player",isGM:false};
   globalThis.fetch=async()=>{throw Error("unauthorized source access");};
   assert.equal((await previewWorldReadiness({localConflicts:true})).skipped,"not-active-gm");
