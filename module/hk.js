@@ -15,6 +15,7 @@ import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTo
 import { gripDamageBonus, shieldIgnored, boomerangReturns, whipParryPenalty, reachGrapplePowPenalty } from "./mechanics/special-weapons.js";
 import { planRest, restFoodMinimum } from "./mechanics/rest.js";
 import { inspectTraitSelections } from "./mechanics/trait-selection.js";
+import { initiativeTraitDice } from "./mechanics/attribute-traits.js";
 import { isStandaloneTechnique } from "./mechanics/technique-kind.js";
 import {previewFoodUse,foodUseInActiveCombat} from "./mechanics/source-consumables.js";
 import {previewFocusAttunement} from "./mechanics/focus-rules.js";
@@ -544,9 +545,10 @@ export const HK = {
 
   async rollInitiative(actor,{sourceToken=null}={}){
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
-    const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace")));
+    const traitDice=initiativeTraitDice(actor);
+    const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace"))+traitDice);
     const bonus=weaponInitiativeBonus(actor.items),speaker=ChatMessage.getSpeaker({actor});
-    const {roll}=await HK.rollPool({dice,speaker,flavor:"Инициатива: Грация "+dice+"d6 (сумма, не успехи)"});
+    const {roll}=await HK.rollPool({dice,speaker,flavor:"Инициатива: "+dice+"d6 (черты "+traitDice+"; сумма, не успехи)"});
     const values=HK._resultsFromRoll(roll).slice();
     if(HK.effectiveStatHalf(actor,"grace")&&values.length){
       const idx=lowestDieIndex(values),rr=await(new Roll("1d6")).evaluate();

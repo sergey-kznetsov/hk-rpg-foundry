@@ -100,7 +100,7 @@
         {{#if traitCanConfirmParent}}<div class="row"><label>Мастер подтвердил допустимость выбранного родителя</label><input type="checkbox" name="system.traitSelection.parentConfirmed" {{checked system.traitSelection.parentConfirmed}}/></div>{{/if}}
       {{/if}}
       {{#if traitVariantOptions.length}}<div class="row"><label>Вариант</label><select name="system.traitSelection.variant"><option value="">Не выбран</option>{{#each traitVariantOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>{{/if}}
-      {{#if system.traitSpec.choiceLabel}}<div class="row"><label>{{system.traitSpec.choiceLabel}}</label><input name="system.traitSelection.choice" value="{{system.traitSelection.choice}}"/></div>{{/if}}
+      {{#if system.traitSpec.choiceLabel}}<div class="row"><label>{{system.traitSpec.choiceLabel}}</label>{{#if traitChoiceOptions.length}}<select name="system.traitSelection.choice"><option value="">Не выбран</option>{{#each traitChoiceOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select>{{else}}<input name="system.traitSelection.choice" value="{{system.traitSelection.choice}}"/>{{/if}}</div>{{/if}}
       {{#if system.traitSpec.socialChoice}}<div class="row"><label>Выбор социального бонуса</label><select name="system.traitSelection.social"><option value="">Не выбран / вручную</option>{{#each traitSocialOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div><p class="hk-muted">При вручную заполненных Жути/Привлекательности бонус не дублируется.</p>{{/if}}
     {{/if}}
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}

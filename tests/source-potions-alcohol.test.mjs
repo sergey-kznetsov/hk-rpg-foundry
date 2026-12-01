@@ -110,14 +110,14 @@ test("potion and alcohol entries preserve content IDs and stay PARTIAL with appr
    assert.equal(row.seed,"items-core",row.id);
  }
 });
-test("current registry audited coverage is 41 ready, 373 partial, 158 index, none DONE",()=>{
- assert.equal(registry.records.length,572);
+test("current registry audited coverage is 41 ready, 385 partial, 158 index, none DONE",()=>{
+ assert.equal(registry.records.length,584);
  assert.equal(registry.records.filter(r=>r.state==="DATA_READY").length,41);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,373);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,385);
  assert.equal(registry.records.filter(r=>r.state==="INDEX_ONLY").length,158);
  assert.equal(registry.records.filter(r=>r.state==="DONE").length,0);
  const items=[...Object.values(data.items).flat(),...Object.values(load("rules-core").items).flat()];
- assert.equal(items.filter(x=>typeof x==="object").length,374);
+ assert.equal(items.filter(x=>typeof x==="object").length,386);
  assert.equal(items.filter(x=>typeof x==="string").length,0);
 });
 test("potion sheet shows source effect/overdose and warns that use is GM-only",()=>{

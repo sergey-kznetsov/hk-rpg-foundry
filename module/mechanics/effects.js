@@ -8,6 +8,7 @@
 import { hungerState, satietyRules } from "./rest.js";
 import { traitHunger, traitCombatModifiers } from "./trait-rules.js";
 import { inspectTraitSelections } from "./trait-selection.js";
+import { attributeTraitBase } from "./attribute-traits.js";
 
 const ALWAYS_ON_TYPES = new Set(["trait", "path", "condition"]);
 const EQUIPPED_FIELD_BY_TYPE = {
@@ -151,6 +152,7 @@ export function damageAfterAbsorption(damage, absorption) {
 export function calculateEffectiveSystem(actor) {
   const system = actor.system ?? {};
   const traitSelections=inspectTraitSelections(actor);
+  const attributeTraits=attributeTraitBase(actor);
   const effects = collectItemEffects(actor,traitSelections);
   const hunger = hungerState(system.pools?.satiety?.value);
   if(hunger.statPenalty)for(const key of STAT_KEYS)effects.push({key:`stats.${key}.value`,mode:"add",value:hunger.statPenalty,label:"Голод",sourceType:"hunger"});
@@ -160,11 +162,12 @@ export function calculateEffectiveSystem(actor) {
     pools: {},
     meta: {},
     traitSelections,
+    attributeTraits,
     effects
   };
 
   for (const key of STAT_KEYS) {
-    const base = system.stats?.[key] ?? {};
+    const base = attributeTraits.stats[key] ?? system.stats?.[key] ?? {};
     effective.stats[key] = normalizeStat(
       applyNumberEffects(n(base.value), effects, `stats.${key}.value`),
       applyNumberEffects(n(base.half), effects, `stats.${key}.half`)
@@ -190,7 +193,8 @@ export function calculateEffectiveSystem(actor) {
   const conditional=traitCombatModifiers(actor.items,{heart:system.pools?.heart?.value,heartMax:effective.pools.heart.max});
   if(conditional.speed)effects.push({key:"meta.speed",mode:"add",value:conditional.speed,label:"Подлый: Скорость",sourceType:"trait"});
   for (const key of META_KEYS) {
-    effective.meta[key] = applyNumberEffects(n(system.meta?.[key]), effects, `meta.${key}`);
+    const base=key==="speed"&&attributeTraits.speed!==null?attributeTraits.speed:system.meta?.[key];
+    effective.meta[key] = applyNumberEffects(n(base), effects, `meta.${key}`);
   }
 
   if(traitSelections.hungerComplete){

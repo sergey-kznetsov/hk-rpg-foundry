@@ -25,6 +25,8 @@ class HKBaseItemSheet extends ItemSheet {
       data.hasTraitSpec=!!spec.sourceId;
       data.traitUnprinted=spec.costMode==="unprinted";
       data.traitVariant=spec.costMode==="variant";
+      data.traitChoiceOptions=(spec.choiceOptions??[]).map(value=>({value,selected:value===selection.choice}));
+      if(selection.choice&&data.traitChoiceOptions.length&&!data.traitChoiceOptions.some(o=>o.selected))data.traitChoiceOptions.push({value:selection.choice,selected:true});
       data.traitVariantOptions=(spec.variants??[]).map(v=>({value:v.name,label:v.name+(Number.isFinite(v.hunger)?" ("+v.hunger+" Голода)":Number.isFinite(v.additionalHunger)?" (+"+v.additionalHunger+" к базе)":""),selected:v.name===selection.variant}));
       data.traitSocialOptions=[{value:"fright",label:"Жуть +0,5"},{value:"appeal",label:"Привлекательность +0,5"},...(spec.socialChoice==="bothAllowed"?[{value:"both",label:"Оба +0,5"}]:[])].map(v=>({...v,selected:v.value===selection.social}));
       data.traitHasParent=!!(spec.requiresParent||spec.selfSubtrait||spec.optionalParentRule||spec.optionalParentIds?.length);

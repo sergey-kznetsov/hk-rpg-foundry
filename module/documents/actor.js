@@ -63,7 +63,7 @@ export class HKActor extends Actor {
     const shell = n(s.effective?.stats?.shell?.value ?? s.stats?.shell?.value);
     const insight = n(s.effective?.stats?.insight?.value ?? s.stats?.insight?.value);
 
-    const carry = Math.floor(rawPow);
+    const carry = Math.floor(rawPow)+s.effective.attributeTraits.carryBonus;
     const carriedWeight = this.items.reduce((total, item) => total + carriedItemWeight(item,sizeKey(s)), 0);
     const hardLoad = Math.max(0, carry * 2);
     const { state: encumbrance, penalty: encumbrancePenalty, surcharge: staminaSurcharge } = encumbranceFor(carry, carriedWeight);
@@ -129,6 +129,8 @@ export class HKActor extends Actor {
       techSlots: s.derived.techSlots,
       carriedWeight,
       carry,
+      carryBonus:s.effective.attributeTraits.carryBonus,
+      bodyWeightBonus:s.effective.attributeTraits.bodyWeightBonus,
       hardLoad,
       encumbrance,
       encumbrancePenalty,
@@ -142,7 +144,7 @@ export class HKActor extends Actor {
       marksUsed: equippedMarks,
       marksMax,
       marksFree: Math.max(0, marksMax - equippedMarks),
-      warnings: [...buildWarnings({ system: s, traitCount: mainCount, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance }),...traitSelectionWarnings(selection)]
+      warnings: [...buildWarnings({ system: s, traitCount: mainCount, hunger, hungerMax, usedMarks: equippedMarks, marksMax, usedTechSlots, techSlots: s.derived.techSlots, carriedWeight, carry, hardLoad, encumbrance }),...traitSelectionWarnings(selection),...s.effective.attributeTraits.warnings]
     };
 
     s.derived.encumbrancePenalty = encumbrancePenalty;

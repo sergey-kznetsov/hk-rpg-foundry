@@ -52,7 +52,7 @@ assert.equal(c.itemDescriptionContract?.allItemFields?.allItemsNotOnlyIllustrate
 assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
-assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,374);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,386);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,281);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
 assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -79,7 +79,7 @@ assert(existsSync(new URL("../.github/workflows/release.yml",import.meta.url)));
 assert(text(".github/workflows/release.yml").includes("system.json"),"only release version changes trigger Actions");
 for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"])
  assert(!existsSync(new URL("../"+p,import.meta.url)),"legacy broad Actions workflow must stay disabled: "+p);
-assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,374);
+assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,386);
 assert(existsSync(new URL("../scripts/verify_local.sh",import.meta.url)));
 assert.equal(c.visualStyle.quickApprovalWorkflow.noExtraApprovalForTechnicalPublication,true);
 assert.equal(c.visualStyle.quickApprovalWorkflow.briefChat,true);

@@ -23,7 +23,7 @@ test("source registry indexes all 20 new entries as PARTIAL without invented ima
  const mods=registry.records.filter(r=>r.id.startsWith("weapon-mod-")||r.id.startsWith("weapon-upgrade-"));
  assert.equal(mods.length,20);
  assert(mods.every(x=>x.state==="PARTIAL"&&x.assets.length===0&&x.locator.includes("с. 9")));
- assert.equal(registry.records.length,572);
+ assert.equal(registry.records.length,584);
  assert.deepEqual(validateRegistry(registry).errors,[]);
  const seeds=Object.fromEntries(["items-core","rules-core","actors-npcs","actors-creatures","manual-actors-core"]
   .map(name=>[name,load("data/"+name+".json")]));
