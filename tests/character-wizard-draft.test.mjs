@@ -191,3 +191,20 @@ test("seven traits remain the book's upper limit, not a mandatory number",()=>{
  const hk=read("module/hk.js");
  assert(hk.includes('game.settings.register("hk-rpg","wizardStartMode"'));
 });
+
+test("owner may tighten the campaign's initial seven-trait book ceiling to five",()=>{
+ const traits=catalog.filter(i=>i.type==="trait"&&i.system.traitSpec?.requiresParent!==true).slice(0,6);
+ assert.equal(traits.length,6);
+ const draft={...base(),startMode:"campaign",traitLimit:5,charms:[],secondary:null,
+  skipSecondary:true,traits:traits.map(t=>t.id)};
+ const result=wizardDraftPreview(draft,templates,catalog);
+ assert.equal(result.traitLimit,5);
+ assert(result.errors.some(e=>e.includes("не более 5 основных черт")));
+ draft.traitLimit=8;
+ assert(wizardDraftPreview(draft,templates,catalog).errors.some(e=>e.includes("от 1 до 7")));
+ draft.traitLimit=7;draft.startMode="book-medium";draft.charms=[one.id];draft.secondary=armor.id;draft.skipSecondary=false;
+ assert.equal(wizardDraftPreview(draft,templates,catalog).traitLimit,7);
+ const hk=read("module/hk.js");
+ assert.match(hk,/game.settings.register\("hk-rpg","wizardCampaignTraitLimit"/);
+ assert.match(read("module/ui/character-wizard.js"),/Лимит этой кампании/);
+});
