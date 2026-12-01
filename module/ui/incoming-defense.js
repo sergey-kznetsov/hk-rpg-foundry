@@ -43,6 +43,7 @@ export async function openAttackReactionMenu(HK,message){
    '<option value="defense">Защита — выбрать способ</option>'+
    '<option value="dodge">Уклонение</option>'+
    '<option value="shield">Парирование щитом</option>'+
+   '<option value="weapon">Парирование оружием</option>'+
    '<option value="none">Не защищаться</option>'+
    '<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>'+
    '</select></div>'+
@@ -55,7 +56,7 @@ export async function openAttackReactionMenu(HK,message){
   }
  });
  if(!picked||!Number.isSafeInteger(picked.index)||picked.index<0||
-  picked.index>=tokens.length||!["defense","dodge","shield","none","attack"].includes(picked.method))
+  picked.index>=tokens.length||!["defense","dodge","shield","weapon","none","attack"].includes(picked.method))
   return null;
  const token=tokens[picked.index];
  if(!token.actor?.isOwner||mustUseGM(token.actor)||
@@ -96,7 +97,7 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   ui.notifications.warn("Выбранная реакция недоступна этому жуку. Выберите другой способ.");
   return null;
  }
- const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:""))+'"'+
+ const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:"")+(m.weaponId?":"+m.weaponId:""))+'"'+
   (preferredMethod===m.value?" selected":"")+'>'+
    escape(m.label+(m.cost? " · "+m.cost+" Выносливость · "+m.dice+"к6":""))+'</option>').join("");
   let answer=null;
@@ -115,8 +116,9 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
    callback:html=>{
     const selected=String(html.find("#hkDefenseAction").val()??"none");
     const invested=Number(html.find("#hkDefenseInvest").val());
-    const [method,shieldId]=selected.split(":");
-    answer={method,shieldId,invested};
+    const [method,equipmentId]=selected.split(":");
+    answer={method,shieldId:method==="shield"?equipmentId:undefined,
+     weaponId:method==="weapon"?equipmentId:undefined,invested};
    }
   });
   if(!answer)return null;
@@ -145,11 +147,12 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   const successes=final.filter(v=>v>=5).length;
   const response={attackMessageId:message.id,targetUuid:actor.uuid,method:answer.method,
    shieldId:answer.method==="shield"?answer.shieldId:null,
+   weaponId:answer.method==="weapon"?answer.weaponId:null,
    invested:answer.method==="none"?0:answer.invested,
    cost:plan.cost,dice:plan.dice,rerollIndices,successes,
    attackSuccesses:attack.successes};
   const content='<div class="hk-chat-card"><h3>Защита: '+escape(actor.name)+'</h3>'+
-   '<p>'+escape(answer.method==="none"?"Отказывается от реакции":answer.method==="dodge"?"Уклонение":"Парирование щитом")+
+   '<p>'+escape(answer.method==="none"?"Отказывается от реакции":answer.method==="dodge"?"Уклонение":answer.method==="weapon"?"Парирование оружием":"Парирование щитом")+
    '. Защита '+successes+' успех(ов) против '+attack.successes+' успехов атаки.</p>'+
    '<p>Выносливость к списанию при подтверждении Мастером: '+plan.cost+
    '. Урон и состояние пока не изменены.</p>'+
