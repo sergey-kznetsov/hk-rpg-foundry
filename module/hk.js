@@ -27,6 +27,7 @@ import { HKItem } from "./documents/item.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter } from "./content/importer.js";
+import {openCharacterWizard} from "./ui/character-wizard.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
 import {previewWorldReadiness} from "./content/world-readiness.js";
@@ -957,6 +958,7 @@ function exposeHKApi() {
     HK,
     content: HKContentImporter,
     importContent: () => HKContentImporter.importAll(),
+    openCharacterWizard: () => openCharacterWizard(HK),
     previewImportContent: () => HKContentImporter.previewAll(),
     organizeContent: () => HKContentImporter.organizeContent(),
     importItems: () => HKContentImporter.importItems(),
