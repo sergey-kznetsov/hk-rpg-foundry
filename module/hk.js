@@ -37,6 +37,7 @@ import {previewFocusAttunement} from "./mechanics/focus-rules.js";
 import { HKActor } from "./documents/actor.js";
 import { HKItem } from "./documents/item.js";
 import { HKCombat } from "./documents/combat.js";
+import { HKCombatant } from "./documents/combatant.js";
 import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
@@ -1505,6 +1506,7 @@ Hooks.once("init", () => {
   CONFIG.Item.documentClass = HKItem;
   // Native Combat Tracker initiative button must use the HK d6 sum.
   CONFIG.Combat.documentClass = HKCombat;
+  CONFIG.Combatant.documentClass = HKCombatant;
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("hk-rpg", HKBugSheet, { types: ["bug"], makeDefault: true });
   Items.unregisterSheet("core", ItemSheet);
