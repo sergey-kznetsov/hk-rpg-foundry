@@ -70,3 +70,18 @@ test("GM-only UI has separate explicit overwrite; existing initiative roll and d
  assert.match(ui,/Переброс группы/);
  assert.match(ui,/overwrite:true/);
 });
+
+test("MP03 native mouse box-selection refreshes group action and keeps it above inventory",()=>{
+ const ui=readFileSync(new URL("../module/ui/token-panel.js",import.meta.url),"utf8");
+ assert.match(ui,/function groupButtons\(count\)/);
+ assert.match(ui,/groupInitiativeVisible=game\.user\?\.isGM===true&&controlled\.length>=2/);
+ assert.match(ui,/if\(!selected\)\{\s*if\(!groupInitiativeVisible\)return;[\s\S]*?bindGroupButtons\(html\)/);
+ assert.match(ui,/\$\{groupInitiativeVisible\?groupButtons\(controlled\.length\):""\}/);
+ assert.match(ui,/queueMicrotask\(\(\)=>\{/);
+ assert.match(ui,/Hooks\.on\("controlToken", refreshAfterSelection\)/);
+ assert.match(ui,/Hooks\.on\("deleteToken", refreshAfterSelection\)/);
+ assert.match(ui,/hk-panel-group-initiative/);
+ assert.match(ui,/hk-panel-group-init-overwrite/);
+ assert.match(ui,/HK\.rollSelectedInitiatives\(\{overwrite:false\}\)/);
+ assert.match(ui,/HK\.rollSelectedInitiatives\(\{overwrite:true\}\)/);
+});
