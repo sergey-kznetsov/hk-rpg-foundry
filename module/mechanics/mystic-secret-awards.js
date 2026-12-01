@@ -14,7 +14,6 @@ const nat=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const trimmed=v=>String(v??"").trim();
 const bookById=id=>BOOK.find(x=>x.id===id)||null;
 const nameKey=name=>"spell:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:"+name;
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const embedded= (actor,item)=>Array.from(actor?.items??[]).some(i=>i===item);
 
 export function isBookBloomPath(path){
