@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.88",
+  "releaseVersion": "0.4.89",
   "ownerAutomationScopeAndCombatAudit20261201": {
     "date": "2026-12-01",
     "status": "OWNER_REQUIREMENTS_RECORDED_AUDIT_PENDING",
@@ -5339,10 +5339,10 @@
       "releaseCommit": "8d3e710c2ce1aa09a312be1c7632e2f2d599d59b"
     },
     "ninthExecutedTranche": {
-      "candidateVersion": "0.4.88",
-      "status": "CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "candidateVersion": "0.4.89",
+      "status": "CORRECTED_TEST_CI_PENDING_E2E_BLOCKED",
       "source": "The Unofficial Hollow Knight RPG RUS v1.8, printed pp. 35, 57-59, 67",
-      "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.88-2026-12-01.md",
+      "technicalReport": "docs/extensions/MP-07-Spell-Long-Shot-0.4.89-2026-12-01.md",
       "scope": "read-only player-visible preview of Sling Long Shot doubling for source Bloom Charge mystery, 1-2 Target tokens",
       "implemented": [
         "source-verified Bloom Charge spell & Sling/Bloom Paths",
@@ -5362,7 +5362,16 @@
       "diceUiUnchanged": true,
       "liveFoundryE2E": "DEFERRED_TO_EVENING",
       "verification": "PENDING",
-      "releaseZip": "PENDING"
+      "releaseZip": "PENDING",
+      "failedCandidate": {
+        "version": "0.4.88",
+        "status": "CI_FAILED_NO_RELEASE_ZIP",
+        "run": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46630167514",
+        "tests": 708,
+        "pass": 707,
+        "fail": 1,
+        "issue": "test asserted Russian wording 'встречной проверк' against correct source wording 'встречная проверка'"
+      }
     }
   }
 }
