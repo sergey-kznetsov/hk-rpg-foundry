@@ -59,18 +59,18 @@ function stepBody(draft,templates,items,step,search){
  if(step===1){
   return '<p>'+esc(explain.trait)+'</p><p><b>Выбрано основных черт: '+preview.traitCount+
    '/7. Голод: '+preview.hunger+' / '+preview.maxHunger+'.</b></p>'+
-   '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label>'+
+   '<label>Найти черту<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'" placeholder="Название или описание"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"trait",["trait"],search[step])+
    '<p class="hk-wz-note">Сложные черты не скрыты из книги, но пока не предлагаются мастером автоматически: нужны варианты, подтверждённые затраты Голода и родительские подчёрты.</p>';
  }
  if(step===2){
   return '<p>'+esc(explain.path)+'</p>'+
-   '<label>Найти Путь<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label>'+
+   '<label>Найти Путь<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"path",["path"],search[step]);
  }
  if(step===3){
   return '<p>'+esc(explain.primary)+'</p>'+
-   '<h3>1. Оружие или фокусировка</h3><label>Поиск<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label>'+
+   '<h3>1. Оружие или фокусировка</h3><label>Поиск<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"primary",["weapon","focus"],search[step])+
    '<h3>2. Броня или щит</h3><p>'+esc(explain.secondary)+'</p>'+
    itemList(items,draft,"secondary",["armor","shield"],search[step])+
@@ -78,7 +78,7 @@ function stepBody(draft,templates,items,step,search){
  }
  if(step===4){
   return '<p>'+esc(explain.charm)+'</p><p><b>Занято Меток: '+preview.marksUsed+' / '+preview.marks+'.</b></p>'+
-   '<label>Найти амулет<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label>'+
+   '<label>Найти амулет<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"charm",["charm"],search[step])+
    '<p class="hk-wz-note">Неизвестная в книге редкость не считается Обычной по умолчанию. Такие амулеты можно добавить после решения Мастера.</p>';
  }
@@ -114,7 +114,7 @@ export async function openCharacterWizard(HK){
   const preview=wizardDraftPreview(draft,templates,catalog);
   return '<div class="hk-wz-top"><b>Шаг '+(step+1)+' из '+steps.length+': '+esc(steps[step][0])+
    '</b><span>'+esc(steps[step][1])+'</span></div>'+
-   '<div class="hk-wz-content">'+stepBody(draft,templates,catalog,step,search[step])+'</div>'+
+   '<div class="hk-wz-content">'+stepBody(draft,templates,catalog,step,search)+'</div>'+
    '<div class="hk-wz-nav"><button type="button" class="hk-wz-back"'+(!step?' disabled':'')+'>Назад</button>'+
    '<button type="button" class="'+(step===steps.length-1?"hk-wz-create":"hk-wz-next")+'"'+
    ((step===steps.length-1&&!preview.valid)||creating?' disabled':'')+'>'+
@@ -131,9 +131,10 @@ export async function openCharacterWizard(HK){
    });
    html.on("input",".hk-wz-search",event=>{
     search[step]=event.currentTarget.value;
-    // Wait until the player presses Enter or chooses to refresh results.
+    // Explicit refresh avoids replacing a selected option on blur.
    });
-   html.on("change",".hk-wz-search",redraw);
+   html.on("keydown",".hk-wz-search",event=>{if(event.key==="Enter"){event.preventDefault();redraw();}});
+   html.on("click",".hk-wz-refresh",redraw);
    html.on("click",".hk-wz-pick",event=>{
     const {group,id}=event.currentTarget.dataset;
     if(!catalog.some(item=>item.id===id))return;
