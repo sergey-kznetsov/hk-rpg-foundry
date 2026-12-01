@@ -13,6 +13,8 @@ import {openPathAdvancement} from "../ui/path-advancement-ui.js";
 import {openMinorAdvancement} from "../ui/path-minor-advancement-ui.js";
 import {pathPoolContribution} from "../mechanics/path-advancement.js";
 import {minorAdvancementState,describeMinorAward} from "../mechanics/path-minor-advancements.js";
+import {nightmareFlameState} from "../mechanics/mystic-path-passives.js";
+import {toggleNightmareFlame} from "../ui/nightmare-flame-ui.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -32,6 +34,7 @@ export class HKBugSheet extends ActorSheet {
     data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
+    data.canControlMysticFlame = this.actor.isOwner === true;
     data.weapons = byType("weapon");
     data.armors = byType("armor");
     data.conditions = byType("condition");
@@ -42,7 +45,8 @@ export class HKBugSheet extends ActorSheet {
       poolBonus:pathPoolContribution(i),
       pendingMinor:i.getFlag("hk-rpg","pathAdvancement")?.pendingMinorAdvancements??0,
       pendingMystic:i.getFlag("hk-rpg","pathAdvancement")?.pendingMysticSecrets??0,
-      minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; ")
+      minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; "),
+      nightmareFlame:nightmareFlameState(this.actor,i)
     }));
     data.arts = byType("art").filter(isStandaloneTechnique);
     data.spells = byType("spell").filter(isStandaloneTechnique);
@@ -86,6 +90,10 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-resolve-minor-advancement").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openMinorAdvancement(this.actor,path);
+    });
+    html.find(".hk-toggle-nightmare-flame").on("click", async ev => {
+      const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
+      if(path?.type==="path")await toggleNightmareFlame(this.actor,path);
     });
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
