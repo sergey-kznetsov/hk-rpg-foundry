@@ -5226,7 +5226,7 @@
     },
     "seventhExecutedTranche": {
       "candidateVersion": "0.4.85",
-      "status": "SOURCE_CODE_COMMITTED_CI_PENDING_E2E_BLOCKED",
+      "status": "RELEASED_0_4_85_CI_SUCCESS_E2E_BLOCKED",
       "source": "RUS v1.8 printed pp. 32, 35, 36",
       "technicalReport": "docs/extensions/MP-04-Martial-Path-bonuses-0.4.85-2026-12-01.md",
       "implemented": [
@@ -5242,9 +5242,22 @@
       "artUnchanged": 281,
       "partialUnchanged": 418,
       "diceUiUnchanged": true,
-      "verification": "PENDING",
-      "releaseZip": "PENDING",
-      "liveFoundryE2E": "DEFERRED_TO_EVENING"
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46627620818",
+      "releaseZip": "dist/hk-rpg-0.4.85.zip",
+      "liveFoundryE2E": "DEFERRED_TO_EVENING",
+      "testsPassed": 672,
+      "testsFailed": 0,
+      "audit": {
+        "items": 459,
+        "ready": 41,
+        "partial": 418,
+        "activeIcons": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "releaseZipFiles": 367,
+      "releaseZipBytes": 13780924,
+      "releaseCommit": "8c6a1db0cf7169a552bd68b343bf020e9a063fac"
     }
   }
 }
