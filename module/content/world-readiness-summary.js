@@ -6,7 +6,8 @@ const REVIEW_REASONS=["hunger-unprinted","rarity-unprinted","source-locator-unve
 const BLOCKER_REASONS=[
   "unproven-identity","duplicate-world-identity","invalid-sync-baseline",
   "source-item-seed-mismatch","missing-source-description",
-  "approved-icon-seed-mismatch","duplicate-approved-target","duplicate-identity"
+  "approved-icon-seed-mismatch","duplicate-approved-target","duplicate-identity",
+  "missing-managed-source-key","unknown-managed-source-key","unanchored-managed-provenance"
 ];
 function count(value,label){
   if(!Number.isSafeInteger(value)||value<0)throw Error("HKRPG: invalid readiness count "+label);
@@ -50,7 +51,8 @@ export function summarizeWorldReadiness(report){
       actors:count(world.actors,"actors"),
       embeddedItems:count(world.embeddedItems,"embeddedItems"),
       flaggedContentItems:count(world.flaggedContentItems,"flaggedContentItems"),
-      provenManagedItems:count(world.provenManagedItems,"provenManagedItems")
+      provenManagedItems:count(world.provenManagedItems,"provenManagedItems"),
+      unmatchedManagedItems:count(world.unmatchedManagedItems,"unmatchedManagedItems")
     },
     migration:{
       descriptions:{
