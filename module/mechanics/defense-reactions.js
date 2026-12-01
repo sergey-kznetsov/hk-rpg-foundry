@@ -1,0 +1,82 @@
+/* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+// MP-07: RUS v1.8 printed pp. 118–119. Pure reaction previews.
+// No document writes, forced token movement, dice rolls or target adoption.
+import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor} from "./effects.js";
+import {shieldUsable,shieldParryProfile} from "./equipment.js";
+const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
+export function defenseReactionPreview(actor={},attack={},request={}){
+ const s=actor?.system??{},items=Array.from(actor?.items??[]),owned=actor?.isOwner!==false;
+ const current=nat(s.pools?.stam?.value),invest=nat(request.invested);
+ const armor=selectEquippedArmor(items),armortax=nat(armor?.system?.defense?.reactionStamTax);
+ const loadtax=nat(s.derived?.staminaSurcharge),baseCost=1+armortax+loadtax;
+ const status=s.combat?.statuses??{};
+ const grappled=Boolean(status.grappled||status.immobilized);
+ const method=request.method??"none",sourceSuccesses=nat(attack.successes);
+ const base={method,sourceSuccesses,attackMessageId:request.attackMessageId??null,
+  rollsPerformed:0,writeOperations:0,cost:0,dice:0,rerolls:0,
+  invested:0,reason:null,allowed:false,description:"",
+  gmMustConfirm:true};
+ if(method==="none")return {...base,allowed:owned,description:"Не защищаться. Мастер применяет оставшийся урон, ПУ и Впитывание."};
+ if(!owned)return {...base,reason:"not-owned"};
+ if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
+ if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
+ const modifier=num(s.derived?.encumbrancePenalty)+num(s.effective?.attributeTraits?.attackDiceModifier);
+ const conditions=items.filter(i=>i.type==="condition").reduce((sum,i)=>sum+num(i.system?.modifiers?.defenseDiceDelta),0);
+ const penalty=conditions+modifier-(status.grappled?1:0);
+ if(method==="dodge"){
+  if(grappled)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
+  const weight=num(attack.attackWeaponWeight);
+  if(invest>0&&(!Number.isFinite(attack.attackWeaponWeight)||weight<0))
+   return {...base,reason:"attacker-weight-unknown"};
+  const dice=Math.max(0,Math.floor(checkStatDice(actor,"grace")+invest*Math.floor(weight)+penalty));
+  return {...base,allowed:true,invested:invest,cost:baseCost+invest,dice,
+   rerolls:nat(effectiveStatHalf(actor,"grace")),
+   description:"Уклонение (Грация): каждый успех снимает успех атаки. Перемещение на 1 клетку даёт Дисбаланс; для площадной атаки перемещение обязательно и выполняется вручную."};
+ }
+ if(method==="shield"){
+  if(attack.parryable!==true)return {...base,reason:"unparryable",description:"Площадные атаки и некоторые заклинания нельзя парировать обычным щитом."};
+  const shield=items.find(i=>i.id===request.shieldId&&i.type==="shield"&&shieldUsable(i.system));
+  if(!shield)return {...base,reason:"shield-unavailable"};
+  const profile=shieldParryProfile({
+    shield:shield.system,pow:effectiveStat(actor,"pow"),powHalf:effectiveStatHalf(actor,"pow"),
+    grace:effectiveStat(actor,"grace"),graceHalf:effectiveStatHalf(actor,"grace"),
+    powDice:checkStatDice(actor,"pow"),invested:invest,ranged:attack.ranged===true,
+    armorTax:armortax,encumbranceTax:loadtax,modifier:penalty
+  });
+  if(!profile.allowed||profile.cost>current)return {...base,reason:"shield-unavailable"};
+  return {...base,allowed:true,invested:invest,cost:profile.cost,dice:profile.dice,
+   rerolls:profile.rerolls,shieldId:shield.id,
+   description:"Парирование щитом (Мощь + Качество). Каждый успех снимает успех атаки. Особые условия и движение разрешает Мастер."};
+ }
+ return {...base,reason:"unknown-method"};
+}
+export function availableDefenseMethods(actor={},attack={}){
+ const options=[{value:"none",label:"Не защищаться"}];
+ const dodge=defenseReactionPreview(actor,attack,{method:"dodge",invested:0});
+ if(dodge.allowed)options.push({value:"dodge",label:"Уклонение — Грация",cost:dodge.cost,dice:dodge.dice});
+ for(const shield of Array.from(actor?.items??[]).filter(i=>i.type==="shield"&&shieldUsable(i.system))){
+  const p=defenseReactionPreview(actor,attack,{method:"shield",shieldId:shield.id,invested:0});
+  if(p.allowed)options.push({value:"shield",shieldId:shield.id,label:"Парировать: "+shield.name,cost:p.cost,dice:p.dice});
+ }
+ return options;
+}
+// GM validates *recorded* d6 outcomes rather than trusting a user supplied
+// successes number. Supports one documented reroll per half stat and shield
+// rerolls, each on a distinct failed original die.
+export function verifyDefenseRolls(rolls=[],response={},maxRerolls=0){
+ const original=rolls?.[0]?.terms?.find?.(t=>Array.isArray(t?.results))?.results?.map(r=>r.result);
+ if(!Array.isArray(original)||!original.every(n=>Number.isSafeInteger(n)&&n>=1&&n<=6))return null;
+ const order=response.rerollIndices;
+ if(!Array.isArray(order)||order.length!==rolls.length-1||order.length>maxRerolls||
+    new Set(order).size!==order.length)return null;
+ const values=[...original];
+ for(let i=0;i<order.length;i++){
+  const index=order[i],newDie=rolls[i+1]?.terms?.find?.(t=>Array.isArray(t?.results))?.results?.map(r=>r.result);
+  if(!Number.isSafeInteger(index)||index<0||index>=values.length||
+   original[index]>=5||newDie?.length!==1||
+   !Number.isSafeInteger(newDie[0])||newDie[0]<1||newDie[0]>6)return null;
+  values[index]=Math.max(values[index],newDie[0]);
+ }
+ return values.filter(n=>n>=5).length;
+}
