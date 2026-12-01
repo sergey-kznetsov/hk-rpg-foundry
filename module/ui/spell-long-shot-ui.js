@@ -19,7 +19,7 @@ function measured(actor){
   if(!target?.id||ids.has(target.id)||target?.document?.parent?.id!==canvas?.scene?.id)
    return {ok:false,reason:"Target-цели должны быть разными токенами текущей сцены."};
   ids.add(target.id);
-  const distance=game.hk?.getSquaresBetween?.(caster,target);
+  const distance=game.hk?.HK?.getSquaresBetween?.(caster,target);
   if(typeof distance!=="number"||!Number.isFinite(distance)||distance<0)
    return {ok:false,reason:"Не удалось измерить расстояние до Target-цели."};
   rows.push({id:target.id,name:target.name??target.actor?.name??"Жук",distance});
