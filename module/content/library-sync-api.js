@@ -23,6 +23,7 @@ function confirmedWorldSyncPatch(document,patch){
   });
 }
 export async function syncWorldContent({apply=false}={}){
+  if(typeof apply!=="boolean")return {dryRun:true,blocked:"invalid-apply",updated:0};
   if(!game.user.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))return ui.notifications.warn("Синхронизация доступна активному Мастеру.");
   if(running)throw Error("Синхронизация уже выполняется.");
   const context={gmId:game.user.id,world:game.world.id,systemVersion:game.system.version};
@@ -85,6 +86,7 @@ function restoreSnapshot(){
   return rows;
 }
 export async function restoreWorldContent({createdAt,apply=false}={}){
+  if(typeof apply!=="boolean")return {dryRun:true,blocked:"invalid-apply",updated:0};
   const context={gmId:game.user?.id,world:game.world?.id,systemVersion:game.system?.version};
   if(!hasWorldSyncAuthority(context))return {blocked:"active-gm-required",updated:0};
   if(running)throw Error("Синхронизация или восстановление уже выполняется.");
