@@ -39,13 +39,20 @@
     "liveFoundryE2E": "BLOCKED",
     "selectedTokenInitiative": {
       "candidate": "0.4.92",
-      "status": "CANDIDATE_CI_PENDING",
+      "status": "RELEASED_CI_VERIFIED_FOUNDRY_E2E_BLOCKED",
       "source": "RUS v1.8, printed p.116",
       "scope": "GM selected scene tokens, safe initiative preflight, explicit reroll, reuse per-actor summed d6 and low-die best reroll, no unselected changes",
       "ties": "Source priority announced in chat; Foundry tracker category ties remain GM-managed until live Foundry E2E",
       "testsAdded": 9,
       "liveFoundryE2E": "BLOCKED",
-      "report": "docs/extensions/MP-07-Group-Initiative-0.4.92-2026-12-01.md"
+      "report": "docs/extensions/MP-07-Group-Initiative-0.4.92-2026-12-01.md",
+      "verification": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46633398232",
+      "testsPassed": 718,
+      "testsFailed": 0,
+      "releaseZip": "dist/hk-rpg-0.4.92.zip",
+      "releaseZipFiles": 371,
+      "releaseZipBytes": 13804713,
+      "releaseCommit": "413802ff885ca02bddd0cf65860d8ff34f3eb048"
     }
   },
   "ownerLatestUXDecision20261201": {
