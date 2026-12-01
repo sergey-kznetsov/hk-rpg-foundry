@@ -8,6 +8,10 @@ const savedGlobalCombat=globalThis.Combat;
 globalThis.Combat=class CombatMock{};
 const {HKCombat}=await import("../module/documents/combat.js");
 if(savedGlobalCombat===undefined)delete globalThis.Combat;else globalThis.Combat=savedGlobalCombat;
+const savedGlobalCombatant=globalThis.Combatant;
+globalThis.Combatant=class CombatantMock{};
+const {HKCombatant}=await import("../module/documents/combatant.js");
+if(savedGlobalCombatant===undefined)delete globalThis.Combatant;else globalThis.Combatant=savedGlobalCombatant;
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const actor=id=>({uuid:"Scene.s.Token."+id+".Actor.a",name:id,isOwner:true});
 const run=({rolled=null,owned=true,confirm=true}={})=>{
@@ -85,4 +89,34 @@ test("Foundry init chooses HK Combat class and safe override readback",()=>{
  assert.match(source,/rollInitiative: \(actor, options\) => HK\.rollInitiative/);
  assert.match(source,/combatantOverride=\s*null/);
  assert.match(source,/combatant\.initiative===total\|\|updated\?\.initiative===total/);
+});
+
+test("per-row Foundry 13 combatant initiative invokes combat d6 override exactly once",async()=>{
+ const state=run();
+ try{
+  const c=new HKCombatant();
+  c.id="cA";c.actor=state.a;c.isOwner=true;
+  c.combat=state.combat;
+  assert.equal(await c.rollInitiative(),c);
+  assert.equal(state.used.length,1);
+  assert.equal(state.used[0].opts.combatantOverride,state.rows[0]);
+  assert.equal(state.rows[0].initiative,11);
+ }finally{state.restore();}
+});
+test("per-row initiative denies unowned actor or unrelated combat without writing",async()=>{
+ const state=run();
+ try{
+  const c=new HKCombatant();
+  c.id="cA";c.actor={...state.a,isOwner:false};c.isOwner=true;c.combat=state.combat;
+  assert.equal(await c.rollInitiative(),c);
+  assert.equal(state.used.length,0);
+  c.actor=state.a;c.isOwner=false;
+  await c.rollInitiative();
+  assert.equal(state.used.length,0);
+ }finally{state.restore();}
+});
+test("system registers Foundry V13 Combatant document as well as Combat",()=>{
+ const source=read("module/hk.js");
+ assert.match(source,/CONFIG\.Combat\.documentClass = HKCombat/);
+ assert.match(source,/CONFIG\.Combatant\.documentClass = HKCombatant/);
 });
