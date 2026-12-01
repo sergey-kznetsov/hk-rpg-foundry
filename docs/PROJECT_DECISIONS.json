@@ -5,7 +5,7 @@
   "repository": "sergey-kznetsov/hk-rpg-foundry",
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
-  "releaseVersion": "0.4.63",
+  "releaseVersion": "0.4.64",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
     "gitBlobSha": "5494894268899960487aa2f9d871f6ab336df945",
@@ -4061,6 +4061,14 @@
       "zipBlobSha": "f644a7d8aa3cfeaa91d5096d8b86d1caf42dca08",
       "sourceFilesInZip": 343,
       "releaseCommit": "7f7e870c1146a98a8212fcdd1d06032f6b8353d4"
+    },
+    "pendingControlledRelease": {
+      "version": "0.4.64",
+      "status": "REQUESTED_NOT_VERIFIED",
+      "sourceCommit": "a073e6dfbae3db8478ab755d42b403e4e33f378c",
+      "previousVerifiedVersion": "0.4.63",
+      "zipPath": "dist/hk-rpg-0.4.64.zip",
+      "foundryVerified": false
     }
   },
   "itemDescriptionContract": {
@@ -4261,7 +4269,7 @@
       "stagingStatus": "RELEASE_0.4.63_SUCCESS_451_TESTS_ZIP_PUBLISHED; FOUNDRY_LIVE_E2E_OWNER",
       "releaseBlockedUntil": "live Foundry VTT 13 world checks are required for E2E; PARTIAL records require full source and behavior review",
       "sourceDocument": "docs/extensions/MP-04-item-descriptions-and-foundry-sync-2026-11-30.md",
-      "openWork": "24 физиологические карточки добавлены в исходники, 82/131. Подключение автоматики отдыха, Сытости и диеты и обновление тестов ещё открыты; ZIP 0.4.63 прежний.",
+      "openWork": "Запрошен единый контролируемый выпуск 0.4.64: 24 физиологические черты, 82/131, 410 Item / 369 PARTIAL, 281 утверждённая иконка. Проверить CI и ZIP. Далее 6 черт чувств и 4 мистические черты (с. 22–23), контекстная механика и согласование 49 новых иконок. Последний проверенный ZIP 0.4.63.",
       "ruleAutomationCheckpoint": {
         "asOf": "2026-11-30",
         "stage": "RELEASE_0.4.61_SUCCESS_430_TESTS_ZIP_PUBLISHED",
@@ -4418,7 +4426,7 @@
         "testsPassed": 451
       },
       "physiologyImplementation": {
-        "status": "SOURCE_STAGED_RUNTIME_PENDING",
+        "status": "RELEASE_0.4.64_REQUESTED_NOT_VERIFIED",
         "sourcePages": "18–21",
         "newIds": [
           "trait-0059",
@@ -4446,7 +4454,30 @@
           "trait-0081",
           "trait-0082"
         ],
-        "foundryVerified": false
+        "foundryVerified": false,
+        "automated": [
+          "devourer variant Hunger",
+          "large stomach maximum = max(10, Hunger + 20)",
+          "explicit hibernation long rest loss = 5",
+          "own osmotic aid +1 Heart per rest",
+          "hidden beauty/threat active social bonus",
+          "alien body social exchange",
+          "diet guard for explicit meat and plant foods",
+          "molting full attribute recovery manual reminder",
+          "required/optional dependency and minor flaw own subtrait limit warning"
+        ],
+        "manual": [
+          "additional satiety substitution for stamina",
+          "resting neighbors osmotic aid",
+          "attribute damage and regeneration",
+          "lifeblood",
+          "brewing",
+          "feeding and devourer extra resources",
+          "active environmental and combat effects",
+          "situational penalties and song",
+          "mushrooms and special foods"
+        ],
+        "selectionProtected": true
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.63: 12 черт характеристик и разума, базовые обмены, Нагрузка и Инициатива.",
-  "version": "0.4.63",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Обновление 0.4.64: 24 физиологические черты, варианты Голода, Сытость, отдых и рацион.",
+  "version": "0.4.64",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.63.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.64.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
