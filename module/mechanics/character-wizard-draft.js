@@ -106,7 +106,17 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
    copy.system.traitSelection={...selected,
     ...(parentId?{parentId:newIds.get(parentId)??parentId}:{})};
   }
-  if(src.type==="path")copy.system.rank=1;
+  if(src.type==="path"){
+   copy.system.rank=1;
+   // RUS v1.8 p.47: first Mystic rank learns one Secret. The current
+   // wizard does not offer it yet, so track the outstanding GM choice.
+   if(src.system?.category==="mystic")
+    copy.flags={...(copy.flags??{}),"hk-rpg":{
+     ...(copy.flags?.["hk-rpg"]??{}),
+     pathAdvancement:{...(copy.flags?.["hk-rpg"]?.pathAdvancement??{}),
+      pendingMysticSecrets:1,waivedPoolRanks:0}
+    }};
+  }
   if(["weapon","shield","armor","charm"].includes(src.type))copy.system.equipped=true;
   if(src.type==="focus")copy.system.attuned=false; // Attunement requires rest and a known technique.
   return copy;
