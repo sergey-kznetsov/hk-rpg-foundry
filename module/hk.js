@@ -961,6 +961,7 @@ function exposeHKApi() {
     syncApprovedDescriptions: options => syncApprovedDescriptions(options),
     // Read-only GM preflight. Never trigger writes, backup deletion, or migration.
     previewWorldReadiness: () => previewWorldReadiness(),
+    previewWorldReadinessSummary: () => previewWorldReadiness({summaryOnly:true}),
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
