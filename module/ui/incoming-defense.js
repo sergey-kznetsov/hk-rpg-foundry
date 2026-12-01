@@ -5,7 +5,7 @@ import {availableDefenseMethods,defenseReactionPreview} from "../mechanics/defen
 import {damageAlreadyApplied} from "../mechanics/damage-transaction.js";
 import {actionFromMessage,actionMessageFlag} from "../actions/action-engine.js";
 import {renderActionChatCard} from "../actions/action-chat-card.js";
-import {defenseResponses,rollDefenseAction} from "../actions/defense-action.js";
+import {defenseResponses,reactionAttackFromMessage,rollDefenseAction} from "../actions/defense-action.js";
 import {requestCounterattackApproval} from "./counterattack-approval.js";
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pending=new Set();
@@ -17,12 +17,14 @@ function mustUseGM(actor){
 // The attack is rolled BEFORE declaring a recipient. A defender intentionally
 // selects their owned scene token after that roll, without rewriting the roll.
 export async function openAttackReactionMenu(HK,message){
- const attack=message?.getFlag?.("hk-rpg","attackDamage");
+ const attack=reactionAttackFromMessage(message);
  if(!message?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
   return null;
  const tokens=Array.from(canvas?.tokens?.placeables??[]).filter(token=>{
   const actor=token?.actor;
-  return Boolean(token?.document?.uuid&&actor?.uuid&&actor.isOwner&&!mustUseGM(actor));
+  return Boolean(token?.document?.uuid&&actor?.uuid&&actor.isOwner&&!mustUseGM(actor)&&
+   (!attack.restrictedTargetUuid||attack.restrictedTargetUuid===actor.uuid)&&
+   (!attack.grapple||attack.attackerUuid!==actor.uuid));
  });
  if(!tokens.length){
   ui.notifications.warn("У вас нет доступного персонажа на сцене для ответа на эту атаку.");
@@ -46,9 +48,9 @@ export async function openAttackReactionMenu(HK,message){
    '<option value="shield">Парирование щитом</option>'+
    '<option value="weapon">Парирование оружием</option>'+
    '<option value="none">Не защищаться</option>'+
-   '<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>'+
+   (attack.grapple?'':'<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>')+
    '</select></div>'+
-   '<p>Атака в ответ не отменяет попадание автоматически. Проверки реакции, расход Выносливости и урон подтверждаются отдельно.</p>',
+   (attack.grapple?'':'<p>Атака в ответ не отменяет попадание автоматически. Проверки реакции, расход Выносливости и урон подтверждаются отдельно.</p>'),
   label:"Продолжить",rejectClose:false,
   callback:html=>{
    const index=Number(html.find("#hkReactionTarget").val());
@@ -66,6 +68,7 @@ export async function openAttackReactionMenu(HK,message){
   return null;
  }
  if(picked.method==="attack"){
+  if(attack.grapple)return null;
   const requested=await requestCounterattackApproval(message,token.actor);
   return requested?{manual:true,method:"attack",targetUuid:token.actor.uuid,
     requestMessageId:requested.id,privateGMApproval:true}:null;
@@ -75,7 +78,7 @@ export async function openAttackReactionMenu(HK,message){
 }
 
 export async function openIncomingDefense(HK,message,{auto=false,targetToken=null,preferredMethod=null}={}){
- const attack=message?.getFlag?.("hk-rpg","attackDamage");
+ const attack=reactionAttackFromMessage(message);
  if(!message?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
   return null;
  // Legacy messages may still carry targetUuid. New ones have no fixed target.
@@ -85,15 +88,16 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   ui.notifications.warn("Особый переброс атаки был рассчитан против другой цели.");
   return null;
  }
- if(!actor?.isOwner||mustUseGM(actor))return null;
+ if(!actor?.isOwner||mustUseGM(actor)||(attack.grapple&&attack.attackerUuid===actor.uuid))return null;
  const key=message.id+":"+actor.uuid;
  const attackId=actionFromMessage(message)?.id??null;
  const attackSnapshot=JSON.stringify(attack);
  const responseIsOpen=()=>{
   const live=typeof game.messages?.get==="function"?game.messages.get(message.id):message;
-  return Boolean(live&&JSON.stringify(live.getFlag("hk-rpg","attackDamage"))===attackSnapshot&&
+  return Boolean(live&&JSON.stringify(reactionAttackFromMessage(live))===attackSnapshot&&
    (actionFromMessage(live)?.id??null)===attackId&&actor.isOwner&&!mustUseGM(actor)&&
-   !damageAlreadyApplied(actor,message.id)&&!defenseResponses(game.messages,message.id,actor.uuid).length);
+   !(attack.grapple?actor.getFlag?.("hk-rpg","appliedGrapples")?.[message.id]:damageAlreadyApplied(actor,message.id))&&
+   !defenseResponses(game.messages,message.id,actor.uuid).length);
  };
  if(pending.has(key)||!responseIsOpen())return null;
  const methods=availableDefenseMethods(actor,attack);
@@ -111,9 +115,9 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   let answer=null;
   await Dialog.prompt({
    title:"Защита: "+actor.name,
-   content:'<p><b>По вам нанесли атаку.</b> Противник набрал '+attack.successes+
-    ' успехов. Возможный урон до защиты: '+attack.amount+
-    '.</p><p>Выберите ответ, после чего Мастер подтвердит результат и применит ПУ, Впитывание и урон.</p>'+
+   content:'<p><b>'+ (attack.grapple?"Вас пытаются схватить.":"По вам нанесли атаку.")+'</b> Противник набрал '+attack.successes+
+    ' успехов.'+(attack.grapple?' Мастер подтвердит результат захвата.':
+     ' Возможный урон до защиты: '+attack.amount+'. Мастер учтёт ПУ и Впитывание.')+'</p>'+
     '<div class="form-group"><label>Действие защиты</label><select id="hkDefenseAction">'+choices+'</select></div>'+
     '<div class="form-group"><label>Дополнительно вложить Выносливость</label>'+
     '<input id="hkDefenseInvest" type="number" min="0" step="1" value="0" max="'+Math.max(0,stamina-1)+'"/></div>'+

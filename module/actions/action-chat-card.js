@@ -21,6 +21,7 @@ const poolLabels = { stam: "Выносливость", soul: "Душа", heart: 
 function statusLabel(action) {
   if (action?.kind === "defense" && action.status === "awaiting-resolution") return "ожидает решения Мастера";
   if (action?.kind === "defense" && action.status === "applied") return "защита учтена";
+  if (action?.kind === "grapple" && action.status === "applied") return "захват разрешён";
   return statusLabels[action?.status] ?? action?.status;
 }
 
@@ -61,18 +62,26 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
   </div>`;
 }
 
-function showDamageReceipts(root, action) {
+function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
-  const receipts = action.resolutions.filter(row => row?.outcome === "damage-applied");
+  const receipts = action.resolutions.filter(row => ["damage-applied", "grapple-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
   const list = doc.createElement("ul");
   list.className = "hk-action-card__receipts";
-  for (const { details } of receipts) {
-    if (!details || !Number.isSafeInteger(details.damage) || details.damage < 0) continue;
-    const text = [`${details.targetName || "Цель"}: ${details.damage} урона`];
+  for (const { outcome, details } of receipts) {
+    if (!details) continue;
+    const name = details.targetName || "Цель";
+    let text;
+    if (outcome === "grapple-applied" && typeof details.caught === "boolean") {
+      text = [`${name}: ${details.caught ? "цель схвачена" : "цель защитилась"}`];
+    } else if (outcome === "damage-applied" && Number.isSafeInteger(details.damage) && details.damage >= 0) {
+      text = [`${name}: ${details.damage} урона`];
+    } else {
+      continue;
+    }
     if (details.defenseCost > 0) text.push(`защита −${details.defenseCost} Выносливости`);
     if (details.armorWear === "applied") text.push("броня −1 Прочность");
     if (details.armorWear === "manual") text.push("Прочность проверить вручную");
@@ -94,9 +103,13 @@ export function bindActionChatCard(message, html, handlers = {}) {
   for (const label of root.querySelectorAll(".hk-action-card__cost-label")) {
     label.textContent = costLabel(action) + ":";
   }
-  showDamageReceipts(root, action);
+  showConsequenceReceipts(root, action);
   for (const control of root.querySelectorAll("[data-hk-action]")) {
     if (control.dataset.hkVisibility === "gm" && !globalThis.game?.user?.isGM) {
+      control.hidden = true;
+      continue;
+    }
+    if (action.kind === "grapple" && action.status === "applied") {
       control.hidden = true;
       continue;
     }

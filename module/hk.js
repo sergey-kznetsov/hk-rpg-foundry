@@ -46,8 +46,9 @@ import { HKContentImporter,registerImportCreationBackups } from "./content/impor
 import {openCharacterWizard} from "./ui/character-wizard.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
-import {checkRecordedDefense,defenseResponses} from "./actions/defense-action.js";
+import {checkRecordedDefense,defenseResponses,reactionAttackFromMessage} from "./actions/defense-action.js";
 import {applyDamageBatch,planDamageConsequence,publishDamageReceipts} from "./actions/damage-action.js";
+import {resolveGrappleAction} from "./actions/grapple-action.js";
 import {commitActionCost,actionMessageFlag,actionFromMessage} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
@@ -543,6 +544,11 @@ export const HK = {
   async confirmGrappleFromChat(message){
     if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))
       return ui.notifications.warn("Подтверждать захват может только активный Мастер.");
+    if(actionFromMessage(message)?.kind==="grapple"){
+      return resolveGrappleAction(message,{
+        actorFromUuid,acquireResourceWrite,releaseResourceWrite:key=>pendingResourceWrites.delete(key)
+      });
+    }
     const saved=message?.getFlag("hk-rpg","grappleAttack");
     if(!message?.id||!saved?.targetUuid||!saved.attackerUuid||!Number.isInteger(saved.attackSuccesses)||saved.attackSuccesses<1)
       return ui.notifications.warn("В карточке захвата нет однозначной цели или успехов.");
@@ -863,13 +869,10 @@ export const HK = {
     let baseDamage = effective.damageBase;
     const documented=requiresOrdinaryAttackRules(weapon,combatContext);
     const grappleAttack=w.grappleAttack===true;
-    let attackAction=null;
-    if(!grappleAttack){
-      const started=beginWeaponAttackAction({actor,weapon,attackerToken,
-        referenceTarget:targetToken,combat:combatContext});
-      if(!started.ok)return ui.notifications.warn("Действие атаки недоступно: "+started.reason+".");
-      attackAction=started.action;
-    }
+    const started=beginWeaponAttackAction({actor,weapon,attackerToken,
+      referenceTarget:targetToken,combat:combatContext,grapple:grappleAttack});
+    if(!started.ok)return ui.notifications.warn("Действие атаки недоступно: "+started.reason+".");
+    const attackAction=started.action;
     const damageType = String(w.damageType ?? "physical");
     const damageSubtype=String(w.damageSubtype??"");
     let range = facetedRange(actor,effective.range,attackKind);
@@ -918,6 +921,7 @@ export const HK = {
     let rangePenalty = autoRangePenalty;
     let confirmed = false;
     let grappleAtReach=distSq!=null&&distSq>1;
+    let appendageDice=0;
     let confirmedBeast=false;
     let selectedPathAttackStat="";
     let requestedLongShot=false;
@@ -931,6 +935,7 @@ export const HK = {
         <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
       </div>
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
+      ${grappleAttack?'<div class="form-group"><label>Дополнительные придатки для этого захвата (0–2)</label><input id="hkGrappleAppendages" type="number" min="0" max="2" step="1" value="0"/></div>':""}
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
       ${dualMode?`<div class="form-group"><label>Режим атаки</label><select id="hkWeaponMode"><option value="melee">Ближний бой (Мощь, ${range} кл.)</option><option value="ranged" ${distSq!=null&&distSq>range?"selected":""}>Дистанционный (Грация, ${effective.rangedRange} кл.)</option></select></div>`:""}
        ${pathStatChoices.length?`<div class="form-group"><label>Способность Пути: характеристика атаки</label><select id="hkPathAttackStat"><option value="">Обычная характеристика оружия</option>${pathStatChoices.map(choice=>`<option value="${esc(choice.pathName)}">${esc(choice.label)}</option>`).join("")}</select><small>Действует только для соответствующего режима и веса оружия. Выбор добровольный.</small></div>`:""}
@@ -956,6 +961,7 @@ export const HK = {
         invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
 
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
+        if(grappleAttack)appendageDice=Number(html.find("#hkGrappleAppendages").val()??0);
         selectedPathAttackStat=String(html.find("#hkPathAttackStat").val()??"");
         requestedLongShot=html.find("#hkLongShot").is(":checked");
          // No beast bonus for an unbound target.
@@ -964,7 +970,7 @@ export const HK = {
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
         if(dualMode){
           const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());
-          if(mode){statKey=mode.stat;attackKind=mode.kind;range=facetedRange(actor,mode.range,mode.kind);}
+          if(mode){statKey=grappleAttack?"pow":mode.stat;attackKind=mode.kind;range=facetedRange(actor,mode.range,mode.kind);}
           // The displayed distance modifier was calculated for melee. If left
           // untouched, recompute for the selected mode; otherwise honor manual modifier.
           if(rangePenalty===autoRangePenalty)rangePenalty=distSq==null?0:HK.distancePenalty(Math.max(0,distSq-range));
@@ -973,6 +979,8 @@ export const HK = {
     });
 
     if(!confirmed)return;
+    if(grappleAttack&&(!Number.isSafeInteger(appendageDice)||appendageDice<0||appendageDice>2))
+      return ui.notifications.warn("Для захвата укажите от 0 до 2 дополнительных придатков.");
     let chosenPathStat=null;
     if(selectedPathAttackStat){
       const eligible=pathAttackStatChoices(actor,{kind:attackKind,baseStat:statKey,
@@ -992,13 +1000,13 @@ export const HK = {
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend=attackStaminaSpend({invested,turnTax:stamTax});
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
-    if(attackAction){
-      const configured=configureWeaponAttackAction(attackAction,{
-        staminaCost:spend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
-        measuredDistance:distSq,rangePenalty,combatId:attackCombat
-      });
-      if(!configured.ok)return ui.notifications.warn("Действие атаки не настроено: "+configured.reason+".");
-    }
+    const reachPenalty=grappleAttack?reachGrapplePowPenalty(w,grappleAtReach):0;
+    const configured=configureWeaponAttackAction(attackAction,{
+      staminaCost:spend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
+      measuredDistance:distSq,rangePenalty,combatId:attackCombat,
+      grappleOptions:grappleAttack?{appendageDice,reachPenalty}:undefined
+    });
+    if(!configured.ok)return ui.notifications.warn("Действие атаки не настроено: "+configured.reason+".");
     const lock=String(actor.uuid);
     if(resourceWriteBusy(lock,pendingAttackStamina,pendingActorDamage,pendingResourceWrites,pendingTurnStamina))
       return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
@@ -1024,37 +1032,30 @@ export const HK = {
         turnRecord:documented&&rechecked.writeCounter?rechecked.record:null
       });
       if(!update)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
-      if(attackAction){
-        const committed=await commitActionCost(attackAction,{
-          lockKey:"attack:"+actor.uuid,
-          // No write is necessary for a no-cost action with no new counter,
-          // but the engine still records a confirmed zero-cost phase.
-          perform:async()=>Object.keys(update).length?actor.update(update):null,
-          confirm:changed=>!Object.keys(update).length||confirmedAttackDebitWrite(actor,update,changed)
-        });
-        if(!committed.ok){
-          console.warn("HKRPG | action cost was not confirmed",committed.reason);
-          return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
-        }
-      }else if(Object.keys(update).length){
-        const changed=await actor.update(update);
-        if(!confirmedAttackDebitWrite(actor,update,changed))
-          return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
+      const committed=await commitActionCost(attackAction,{
+        lockKey:"attack:"+actor.uuid,
+        // A zero-cost action can still need a turn counter write.
+        perform:async()=>Object.keys(update).length?actor.update(update):null,
+        confirm:changed=>!Object.keys(update).length||confirmedAttackDebitWrite(actor,update,changed)
+      });
+      if(!committed.ok){
+        console.warn("HKRPG | action cost was not confirmed",committed.reason);
+        return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
       }
     }catch(error){
       console.error("HKRPG | attack debit uncertain",error);
       return ui.notifications.warn("HKRPG: результат списания атаки не подтверждён. Проверьте запасы перед повтором.");
     }finally{pendingAttackStamina.delete(lock);}
 
-    const statDice = Math.max(0,HK.checkStatDice(actor, statKey)- (grappleAttack ? reachGrapplePowPenalty(w,grappleAtReach) : 0));
+    const statDice = Math.max(0,HK.checkStatDice(actor, statKey)-reachPenalty);
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
     const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier+conditionalTraitModifiers(actor).attackDice;
-    const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice,rangePenalty});
+    const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice+appendageDice,rangePenalty});
 
     const { roll, succ: initialSucc, message: attackRollMessage } = await HK.rollPool({
       dice,
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `Атака ${weapon.name}${usedLongShot?" (Праща: Длинный выстрел, штраф −"+usedLongShot.penalty+")":""}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice}) - дальн(${rangePenalty}) = ${dice}d6`
+      flavor: `Атака ${weapon.name}${usedLongShot?" (Праща: Длинный выстрел, штраф −"+usedLongShot.penalty+")":""}: ${HK.statLabels[statKey] ?? statKey}${chosenPathStat?" ("+chosenPathStat.pathName+": "+chosenPathStat.ability+")":""}${!documented&&skillKey ? "+" + (HK.skillLabels[skillKey] ?? skillKey) : ""} + качество(${quality}) + влож(${invested}) + сост(${conditionDice})${appendageDice?" + придатки("+appendageDice+")":""}${reachPenalty?" - досягаемость("+reachPenalty+")":""} - дальн(${rangePenalty}) = ${dice}d6`
     });
 
     const rerolls=Math.max(0,Math.floor(n(w.rerolls)))+Math.max(0,Math.floor(HK.effectiveStatHalf(actor,statKey)))+conditionalRerolls;
@@ -1065,13 +1066,11 @@ export const HK = {
     const succ=standardSucc+slingBullseye.bonus;
     const attackSixes=HK._resultsFromRoll(roll).filter(value=>value===6).length;
     const damageResult=grappleAttack?null:attackDamage(baseDamage,succ,invested,effective.damageCapBonus);
-    if(attackAction){
-      const resolved=resolveWeaponAttackAction(attackAction,{
-        dice,successes:succ,damage:damageResult.amount,damageType,damageSubtype,
-        attackSixes,missed:succ<=0
-      });
-      if(!resolved.ok)return ui.notifications.warn("Результат действия атаки не сохранён: "+resolved.reason+".");
-    }
+    const resolved=resolveWeaponAttackAction(attackAction,{
+      dice,successes:succ,damage:damageResult?.amount??0,damageType,damageSubtype,
+      attackSixes,missed:succ<=0
+    });
+    if(!resolved.ok)return ui.notifications.warn("Результат действия атаки не сохранён: "+resolved.reason+".");
 
     // Return is checked for any thrown boomerang attack, hit or miss.
     if(w.returnOnGrace===true&&attackKind==="ranged"){
@@ -1079,43 +1078,46 @@ export const HK = {
       await rr.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:`Возврат ${weapon.name}: ${rr.total} против Грации ${grace}; ${boomerangReturns(rr.total,grace)?"возвращается":"не возвращается — положение предмета определяет Мастер"}`});
     }
     if (succ <= 0) {
-      if(attackAction){
-        publishWeaponAttackAction(attackAction,{awaitingResolution:false});
-        const missCard=await ChatMessage.create({
-          speaker: ChatMessage.getSpeaker({ actor }),
-          flags:{"hk-rpg":{action:actionMessageFlag(attackAction)}},
-          content: renderActionChatCard({action:attackAction,title:`${actor.name} — атака: ${weapon.name}`,
-            bodyHtml:`<p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p>`,
-            notes:["Цель после промаха не назначается; защитная реакция не требуется."]})
-        });
-        if(attackRollMessage?.setFlag&&missCard?.id){
-          try{await attackRollMessage.setFlag("hk-rpg","attackCardMessageId",missCard.id);}
-          catch(error){console.warn("HKRPG | could not link missed attack roll to action card",error?.message);}
-        }
-      }else{
-        await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),
-          content:`<div class="hk-chat-card"><h3>Промах: ${esc(weapon.name)}</h3><p><b>${esc(actor.name)}</b> не набирает успехов. Урон не создаётся.</p></div>`});
+      publishWeaponAttackAction(attackAction,{awaitingResolution:false});
+      const missCard=await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        flags:{"hk-rpg":{action:actionMessageFlag(attackAction)}},
+        content: renderActionChatCard({action:attackAction,title:`${actor.name} — ${grappleAttack?"захват":"атака"}: ${weapon.name}`,
+          bodyHtml:`<p><b>${esc(actor.name)}</b> не набирает успехов. Защита не требуется.</p>`})
+      });
+      if(attackRollMessage?.setFlag&&missCard?.id){
+        try{await attackRollMessage.setFlag("hk-rpg","attackCardMessageId",missCard.id);}
+        catch(error){console.warn("HKRPG | could not link missed attack roll to action card",error?.message);}
       }
       return { roll, succ, damage: 0 };
     }
 
     if(grappleAttack){
       const escapeRequired=grappleEscapeThreshold(w,quality);
-      const targetUuid=targetActor?.uuid??"";
-      await ChatMessage.create({
+      publishWeaponAttackAction(attackAction,{awaitingResolution:true});
+      const grappleCard=await ChatMessage.create({
         speaker:ChatMessage.getSpeaker({actor}),
-        flags:{"hk-rpg":{grappleAttack:{
-          attackerUuid:actor.uuid,targetUuid,weaponUuid:weapon.uuid,
-          weaponName:weapon.name,attackSuccesses:succ,escapeRequired,cruelEscape:effective.cruel
+        flags:{"hk-rpg":{action:actionMessageFlag(attackAction),grappleAttack:{
+          attackerUuid:actor.uuid,targetUuid:"",weaponUuid:weapon.uuid,
+          weaponName:weapon.name,attackSuccesses:succ,escapeRequired,cruelEscape:effective.cruel,
+          ranged:attackKind==="ranged"||attackKind==="thrown",parryable:!shieldIgnored(w,attackKind),
+          attackWeaponWeight:effective.weight,hasReachPenalty:n(w.grappleReachPowPenalty)>0
         }}},
-        content:'<div class="hk-chat-card"><h3>Захват: '+esc(weapon.name)+'</h3>'+
-          '<p><b>'+esc(actor.name)+'</b>: '+succ+' успех(ов), без обычного урона. Бросок по Мощи; цель может защититься.</p>'+
-          (escapeRequired!==null?'<p>Освобождение из сети: '+escapeRequired+' успех(ов) (Качество сети).</p>':
-            '<p>Освобождение от обычного захвата: состязание Мощи или Грации против Мощи схватившего.</p>')+
-          (targetUuid?'<button type="button" class="hk-chat-apply-grapple">Мастер: подтвердить захват после защиты цели</button>':
-            '<p>Цель не выбрана. Состояние из этого броска не назначается; повторите атаку с Target.</p>')+
-          '<p>Статус возникает лишь при оставшихся после защиты успехах и подтверждении мастера.</p></div>'
+        content:renderActionChatCard({
+          action:attackAction,title:`${actor.name} — захват: ${weapon.name}`,
+          bodyHtml:`<p>Успехи захвата: ${succ}. Цель может защититься. Обычный урон отсутствует.</p>`,
+          notes:[escapeRequired!==null?`Для освобождения из сети нужно успехов: ${escapeRequired}.`:
+            "При освобождении схвативший может сопротивляться Мощью."],
+          buttons:[
+            {action:"attack-react",label:"Защититься от захвата",contextmenu:true},
+            {action:"grapple-confirm",label:"Мастер: разрешить захват",visibility:"gm"}
+          ]
+        })
       });
+      if(attackRollMessage?.setFlag&&grappleCard?.id){
+        try{await attackRollMessage.setFlag("hk-rpg","attackCardMessageId",grappleCard.id);}
+        catch(error){console.warn("HKRPG | could not link grapple roll to action card",error?.message);}
+      }
       return {roll,succ,damage:0,grapple:true,targetActor};
     }
 
@@ -1470,7 +1472,8 @@ function bindDamageButtons(message,html){
    bindCounterattackApproval(message,root);
    bindActionChatCard(message,root,{
      "attack-react":()=>openAttackReactionMenu(HK,message),
-     "attack-apply":({control})=>HK.handleChatDamageButton(control,message)
+     "attack-apply":({control})=>HK.handleChatDamageButton(control,message),
+     "grapple-confirm":()=>HK.confirmGrappleFromChat(message)
    });
    // A native Foundry Roll total is a separate ChatMessage. Its persisted
    // link points to the attack card, not to an unverified current Target.
@@ -1484,7 +1487,7 @@ function bindDamageButtons(message,html){
          event.preventDefault();
          event.stopPropagation();
          const attackMessage=game.messages?.get?.(linkedId);
-         if(attackMessage?.getFlag?.("hk-rpg","attackDamage")?.attackerUuid)
+         if(reactionAttackFromMessage(attackMessage)?.attackerUuid)
            await openAttackReactionMenu(HK,attackMessage);
        });
      }

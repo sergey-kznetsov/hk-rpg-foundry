@@ -3,6 +3,21 @@ import { actionFromMessage, beginAction, configureAction, publishAction, resolve
 import { rerollIndices, resolvedParryDamage } from "../mechanics/combat.js";
 import { defenseReactionPreview, verifyDefenseRolls } from "../mechanics/defense-reactions.js";
 
+export function reactionAttackFromMessage(message) {
+  const attack = message?.getFlag?.("hk-rpg", "attackDamage");
+  if (attack) return attack;
+  const action = actionFromMessage(message);
+  const grapple = message?.getFlag?.("hk-rpg", "grappleAttack");
+  if (action?.kind !== "grapple" || action.status !== "awaiting-resolution" || !grapple) return null;
+  return {
+    ...grapple,
+    grapple: true,
+    successes: grapple.attackSuccesses,
+    amount: 0,
+    restrictedTargetUuid: message.getFlag("hk-rpg", "grappleTargetUuid") ?? null
+  };
+}
+
 export function defenseResponses(messages, attackMessageId, actorUuid) {
   return Array.from(messages ?? []).filter(message => {
     const response = message.getFlag?.("hk-rpg", "defenseResponse");
@@ -120,6 +135,9 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     successes = verified;
   }
   const parried = ["shield", "weapon"].includes(response.method);
+  if (attack.grapple === true) {
+    return { kind: "resolved", reply, response, successes, method: response.method, defenseCost: plan.cost };
+  }
   const calculated = resolvedParryDamage({
     baseDamage: attack.baseDamage,
     attackSuccesses: attack.successes,

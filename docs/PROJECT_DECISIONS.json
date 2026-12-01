@@ -71,7 +71,12 @@
     "damage": "One Actor stamp per message and recipient. Each recipient has independent defense and damage results. Armor wear is confirmed separately and uncertain wear is flagged for manual review.",
     "targeting": "Normal attacks keep post-roll selection of one recipient per confirmation. The existing Target and controlled-token batch routes resolve each recipient separately.",
     "validation": "Tests, CI and Foundry not run under current owner instructions.",
-    "next": "Connect grapple to the defense action while retaining post-roll targeting and the GM's manual input route for old messages."
+    "grapple": {
+      "source": "Hollow Knight RPG RUS v1.8, printed pp. 91, 117–119",
+      "scope": "Net and Bug Catcher actions share attack costs and defense responses. One recipient is chosen after rolling. The Actor update confirms defense Stamina, grapple state and the application stamp together.",
+      "manual": "GM verifies reach and distance. If the defender did not post a reply, the GM resolves the defense and its cost manually."
+    },
+    "next": "Reuse the shared action flow for combat skill checks and source-confirmed area actions. Keep reaction movement and disputed effects under GM control."
   },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",

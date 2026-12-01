@@ -1,9 +1,11 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { beginAction, configureAction, resolveAction, publishAction } from "./action-engine.js";
 
-export function beginWeaponAttackAction({ actor, weapon, attackerToken = null, referenceTarget = null, combat = null } = {}) {
+export function beginWeaponAttackAction({
+  actor, weapon, attackerToken = null, referenceTarget = null, combat = null, grapple = false
+} = {}) {
   return beginAction({
-    kind: "attack",
+    kind: grapple ? "grapple" : "attack",
     actor,
     item: weapon,
     target: {
@@ -21,11 +23,11 @@ export function beginWeaponAttackAction({ actor, weapon, attackerToken = null, r
 
 export function configureWeaponAttackAction(action, {
   staminaCost, invested, turnTax, surcharge, attackKind, statKey, range,
-  measuredDistance, rangePenalty, combatId
+  measuredDistance, rangePenalty, combatId, grappleOptions
 } = {}) {
   return configureAction(action, {
     costs: { stam: staminaCost },
-    parameters: { invested, turnTax, surcharge, attackKind, statKey, range, rangePenalty },
+    parameters: { invested, turnTax, surcharge, attackKind, statKey, range, rangePenalty, ...grappleOptions },
     context: { combatId, measuredDistance }
   });
 }
