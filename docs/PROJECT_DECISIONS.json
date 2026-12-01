@@ -8,7 +8,7 @@
   "releaseVersion": "0.4.68",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "d2efefec2e9c6f9815d8e2a33e5448c8c83991f7",
+    "gitBlobSha": "4ce01d204571147f1ffa6ff71501952260fac0b4",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -4352,7 +4352,7 @@
           }
         ],
         "importedNew": 76,
-        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_BODY_PARTIAL_SEEDS_CI_PENDING",
+        "status": "NATURAL_ATTRIBUTES_MIND_PHYSIOLOGY_SENSES_MYSTIC_BODY_PARTIAL_SEEDS_RELEASED_0.4.68",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4517,7 +4517,7 @@
         "workflowRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46591103075"
       },
       "bodyImplementation": {
-        "status": "SOURCE_IMPORTED_0.4.68_CI_PENDING",
+        "status": "RELEASE_0.4.68_SUCCESS_481_TESTS_ZIP_PUBLISHED",
         "sourcePages": "23–25",
         "newIds": [
           "trait-0093",
@@ -4540,7 +4540,7 @@
         ],
         "foundryVerified": false,
         "releaseVersion": "0.4.68",
-        "testsPassed": null,
+        "testsPassed": 481,
         "addedTests": 12,
         "automatic": [
           "More Legs +1 carry once",
@@ -4562,7 +4562,13 @@
           "Мягкое Тело",
           "Похититель Панциря"
         ],
-        "foundryE2E": "BLOCKED"
+        "foundryE2E": "BLOCKED",
+        "workflowRun": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46593221624",
+        "releaseCommit": "960ffe38c2b38e30e17ec46266c67592737496de",
+        "zipBytes": 13583999,
+        "zipFiles": 346,
+        "auditErrors": 0,
+        "auditWarnings": 14
       }
     }
   }
