@@ -3785,6 +3785,781 @@
           },
           "effects": []
         }
+      },
+      {
+        "name": "Безрукий",
+        "system": {
+          "description": "-10 Голода. Нет рук. Жук не может пользоваться оружием или щитами; задачи, требующие ловкости рук, получают штраф от −1 до полной невозможности по решению Мастера. Источник: RUS v1.8, с. 23, Черты — Безрукий.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Безрукий",
+          "hunger": -10,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "armless",
+          "traitSpec": {
+            "sourceId": "trait-src-093",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {},
+          "effects": []
+        }
+      },
+      {
+        "name": "Акробат",
+        "system": {
+          "description": "+1 Голода. Тело тонкое или гибкое. Жук проходит через пространства, рассчитанные на размер на одну категорию меньше своего, без обычных штрафов. Источник: RUS v1.8, с. 23, Черты — Акробат.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Акробат",
+          "hunger": 1,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "acrobat",
+          "traitSpec": {
+            "sourceId": "trait-src-094",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "squeezeOneSizeSmaller": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Развёртывание",
+        "system": {
+          "description": "+2 Голода. Подчерта Акробата, доступная только Большому жуку. За 1 Выносливость во время своего хода он растягивается в линию из 4 клеток; в начале следующего хода сворачивается в одну из занятых клеток. Расстановка токенов и ресурс вручную. Источник: RUS v1.8, с. 23, Черты — Развёртывание.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Развёртывание",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "deploy-body",
+          "traitSpec": {
+            "sourceId": "trait-src-095",
+            "section": "body",
+            "parentIds": [
+              "trait-src-094"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Акробат",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2,
+            "requiredSize": "large"
+          },
+          "bodyRules": {
+            "staminaCost": 1,
+            "straightCells": 4,
+            "requiredSize": "large",
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Больше Рук",
+        "system": {
+          "description": "+4 Голода. Добавляется одна полностью функциональная пара рук. Дополнительные руки и правила использования оружия или щитов разрешаются по общим ограничениям, не как автоматическая дополнительная атака. Источник: RUS v1.8, с. 23, Черты — Больше Рук.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Больше Рук",
+          "hunger": 4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "extra-arms",
+          "traitSpec": {
+            "sourceId": "trait-src-096",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "extraArms": 2
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Больше Ног",
+        "system": {
+          "description": "+3 Голода. Имеет одну или две дополнительные пары ног: +3 кубика сопротивления сбиванию и смещению, +1 к максимальной Нагрузке. Даже если эффект обычно не допускает проверку, разрешён бросок 3к6; хотя бы один успех означает сопротивление. Источник: RUS v1.8, с. 23, Черты — Больше Ног.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Больше Ног",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "extra-legs",
+          "traitSpec": {
+            "sourceId": "trait-src-097",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "carryBonus": 1,
+            "displacementResistanceDice": 3,
+            "forcedDisplacementDice": 3,
+            "forcedDisplacementSuccesses": 1
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Полипод",
+        "system": {
+          "description": "+3 Голода. Подчерта Больше Ног. Жук не может быть сбит или перемещён, пока его полностью не подняли с земли. При уменьшении Скорости на 1 игнорирует пересечённую местность в свой ход; выбор остаётся ручным. Источник: RUS v1.8, с. 23, Черты — Полипод.",
+          "sourceLocator": "RUS v1.8, с. 23, Черты — Полипод",
+          "hunger": 3,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "polypod",
+          "traitSpec": {
+            "sourceId": "trait-src-098",
+            "section": "body",
+            "parentIds": [
+              "trait-src-097"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Больше Ног",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "difficultTerrainSpeedCost": 1,
+            "requiresFullLiftForDisplacement": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Кроха",
+        "system": {
+          "description": "+2 Голода; +1 Привлекательности. Только для Маленького жука. Мощь и Вес уменьшаются на 1; несовместим с другими чертами, изменяющими Мощь. Оружие и щиты тяжелее Лёгкого считаются двуручными, урон от природного оружия уменьшается до 2. Может незаметно держаться на жуке Большого размера или крупнее; причинение урона или расход Сытости раскрывает его. Ситуативные действия вручную. Источник: RUS v1.8, с. 24, Черты — Кроха.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Кроха",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 1,
+          "isSubtrait": false,
+          "traitRuleKey": "tiny",
+          "traitSpec": {
+            "sourceId": "trait-src-099",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2,
+            "requiredSize": "small"
+          },
+          "bodyRules": {
+            "requiredSize": "small",
+            "powerDelta": -1,
+            "bodyWeightDelta": -1,
+            "naturalWeaponDamageMax": 2,
+            "heavyWeaponTwoHanded": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Безногий",
+        "system": {
+          "description": "-2 Голода. Нет ног; жук ползает. Скорость −1 и уклонение −1. При сопротивлении перемещению или Дисбалансу получает +1 кубик; если эффект не предполагает броска, допускается 1к6 для сопротивления. Источник: RUS v1.8, с. 24, Черты — Безногий.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Безногий",
+          "hunger": -2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "legless",
+          "traitSpec": {
+            "sourceId": "trait-src-100",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "speedDelta": -1,
+            "dodgeDiceDelta": -1,
+            "displacementResistanceDice": 1,
+            "forcedDisplacementDice": 1
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Хвост Плавник",
+        "system": {
+          "description": "+1 Голода. Подчерта Безногого. В воде не действует обычный штраф к уклонению, а Скорость во время плавания увеличена на 3. Автоматическое определение водной среды не выполняется. Источник: RUS v1.8, с. 24, Черты — Хвост Плавник.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Хвост Плавник",
+          "hunger": 1,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "tail-fin",
+          "traitSpec": {
+            "sourceId": "trait-src-101",
+            "section": "body",
+            "parentIds": [
+              "trait-src-100"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Безногий",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "swimSpeedBonus": 3,
+            "ignoreWaterDodgePenalty": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Природное Седло",
+        "system": {
+          "description": "+1 Голода. Тело подходит для перевозки наездника; максимальная Нагрузка для перевозки пассажиров увеличена на 2. Бонус не распространяется на обычные переносимые вещи. Источник: RUS v1.8, с. 24, Черты — Природное Седло.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Природное Седло",
+          "hunger": 1,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "natural-saddle",
+          "traitSpec": {
+            "sourceId": "trait-src-102",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "passengerCarryBonus": 2
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Одна Рука",
+        "system": {
+          "description": "-4 Голода. У жука только одна рука: он способен держать один одноручный предмет. Несовместим с Безруким. Фактическую возможность владения предметами проверяет Мастер. Источник: RUS v1.8, с. 24, Черты — Одна Рука.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Одна Рука",
+          "hunger": -4,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "one-arm",
+          "traitSpec": {
+            "sourceId": "trait-src-103",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [
+              "trait-src-093"
+            ],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "usableHands": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Мягкое Тело",
+        "system": {
+          "description": "Голод: отдельная цена не напечатана; +0,5 Жути или Привлекательности (выбор). Без экзоскелета: Панцирь не прибавляется к броскам Впитывания. Максимальный запас Сердец увеличен на 4; при каждом отдыхе восстанавливаются ещё 2 Сердца. По выбору получает +0,5 Жути или Привлекательности. Числовая цена Голода в источнике не напечатана. Источник: RUS v1.8, с. 24, Черты — Мягкое Тело.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Мягкое Тело",
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "soft-body",
+          "traitSpec": {
+            "sourceId": "trait-src-104",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "either",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "heartMaxBonus": 4,
+            "restHeartBonus": 2,
+            "shellSoakDisabled": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Внешний Панцирь",
+        "system": {
+          "description": "+5 Голода. Подчерта Мягкого Тела. Внешняя оболочка имеет Поглощение и Прочность, равные базовому Панцирю. За 1 Выносливость в свой ход можно спрятаться: оболочка принимает атаки, а жук не может атаковать, защищаться, двигаться или направлять заклинания наружу. При отдыхе или исцелении Фокусировкой восстанавливает 1 Прочность; доступен ремонт по правилам брони. Состояние оболочки и урон разрешаются вручную. Источник: RUS v1.8, с. 24, Черты — Внешний Панцирь.",
+          "sourceLocator": "RUS v1.8, с. 24, Черты — Внешний Панцирь",
+          "hunger": 5,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "external-shell",
+          "traitSpec": {
+            "sourceId": "trait-src-105",
+            "section": "body",
+            "parentIds": [
+              "trait-src-104"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Мягкое Тело",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "absorptionEqualsBaseShell": true,
+            "durabilityEqualsBaseShell": true,
+            "enterStaminaCost": 1,
+            "durabilityRestRecovery": 1,
+            "durabilityFocusRecovery": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Скряга",
+        "system": {
+          "description": "+2 Голода. Подчерта Внешнего Панциря второго уровня. За 1 Прочность оболочки создаёт подходящий обычный предмет ценой не выше 100 Гео; в бою дополнительно тратит 3 Выносливости. Предмет не продаётся и легко ломается; оружие имеет Качество 0 и существует один бой. Нельзя создавать пищу. Создание предмета подтверждает Мастер. Источник: RUS v1.8, с. 24–25, Черты — Скряга.",
+          "sourceLocator": "RUS v1.8, с. 24–25, Черты — Скряга",
+          "hunger": 2,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "shell-hoarder",
+          "traitSpec": {
+            "sourceId": "trait-src-106",
+            "section": "body",
+            "parentIds": [
+              "trait-src-105"
+            ],
+            "ancestorIds": [
+              "trait-src-104"
+            ],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Внешний Панцирь",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "durabilityCost": 1,
+            "combatStaminaCost": 3,
+            "maxGeo": 100,
+            "weaponQuality": 0,
+            "weaponBattles": 1,
+            "edibleAllowed": false,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Похититель Панциря",
+        "system": {
+          "description": "Голод: отдельная цена не напечатана. Подчерта Внешнего Панциря второго уровня. Жук носит найденную оболочку бывшего владельца как минимум на размер крупнее; Поглощение и Прочность зависят от прежнего Панциря владельца. Вес соответствует прежнему владельцу, но не входит в текущую Нагрузку. Оболочка считается объектом, и её можно только ремонтировать. Отдельная цена Голода не указана. Источник: RUS v1.8, с. 25, Черты — Похититель Панциря.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Похититель Панциря",
+          "hunger": null,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "shell-thief",
+          "traitSpec": {
+            "sourceId": "trait-src-107",
+            "section": "body",
+            "parentIds": [
+              "trait-src-105"
+            ],
+            "ancestorIds": [
+              "trait-src-104"
+            ],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "Внешний Панцирь",
+            "variants": [],
+            "costMode": "unprinted",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "minimumOwnerSizeDifference": 1,
+            "absorptionFromFormerOwner": true,
+            "encumbranceExempt": true,
+            "repairOnly": true,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Регенерация",
+        "system": {
+          "description": "+5 Голода. Подчерта Мягкого Тела; несовместима с Внешним Панцирем. Если жук завершил ход без Сердец, он может проверить Панцирь и восстановить по Сердцу за успех, потратив 5 Сытости за каждое. Не действует на урон от выбранной Уязвимости. Проверка, расход и исцеление требуют разрешения Мастера. Источник: RUS v1.8, с. 25, Черты — Регенерация.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Регенерация",
+          "hunger": 5,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": true,
+          "traitRuleKey": "regeneration",
+          "traitSpec": {
+            "sourceId": "trait-src-108",
+            "section": "body",
+            "parentIds": [
+              "trait-src-104"
+            ],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": true,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [
+              "trait-src-105"
+            ],
+            "parentLabels": "Мягкое Тело",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "triggerHeartZero": true,
+            "satietyPerHeart": 5,
+            "manualResolution": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "name": "Уязвимость",
+        "system": {
+          "description": "-6 Голода. Выберите с Мастером общий тип урона или вещество, вызывающее аллергию. Каждый раз при таком воздействии жук получает дополнительную единицу невпитываемого урона. Конкретный тип и воздействие отмечаются вручную. Источник: RUS v1.8, с. 25, Черты — Уязвимость.",
+          "sourceLocator": "RUS v1.8, с. 25, Черты — Уязвимость",
+          "hunger": -6,
+          "fright": 0,
+          "appeal": 0,
+          "isSubtrait": false,
+          "traitRuleKey": "vulnerability",
+          "traitSpec": {
+            "sourceId": "trait-src-109",
+            "section": "body",
+            "parentIds": [],
+            "ancestorIds": [],
+            "optionalParentIds": [],
+            "requiresParent": false,
+            "parentRule": "",
+            "optionalParentRule": "",
+            "excludesIds": [],
+            "parentLabels": "",
+            "variants": [],
+            "costMode": "fixed",
+            "choiceLabel": "Тип урона / вещество",
+            "choiceOptions": [],
+            "socialChoice": "",
+            "maxCopies": null,
+            "repeatMode": "",
+            "repeatHunger": null,
+            "selfSubtrait": false,
+            "allowedParentIds": [],
+            "compatibleIds": [],
+            "combinationHunger": 0,
+            "hungerAdjustment": null,
+            "minShell": 2
+          },
+          "bodyRules": {
+            "extraUnsoakableDamage": 1,
+            "manualResolution": true
+          },
+          "effects": []
+        }
       }
     ],
     "art": [
