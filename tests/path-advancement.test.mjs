@@ -59,6 +59,7 @@ test("mystic Rank 1 to 2 offers spell reminder and can choose Minor Advancement"
  assert.equal(plan.update["system.rank"],2);
  assert.equal(plan.update["flags.hk-rpg.pathAdvancement"].waivedPoolRanks,1);
  assert.equal(plan.update["flags.hk-rpg.pathAdvancement"].pendingMinorAdvancements,1);
+ assert.equal(plan.update["flags.hk-rpg.pathAdvancement"].pendingMysticSecrets,1);
  assert.equal(plan.update["flags.hk-rpg.pathAdvancement"].history[0].minorManual,true);
  p.system.rank=2;p.flags["hk-rpg"].pathAdvancement=plan.update["flags.hk-rpg.pathAdvancement"];
  assert.equal(pathPoolContribution(p),1); // Rank 2, 1 waived = +1 Soul
@@ -147,6 +148,32 @@ test("invalid choices do not modify Item or Actor and no manual advancement is h
  assert.equal(bad.allowed,false);
  assert.equal(bad.reason,"invalid-advancement-choice");
  assert.equal(JSON.stringify(a),old);
+});
+test("initial Mystic Path wizard records pending first Secret, without inventing it",async()=>{
+ const {wizardActorData,starterWizardCatalog}=await import("../module/mechanics/character-wizard-draft.js");
+ const {wizardPathSummary}=await import("../module/mechanics/character-wizard-trait-choices.js");
+ const data=JSON.parse(raw("data/items-core.json")).items;
+ const source=JSON.parse(raw("data/rules-core.json")).items;
+ const world=[...Object.entries(data),...Object.entries(source)].flatMap(([type,arr])=>arr.map((x,i)=>({
+  id:type+"-"+i,_id:type+"-"+i,name:x.name,type,system:structuredClone(x.system),
+  flags:{"hk-rpg":{sourceKey:type+":"+x.name,contentId:type+"-"+i,importedAt:"2026-12-01"}},
+  toObject(){return {_id:this._id,name:this.name,type:this.type,system:structuredClone(this.system),
+   flags:structuredClone(this.flags)};}
+ })));
+ const catalog=starterWizardCatalog(world);
+ const by=(type,pred)=>catalog.find(i=>i.type===type&&pred(i));
+ const mystery=by("path",i=>wizardPathSummary(i)?.pool==="soul");
+ const weapon=by("weapon",i=>i.name==="Гвоздь"),armor=by("armor",i=>i.name==="Легкая броня");
+ const charm=by("charm",i=>i.system.rarity==="uncommon"&&i.system.marks<=4);
+ const templates={medium:{key:"medium",label:"Средний",size:"medium",stats:{pow:3,grace:3,shell:3,insight:3},
+  pools:{heart:7,soul:3,stam:3},meta:{hungerStart:4,hungerMax:20,speed:6,fright:1,appeal:1}}};
+ const draft={name:"Mystic",size:"medium",traits:[],path:mystery.id,primary:weapon.id,secondary:armor.id,charms:[charm.id]};
+ const result=wizardActorData(draft,templates,catalog);
+ const pathData=result.items.find(i=>i.type==="path");
+ assert.equal(pathData.system.rank,1);
+ assert.equal(pathData.flags["hk-rpg"].pathAdvancement.pendingMysticSecrets,1);
+ assert.equal(pathData.flags["hk-rpg"].pathAdvancement.waivedPoolRanks,0);
+ assert.equal(result.items.filter(i=>i.type==="spell").length,0); // tracked, not fabricated
 });
 test("GM-only source UI has explicit milestone, double-confirmation, single Path write and no dice changes",()=>{
  const ui=raw("module/ui/path-advancement-ui.js"),sheet=raw("module/sheets/actor-sheet.js");
