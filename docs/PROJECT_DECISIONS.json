@@ -8,7 +8,7 @@
   "releaseVersion": "0.4.69",
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "6d244866fe3561c86e3d0453be1e011fad6fe7e7",
+    "gitBlobSha": "d77612e016168873cf3923fd873fa94faf0f5241",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
@@ -4352,7 +4352,7 @@
           }
         ],
         "importedNew": 98,
-        "status": "ALL_NINE_TRAIT_SECTIONS_IMPORTED_AS_PARTIAL_0.4.69_CI_PENDING",
+        "status": "ALL_NINE_TRAIT_SECTIONS_SOURCE_IMPORTED_PARTIAL_RELEASED_0.4.69",
         "foundryVerified": false
       },
       "traitSelectionImplementation": {
@@ -4571,7 +4571,7 @@
         "auditWarnings": 14
       },
       "movementDefenseImplementation": {
-        "status": "SOURCE_IMPORTED_0.4.69_CI_PENDING",
+        "status": "RELEASE_0.4.69_SUCCESS_493_TESTS_ZIP_PUBLISHED",
         "sourcePages": "25–27",
         "newIds": [
           "trait-0110",
@@ -4598,7 +4598,7 @@
           "trait-0131"
         ],
         "testsAdded": 12,
-        "testsPassed": null,
+        "testsPassed": 493,
         "foundryVerified": false,
         "automatic": [
           "Aerial −2 ground Speed only with valid Small Flight parent",
@@ -4621,8 +4621,13 @@
           "Мимикрия"
         ],
         "correctedBodyConstraint": "Remove accidental minShell from 17 body traits; preserve Incorporeal Shell minimum",
-        "runUrl": null,
-        "zipVersion": "0.4.69"
+        "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46594450418",
+        "zipVersion": "0.4.69",
+        "releaseCommit": "e50d77b440684fe8a13580d2f95494326653499b",
+        "zipBytes": 13638421,
+        "zipFiles": 347,
+        "auditErrors": 0,
+        "auditWarnings": 15
       }
     }
   }
