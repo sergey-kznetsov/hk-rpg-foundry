@@ -1,8 +1,8 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.65: 6 черт чувств и 4 мистические по RUS v1.8, с. 22–23.",
-  "version": "0.4.65",
+  "description": "Русскоязычная Hollow Knight RPG для Foundry VTT 13. Версия 0.4.66: шесть черт чувств и четыре мистические по RUS v1.8; исправлены регрессионные проверки импорта.",
+  "version": "0.4.66",
   "compatibility": {
     "minimum": 13,
     "verified": 13
@@ -13,7 +13,7 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.65.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.66.zip",
   "esmodules": [
     "module/mechanics/effects.js",
     "module/hk.js",
