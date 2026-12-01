@@ -340,6 +340,9 @@ export const HK = {
     if(response.method==="none"){
       if(response.successes!==0||response.cost!==0||(answer.rolls?.length??0)!==0)
        return {kind:"invalid",reason:"malformed-decline"};
+    }else if(p.dice===0){
+      if((answer.rolls?.length??0)!==0||response.successes!==0)
+       return {kind:"invalid",reason:"malformed-zero-dice"};
     }else{
       if(answer.rolls?.[0]?.terms?.find?.(t=>Array.isArray(t?.results))?.results?.length!==p.dice)
        return {kind:"invalid",reason:"wrong-dice-pool"};
