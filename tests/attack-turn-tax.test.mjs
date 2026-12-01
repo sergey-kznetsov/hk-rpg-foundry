@@ -104,7 +104,7 @@ test("preview and scope are pure",()=>{
 });
 test("Foundry integration uses per-turn tax and no manual field",()=>{
  const hk=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
- assert.match(hk,/const taxPreview=documented\?previewAttackTurnTax\(actor,game\.combat,attackerToken\)/);
+ assert.match(hk,/const taxPreview=documented\?previewAttackTurnTax\(actor,combatContext,attackerToken\)/);
  assert.match(hk,/sameAttackTurnTax\(taxPreview,rechecked\)/);
  assert.match(hk,/pendingAttackStamina/);
  assert.match(hk,/planAttackDebitWrite\(available,spend/);
