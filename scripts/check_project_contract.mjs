@@ -29,7 +29,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"5494894268899960487aa2f9d871f6ab336df945","owner-approved 361 existing Item repair and controlled Actions release");
+assert.equal(c.masterPlan.gitBlobSha,"d5e894c61ac815716915edbf1106d7f3bbbfaa39","owner-approved 361 existing Item repair and controlled Actions release");
 assert.equal(c.repositoryAccess?.canonicalRepository,"sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.canonicalUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry");
 assert.equal(c.repositoryAccess?.cloneUrl,"https://github.com/sergey-kznetsov/hk-rpg-foundry.git");
@@ -52,7 +52,7 @@ assert.equal(c.itemDescriptionContract?.allItemFields?.allItemsNotOnlyIllustrate
 assert.equal(c.itemDescriptionContract?.allItemFields?.noInventedFields,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.allowEmptyEffectsArrayWhenNoNumericModifiers,true);
 assert.equal(c.itemDescriptionContract?.allItemFields?.staticAudit,"scripts/audit_all_item_fields.mjs");
-assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,410);
+assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.documentedItems,420);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.approvedIllustratedItems,281);
 assert.equal(c.itemDescriptionContract?.allItemFields?.checkpoints?.foundryVerified,false);
 assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -79,7 +79,7 @@ assert(existsSync(new URL("../.github/workflows/release.yml",import.meta.url)));
 assert(text(".github/workflows/release.yml").includes("system.json"),"only release version changes trigger Actions");
 for(const p of [".github/workflows/test.yml",".github/workflows/package.yml"])
  assert(!existsSync(new URL("../"+p,import.meta.url)),"legacy broad Actions workflow must stay disabled: "+p);
-assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,410);
+assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,420);
 assert(existsSync(new URL("../scripts/verify_local.sh",import.meta.url)));
 assert.equal(c.visualStyle.quickApprovalWorkflow.noExtraApprovalForTechnicalPublication,true);
 assert.equal(c.visualStyle.quickApprovalWorkflow.briefChat,true);
