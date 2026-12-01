@@ -7,7 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, resolveDamage, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools,sameDamagePoolSnapshot} from "./mechanics/damage-pools.js";
-import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,planAttackDebitWrite} from "./mechanics/resource-plans.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,planAttackDebitWrite,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
@@ -955,9 +955,13 @@ export const HK = {
       // No write is necessary for a no-cost attack with no new turn counter.
       // All actual resource or turn-counter writes still demand readback.
       if(Object.keys(update).length){
-        await actor.update(update);
-        if(!resourceWriteConfirmed(actor,update))
+        const changed=await actor.update(update);
+        if(!confirmedAttackDebitWrite(actor,update,changed)){
+          const failedKeys=Object.keys(update).filter(key=>key.startsWith("flags.")
+            ?"счётчик":key.startsWith("system.pools.")?"Выносливость":"ресурсы");
+          console.warn("HKRPG | attack write readback incomplete",failedKeys);
           return ui.notifications.warn("HKRPG: списание атаки или счётчик не подтверждены. Проверьте запасы перед повтором.");
+        }
       }
     }catch(error){
       console.error("HKRPG | attack debit uncertain",error);
