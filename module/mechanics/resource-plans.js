@@ -55,6 +55,28 @@ function sameValue(a,b){
 export function resourceWriteConfirmed(actor,updates){
   return Object.entries(updates).every(([path,v])=>sameValue(path.split(".").reduce((o,k)=>o?.[k],actor),v));
 }
+// Foundry 13 may return a refreshed Actor from update() while a sheet holds
+// an older reference. Accept readback only from the same Actor UUID, never
+// from a success notification or just the existence of an update return value.
+export function confirmedAttackDebitWrite(actor,updates,updated=null){
+ if(!updates||typeof updates!=="object"||Array.isArray(updates))return false;
+ const matches=document=>{
+  if(!document)return false;
+  return Object.entries(updates).every(([path,expected])=>{
+   if(path.startsWith("flags.hk-rpg.")){
+    const key=path.slice("flags.hk-rpg.".length);
+    if(!key||key.includes("."))return false;
+    const value=document.getFlag?.("hk-rpg",key) ??
+      document.flags?.["hk-rpg"]?.[key];
+    return sameValue(value,expected);
+   }
+   if(!path.startsWith("system.pools."))return false;
+   return sameValue(path.split(".").reduce((o,k)=>o?.[k],document),expected);
+  });
+ };
+ if(matches(actor))return true;
+ return Boolean(actor?.uuid&&updated?.uuid===actor.uuid&&matches(updated));
+}
 export function resourceWriteBusy(uuid,...locks){
   return !uuid||locks.some(lock=>lock.has(uuid));
 }
