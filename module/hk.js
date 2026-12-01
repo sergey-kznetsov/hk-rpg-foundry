@@ -29,6 +29,7 @@ import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-s
 import { HKContentImporter } from "./content/importer.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
 import { syncApprovedDescriptions,registerApprovedDescriptionBackups } from "./content/approved-description-sync.js";
+import {previewWorldReadiness} from "./content/world-readiness.js";
 import { syncDocumentedEquipment,registerDocumentedEquipmentBackups } from "./content/documented-equipment-sync.js";
 import { registerWorldContentBackups } from "./content/library-sync-backup.js";
 import { registerManualActorBackups } from "./content/manual-actor-backup.js";
@@ -958,6 +959,8 @@ function exposeHKApi() {
     importItems: () => HKContentImporter.importItems(),
     syncApprovedIcons: options => syncApprovedIcons(options),
     syncApprovedDescriptions: options => syncApprovedDescriptions(options),
+    // Read-only GM preflight. Never trigger writes, backup deletion, or migration.
+    previewWorldReadiness: () => previewWorldReadiness(),
     syncDocumentedEquipment: options => syncDocumentedEquipment(options),
     importCreatures: () => HKContentImporter.importCreatures(),
     importNpcs: () => HKContentImporter.importNpcs(),
