@@ -8,7 +8,7 @@ const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>finite(v)&&Number.isInteger(v);
 const itemId=i=>i?.flags?.["hk-rpg"]?.contentId??null;
 const conditions=actor=>Array.from(actor?.items??[]).filter(i=>i?.type==="condition");
-function imbalanceState(actor){
+export function imbalanceState(actor){
  const relevant=conditions(actor).filter(i=>itemId(i)==="condition-0001"||i?.name==="Дисбаланс");
  if(relevant.length>1)return {known:false,value:null,reason:"duplicate-imbalance"};
  if(!relevant.length){
@@ -46,6 +46,7 @@ export function previewTurnStamina(actor,combat){
  if(combatant.defeated===true||combatant.isOwner===false)return manual("combatant-not-usable");
  const stamp=String(combat.id)+":"+String(combat.round)+":"+String(actor.uuid);
  const recorded=actor.flags?.["hk-rpg"]??{};
+ if(recorded.paidImbalanceRemoval)return manual("paid-imbalance-removal-pending",{stamp});
  const pending=recorded.turnStaminaImbalance;
  if(pending){
   if(pending.stamp!==stamp||recorded.turnStaminaRecovery!==stamp)

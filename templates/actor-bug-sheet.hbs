@@ -39,6 +39,14 @@
 
   {{#if isActiveGM}}
   <button type="button" class="hk-ground-dash">{{#if pendingGroundDash}}Завершить оплаченный Рывок{{else}}Рывок по земле{{/if}}</button>
+  <button type="button" class="hk-set-imbalance">Учесть Дисбаланс</button>
+  {{/if}}
+  {{#if paidImbalanceRemoval}}
+  <button type="button" class="hk-remove-imbalance">Завершить оплаченное снятие Дисбаланса</button>
+  {{else}}
+  {{#if imbalance}}
+  <button type="button" class="hk-remove-imbalance">Снять Дисбаланс ({{imbalance}})</button>
+  {{/if}}
   {{/if}}
 
   <section class="box hk-wizard-prompt"><h3>Новый персонаж</h3><p>Впервые в игре? Создайте другого жука по шагам, с объяснениями каждой черты и вещи. Текущий лист не изменится.</p><button type="button" class="hk-open-character-wizard">Создать жука пошагово</button></section>

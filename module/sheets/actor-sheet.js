@@ -24,6 +24,7 @@ import {chooseWeaponFromSourceCatalog} from "../ui/source-weapon-picker.js";
 import {openSourceCatalog} from "../ui/source-catalog.js";
 import {activeEntanglement} from "../mechanics/entanglement.js";
 import {staminaAvailability} from "../mechanics/glory-stamina.js";
+import {imbalanceState} from "../mechanics/turn-stamina.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -43,6 +44,8 @@ export class HKBugSheet extends ActorSheet {
     data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
     data.entangleStatus = activeEntanglement(this.actor);
     data.pendingGroundDash = Boolean(this.actor.getFlag("hk-rpg", "pendingGroundDash"));
+    data.imbalance = imbalanceState(this.actor).value;
+    data.paidImbalanceRemoval = Boolean(this.actor.getFlag("hk-rpg", "paidImbalanceRemoval"));
     data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
@@ -88,6 +91,8 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-escape-grapple").on("click", async () => HK.escapeGrapple(this.actor));
     html.find(".hk-release-grapple").on("click", async () => HK.releaseGrapple(this.actor));
     html.find(".hk-ground-dash").on("click", async () => game.hk?.useGroundDash?.(this.actor));
+    html.find(".hk-set-imbalance").on("click", async () => game.hk?.setImbalance?.(this.actor));
+    html.find(".hk-remove-imbalance").on("click", async () => game.hk?.removeImbalance?.(this.actor));
     html.find(".hk-escape-entangle").on("click", async () => {
       await game.hk?.escapeEntangle?.(this.actor);
       this.render(false);
