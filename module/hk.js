@@ -52,6 +52,8 @@ import {resolveGrappleAction} from "./actions/grapple-action.js";
 import {rollCheckAction} from "./actions/check-action.js";
 import {activateBombardierFall,areaTargetMatches,areaTargetsFromMessage,isBombardierFall} from "./actions/area-action.js";
 import {applyHealingPollen,castHealingPollen,POLLEN_ID} from "./actions/pollen-action.js";
+import {castEntangle,ENTANGLE_ID,escapeEntangle,resolveEntangle} from "./actions/entangle-action.js";
+import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {commitActionCost,actionMessageFlag,actionFromMessage} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
@@ -1433,6 +1435,7 @@ export const HK = {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
+    if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
     if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
     if(!actor.isOwner||item.parent!==actor)return ui.notifications.warn("HKRPG: техника не принадлежит этому персонажу.");
     const soulCost=item.system?.cost?.soul===undefined?0:item.system.cost.soul;
@@ -1518,6 +1521,7 @@ function bindDamageButtons(message,html){
      "attack-apply":({control})=>HK.handleChatDamageButton(control,message),
      "area-apply":({control})=>HK.handleChatDamageButton(control,message),
      "healing-apply":()=>applyHealingPollen(message,actionResourceLocks),
+     "entangle-apply":()=>resolveEntangle(HK,message,actionResourceLocks),
      "grapple-confirm":()=>HK.confirmGrappleFromChat(message)
    });
    // A native Foundry Roll total is a separate ChatMessage. Its persisted
@@ -1593,6 +1597,7 @@ function bindDamageButtons(message,html){
 }
 Hooks.on("renderChatMessage",bindDamageButtons);
 Hooks.on("renderChatMessageHTML",bindDamageButtons);
+Hooks.on("preMoveToken",preventEntangledMovement);
 
 function exposeHKApi() {
   const api = {
@@ -1640,6 +1645,7 @@ function exposeHKApi() {
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
     rollCheck: (actor, options) => HK.rollCheck(actor, options),
     escapeGrapple: actor => HK.escapeGrapple(actor),
+    escapeEntangle: actor => escapeEntangle(HK,actor,actionResourceLocks),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),
     releaseGrapple: actor => HK.releaseGrapple(actor),
     applyAttackDamageToActor: (actor, payload) => HK.applyAttackDamageToActor(actor, payload),

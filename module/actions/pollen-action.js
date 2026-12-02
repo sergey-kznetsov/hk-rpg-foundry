@@ -1,13 +1,11 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import { actionFromMessage, actionMessageFlag, beginAction, commitActionCost, configureAction, publishAction, recordActionResolution, resolveAction } from "./action-engine.js";
+import { actionFromMessage, actionMessageFlag, beginAction, configureAction, publishAction, recordActionResolution, resolveAction } from "./action-engine.js";
 import { renderActionChatCard } from "./action-chat-card.js";
 import { areaTargetMatches, areaTargetsFromMessage } from "./area-action.js";
-import { attackTurnScope } from "../mechanics/attack-turn-tax.js";
-import { combatForAttacker } from "../mechanics/attack-combat-context.js";
+import { commitMysteryCost, isActiveGM, prepareBloomCast } from "./mystery-cast.js";
 import { criticalDamageState } from "../mechanics/damage-pools.js";
 import { effectivePoolMax } from "../mechanics/effects.js";
-import { isBookBloomPath, isBookBloomSecret } from "../mechanics/mystic-secret-awards.js";
-import { confirmedAttackDebitWrite, planResourceDebit, resourceWriteConfirmed } from "../mechanics/resource-plans.js";
+import { resourceWriteConfirmed } from "../mechanics/resource-plans.js";
 import { validDamageMessageId } from "../mechanics/damage-transaction.js";
 
 // RUS v1.8 pp. 57–58, 67, 116. Prepared, unmodified Healing Pollen.
@@ -20,7 +18,6 @@ const pendingHealing = new Set();
 const escape = text => String(text ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
-const isActiveGM = () => game.user?.isGM === true && game.users?.activeGM?.id === game.user.id;
 
 function cellBounds(token, grid) {
   const { x, y, width, height } = token.bounds ?? {};
@@ -51,32 +48,11 @@ function neighborsOf(caster, tokens, grid) {
 }
 
 function preparePollen(item, actor) {
-  if (item?.parent !== actor || actor?.items?.get?.(item.id) !== item || actor.isOwner !== true ||
-      item.getFlag(NS, "contentId") !== POLLEN_ID || !isBookBloomSecret(item) ||
-      item.system.manualResolution === true || item.system.prepared !== true ||
-      !Array.from(actor.items).some(isBookBloomPath)) {
-    return { reason: "Нужна изученная и подготовленная Целебная Пыльца жука с Путём Цветения." };
-  }
-  const { usedTechSlots, techSlots } = actor.system?.derived?.character ?? {};
-  if (!Number.isSafeInteger(usedTechSlots) || !Number.isSafeInteger(techSlots) || usedTechSlots > techSlots)
-    return { reason: "Проверьте доступные Ячейки Техник и подготовленные заклинания." };
-  const sceneId = canvas?.scene?.id;
-  const grid = canvas?.grid;
-  const tokens = canvas?.tokens?.placeables ?? [];
-  const candidates = tokens.filter(token => token.actor?.uuid === actor.uuid);
-  const selected = candidates.filter(token => token.controlled);
-  const caster = selected.length === 1 ? selected[0] : candidates.length === 1 ? candidates[0] : null;
-  if (!sceneId || grid?.isSquare !== true || !caster)
-    return { reason: "Выберите токен заклинателя на сцене с квадратной сеткой." };
+  const preflight = prepareBloomCast(item, actor, { contentId: POLLEN_ID, soul: SOUL });
+  if (preflight.reason) return preflight;
+  const { sceneId, grid, tokens, caster, turn, debit } = preflight;
   const targets = neighborsOf(caster, tokens, grid);
   if (!targets?.length) return { reason: "Мастер разрешает область вручную, если жетоны на разной высоте или несколько жетонов используют одного жука." };
-  const combat = combatForAttacker({ actor, token: caster, sceneId, viewed: game.combats?.viewed, active: game.combat });
-  const turn = attackTurnScope(actor, combat?.started ? combat : null, caster);
-  if (!turn.allowed) return { reason: "Обычное сотворение в бою доступно в ход заклинателя." };
-  if (turn.scope && actor.getFlag(NS, "turnMysteryCast")?.scope === turn.scope)
-    return { reason: "В этом ходу заклинание уже сотворено." };
-  const debit = planResourceDebit(actor, { soul: SOUL });
-  if (!debit.ok) return { reason: "Для Целебной Пыльцы нужны 2 Души." };
   return { sceneId, targets, turn, debit, casterUuid: caster.document.uuid };
 }
 
@@ -112,12 +88,7 @@ export async function castHealingPollen(item, actor, locks) {
     if (!started.ok) return ui.notifications.warn("Тайна недоступна.");
     const { action } = started;
     configureAction(action, { costs: { soul: SOUL } });
-    const update = { ...latest.debit.updates };
-    if (latest.turn.scope) update["flags.hk-rpg.turnMysteryCast"] = { scope: latest.turn.scope, actionId: action.id };
-    const committed = await commitActionCost(action, {
-      perform: () => actor.update(update),
-      confirm: returned => confirmedAttackDebitWrite(actor, update, returned)
-    });
+    const committed = await commitMysteryCost(action, actor, latest);
     if (!committed.ok) return ui.notifications.warn("Душа или отметка хода не подтверждены. Проверьте заклинателя перед повтором.");
     paid = true;
     resolveAction(action, { heart: HEART });

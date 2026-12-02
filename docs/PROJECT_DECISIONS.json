@@ -98,6 +98,17 @@
     "validation": "Tests, CI and Foundry not run under current owner instructions.",
     "next": "Implement one resisted Mystery with a source-backed effect. Charge also requires temporary Glory Stamina."
   },
+  "entangleMystery20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "source": "Hollow Knight RPG RUS v1.8, printed pp. 6, 57–59, 67, 116",
+    "cast": "Active GM uses the embedded prepared Bloom Secret during the caster's turn. A 3 by 3 square within confirmed Touch range freezes all present token identities. Base cost is 2 Soul. An optional extra Soul raises the escape threshold from two to three successes.",
+    "opposition": "One caster Power or Insight roll, with each recipient choosing Power or Grace. These are opposed characteristic checks without Mystic rank dice. The recipient wins a tie. Each result is written once and shown on the chat card.",
+    "consequence": "A caught token cannot move itself or dodge. The GM can resolve an escape check from the sheet. In tracked combat with positive whole Insight the effect ends after that many rounds at the caster's turn.",
+    "manual": "Touch and obstacles, alliances and traversal Stamina, exceptional duration, mixed elevations, multiple linked tokens, overlapping roots, and forms of casting outside this prepared combat route.",
+    "validation": "Tests, CI and Foundry not run under current owner instructions.",
+    "next": "Implement the lifecycle of temporary Glory Stamina, then use it in the two-target Charge Mystery with Shell versus Insight resistance."
+  },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",

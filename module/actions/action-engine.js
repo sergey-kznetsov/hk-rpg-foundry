@@ -8,6 +8,8 @@
 // licensed dnd5e 5.3.3 Activities, without importing D&D rules or data models.
 
 export const ACTION_SCHEMA_VERSION = 1;
+const AREA_OUTCOMES = { "area-attack": "damage-applied", heal: "healing-applied", entangle: "entangle-applied" };
+export const areaOutcomeForAction = kind => Object.hasOwn(AREA_OUTCOMES, kind) ? AREA_OUTCOMES[kind] : null;
 
 const COST_PHASE = "cost-committed";
 const ACTION_PHASES = new Set([
@@ -216,7 +218,7 @@ export async function recordActionResolution(message, {
     }];
     if (settleDeferredCost) next.costs.committed = true;
     const recipients = current.target?.mode === "area" ? current.target.recipients : null;
-    const areaOutcome = current.kind === "heal" ? "healing-applied" : "damage-applied";
+    const areaOutcome = areaOutcomeForAction(current.kind);
     const allResolved = !Array.isArray(recipients) || recipients.every(({ actorUuid }) =>
       next.resolutions.some(row => row?.targetUuid === actorUuid && row.outcome === areaOutcome));
     next.status = allResolved ? "applied" : "awaiting-resolution";

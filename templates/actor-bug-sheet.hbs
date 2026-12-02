@@ -24,6 +24,19 @@
   </section>
   {{/if}}
 
+  {{#if entangleStatus}}
+  <section class="box hk-entangle-status">
+    <h3>Запутан в лозах</h3>
+    <p>Жук не может двигаться самостоятельно или уклоняться. Для освобождения нужно {{entangleStatus.escapeSuccesses}} успех(ов) за одну проверку.</p>
+    <p>Лозы исчезнут на ходу заклинателя в раунде {{entangleStatus.expiresRound}}.</p>
+    {{#if isActiveGM}}
+    <button type="button" class="hk-escape-entangle">Разрешить попытку освобождения</button>
+    {{else}}
+    <p>Чтобы попытаться освободиться, сообщите Мастеру.</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
   <section class="box hk-wizard-prompt"><h3>Новый персонаж</h3><p>Впервые в игре? Создайте другого жука по шагам, с объяснениями каждой черты и вещи. Текущий лист не изменится.</p><button type="button" class="hk-open-character-wizard">Создать жука пошагово</button></section>
 
   <section class="box hk-calculator">

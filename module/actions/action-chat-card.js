@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import { actionFromMessage } from "./action-engine.js";
+import { actionFromMessage, areaOutcomeForAction } from "./action-engine.js";
 
 const bound = new WeakSet();
 const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -19,8 +19,8 @@ const statusLabels = {
 const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
 function statusLabel(action) {
-  if (["area-attack", "heal"].includes(action?.kind) && action.target?.mode === "area") {
-    const outcome = action.kind === "heal" ? "healing-applied" : "damage-applied";
+  const outcome = areaOutcomeForAction(action?.kind);
+  if (outcome && action.target?.mode === "area") {
     const count = action.resolutions?.filter(row => row?.outcome === outcome).length ?? 0;
     return `разрешено целей: ${count} из ${action.target?.recipients?.length ?? 0}`;
   }
@@ -72,7 +72,7 @@ function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
   const receipts = action.resolutions.filter(row =>
-    ["damage-applied", "grapple-applied", "healing-applied"].includes(row?.outcome));
+    ["damage-applied", "grapple-applied", "healing-applied", "entangle-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
@@ -84,6 +84,8 @@ function showConsequenceReceipts(root, action) {
     let text;
     if (outcome === "grapple-applied" && typeof details.caught === "boolean") {
       text = [`${name}: ${details.caught ? "цель схвачена" : "цель защитилась"}`];
+    } else if (outcome === "entangle-applied" && typeof details.caught === "boolean") {
+      text = [`${name}: ${details.caught ? "запутан в лозах" : "сопротивление успешно"}, успехов: ${details.successes}`];
     } else if (outcome === "damage-applied" && Number.isSafeInteger(details.damage) && details.damage >= 0) {
       text = [`${name}: ${details.damage} урона`];
     } else if (outcome === "healing-applied" && Number.isSafeInteger(details.restored) && details.restored >= 0) {
@@ -118,7 +120,7 @@ export function bindActionChatCard(message, html, handlers = {}) {
       control.hidden = true;
       continue;
     }
-    if (["grapple", "area-attack", "heal"].includes(action.kind) && action.status === "applied") {
+    if ((areaOutcomeForAction(action.kind) || action.kind === "grapple") && action.status === "applied") {
       control.hidden = true;
       continue;
     }

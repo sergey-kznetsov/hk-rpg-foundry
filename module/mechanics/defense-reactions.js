@@ -4,6 +4,7 @@
 import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor,sumActiveConditionModifier} from "./effects.js";
 import {shieldUsable,shieldParryProfile} from "./equipment.js";
 import {effectiveWeaponStats} from "./weapon-modifications.js";
+import {activeEntanglement} from "./entanglement.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
@@ -12,7 +13,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  const armor=selectEquippedArmor(items),armortax=nat(armor?.system?.defense?.reactionStamTax);
  const loadtax=nat(s.derived?.staminaSurcharge),baseCost=1+armortax+loadtax;
  const status=s.combat?.statuses??{};
- const grappled=Boolean(status.grappled||status.immobilized);
+ const immobilized=Boolean(status.grappled||status.immobilized||activeEntanglement(actor));
  const method=request.method??"none",sourceSuccesses=nat(attack.successes);
  const base={method,sourceSuccesses,attackMessageId:request.attackMessageId??null,
   rollsPerformed:0,writeOperations:0,cost:0,dice:0,rerolls:0,
@@ -26,7 +27,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  // checkStatDice() already incorporates encumbrance for Grace/Power.
  const penalty=conditions-(status.grappled?1:0);
  if(method==="dodge"){
-  if(grappled)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
+  if(immobilized)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
   const weight=num(attack.attackWeaponWeight);
   if(invest>0&&(!Number.isFinite(attack.attackWeaponWeight)||weight<0))
    return {...base,reason:"attacker-weight-unknown"};
