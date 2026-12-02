@@ -160,12 +160,7 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-sync-maximums").on("click", async () => HK.syncActorMaximums(this.actor));
     html.find(".hk-roll-initiative").on("click", async () => HK.rollInitiative(this.actor));
     html.find(".hk-recover-stamina").on("click", async () => HK.recoverStamina(this.actor));
-    html.find(".hk-preview-bleeding-turn").on("click", () => {
-      if(!game.user?.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))return;
-      const p=game.hk?.previewBleedingTurn?.(this.actor,{standardConfirmed:true});
-      if(!p?.allowed)return ui.notifications.warn("Расчёт кровотечения недоступен: "+(p?.reason??"нет данных")+". Проверьте состояние и ход.");
-      ui.notifications.info("Предпросмотр обычного кровотечения: "+p.rawDamage+" природного урона до защит, затем ОУ "+p.before+" → "+p.after+". Исключения и уже применённый урон проверяет Мастер; ничего не списано.");
-    });
+    html.find(".hk-preview-bleeding-turn").on("click", async () => game.hk?.resolveBleedingTurn?.(this.actor));
     html.find(".hk-focus-soul").on("click", async () => HK.focusSoul(this.actor));
     html.find(".hk-rest-short").on("click", async () => HK.rest(this.actor, { long: false }));
     html.find(".hk-rest-long").on("click", async () => HK.rest(this.actor, { long: true }));

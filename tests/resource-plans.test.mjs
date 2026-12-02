@@ -14,6 +14,18 @@ test("both technique costs form one verified Actor update",async()=>{
  assert.equal(plan.ok,true);assert.equal((await commitResourcePlan(a,plan)).ok,true);
  assert.equal(a.writes.length,1);assert.equal(a.system.pools.soul.value,1);assert.equal(a.system.pools.stam.value,1);
 });
+test("Foundry expansion of a write cannot mutate the readback snapshot",async()=>{
+ const a=actor(),plan=planResourceDebit(a,{stam:2});
+ a.update=async patch=>{
+  const value=patch["system.pools.stam.value"];
+  delete patch["system.pools.stam.value"];
+  patch.system={pools:{stam:{value}}};
+  a.system.pools.stam.value=value;
+  return a;
+ };
+ assert.equal((await commitResourcePlan(a,plan)).ok,true);
+ assert.deepEqual(plan.updates,{"system.pools.stam.value":2});
+});
 test("insufficient second resource prevents either debit",async()=>{
  const a=actor(),p=planResourceDebit(a,{soul:2,stam:5});
  assert.equal(p.ok,false);assert.equal((await commitResourcePlan(a,p)).ok,false);assert.equal(a.writes.length,0);

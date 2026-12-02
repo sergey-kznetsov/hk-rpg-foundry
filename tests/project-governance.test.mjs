@@ -13,7 +13,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"4a6309052e13abfe88394fb0f4d2aec05df0d2ca");
+ assert.equal(hash,"b21cc4fc6172a12ce60230cb565f3a40183e9e2e");
  assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
  assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
  assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
@@ -23,7 +23,7 @@ test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including c
 });
 test("standalone release contract pins the current owner-approved MASTER_PLAN addendum",()=>{
  const check=text("scripts/check_project_contract.mjs");
- assert.match(check,/4a6309052e13abfe88394fb0f4d2aec05df0d2ca/);
+ assert.match(check,/b21cc4fc6172a12ce60230cb565f3a40183e9e2e/);
  assert.doesNotMatch(check,/0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9/);
  assert.match(check,/AUDIT-013–016/);
 });

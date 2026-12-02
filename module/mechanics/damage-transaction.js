@@ -40,6 +40,6 @@ export function sameDamageDefense(a,b){
 export function confirmedDamageWrite(actor,update,messageId){
   if(messageId&&!damageAlreadyApplied(actor,messageId))return false;
   const resources=Object.fromEntries(Object.entries(update).filter(([path])=>
-    path.startsWith("system.pools.")||[GLORY_STAMINA_PATH,CRITICAL_STATE_PATH,SOUL_FOCUS_PATH].includes(path)));
+    path.startsWith("system.pools.")||[GLORY_STAMINA_PATH,CRITICAL_STATE_PATH,SOUL_FOCUS_PATH,"flags.hk-rpg.bleedingTurns"].includes(path)));
   return resourceWriteConfirmed(actor,resources);
 }

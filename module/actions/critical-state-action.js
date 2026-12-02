@@ -2,7 +2,7 @@
 import { isActiveGM } from "./mystery-cast.js";
 import { criticalDamageState } from "../mechanics/damage-pools.js";
 import { effectivePoolMax } from "../mechanics/effects.js";
-import { resourceWriteConfirmed } from "../mechanics/resource-plans.js";
+import { resourceWriteConfirmed, updateResourceFields } from "../mechanics/resource-plans.js";
 
 const NS = "hk-rpg";
 const pending = new Set();
@@ -59,7 +59,7 @@ export async function chooseCriticalState(actor, locks) {
       updates["flags.hk-rpg.criticalState"] = { mode: "dead" };
     }
     if (firstDoor) updates["flags.hk-rpg.deathDoorSinceRest"] = true;
-    const updated = await actor.update(updates);
+    const updated = await updateResourceFields(actor, updates);
     const saved = updated?.uuid === actor.uuid ? updated : actor;
     if (!resourceWriteConfirmed(saved, updates))
       return ui.notifications.warn("Состояние не подтверждено. Сверьте лист жука перед повтором.");

@@ -89,8 +89,8 @@ test("MP03-05: custom attack with zero cost never tries to persist unchanged Sta
  assert.deepEqual(planAttackDebitWrite(3,0),{});
  assert.deepEqual(planAttackDebitWrite(0,0),{});
  const source=readFileSync(new URL("../module/hk.js",import.meta.url),"utf8");
- assert.match(source,/const update=planAttackDebitWrite\(available,spend/);
- assert.match(source,/if\(Object\.keys\(update\)\.length\)\{/);
+ assert.match(source,/const debit=planResourceDebit\(actor,\{stam:spend\}/);
+ assert.match(source,/Object\.keys\(update\)\.length\?updateResourceFields\(actor,update\):null/);
 });
 test("MP03-05: real attack cost and turn tax still demand verified writes",()=>{
  assert.deepEqual(planAttackDebitWrite(3,2),{"system.pools.stam.value":1});

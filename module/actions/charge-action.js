@@ -6,7 +6,7 @@ import { commitMysteryCost, isActiveGM, prepareBloomCast, mysteryCharacteristicP
 import { combatWindowIsCurrent, shortCombatWindow } from "../mechanics/combat-expiry.js";
 import { validDamageMessageId } from "../mechanics/damage-transaction.js";
 import { activeGloryStamina, GLORY_STAMINA_PATH } from "../mechanics/glory-stamina.js";
-import { resourceWriteConfirmed } from "../mechanics/resource-plans.js";
+import { resourceWriteConfirmed, updateResourceFields } from "../mechanics/resource-plans.js";
 import { bloomChargeCloseRange, BLOOM_CHARGE_ID, isSourceBloomCharge } from "../mechanics/spell-long-shot.js";
 import { squareTokenDistance } from "../mechanics/square-range.js";
 
@@ -150,7 +150,7 @@ async function applyToActor(actor, message, action) {
   if (grant) update[GLORY_STAMINA_PATH] = [
     ...activeGloryStamina(actor), { sourceId: action.id, value: 1, window: action.context.window }
   ];
-  const returned = await actor.update(update);
+  const returned = await updateResourceFields(actor, update);
   const saved = returned?.uuid === actor.uuid ? returned : actor;
   return resourceWriteConfirmed(saved, update) ? result : null;
 }

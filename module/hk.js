@@ -7,7 +7,7 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, rerollIndices } from "./mechanics/combat.js";
 import {canActIndependently,criticalDamageState,CRITICAL_STATE_PATH,previewDamagePools} from "./mechanics/damage-pools.js";
-import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,updateResourceFields,resourceWriteBusy,validRestResources,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
 import {staminaAvailability} from "./mechanics/glory-stamina.js";
 import {chooseGloryStamina} from "./ui/glory-stamina-dialog.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
@@ -61,10 +61,12 @@ import {useGroundDash} from "./actions/ground-dash-action.js";
 import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
 import {chooseCriticalState} from "./actions/critical-state-action.js";
 import {focusSoul,resolveSoulFocusForTurn} from "./actions/soul-focus-action.js";
+import {BLEEDING_PATH,resolveBleedingTurn} from "./actions/bleeding-action.js";
 import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {actionMessageFlag,actionFromMessage,beginAction,configureAction,commitActionCost,resolveAction,publishAction,recordActionResolution} from "./actions/action-engine.js";
 import {sceneTurnForActor} from "./mechanics/scene-turn.js";
+import {tokenDistanceInSpaces} from "./mechanics/square-range.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
 import { syncApprovedIcons,registerApprovedIconBackups } from "./content/approved-icon-sync.js";
@@ -268,10 +270,7 @@ export const HK = {
   },
 
   getSquaresBetween(tokenA, tokenB) {
-    if (!canvas?.grid || !tokenA?.center || !tokenB?.center) return null;
-    const d = canvas.grid.measureDistances([{ ray: new Ray(tokenA.center, tokenB.center) }], { gridSpaces: true })?.[0];
-    const parsed = Number(d);
-    return Number.isFinite(parsed) ? parsed : null;
+    return tokenDistanceInSpaces(canvas?.grid,tokenA,tokenB);
   },
 
   getEquippedArmor(actor) {
@@ -283,7 +282,7 @@ export const HK = {
       + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
-  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null} = {}) {
+  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null,bleedingReceipt=null} = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if(!validateDamageInput(payload))return ui.notifications.warn("Некорректная величина урона, стоимость защиты или ID операции.");
     const operationContext=damageOperationContext(game,targetActor);
@@ -350,9 +349,10 @@ export const HK = {
     if(beforeWrite&&!beforeWrite())
       return ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
     const update={...plan.updates};
+    if(bleedingReceipt)update[BLEEDING_PATH]=bleedingReceipt;
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     let updatedTarget;
-    try{updatedTarget=await targetActor.update(update);}
+    try{updatedTarget=await updateResourceFields(targetActor,update);}
     catch(error){
       console.error("HKRPG | damage write failed or uncertain",error);
       return ui.notifications.warn("Результат списания не подтверждён. Проверьте запасы и отметку карточки перед повтором.");
@@ -1164,7 +1164,7 @@ export const HK = {
       const committed=await commitActionCost(attackAction,{
         lockKey:"attack:"+actor.uuid,
         // A zero-cost action can still need a turn counter write.
-        perform:async()=>Object.keys(update).length?actor.update(update):null,
+        perform:async()=>Object.keys(update).length?updateResourceFields(actor,update):null,
         confirm:changed=>!Object.keys(update).length||confirmedAttackDebitWrite(actor,update,changed)
       });
       if(!committed.ok){
@@ -1352,7 +1352,7 @@ export const HK = {
         }catch(error){console.error("HKRPG | imbalance recovery chat failed",error);}
         return {...result,allowed:true,applied:true};
       }
-      await actor.update(second.update);
+      await updateResourceFields(actor,second.update);
       if(!resourceWriteConfirmed(actor,second.update)){
         ui.notifications.warn("HKRPG: восстановление или отметка хода не подтверждены; проверьте запасы.");
         return {allowed:false,reason:"recovery-write-not-confirmed",stamp:second.stamp};
@@ -1438,7 +1438,7 @@ export const HK = {
     if(actor.getFlag("hk-rpg","deathDoorSinceRest"))updates["flags.hk-rpg.deathDoorSinceRest"]=false;
     if(critical.managed&&p.heart>0)updates[CRITICAL_STATE_PATH]=null;
     try{
-      if(Object.keys(updates).length)await actor.update(updates);
+      if(Object.keys(updates).length)await updateResourceFields(actor,updates);
       if(!resourceWriteConfirmed(actor,updates))throw Error("rest write not confirmed");
     }catch(error){
       console.error("HKRPG | rest write uncertain",error);
@@ -1740,6 +1740,9 @@ function exposeHKApi() {
     previewDamagePools: (actor, options={}) => previewDamagePools(actor,options),
     // Advisory plans only; operation keys must be persisted by a future resolver.
     previewBleedingTurn: (actor, options={}) => previewBleedingTurn(actor,options.combat??game.combat,options),
+    resolveBleedingTurn: actor => resolveBleedingTurn(actor,game.combat,{
+      applyDamage:HK.applyAttackDamageToActor,locks:actionResourceLocks,notify:true
+    }),
     previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,
     previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd,
     previewAttackTurnTax: (actor, options={}) => previewAttackTurnTax(actor,options.combat===undefined?game.combat:options.combat,options.sourceToken??null),
@@ -1857,6 +1860,7 @@ Hooks.on("updateCombat",(combat,change)=>{
   }
   const actor=combat.combatant?.actor;
   if(actor?.isOwner)void (async()=>{
+    await resolveBleedingTurn(actor,combat,{applyDamage:HK.applyAttackDamageToActor,locks:actionResourceLocks});
     await resolveSoulFocusForTurn(actor,combat,actionResourceLocks);
     await HK.recoverStamina(actor,{combat});
   })().catch(error=>console.error("HKRPG | own-turn resolution needs review",error));

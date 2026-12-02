@@ -110,7 +110,7 @@ test("Foundry integration is GM-only, gated by actual turn changes and Actor fla
  assert.match(hk,/Hooks.on\("updateCombat"/);
  assert.match(hk,/game\.user\?\.isGM/);
  assert.match(hk,/sameTurnStaminaPreview\(plan,second\)/);
- assert.match(hk,/await actor\.update\(second\.update\)/);
+ assert.match(hk,/await updateResourceFields\(actor,second\.update\)/);
  assert.match(hk,/pendingTurnStamina/);
  assert.doesNotMatch(hk,/const max = HK\.effectivePoolMax\(actor, "stam"\);\s*await actor\.update/);
  assert.match(ui,/game\.user\?\.isGM\?button\("Вын\. в начале хода"/);

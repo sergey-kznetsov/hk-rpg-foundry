@@ -11,7 +11,7 @@ const clone=o=>structuredClone(o);
 function actor(uuid="Actor.test",stamina=4){
   const updates=[],flags={"hk-rpg":{}},system={pools:{stam:{value:stamina}},combat:{statuses:{}}};
   const getPath=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
-  const doc={uuid,system,flags,updates,
+  const doc={uuid,isOwner:true,system,flags,updates,
     getFlag:(ns,key)=>flags[ns]?.[key],
     async update(patch){
       updates.push(clone(patch));

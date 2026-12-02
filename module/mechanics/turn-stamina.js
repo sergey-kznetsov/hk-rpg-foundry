@@ -3,7 +3,7 @@
  * Zero-remainder recovery is derived from maximum - verified Imbalance N.
  * Nonzero residual resources and undocumented exceptions stay GM-managed.
  * Embedded Item decay uses a resumable staged operation, never a fake atomic write. */
-import {resourceWriteConfirmed} from "./resource-plans.js";
+import {resourceWriteConfirmed,updateResourceFields} from "./resource-plans.js";
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>finite(v)&&Number.isInteger(v);
 const itemId=i=>i?.flags?.["hk-rpg"]?.contentId??null;
@@ -154,7 +154,7 @@ export async function beginImbalanceTurn(actor,combat,expected,{canContinue=()=>
  if(expected?.mode!=="imbalance-recover"||
     !sameTurnStaminaPreview(expected,actual))
   return {ok:false,reason:"changed-before-imbalance-recovery"};
- await actor.update(actual.update);
+ await updateResourceFields(actor,actual.update);
  if(!resourceWriteConfirmed(actor,actual.update))return {ok:false,reason:"recovery-write-not-confirmed"};
  return completePendingImbalanceTurn(actor,combat,{canContinue,currentCombat});
 }

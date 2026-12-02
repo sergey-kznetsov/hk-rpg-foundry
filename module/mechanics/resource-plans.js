@@ -75,6 +75,11 @@ function sameValue(a,b){
 export function resourceWriteConfirmed(actor,updates){
   return Object.entries(updates).every(([path,v])=>sameValue(path.split(".").reduce((o,k)=>o?.[k],actor),v));
 }
+// Foundry 13 expands dotted paths in-place in the update payload. Keep the
+// caller's exact plan intact for readback and subsequent consequences.
+export function updateResourceFields(actor, updates) {
+  return actor.update(structuredClone(updates));
+}
 // Foundry 13 may return a refreshed Actor from update() while a sheet holds
 // an older reference. Accept readback only from the same Actor UUID, never
 // from a success notification or just the existence of an update return value.
@@ -109,7 +114,7 @@ export async function commitResourcePlan(actor,plan){
   if(!resourcePlanCurrent(actor,plan))return {ok:false,reason:"stale-resource-plan"};
   if(!Object.keys(plan.updates).length)return {ok:true,reason:null};
   try{
-    const returned=await actor.update(plan.updates);
+    const returned=await updateResourceFields(actor,plan.updates);
     if(!confirmedAttackDebitWrite(actor,plan.updates,returned))return {ok:false,reason:"write-not-confirmed"};
     return {ok:true,reason:null};
   }catch(error){return {ok:false,reason:"write-uncertain",error};}

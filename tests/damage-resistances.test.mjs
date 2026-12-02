@@ -147,7 +147,8 @@ test("Foundry attack card preserves explicit subtype and resolution uses it",()=
  assert.match(hk,/const damageSubtype=String\(w\.damageSubtype\?\?""\)/);
  assert.match(hk,/damageType,damageSubtype,ignoreDR/);
  assert.match(hk,/previewDamageResistances\(targetActor/);
- assert.match(hk,/damageAfterVulnerability\(finalDamage,resistance\)/);
+ const consequences=readFileSync(new URL("../module/actions/damage-action.js",import.meta.url),"utf8");
+ assert.match(consequences,/damageAfterVulnerability\(reduced\.finalDamage, resistance\)/);
  assert.match(hk,/modifiedArmorWear\(\{armor:armor\.system,damageType,damageSubtype,attackSixes\}\)/);
  assert.match(sheet,/name="system\.attack\.damageSubtype"/);
  assert.equal(JSON.parse(t).Item.weapon.attack.damageSubtype,"");

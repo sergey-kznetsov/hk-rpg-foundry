@@ -158,7 +158,7 @@ test("dialog displays an optional checkbox and revalidates after selecting weapo
  const mode=hk.indexOf('const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());');
  // Validate the requested Sling range before charging the tracked attack cost.
  const spend=hk.indexOf('const spend=attackStaminaSpend({invested,turnTax:stamTax});',v);
- const update=hk.indexOf('await actor.update(update);',spend);
+ const update=hk.indexOf('Object.keys(update).length?updateResourceFields(actor,update):null',spend);
  assert(spend>v);
  assert(update>spend);
  assert(hk.includes('if(documented&&!sameAttackTurnTax(taxPreview,rechecked))'));

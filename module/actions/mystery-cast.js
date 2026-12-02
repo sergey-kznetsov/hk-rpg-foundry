@@ -3,7 +3,7 @@ import { commitActionCost } from "./action-engine.js";
 import { attackTurnScope } from "../mechanics/attack-turn-tax.js";
 import { combatForAttacker } from "../mechanics/attack-combat-context.js";
 import { isBookBloomPath, isBookBloomSecret } from "../mechanics/mystic-secret-awards.js";
-import { confirmedAttackDebitWrite, planResourceDebit } from "../mechanics/resource-plans.js";
+import { confirmedAttackDebitWrite, planResourceDebit, updateResourceFields } from "../mechanics/resource-plans.js";
 
 export const isActiveGM = () => game.user?.isGM === true && game.users?.activeGM?.id === game.user.id;
 
@@ -55,7 +55,7 @@ export function commitMysteryCost(action, actor, { debit, turn }) {
   const update = { ...debit.updates };
   if (turn.scope) update["flags.hk-rpg.turnMysteryCast"] = { scope: turn.scope, actionId: action.id };
   return commitActionCost(action, {
-    perform: () => actor.update(update),
+    perform: () => updateResourceFields(actor, update),
     confirm: returned => confirmedAttackDebitWrite(actor, update, returned)
   });
 }

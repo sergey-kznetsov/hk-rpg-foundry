@@ -8,7 +8,7 @@ import {confirmGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderR
 const clone=v=>structuredClone(v);
 function actor(uuid="Actor.target",stam=4){
   const flags={"hk-rpg":{}},system={pools:{stam:{value:stam}},combat:{statuses:{}}},updates=[];
-  return {uuid,flags,system,updates,
+  return {uuid,isOwner:true,flags,system,updates,
     getFlag:(namespace,key)=>flags[namespace]?.[key],
     async update(patch){
       updates.push(clone(patch));

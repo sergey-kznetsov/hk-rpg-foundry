@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const script = fileURLToPath(new URL('../scripts/world_userdata_backup.py', import.meta.url));
 function fixture(callback) {
   const root=mkdtempSync(join(tmpdir(),'hkrpg-world-backup-'));
@@ -21,7 +22,7 @@ function fixture(callback) {
     writeFileSync(join(source,'Config','options.json'),'private config');
     writeFileSync(join(source,'Data','systems','hk-rpg','system.json'),'version');
     const archive=join(root,'saved.zip'), destination=join(root,'restored');
-    const run=(...args)=>spawnSync('python3',[script,...args],{encoding:'utf8'});
+    const run=(...args)=>spawnSync(python,[script,...args],{encoding:'utf8'});
     callback({root,source,archive,destination,run});
   } finally { rmSync(root,{recursive:true,force:true}); }
 }
@@ -77,7 +78,7 @@ test('refuses incomplete User Data rather than claiming a full backup',()=>fixtu
 
 test('detects changed archive payload and refuses restore without touching destination',()=>fixture(f=>{
   assert.equal(backup(f).status,0);
-  const alter=spawnSync('python3',['-c',`import sys,zipfile,os,tempfile
+  const alter=spawnSync(python,['-c',`import sys,zipfile,os,tempfile
 p=sys.argv[1]
 with zipfile.ZipFile(p) as z: content={n:z.read(n) for n in z.namelist()}
 content['payload/Config/options.json']=b'corrupted data'
@@ -92,7 +93,7 @@ with zipfile.ZipFile(p,'w') as z:
 
 test('refuses traversal paths and extra ZIP entries on verify and restore',()=>fixture(f=>{
   assert.equal(backup(f).status,0);
-  const change=spawnSync('python3',['-c',`import zipfile,sys
+  const change=spawnSync(python,['-c',`import zipfile,sys
 with zipfile.ZipFile(sys.argv[1],'a') as z: z.writestr('../evil','unsafe')
 `,f.archive],{encoding:'utf8'});
   assert.equal(change.status,0,change.stderr);
@@ -102,7 +103,7 @@ with zipfile.ZipFile(sys.argv[1],'a') as z: z.writestr('../evil','unsafe')
 
 test('refuses an archive with unsupported symlink entry even if manifest is valid',()=>fixture(f=>{
   assert.equal(backup(f).status,0);
-  const changed=spawnSync('python3',['-c',`import sys,zipfile,stat
+  const changed=spawnSync(python,['-c',`import sys,zipfile,stat
 p=sys.argv[1]
 with zipfile.ZipFile(p) as z:
  entries=[(i,z.read(i)) for i in z.infolist()]
@@ -118,7 +119,7 @@ with zipfile.ZipFile(p,'w') as z:
 
 test('rejects a malicious traversal path included in manifest, not just extra ZIP entries',()=>fixture(f=>{
   assert.equal(backup(f).status,0);
-  const changed=spawnSync('python3',['-c',`import sys,zipfile,json
+  const changed=spawnSync(python,['-c',`import sys,zipfile,json
 p=sys.argv[1]
 with zipfile.ZipFile(p) as z: content={n:z.read(n) for n in z.namelist()}
 manifest=json.loads(content['manifest.json'])

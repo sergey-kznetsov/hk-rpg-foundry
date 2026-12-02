@@ -6,7 +6,7 @@ import { criticalDamageState } from "../mechanics/damage-pools.js";
 import { selectEquippedArmor } from "../mechanics/effects.js";
 import { activeEntanglement } from "../mechanics/entanglement.js";
 import { sceneTurnForActor } from "../mechanics/scene-turn.js";
-import { confirmedAttackDebitWrite, planResourceDebit } from "../mechanics/resource-plans.js";
+import { confirmedAttackDebitWrite, planResourceDebit, updateResourceFields } from "../mechanics/resource-plans.js";
 import { chooseGloryStamina } from "../ui/glory-stamina-dialog.js";
 
 const NS = "hk-rpg";
@@ -194,7 +194,7 @@ export async function useGroundDash(actor, selectedToken, locks) {
     };
     const updates = { ...debit.updates, [PATH]: paid };
     const committed = await commitActionCost(action, {
-      perform: () => actor.update(updates),
+      perform: () => updateResourceFields(actor, updates),
       confirm: returned => confirmedAttackDebitWrite(actor, updates, returned)
     });
     if (!committed.ok) return ui.notifications.warn("Списание Рывка не подтверждено. Сверьте запасы и незавершённую операцию.");

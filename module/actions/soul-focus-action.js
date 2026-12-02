@@ -4,7 +4,7 @@ import { renderActionChatCard } from "./action-chat-card.js";
 import { isActiveGM } from "./mystery-cast.js";
 import { criticalDamageState } from "../mechanics/damage-pools.js";
 import { sceneTurnForActor } from "../mechanics/scene-turn.js";
-import { confirmedAttackDebitWrite, planResourceDebit, resourceWriteConfirmed } from "../mechanics/resource-plans.js";
+import { confirmedAttackDebitWrite, planResourceDebit, resourceWriteConfirmed, updateResourceFields } from "../mechanics/resource-plans.js";
 import { readSoulFocus, soulFocusCombat, soulFocusDue, SOUL_FOCUS_PATH } from "../mechanics/soul-focus.js";
 
 const NS = "hk-rpg";
@@ -36,7 +36,7 @@ async function settle(actor, focus, locks, { discard = false } = {}) {
     } else if (!discard && focus.phase !== "interrupted") {
       return false;
     }
-    const updated = await actor.update(updates);
+    const updated = await updateResourceFields(actor, updates);
     const saved = updated?.uuid === actor.uuid ? updated : actor;
     if (!resourceWriteConfirmed(saved, updates)) {
       ui.notifications.warn("Итог Фокусировки не подтверждён. Сверьте Сердца и состояние.");
@@ -149,7 +149,7 @@ export async function focusSoul(HK, actor, locks) {
     };
     const updates = { ...debit.updates, [SOUL_FOCUS_PATH]: paid };
     const committed = await commitActionCost(action, {
-      perform: () => actor.update(updates),
+      perform: () => updateResourceFields(actor, updates),
       confirm: returned => confirmedAttackDebitWrite(actor, updates, returned)
     });
     if (!committed.ok) return ui.notifications.warn("Фокусировка не подтверждена. Сверьте Душу перед повтором.");

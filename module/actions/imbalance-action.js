@@ -4,7 +4,7 @@ import { renderActionChatCard } from "./action-chat-card.js";
 import { isActiveGM } from "./mystery-cast.js";
 import { loadDocumentedSourceItems } from "../mechanics/character-wizard-source-catalog.js";
 import { sceneTurnForActor } from "../mechanics/scene-turn.js";
-import { confirmedAttackDebitWrite, planResourceDebit } from "../mechanics/resource-plans.js";
+import { confirmedAttackDebitWrite, planResourceDebit, updateResourceFields } from "../mechanics/resource-plans.js";
 import { imbalanceState } from "../mechanics/turn-stamina.js";
 import { chooseGloryStamina } from "../ui/glory-stamina-dialog.js";
 
@@ -137,7 +137,7 @@ export async function removeImbalance(actor, locks) {
     };
     const updates = { ...debit.updates, [PATH]: operation };
     const committed = await commitActionCost(action, {
-      perform: () => actor.update(updates),
+      perform: () => updateResourceFields(actor, updates),
       confirm: returned => confirmedAttackDebitWrite(actor, updates, returned)
     });
     if (!committed.ok) return ui.notifications.warn("Расход не подтверждён. Сверьте запасы и незавершённое снятие.");

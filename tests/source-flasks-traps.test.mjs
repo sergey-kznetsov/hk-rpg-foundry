@@ -74,5 +74,6 @@ test("manual flask and trap fields are rendered without invented action buttons"
  assert.deepEqual(schema.flaskRules,{});assert.deepEqual(schema.trapRules,{});
  const t=readFileSync(new URL("../templates/item-generic-sheet.hbs",import.meta.url),"utf8");
  for(const field of ["flaskRules.recoverable","flaskRules.direct","flaskRules.area","flaskRules.ingested","trapRules.effect","trapRules.fixedSuccesses"])assert(t.includes("system."+field));
- assert(t.includes("Карточка не создаёт ловушку на сцене автоматически."));
+ assert(t.includes("Скрытие, установка и клетки активации остаются в ведении Мастера."));
+ assert.match(t,/\{\{#if canResolveBombardierFall\}\}[\s\S]*class="hk-resolve-bombardier-fall"[\s\S]*\{\{\/if\}\}/);
 });

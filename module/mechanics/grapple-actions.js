@@ -2,7 +2,7 @@
 /* Safe Foundry-document mutations for explicitly confirmed grapples.
  * No global Foundry references at module evaluation time, to allow tests. */
 import {grappleStatus,escapeCheck,opposedEscapeResult,holderResistanceDice} from "./grapple.js";
-import {commitResourcePlan,planResourceDebit,resourceWriteConfirmed} from "./resource-plans.js";
+import {commitResourcePlan,planResourceDebit,resourceWriteConfirmed,updateResourceFields} from "./resource-plans.js";
 import {staminaAvailability} from "./glory-stamina.js";
 const NS="hk-rpg";
 const idOk=id=>typeof id==="string"&&/^[A-Za-z0-9_-]+$/.test(id);
@@ -55,7 +55,9 @@ export async function spendEscapeStamina(actor,preview,{glorySpend=0}={}){
   if(!preview?.valid||JSON.stringify(current(actor))!==JSON.stringify(preview.status))
     return {ok:false,reason:"grapple-changed"};
   const plan=planResourceDebit(actor,{stam:preview.cost},{gloryStamina:glorySpend});
-  return plan.ok?commitResourcePlan(actor,plan):plan;
+  if(!plan.ok)return plan;
+  const result=await commitResourcePlan(actor,plan);
+  return result.ok?{...result,spent:preview.cost}:result;
 }
 export async function finishEscape(actor,{status,successes}={}){
   const active=current(actor);
@@ -110,13 +112,17 @@ export function prepareHolderResistance(actor,{powDice=0,naturalWeaponBonus=0,
 export async function spendHolderResistance(actor,preview,{glorySpend=0,attemptMessageId=null}={}){
   if(!actor||!preview?.valid)return {ok:false,reason:"invalid-resistance"};
   const plan=planResourceDebit(actor,{stam:preview.cost},{gloryStamina:glorySpend});
-  if(!plan.ok||attemptMessageId===null)return plan.ok?commitResourcePlan(actor,plan):plan;
+  if(!plan.ok)return plan;
+  if(attemptMessageId===null){
+    const result=await commitResourcePlan(actor,plan);
+    return result.ok?{...result,spent:preview.cost}:result;
+  }
   if(!idOk(attemptMessageId)||actor.getFlag(NS,"paidGrappleResistance")?.[attemptMessageId])
     return {ok:false,reason:"resistance-already-paid"};
   const updates={...plan.updates,["flags.hk-rpg.paidGrappleResistance."+attemptMessageId]:{
     cost:preview.cost,glorySpend
   }};
-  const updated=await actor.update(updates);
+  const updated=await updateResourceFields(actor,updates);
   const saved=updated?.uuid===actor.uuid?updated:actor;
-  return resourceWriteConfirmed(saved,updates)?{ok:true}:{ok:false,reason:"write-unconfirmed"};
+  return resourceWriteConfirmed(saved,updates)?{ok:true,spent:preview.cost}:{ok:false,reason:"write-unconfirmed"};
 }

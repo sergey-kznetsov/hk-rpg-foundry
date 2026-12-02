@@ -61,12 +61,12 @@ test("focus cannot attune to a path reference or NPC-only ability",()=>{
 });
 test("integration uses explicit contexts and preserves the manual guard",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- const hk=read("module/hk.js"),sheet=read("module/sheets/actor-sheet.js");
+ const hk=read("module/hk.js"),check=read("module/actions/check-action.js");
  assert.match(hk,/conditionalTraitModifiers\(targetActor\)\.soakDice/);
  assert.match(hk,/conditionalTraitModifiers\(actor\)\.attackDice/);
  assert.match(hk,/conditionalTraitModifiers\(actor\)\.statDice/);
  assert.match(hk,/conditionalTraitModifiers\(holder\)\.statDice/);
- assert.match(sheet,/conditionalTraitModifiers\(this\.actor\)\.statDice/);
+ assert.match(check,/conditionalTraitModifiers\(actor\)\.statDice/);
  assert.match(read("module/documents/actor.js"),/preparedTechniques\(this\.items\)/);
  assert.match(read("module/ui/token-panel.js"),/preparedTechniques\(actor\.items\)/);
  assert.match(read("templates/actor-bug-sheet.hbs"),/Способности Путей и НИПов/);

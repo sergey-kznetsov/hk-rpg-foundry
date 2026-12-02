@@ -93,7 +93,7 @@ test("GM request is whispered to GM + requester and grants no damage or extra tu
   assert.match(request.content,/Разрешить/);
   assert.match(request.content,/Отказать/);
   assert.deepEqual(request.getFlag("hk-rpg","counterattackRequest"),{
-   attackMessageId:"atk001",actorUuid:e.actor.uuid,requesterId:"player",status:"pending"});
+   attackMessageId:"atk001",actorUuid:e.actor.uuid,actionId:null,requesterId:"player",status:"pending"});
   assert.equal(e.created.length,1);
   assert.equal(await requestCounterattackApproval(e.source,e.actor),null);
   assert.equal(e.created.length,1);
@@ -133,7 +133,7 @@ test("reaction menu has no old redundant shield/Target damage actions on new att
  const start=hk.indexOf('const attackCard=await ChatMessage.create');
  const end=hk.indexOf('return { roll, succ, damage: rawDamage, targetActor };',start);
  const fragment=hk.slice(start,end);
- assert.match(fragment,/hk-attack-reaction-open/);
+ assert.match(fragment,/action:"attack-react"/);
  assert.match(fragment,/Мастер: применить к объявленной цели/);
  assert.doesNotMatch(fragment,/choose-parry|Нанести текущим Target|Нанести выбранному токену/);
  assert.match(hk,/bindCounterattackApproval\(message,root\)/);
