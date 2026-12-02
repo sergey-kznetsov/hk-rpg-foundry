@@ -182,7 +182,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  const report=execFileSync(process.execPath,["scripts/audit_all_item_fields.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(report,/"explicitCount":523/);
+ assert.match(report,/"explicitCount":557/);
  assert.match(report,/"illustrated":281/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -247,7 +247,7 @@ test("restoration targets all current source-backed Items and preserves release 
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
  assert.equal(selected.approved,281);
- assert.equal(selected.targets.size,523);
+ assert.equal(selected.targets.size,557);
  assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,459);
  const manifest=json("system.json");
  assert.equal(manifest.version,c.releaseVersion);

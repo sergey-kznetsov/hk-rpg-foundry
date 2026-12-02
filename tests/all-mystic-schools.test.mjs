@@ -25,11 +25,11 @@ test("seven schools with 54 standalone Secrets; separate Path/NPC abilities",()=
   {"Шпиль":9,"Плащ":7,"Грёзы":7,"Кошмары":8,"Цветение":8,"Шип":8,"Пыль":7});
  assert.equal(spells.filter(i=>isBookMysticSecret(i)).length,54);
  assert.equal(spells.filter(i=>!isStandaloneTechnique(i)).length,7);
- assert.equal(arts.length,15);
+ assert.equal(arts.length,49);
 });
 test("all new records have exact seed provenance and approved assets remain unchanged",()=>{
- assert.equal(registry.records.length,721);
- assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,522);
+ assert.equal(registry.records.length,755);
+ assert.equal(registry.records.filter(r=>r.state==="PARTIAL").length,556);
  assert.equal(registry.assets.filter(a=>a.visualReviewStatus==="APPROVED").length,281);
  assert.deepEqual(validateRegistry(registry).errors,[]);
  assert.deepEqual(checkSeedCoverage(registry,seeds),[]);

@@ -7,6 +7,7 @@
 import { HK } from "../hk.js";
 import { inspectTraitSelections } from "../mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
+import {previewArtRequirements} from "../mechanics/art-requirements.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 import {openPathAdvancement} from "../ui/path-advancement-ui.js";
@@ -83,7 +84,7 @@ export class HKBugSheet extends ActorSheet {
       minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; "),
       nightmareFlame:nightmareFlameState(this.actor,i)
     }));
-    data.arts = byType("art").filter(isStandaloneTechnique);
+    data.arts = byType("art").filter(isStandaloneTechnique).map(i=>({_id:i.id,name:i.name,system:i.system,artPreview:previewArtRequirements(this.actor,i)}));
     data.spells = byType("spell").filter(isStandaloneTechnique).map(i=>({
       _id:i.id,name:i.name,system:i.system,
       bloomChargeLongShot:isSourceBloomCharge(this.actor,i)&&!!slingLongShotPath(this.actor)

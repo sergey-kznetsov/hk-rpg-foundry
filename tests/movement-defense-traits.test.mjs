@@ -19,7 +19,7 @@ const actor=(items=[])=>({items,system:{
 test("all 131 book traits imported, final 22 PARTIAL cards use source locators and no new art",()=>{
  assert.equal(seeds.length,131);assert.equal(index.count,131);
  assert.equal(index.existing,131);assert.equal(index.missing,0);
- assert.equal(registry.records.length,721);
+ assert.equal(registry.records.length,755);
  assert.equal(seeds.filter(s=>s.system.traitSpec.section==="movement").length,11);
  assert.equal(seeds.filter(s=>s.system.traitSpec.section==="defense").length,11);
  for(let n=110;n<=131;n++){

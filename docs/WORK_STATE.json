@@ -1,22 +1,34 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 7,
+    "sequence": 8,
     "date": "2026-12-02",
-    "baseCommit": "1d776194649b35603aa70e56b1384e9d8c2ea3f4",
-    "scope": "B_G_MILESTONE_SOURCE_GRANTS",
-    "summary": "Одна техника вместо 1→2 Умения и новый Путь Ранга 1 за существующий кредит вехи; фиксированный embedded ID, резерв, восстановление, защита от повторов; адаптация принципа D&D Advancement.",
+    "baseCommit": "eea57cf1fe359c1ab86ea1fefdc5d892a59cebc6",
+    "scope": "B_D_F_G_WEAPON_ARTS_CATALOG",
+    "summary": "34 специализированных Искусства; 49 самостоятельных Искусств, 54 Тайны; структурированные требования, стоимость и read-only проверка экипировки, адаптация brj496.",
     "changedPaths": [
-      "module/mechanics/milestone-progression.js",
-      "module/mechanics/milestone-source-grants.js",
-      "module/ui/milestone-ui.js",
+      "data/rules-core.json",
+      "data/content-registry.json",
+      "docs/ASSET_GAPS.json",
+      "template.json",
+      "module/mechanics/art-requirements.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "module/mechanics/mystic-secret-awards.js",
-      "module/ui/path-advancement-ui.js",
-      "module/mechanics/path-minor-advancements.js",
-      "tests/milestone-source-grants.test.mjs",
-      "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
+      "templates/item-generic-sheet.hbs",
+      "module/hk.js",
+      "tests/all-mystic-schools.test.mjs",
+      "tests/trait-runtime-technique-kinds.test.mjs",
+      "tests/source-potions-alcohol.test.mjs",
+      "tests/source-food-focus.test.mjs",
+      "tests/importer-readiness.test.mjs",
+      "tests/project-governance.test.mjs",
+      "tests/body-traits.test.mjs",
+      "tests/senses-mystic-traits.test.mjs",
+      "tests/weapon-modifications.test.mjs",
+      "tests/movement-defense-traits.test.mjs",
+      "tests/weapon-arts-catalog.test.mjs",
+      "module/sheets/item-sheets.js",
+      "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
       "docs/INSTALL_AND_PLAY.md",
@@ -27,17 +39,19 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax checks",
-        "testedCodeCommit": "2d9e38c2bedd7be3aa72112c0188f6083f93dfe5",
+        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax/data checks",
+        "testedCodeCommit": "a26ad7f7b75a92a796ac7c2659d98d9dce930973",
+        "secondCheckedCommit": "64e7ebc2b60ff0558f4d97623a63ef09a4e46557",
         "passed": 25,
         "failed": 0,
         "tests": [
-          "tests/milestone-source-grants.test.mjs (13)",
-          "tests/milestone-progression.test.mjs (9)",
-          "UI syntax (3)"
+          "tests/weapon-arts-catalog.test.mjs (10)",
+          "tests/all-mystic-schools.test.mjs (9)",
+          "syntax (3)",
+          "asset gaps, schema, item count (3)"
         ],
-        "scope": "pure plans, recovery, older milestone regression, static syntax; not Node or Foundry",
-        "blobVerification": "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
+        "scope": "pure plans, source/catalog coverage, static syntax and structure; not Node or Foundry",
+        "blobVerification": "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -112,9 +126,9 @@
   },
   "content": {
     "registry": "data/content-registry.json",
-    "records": 721,
+    "records": 755,
     "dataReady": 41,
-    "partial": 522,
+    "partial": 556,
     "indexOnly": 158,
     "done": 0,
     "approvedActiveIcons": 281,
@@ -151,11 +165,12 @@
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
         "docs/MYSTIC_CATALOG_2026-12-02.md",
-        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
+        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
       ],
       "pending": [
-        "живой QA простого старта, вех, Рангов, нового Пути, выдачи техники и подготовки; все Черты/варианты Голода; специализированные Искусства оружия (с. 51–56), рецепты",
-        "особые Малые Продвижения, Мастерства, Фокусировка Искусства и Отдых, обучение у наставника и в лагере; GM проверка условий и спорных случаев",
+        "живой QA простого старта, вех, Рангов, нового Пути, выдачи и подготовки 103 техник; все Черты/варианты Голода; рецепты",
+        "особые Малые Продвижения, Мастерства, улучшение природного оружия/инструментов, Фокусировка Искусства и Отдых, обучение у наставника и в лагере",
         "аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
       ]
     },
@@ -182,9 +197,11 @@
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/DONOR_USAGE_2026-12-02.md",
-        "docs/MYSTIC_CATALOG_2026-12-02.md"
+        "docs/MYSTIC_CATALOG_2026-12-02.md",
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
       ],
       "pending": [
+        "49 самостоятельных Искусств с artRules: общий механизм типов действия, пределов, расходов и разрешения целей/эффектов; 34 новых manualResolution; контекст парности/тяжёлого/природного оружия",
         "54 карточки Тайн и 15 самостоятельных Искусств: полное разрешение затрат, бросков, целей, сложности, длительности и исключений; новые 64 manualResolution",
         "полная подготовка и применение Искусств",
         "все школы Тайн: цели, стоимость, сопротивление, области, длительность и последствия",
@@ -211,9 +228,11 @@
         "docs/DONOR_USAGE_2026-12-02.md",
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "data/content-registry.json",
-        "docs/MYSTIC_CATALOG_2026-12-02.md"
+        "docs/MYSTIC_CATALOG_2026-12-02.md",
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
       ],
       "pending": [
+        "34 новых PARTIAL Искусства, полный Node-аудит 557 Item, подтверждение локаторов и синхронизации artRules; графика 316 записей",
         "64 новых PARTIAL, проверить поля и локаторы, оставшиеся специализированные Искусства, ритуалы и рецепты; графика 64 добавлена в ASSET_GAPS, новые изображения отложены",
         "проверить 458 PARTIAL и 158 INDEX_ONLY по источникам, не массово менять статусы",
         "НИПы, бестиарий, журналы и кампании по разрешённым источникам",
@@ -230,7 +249,8 @@
         "docs/STANDARD_OD_2026-12-02.md",
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
         "docs/MYSTIC_CATALOG_2026-12-02.md",
-        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
+        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -253,15 +273,17 @@
   ],
   "next": {
     "primaryBlock": "B",
-    "scenario": "Перенести специализированные Искусства оружия (с. 51–56, сверить перемешанные колонки с. 53–54), расширить особые Малые Продвижения и Мастерства. Параллельно D — общий механизм подготовки/сотворения, отдельная живая приёмка MILESTONE_SOURCE_GRANTS, MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
+    "scenario": "Особые Малые Продвижения и Мастерства: природное Качество, допустимые модификации природного оружия/инструментов, ограниченные способности, Атлетика/Восприятие; сверить книгу и донор. Параллельно D — общая механика разрешения Искусств, подготовка/Фокусировка, отдельная живая приёмка WEAPON_ARTS_CATALOG, MILESTONE_SOURCE_GRANTS, MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
     "entryFiles": [
-      "data/rules-core.json",
-      "module/mechanics/milestone-source-grants.js",
-      "module/mechanics/milestone-progression.js",
       "module/mechanics/path-minor-advancements.js",
-      "module/ui/milestone-ui.js"
+      "module/mechanics/milestone-progression.js",
+      "module/mechanics/proficiencies.js",
+      "module/documents/actor.js",
+      "module/mechanics/art-requirements.js",
+      "module/mechanics/weapon-modifications.js",
+      "module/hk.js"
     ],
-    "acceptance": "Сохранить простой старт; последовательные награды и восстановление без повторов; источниковые условия и проверка GM+игрок.",
+    "acceptance": "Сохранить простой старт; корректные источниковые пределы и однократное продвижение; требования к классам и расходам; GM+игрок в отдельном мире.",
     "parallelBlocks": [
       "A",
       "C",
@@ -303,7 +325,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; 25 V8-проверок прогрессии и прежние focused не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 25 focused V8/структура/синтаксис не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],

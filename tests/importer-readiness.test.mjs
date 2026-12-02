@@ -89,28 +89,28 @@ function environment({activeGM=true,manualCount=4,foreignItems=[],failBackup=fal
     }
   }};
 }
-test("source fixture: 0 index-only items, 523 documented items, 73 NPC names and 89 creature names",()=>{
+test("source fixture: 0 index-only items, 557 documented items, 73 NPC names and 89 creature names",()=>{
   const structured=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="object").length+
     Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="object").length;
   const index=Object.values(fixtures["items-core"].items).flat().filter(x=>typeof x==="string").length+
     Object.values(fixtures["rules-core"].items).flat().filter(x=>typeof x==="string").length;
-  assert.equal(structured,523);
+  assert.equal(structured,557);
   assert.equal(index,0);
   assert.equal(fixtures["actors-npcs"].actors.length,73);
   assert.equal(fixtures["actors-creatures"].actors.length,89);
 });
-test("item import creates 523 source-backed records and zero guessed index-only items",async()=>{
+test("item import creates 557 source-backed records and zero guessed index-only items",async()=>{
   const e=environment();
   try{
     const result=await HKContentImporter.importItems();
-    assert.equal(result.created,523);
-    assert.equal(result.partialPlanned,482);
+    assert.equal(result.created,557);
+    assert.equal(result.partialPlanned,516);
     assert.equal(result.indexOnly,0);
     assert.equal(result.conflicts,0);
-    assert.equal(e.items.length,523);
+    assert.equal(e.items.length,557);
     assert(e.items.every(i=>i.type&&i.getFlag("hk-rpg","sourceKey")&&i.getFlag("hk-rpg","contentId")));
     assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="DATA_READY").length,41);
-    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,482);
+    assert.equal(e.items.filter(i=>i.getFlag("hk-rpg","contentState")==="PARTIAL").length,516);
     assert(e.items.every(i=>i.system?.source));
     assert(e.items.some(i=>i.name==="Талисман"&&i.type==="focus"));
     assert(e.items.some(i=>i.name==="Сырые растения"&&i.type==="consumable"));
@@ -153,7 +153,7 @@ test("item import creates 523 source-backed records and zero guessed index-only 
     const second=await HKContentImporter.importItems();
     assert.equal(second.created,0);
     assert.equal(second.indexOnly,0);
-    assert.equal(e.items.length,523);
+    assert.equal(e.items.length,557);
   }finally{e.restore();}
 });
 test("name-only creatures remain index entries, no fake Actor or folder created",async()=>{
@@ -240,7 +240,7 @@ test("one-click import summary differentiates documented content from the index"
     await HKContentImporter.importAll();
     const call=e.calls.find(c=>c.type==="chat");
     assert(call);
-    assert.match(call.data.content,/из них PARTIAL: 482/);
+    assert.match(call.data.content,/из них PARTIAL: 516/);
     assert.match(call.data.content,/индекс без полных данных: 0/);
     assert.match(call.data.content,/индекс без статблоков: 89/);
     assert.match(call.data.content,/индекс без статблоков: 69/);
@@ -253,8 +253,8 @@ test("previewImportContent is side-effect-free, including folders and embedded N
   try{
     const preview=await HKContentImporter.previewAll();
     assert.equal(preview.dryRun,true);
-    assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[523,0,4]);
-    assert.equal(preview.items.partialPlanned,482);
+    assert.deepEqual([preview.items.planned,preview.creatures.planned??0,preview.npcs.planned],[557,0,4]);
+    assert.equal(preview.items.partialPlanned,516);
     assert.deepEqual([preview.items.indexOnly,preview.creatures.indexOnly,preview.npcs.indexOnly],[0,89,69]);
     assert.equal(e.items.length,0);
     assert.equal(e.actors.length,0);
@@ -277,7 +277,7 @@ test("registry row removal prevents orphan item import instead of inventing an I
       return fetchOriginal(url);
     };
     const result=await HKContentImporter.importItems();
-    assert.equal(result.created,522);
+    assert.equal(result.created,556);
     assert(result.conflicts>=1);
     assert(!e.items.some(i=>i.type==="weapon"&&i.name==="Гвоздь"));
     assert(e.items.every(i=>i.getFlag("hk-rpg","contentId")));
@@ -302,9 +302,9 @@ test("partial Item sheets show an explicit source-readiness warning; ready equip
 test("initial import persists a manifest before creating documents",async()=>{
  const e=environment();try{
   const p=await HKContentImporter.importItems();
-  assert.equal(p.created,523);
+  assert.equal(p.created,557);
   const saved=e.storage.get("hk-rpg.importCreationBackups");
-  assert.equal(saved.length,1);assert.equal(saved[0].creations.length,523);
+  assert.equal(saved.length,1);assert.equal(saved[0].creations.length,557);
   assert(saved[0].creations.every(x=>x.contentId&&x.sourceKey&&Array.isArray(x.folderPath)));
   const again=await HKContentImporter.importItems();
   assert.equal(again.created,0);assert.equal(e.settingsWrites.length,1);
@@ -335,9 +335,9 @@ test("lost bulk response is not counted and repeat is idempotent",async()=>{
   globalThis.Item.createDocuments=async rows=>{await original(rows);return undefined;};
   const r=await HKContentImporter.importItems();
   assert.equal(r.created,0);assert.equal(r.reason,"import-create-not-confirmed");
-  assert.equal(e.items.length,523);
+  assert.equal(e.items.length,557);
   const again=await HKContentImporter.importItems();
-  assert.equal(again.created,0);assert.equal(e.items.length,523);
+  assert.equal(again.created,0);assert.equal(e.items.length,557);
  }finally{e.restore();}
 });
 test("string apply never creates records or folders",async()=>{

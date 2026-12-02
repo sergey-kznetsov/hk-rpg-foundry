@@ -124,7 +124,8 @@
     <div class="row"><label>{{localize "HKRPG.Path"}}</label><input name="system.path" value="{{system.path}}"/></div>
     <div class="row"><label>{{localize "HKRPG.Rank"}}</label><input type="number" name="system.rank" value="{{system.rank}}"/></div>
     {{#if isStandaloneTechnique}}<div class="row"><label>{{localize "HKRPG.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked system.prepared}}/></div>{{/if}}
-    <div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>
+    {{#if artPreview.documented}}<p class="hk-muted">Тип: {{artPreview.activation}}. Оружие: {{artPreview.requirements}}.</p>{{#if system.artRules.statCost.shell}}<p>Дополнительно: {{system.artRules.statCost.shell}} Панцирь.</p>{{/if}}{{#if system.artRules.itemCost.quantity}}<p>Дополнительно: {{system.artRules.itemCost.quantity}} ловушка.</p>{{/if}}{{#if system.artRules.conditionalCost}}<p>{{system.artRules.conditionalCost}}</p>{{/if}}{{/if}}
+    {{#if system.artRules.activation}}{{#if system.cost.stam includeZero=true}}<div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>{{else}}<p>Особая стоимость: см. описание (не бесплатное действие).</p>{{/if}}{{else}}<div class="row"><label>{{localize "HKRPG.StamCost"}}</label><input type="number" name="system.cost.stam" value="{{system.cost.stam}}"/></div>{{/if}}
     <div class="row"><label>{{localize "HKRPG.SoulCost"}}</label><input type="number" name="system.cost.soul" value="{{system.cost.soul}}"/></div>
     {{#if system.sourceLocator}}<p class="hk-muted">Источник: {{system.sourceLocator}}</p>{{/if}}
     <p class="hk-muted">Категория: {{techniqueKindLabel}}. {{#unless isStandaloneTechnique}}Не занимает ячейку техники.{{/unless}}</p>

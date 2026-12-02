@@ -10,6 +10,7 @@ import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,weaponModificationCost
 import {previewOwnedWeaponUpgrade,purchaseWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {focusUpgradeQuote} from "../mechanics/focus-rules.js";
 import {isStandaloneTechnique,techniqueKindLabel} from "../mechanics/technique-kind.js";
+import {previewArtRequirements} from "../mechanics/art-requirements.js";
 import {activateBombardierFall,isBombardierFall} from "../actions/area-action.js";
 
 class HKBaseItemSheet extends ItemSheet {
@@ -40,6 +41,7 @@ class HKBaseItemSheet extends ItemSheet {
     }
     data.isPath = this.item.type === "path";
     data.isArt = this.item.type === "art";
+    if(data.isArt)data.artPreview=previewArtRequirements(this.item.actor??this.item.parent,this.item);
     data.isSpell = this.item.type === "spell";
     data.isStandaloneTechnique=isStandaloneTechnique(this.item);
     data.techniqueKindLabel=techniqueKindLabel(this.item);

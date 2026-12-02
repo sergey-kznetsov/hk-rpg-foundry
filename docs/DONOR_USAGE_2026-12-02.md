@@ -33,3 +33,7 @@ brj496/UHkRPG `1fcb4998594c4b3eb4012afffba697609e7c2625`, MIT, `references/hkrpg
 ## Награды за вехи — 02.12.2026
 
 D&D 5e 5.3.3 в `uhk_rpg@6215521cb9c745f66d500439dedc90876890b6f8`, MIT: `source/module/documents/advancement/item-grant.mjs`, `item-choice.mjs`, `source/module/applications/advancement/item-choice-flow.mjs`, `advancement-manager.mjs`. ADAPT принцип выбора, источникового ID, записи added и keepId; KEEP своего журнала вех и восстановления, без переноса чужих классов/уровней. brj496 MIT `1fcb499`: `templates/actor/partials/actor-weapon-arts.hbs`, `templates/actor/tabs/actor-techniques.hbs`, `module/sheets/actor-sheet.mjs`; Bobafett89 MIT `b2d8c17`: `templates/SkillsSheets/ArtSheet.hbs`, `documents/hkrpgActors.mjs`, `documents/hkrpgItems.mjs` — сверено Prepared; готового безопасного механизма выдачи нет. Книга с. 28, 46–48. [Подробности](MILESTONE_SOURCE_GRANTS_2026-12-02.md).
+
+## Специализированные Искусства — 02.12.2026
+
+brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/technique.mjs`, `module/data/item/weapon.mjs`, `templates/item/item-technique-sheet.hbs`. ADAPT раздельные класс/активация/стоимость, KEEP `attack.weaponTypes`, `shieldUsable`, исходниковый каталог/выдачу и Ячейки. Bobafett89 MIT `b2d8c178f54e0ad4f77dc255408c0454144ec117` `documents/hkrpgItems.mjs`: Prepared. Rose LINK_ONLY не копировался. Донор закреплён `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с. 48–56, с. 53 визуально. [Детали](WEAPON_ARTS_CATALOG_2026-12-02.md).

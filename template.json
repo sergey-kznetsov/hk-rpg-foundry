@@ -412,7 +412,8 @@
       "notes": "",
       "sourceLocator": "",
       "manualResolution": false,
-      "techniqueKind": "technique"
+      "techniqueKind": "technique",
+      "artRules": {}
     },
     "spell": {
       "description": "",

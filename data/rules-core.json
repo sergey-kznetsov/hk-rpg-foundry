@@ -5533,7 +5533,17 @@
             "soul": 0
           },
           "sourceLocator": "RUS v1.8, с. 55, Искусства Пращи",
-          "manualResolution": true
+          "manualResolution": true,
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [
+              "sling",
+              "reach"
+            ],
+            "costMode": "fixed"
+          },
+          "techniqueKind": "technique"
         }
       },
       {
@@ -5547,7 +5557,17 @@
             "soul": 0
           },
           "sourceLocator": "RUS v1.8, с. 55, Искусства Пращи",
-          "manualResolution": true
+          "manualResolution": true,
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "sling",
+              "hook"
+            ],
+            "costMode": "fixed"
+          },
+          "techniqueKind": "technique"
         }
       },
       {
@@ -5663,7 +5683,13 @@
           "notes": "Усиление; 1 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5680,7 +5706,13 @@
           "notes": "Реакция; 1 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5697,7 +5729,13 @@
           "notes": "Уникальное; Концентрация. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [],
+            "costMode": "concentration"
+          }
         }
       },
       {
@@ -5714,7 +5752,13 @@
           "notes": "Обычное; 0 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5731,7 +5775,13 @@
           "notes": "Уникальное; 1 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5748,7 +5798,13 @@
           "notes": "Обычное; 3 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 49–50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5765,7 +5821,15 @@
           "notes": "Реакция; 2 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [
+              "paired"
+            ],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5782,7 +5846,13 @@
           "notes": "Уникальное; Переменная Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [],
+            "costMode": "variable"
+          }
         }
       },
       {
@@ -5799,7 +5869,15 @@
           "notes": "Обычное; 3 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "melee"
+            ],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5816,7 +5894,15 @@
           "notes": "Усиление; 0 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "heavy"
+            ],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5833,7 +5919,13 @@
           "notes": "Уникальное; 3 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5850,7 +5942,13 @@
           "notes": "Особое; 2 Выносливость, 1 Душа. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "special",
+            "activationLabel": "Особое",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
         }
       },
       {
@@ -5867,7 +5965,885 @@
           "notes": "Обычное; 2 Выносливость. Ручное разрешение Мастером.",
           "sourceLocator": "RUS v1.8, с. 50, Обычные боевые искусства",
           "manualResolution": true,
-          "techniqueKind": "technique"
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Захват Муравльва",
+        "system": {
+          "path": "Безоружные",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Уникальное; 1 Выносливость. Ручное разрешение Мастером. Против уже захваченной цели состязание Мощи: при победе остаётся только попытка отцепиться, возвращающая обычный захват. Нельзя перемещаться и захватывать другие цели, пока жук прицеплен; освобождение прекращает эффект.",
+          "notes": "Уникальное; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Безоружные",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [
+              "unarmed"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Удар Стрекозы",
+        "system": {
+          "path": "Безоружные",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость. Ручное разрешение Мастером. Следующая безоружная атака заменяет урон Парализующим ядом в размере Проницательности (можно меньше); допускаются другие эффекты, модифицирующие урон.",
+          "notes": "Усиление; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Безоружные",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "unarmed"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Удавка",
+        "system": {
+          "path": "Безоружные",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Уникальное; 2 Выносливость. Ручное разрешение Мастером. Против захваченной подходящим способом цели: 2 ОУ удушения до прекращения захвата.",
+          "notes": "Уникальное; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Безоружные",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [
+              "unarmed",
+              "net",
+              "bugcatcher"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Хватка Богомола",
+        "system": {
+          "path": "Безоружные",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Усиление; 1 Выносливость. Ручное разрешение Мастером. Следующая безоружная атака захваченной цели: +1 урон, автоуспех, успехи превращаются в урон до четырёхкратного базового; допустим урон Выносливости вместо обычного.",
+          "notes": "Усиление; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Безоружные",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "unarmed"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Взмах Оленя",
+        "system": {
+          "path": "Безоружные",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Особое; 1 Выносливость. Ручное разрешение Мастером. Бросок захваченного жука на 4 клетки, Дисбаланс по успехам последнего захвата (минимум 1). При попадании в занятую клетку — метательная атака Ударом по Мощи, урон по размеру брошенного, Качество безоружной атаки. Согласный союзник без Дисбаланса может бесплатно безоружно атаковать ту же цель; используется лучший бросок. Дополнительная Выносливость как в обычной атаке.",
+          "notes": "Особое; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Безоружные",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "special",
+            "activationLabel": "Особое",
+            "weaponAlternatives": [
+              "unarmed"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Разящий Циклон",
+        "system": {
+          "path": "Гвоздь",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 3,
+            "soul": 0
+          },
+          "description": "Усиление; 3 Выносливость. Ручное разрешение Мастером. Следующая атака поражает всех соседних враждебных жуков по горизонтали; один бросок рассматривается отдельно против каждой цели.",
+          "notes": "Усиление; 3 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 51, Боевые Искусства — Гвоздь",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "nail"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Лихой Удар",
+        "system": {
+          "path": "Гвоздь",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость. Ручное разрешение Мастером. При следующей ближней атаке 2 клетки прямого движения без провокаций, атака в любой момент с +1 урон. Можно проходить через жуков, но закончить на доступной клетке; +1 клетка за каждую дополнительную Выносливость атаки.",
+          "notes": "Усиление; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Гвоздь",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "nail"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Великий Удар",
+        "system": {
+          "path": "Гвоздь",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 3,
+            "soul": 0
+          },
+          "description": "Усиление; 3 Выносливость. Ручное разрешение Мастером. Следующая атака: +2 урон и +1 клетка досягаемости.",
+          "notes": "Усиление; 3 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Гвоздь",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "nail"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Крикетный Удар",
+        "system": {
+          "path": "Игла",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Обычное; 2 Выносливость. Ручное разрешение Мастером. Подъём на 3 клетки, приземление на 3 клетки в любом направлении, атака в любой момент движения без провокаций; +1 клетка приземления за дополнительную Выносливость.",
+          "notes": "Обычное; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Игла",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "needle"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Солнечное Сплетение",
+        "system": {
+          "path": "Игла",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 1
+          },
+          "description": "Усиление; 1 Выносливость, 1 Душа. Ручное разрешение Мастером. Следующая атака дальностью 4. При успехе перемещение на ближайшую клетку рядом с целью или возврат оружия. При промахе/уклонении бесплатная повторная атака с −1 уроном без перемещения жука. При цели-объекте или Нитяной модификации цена только 1 Выносливость. +1 дальность за дополнительную Выносливость.",
+          "notes": "Усиление; 1 Выносливость, 1 Душа. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Игла",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "needle"
+            ],
+            "costMode": "fixed",
+            "conditionalCost": "Цель-объект или Нитяное оружие: 1 Выносливость, без Души."
+          }
+        }
+      },
+      {
+        "name": "Пронзание",
+        "system": {
+          "path": "Игла",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 3,
+            "soul": 0
+          },
+          "description": "Усиление; 3 Выносливость. Ручное разрешение Мастером. После следующей ближней атаки бесплатная попытка захвата. Двигать захваченную цель можно в пределах досягаемости. В свой ход атакующий может приблизиться с 2 впитываемого вероятного урона цели; цель может приблизиться с тем же риском. Оружие занято до прекращения захвата.",
+          "notes": "Усиление; 3 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Игла",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "needle",
+              "nail"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Связка Ударов",
+        "system": {
+          "path": "Игла",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 3,
+            "soul": 0
+          },
+          "description": "Усиление; 3 Выносливость. Ручное разрешение Мастером. Следующая атака цепью по трём целям, каждая соседняя с предыдущей; только первая должна быть в досягаемости. Отдельные броски. +1 цель за дополнительную Выносливость.",
+          "notes": "Усиление; 3 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52, Боевые Искусства — Игла",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "needle"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Разрушающий Удар",
+        "system": {
+          "path": "Клык",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Усиление; 1 Выносливость. Ручное разрешение Мастером. При попадании следующей атаки цель получает 1 Дисбаланс, не уклоняется до начала следующего хода и не делает Рывок/Прыжок до конца следующего хода.",
+          "notes": "Усиление; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 52–53, Боевые Искусства — Клык",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "fang"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Сокрушительный удар",
+        "system": {
+          "path": "Клык",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость. Ручное разрешение Мастером. Следующая атака +2 урон, оружие получает 1 Износ. Несокрушимое вместо Износа накладывает равный Дисбаланс на атакующего; нельзя превышать его предел. За дополнительную Выносливость +1 урон и +1 Износ; доплата не выше оставшегося Качества.",
+          "notes": "Усиление; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 53, Боевые Искусства — Клык",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "fang",
+              "natural"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Ударная Волна",
+        "system": {
+          "path": "Клык",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Особое; 2 Выносливость. Ручное разрешение Мастером. Зона шириной 3 и длиной 4 клетки, атака Мощью, 2 урона, не парируется. Закопанные цели автоматически поражаются и выходят на поверхность, могут уклоняться, но не снижать успехи ниже 1. +1 кубик и +1 длина за дополнительную Выносливость.",
+          "notes": "Особое; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 53, Боевые Искусства — Клык",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "special",
+            "activationLabel": "Особое",
+            "weaponAlternatives": [
+              "fang"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Удар под Дых",
+        "system": {
+          "path": "Клык",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Усиление; 1 Выносливость. Ручное разрешение Мастером. Следующая атака отбрасывает цель на 3 клетки, если она не уклонилась.",
+          "notes": "Усиление; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 53, Боевые Искусства — Клык",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "fang"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Животный инстинкт",
+        "system": {
+          "path": "Природное",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость, 1 Панцирь. Ручное разрешение Мастером. Следующая атака получает бонус урона по недостающим Сердцам и кубики по числу уникальных состояний и ОУ жука. После атаки эти эффекты прекращаются, жук без сознания до конца сцены.",
+          "notes": "Усиление; 2 Выносливость, 1 Панцирь. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 53, Боевые Искусства — Природное",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "natural",
+              "fang"
+            ],
+            "costMode": "fixed",
+            "statCost": {
+              "shell": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "Всплеск Отчаяния",
+        "system": {
+          "path": "Природное",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Реакция; 2 Выносливость. Ручное разрешение Мастером. При успешной входящей ближней атаке вместо защиты немедленная ближняя атака против нападающего: −1 кубик, +1 урон; враг не уклоняется и не парирует. Сначала разрешается ответная атака, исход первоначальной сохраняется даже при гибели/бессознательности нападающего.",
+          "notes": "Реакция; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 53, Боевые Искусства — Природное",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [
+              "natural"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Безумство Хищника",
+        "system": {
+          "path": "Природное",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Обычное; 2 Выносливость. Ручное разрешение Мастером. Две атаки, 1 Дисбаланс атакующему. Если обе парным оружием, третья парная атака за +1 Выносливость и +1 Дисбаланс.",
+          "notes": "Обычное; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Природное",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "natural"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Хватка Хищника",
+        "system": {
+          "path": "Природное",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость. Ручное разрешение Мастером. При успехе следующей атаки бесплатная попытка захвата; схваченная цель получает дополнительный −1 кубик ко всем проверкам кроме бегства и Впитывания до освобождения.",
+          "notes": "Усиление; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Природное",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "natural"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Подсечка",
+        "system": {
+          "path": "Крюк",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Уникальное; 1 Выносливость. Ручное разрешение Мастером. При провале следующей атаки немедленная бесплатная обычная атака подходящим оружием в руках; повторные броски по Проницательности вверх. Не уменьшает стоимость первоначальной атаки; совмещается с другим Искусством как одно.",
+          "notes": "Уникальное; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Крюк",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "unique",
+            "activationLabel": "Уникальное",
+            "weaponAlternatives": [
+              "hook",
+              "nail"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Подбивающий Удар",
+        "system": {
+          "path": "Крюк",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление или Реакция; 2 Выносливость. Ручное разрешение Мастером. Вместо урона статус со значением предполагаемого урона: расход Скорости втрое, вдвое при игнорировании пересечённой местности. Возможна Реакция для усиления провоцированной атаки.",
+          "notes": "Усиление или Реакция; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Крюк",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augmentOrReaction",
+            "activationLabel": "Усиление или Реакция",
+            "weaponAlternatives": [
+              "hook"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Упорство Богомола",
+        "system": {
+          "path": "Крюк",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Обычное; 2 Выносливость. Ручное разрешение Мастером. Атака с дальностью 4; при успехе притянуть цель на ближайшую свободную соседнюю клетку или ближайшую доступную. +1 дальность за дополнительную Выносливость.",
+          "notes": "Обычное; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Крюк",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "hook"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Коса Ветров",
+        "system": {
+          "path": "Крюк",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 1
+          },
+          "description": "Особое; 1 Выносливость, 1 Душа. Ручное разрешение Мастером. Линия 1×4, дальнобойная площадная атака на 2 урона, максимум два нанесения урона до рассеивания. Бросок от ближних целей к дальним; обратный бросок с +1 кубиком от дальних к ближним. +1 допустимое попадание за дополнительную Выносливость.",
+          "notes": "Особое; 1 Выносливость, 1 Душа. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Крюк",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "special",
+            "activationLabel": "Особое",
+            "weaponAlternatives": [
+              "hook",
+              "natural"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Естественный Отбор",
+        "system": {
+          "path": "Праща",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Обычное; 1 Выносливость. Ручное разрешение Мастером. Атака цели в досягаемости. Если цель оказывается у Врат Смерти, без сознания или убита, разрешено повторное применение в тот же ход.",
+          "notes": "Обычное; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 54, Боевые Искусства — Праща",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "sling",
+              "hook"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Выстрел по Кривой",
+        "system": {
+          "path": "Праща",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 1
+          },
+          "description": "Усиление; 1 Выносливость, 1 Душа. Ручное разрешение Мастером. Следующий дальний снаряд движется через укрытие с запасом Скорости по дальности. Бросок при входе в клетку цели; при промахе/уклонении может направиться к другой цели в оставшемся запасе, не повторяя цель. +1 дальность за дополнительную Выносливость.",
+          "notes": "Усиление; 1 Выносливость, 1 Душа. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 55, Боевые Искусства — Праща",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "sling"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Град Выстрелов",
+        "system": {
+          "path": "Праща",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 3,
+            "soul": 0
+          },
+          "description": "Обычное; 3 Выносливость. Ручное разрешение Мастером. До трёх дальних атак по целям в досягаемости, допустимы повторы одной цели: после бросков только одна из атак по ней наносит урон и эффекты попадания, все могут повреждать Прочность.",
+          "notes": "Обычное; 3 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 55, Боевые Искусства — Праща",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "normal",
+            "activationLabel": "Обычное",
+            "weaponAlternatives": [
+              "sling"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Рассыпной Выстрел",
+        "system": {
+          "path": "Праща",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 1
+          },
+          "description": "Усиление; 2 Выносливость, 1 Душа. Ручное разрешение Мастером. Следующая атака — Короткий Конус из клетки цели в досягаемости по направлению выстрела; +1 размер Конуса за дополнительную Душу.",
+          "notes": "Усиление; 2 Выносливость, 1 Душа. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 55, Боевые Искусства — Праща",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "sling"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Паучий Выстрел",
+        "system": {
+          "path": "Праща",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Усиление; 2 Выносливость, 1 ловушка. Ручное разрешение Мастером. Следующая атака размещает взведённую ловушку на цели. Установщик не активирует её, на объекте обычные правила, на жуке движение цели не активирует, соседние жуки считаются в области активации. Центр радиуса — клетка цели; скрытая ловушка не замечается целью. Без урона скрытие по навыку; за +1 Выносливость скрытие с уроном по успехам проверки навыка.",
+          "notes": "Усиление; 2 Выносливость, 1 ловушка. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 55–56, Боевые Искусства — Праща",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "augment",
+            "activationLabel": "Усиление",
+            "weaponAlternatives": [
+              "sling",
+              "hook"
+            ],
+            "costMode": "fixed",
+            "itemCost": {
+              "kind": "trap",
+              "quantity": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "Бросок Бальдра",
+        "system": {
+          "path": "Щит",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Особое; 2 Выносливость. Ручное разрешение Мастером. Метательная атака щитом с дальностью 4, Качество щита, Мощь вместо Грации допустима, 3 урона, возврат щита. За +2 Выносливости дополнительный рикошет к цели в 2 клетках от предыдущей, повторяемый.",
+          "notes": "Особое; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 56, Боевые Искусства — Щит",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "special",
+            "activationLabel": "Особое",
+            "weaponAlternatives": [
+              "shield"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Олений Удар",
+        "system": {
+          "path": "Щит",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Особое или Реакция; 1 Выносливость. Ручное разрешение Мастером. В свой ход или реакцией при попытке пройти через клетку жука/смежные клетки: ближняя атака щитом, Вес вместо Качества, без парирования и урона. При успехе отбросить на 3 клетки назад по направлению прихода или от жука.",
+          "notes": "Особое или Реакция; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 56, Боевые Искусства — Щит",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "specialOrReaction",
+            "activationLabel": "Особое или Реакция",
+            "weaponAlternatives": [
+              "shield"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Паучий Гамбит",
+        "system": {
+          "path": "Противодействие",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Реакция; 1 Выносливость. Ручное разрешение Мастером. После уклонения хотя бы с одним успехом атака нападающего в досягаемости; при попадании −1 урон и 1 Дисбаланс цели.",
+          "notes": "Реакция; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 56, Боевые Искусства — Противодействие",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [
+              "natural",
+              "needle",
+              "sling"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Парирование скорпиона",
+        "system": {
+          "path": "Противодействие",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 1,
+            "soul": 0
+          },
+          "description": "Реакция; 1 Выносливость. Ручное разрешение Мастером. После парирования хотя бы с одним успехом немедленная атака оружием по противнику в досягаемости.",
+          "notes": "Реакция; 1 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 56, Боевые Искусства — Противодействие",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [
+              "nail",
+              "needle",
+              "shield"
+            ],
+            "costMode": "fixed"
+          }
+        }
+      },
+      {
+        "name": "Уклонение Аспида",
+        "system": {
+          "path": "Противодействие",
+          "rank": 1,
+          "prepared": false,
+          "cost": {
+            "stam": 2,
+            "soul": 0
+          },
+          "description": "Реакция; 2 Выносливость. Ручное разрешение Мастером. При парировании дальнобойной атаки убрать её штраф парирования, +1 кубик. При хотя бы одном успехе перенаправить атаку обратно с исходными эффектами и успехами; непарированный входящий урон сохраняется. +1 кубик парирования за дополнительную Выносливость.",
+          "notes": "Реакция; 2 Выносливость. Ручное разрешение Мастером.",
+          "sourceLocator": "RUS v1.8, с. 56, Боевые Искусства — Противодействие",
+          "manualResolution": true,
+          "techniqueKind": "technique",
+          "artRules": {
+            "activation": "reaction",
+            "activationLabel": "Реакция",
+            "weaponAlternatives": [
+              "shield",
+              "fang"
+            ],
+            "costMode": "fixed"
+          }
         }
       }
     ],

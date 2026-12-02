@@ -17,6 +17,7 @@ import {previewDamageResistances} from "./mechanics/damage-resistances.js";
 import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./mechanics/equipment.js";
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
+import {previewArtRequirements} from "./mechanics/art-requirements.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
@@ -1538,7 +1539,13 @@ export const HK = {
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===BLOOM_CHARGE_ID)return castCharge(HK,item,actor,actionResourceLocks);
-    if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
+    if (item.system?.manualResolution === true) {
+      if(item.type==="art"&&actor.isOwner&&item.parent===actor){
+        const preview=previewArtRequirements(actor,item);
+        return ui.notifications.warn("HKRPG: Искусство разрешается Мастером вручную. "+preview.summary+". Ресурсы не списаны.");
+      }
+      return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
+    }
     if(!actor.isOwner||item.parent!==actor)return ui.notifications.warn("HKRPG: техника не принадлежит этому персонажу.");
     const soulCost=item.system?.cost?.soul===undefined?0:item.system.cost.soul;
     const stamCost=item.system?.cost?.stam===undefined?0:item.system.cost.stam;
