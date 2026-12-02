@@ -103,6 +103,7 @@ function renderPanel() {
         <div class="hk-panel-tags">${equipped.map(i => `<span title="${escapeHtml(i.detail)}">${escapeHtml(i.name)} · ${escapeHtml(i.label)}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
+        ${game.user?.isGM&&game.users?.activeGM?.id===game.user.id?button(actor.getFlag("hk-rpg","pendingGroundDash")?"Завершить Рывок":"Рывок", "hk-panel-dash", null, "Рывок по земле в ход жука"):""}
         ${game.user?.isGM?button("Вын. в начале хода", "hk-panel-recover", null, "Применить безопасное восстановление только в свой ход; спорные случаи разрешает Мастер"):""}
         ${button("Фокус", "hk-panel-focus", null, "Фокусировка Души")}
         ${button("Лист", "hk-panel-open", null, "Открыть лист")}
@@ -117,6 +118,7 @@ function renderPanel() {
   html.find(".hk-panel-use-tech").on("click", async ev => HK.useTechnique(actor.items.get(ev.currentTarget.dataset.itemId), actor));
   html.find(".hk-panel-use-consumable").on("click", async ev => HK.useConsumable(actor.items.get(ev.currentTarget.dataset.itemId), actor));
   html.find(".hk-panel-recover").on("click", async () => { await HK.recoverStamina(actor); renderPanel(); });
+  html.find(".hk-panel-dash").on("click", async () => game.hk?.useGroundDash?.(actor, selected.token));
   html.find(".hk-panel-focus").on("click", async () => { await HK.focusSoul(actor); renderPanel(); });
   html.find(".hk-panel-open").on("click", () => actor.sheet?.render(true));
   bindGroupButtons(html);

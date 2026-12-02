@@ -56,6 +56,7 @@ import {activateBombardierFall,areaTargetMatches,areaTargetsFromMessage,isBombar
 import {applyHealingPollen,castHealingPollen,POLLEN_ID} from "./actions/pollen-action.js";
 import {castEntangle,ENTANGLE_ID,escapeEntangle,resolveEntangle} from "./actions/entangle-action.js";
 import {castCharge,resolveCharge} from "./actions/charge-action.js";
+import {useGroundDash} from "./actions/ground-dash-action.js";
 import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {actionMessageFlag,actionFromMessage,beginAction,configureAction,commitActionCost,resolveAction,publishAction,recordActionResolution} from "./actions/action-engine.js";
@@ -1730,6 +1731,7 @@ function exposeHKApi() {
     rollSelectedInitiatives: options => HK.rollSelectedInitiatives(options),
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
     rollCheck: (actor, options) => HK.rollCheck(actor, options),
+    useGroundDash: (actor, token) => useGroundDash(actor,token,actionResourceLocks),
     escapeGrapple: actor => HK.escapeGrapple(actor),
     escapeEntangle: actor => escapeEntangle(HK,actor,actionResourceLocks),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),
