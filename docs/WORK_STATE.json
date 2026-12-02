@@ -1,26 +1,19 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 11,
+    "sequence": 12,
     "date": "2026-12-02",
-    "baseCommit": "6e70568d4055e162b800666e04d7fc1f78317920",
-    "scope": "B_G_CAMP_LEARNING",
-    "summary": "Лимит лагерных действий привязан к фактическому Отдыху; накопительная Практика, Исследование, Тренировка с подтверждением GM, ручные лагерные действия и безопасная выдача с историей; исключение дубликатов между маршрутами.",
+    "baseCommit": "3a1b1e8c51efa6fc4ab6fc1639b6560336c8b436",
+    "scope": "B_G_STARTER_LOADOUT_REVIEW",
+    "summary": "Диагностический аудит стартовой экипировки, хватки, Черт, Пути, техник и фокусировок; эффективная Нагрузка и Ячейки вместо шаблонных значений; без новых ограничений и бесплатных наград.",
     "changedPaths": [
-      "module/mechanics/milestone-source-grants.js",
-      "module/mechanics/camp-learning.js",
-      "module/ui/camp-learning-ui.js",
-      "module/hk.js",
-      "module/sheets/actor-sheet.js",
-      "templates/actor-bug-sheet.hbs",
-      "module/mechanics/technique-kind.js",
-      "module/mechanics/mystic-secret-awards.js",
-      "module/ui/milestone-ui.js",
-      "tests/camp-learning.test.mjs",
-      "docs/CAMP_LEARNING_2026-12-02.md",
+      "module/mechanics/starter-loadout-review.js",
+      "module/mechanics/character-wizard-draft.js",
+      "module/ui/character-wizard.js",
+      "tests/starter-loadout-review.test.mjs",
+      "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
-      "docs/INSTALL_AND_PLAY.md",
       "docs/WORK_STATE.json"
     ],
     "checks": {
@@ -28,22 +21,16 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with test/assert/fs adapter and static syntax/data checks",
-        "testedCodeCommit": "2a231b6eef2ed0a2c66a6bb06733efa3aa37e650",
-        "passed": 76,
+        "engine": "V8 connector sandbox with import/assert adapter and static syntax checks",
+        "testedCodeCommit": "e0730031443a98c34de253f1e17f7facbf08704f",
+        "passed": 10,
         "failed": 0,
         "tests": [
-          "tests/camp-learning.test.mjs (12)",
-          "tests/milestone-progression.test.mjs (9)",
-          "tests/technique-preparation.test.mjs (5)",
-          "tests/milestone-source-grants.test.mjs (13)",
-          "tests/mystic-secret-awards.test.mjs (17, one static separately)",
-          "tests/rest.test.mjs (8)",
-          "syntax (8)",
-          "integration wiring (4)"
+          "tests/starter-loadout-review.test.mjs (6 pure scenarios; wizard integration NOT_RUN)",
+          "syntax (4)"
         ],
-        "scope": "pure plans, prior progression/Rest regressions, static syntax and wiring; not Node or Foundry",
-        "blobVerification": "docs/CAMP_LEARNING_2026-12-02.md"
+        "scope": "6 pure scenarios plus 4 syntax checks; not full Node or Foundry",
+        "blobVerification": "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -161,13 +148,14 @@
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
         "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
         "docs/ART_FOCUS_REST_2026-12-02.md",
-        "docs/CAMP_LEARNING_2026-12-02.md"
+        "docs/CAMP_LEARNING_2026-12-02.md",
+        "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md"
       ],
       "pending": [
         "живой QA простого старта, вех, Рангов, нового Пути, выдачи и подготовки 103 техник; все Черты/варианты Голода; рецепты",
         "специальные природные улучшения: полный набор модификаций, natural weapon Items, Качество/Износ/регенерация; ограниченные способности и счётчики; ситуативные Мастерства и чувства; проверка старых ручных бонусов",
         "Лагерь и обучение: GM-учёт и накопительные проекты кандидат; автоматические проверки навыков, двухсторонняя Тренировка, отдельный сюжетный наставник и ритуалы, фактическое разрешение других Действий Лагеря, живая приёмка",
-        "аудит стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек; живая приёмка Фокусировки Искусства/Отдыха"
+        "Первый диагностический аудит стартовых сочетаний добавлен; проверить весь конструктор, все Черты и исключения, природное оружие, фактическое применение; журнал начального Пути для удалённых карточек; живая приёмка Фокусировки Искусства/Отдыха"
       ]
     },
     {
@@ -251,7 +239,8 @@
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
         "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
         "docs/ART_FOCUS_REST_2026-12-02.md",
-        "docs/CAMP_LEARNING_2026-12-02.md"
+        "docs/CAMP_LEARNING_2026-12-02.md",
+        "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -273,22 +262,22 @@
     }
   ],
   "next": {
-    "primaryBlock": "B",
-    "scenario": "Аудит чрезмерно сильных стартовых сочетаний: книга и начальная экипировка/состояния, существующая политика простого старта, мощные оружие/щиты/фокусировки/черты/Пути и доступность техник; не вводить новые неподтверждённые запреты, вывести предупреждения и вопросы GM. Параллельно D — разрешение Искусств, исключения Реакций/Усилений, оплата и боевые эффекты; природные атаки/Износ и ограниченные способности; отдельная живая приёмка накопленных пакетов.",
+    "primaryBlock": "D",
+    "scenario": "Общий механизм разрешения Искусств с artRules: типы действий, пределы, затраты, Реакции/Усиления, цели, эффекты и исключения; параллельно B — интеграционная проверка стартового аудита, полный охват Черт, природные атаки/Износ, журнал начального Пути; отдельная живая приёмка накопленных пакетов.",
     "entryFiles": [
-      "module/mechanics/character-wizard-source-catalog.js",
-      "module/ui/character-wizard.js",
       "module/mechanics/art-requirements.js",
-      "module/mechanics/trait-selection.js",
       "module/mechanics/camp-learning.js",
       "module/mechanics/weapon-modifications.js",
-      "module/hk.js"
+      "module/hk.js",
+      "module/mechanics/starter-loadout-review.js",
+      "module/mechanics/character-wizard-draft.js",
+      "module/ui/character-wizard.js"
     ],
-    "acceptance": "Сохранить простой старт; обнаружить неподтверждённые или конфликтующие комбинации без самовольных домашних правил; отсутствие бесплатных наград и повторных действий; GM+игрок в отдельном мире.",
+    "acceptance": "Сохранить действующие правила старта; проверять цену, совместимость и расход без бесплатных наград, повторного списания или самовольных домашних правил; полный Node-набор и GM+игрок в отдельном мире.",
     "parallelBlocks": [
       "A",
+      "B",
       "C",
-      "D",
       "E",
       "F",
       "G"
@@ -326,7 +315,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 76 focused V8/статических проверок не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh, включая новый интеграционный тест, и Foundry-приёмку; 6 focused V8 сценариев и 4 проверки синтаксиса не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],

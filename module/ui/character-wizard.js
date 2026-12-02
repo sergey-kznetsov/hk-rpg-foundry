@@ -89,6 +89,16 @@ function itemList(items,draft,group,types,query=""){
  }).join("")+(shown.length>45?'<p>Показаны первые 45 из '+shown.length+'. Используйте поиск.</p>':"")+
  (!matches.length?'<p>Подходящие записи не найдены. Проверьте импорт библиотеки у Мастера.</p>':"")+'</div>';
 }
+function starterReviewHTML(preview){
+ const review=preview.review;
+ if(!review)return "";
+ const facts=review.equipment.map(i=>"<li>"+esc(i.name)+": "+esc(i.price===null?"цена не подтверждена":i.price+" Гео")+"; "+esc(i.summary)+"</li>").join("");
+ const findings=review.findings.map(i=>"<li>"+esc(i.detail)+" <small>("+esc(i.source)+")</small></li>").join("");
+ return '<section class="hk-wz-note"><h4>Проверка стартовых сочетаний</h4>'+
+  (facts?"<ul>"+facts+"</ul>":"")+
+  (review.knownEquipmentValue!==null?"<p>Справочная цена комплекта: "+review.knownEquipmentValue+" Гео (не списывается из стартовых Гео).</p>":"")+
+  (findings?"<p><b>Вопросы для Мастера (не новые запреты):</b></p><ul>"+findings+"</ul>":"<p>Дополнительные вопросы по выбранным сочетаниям не обнаружены.</p>")+"</section>";
+}
 function traitStepWarnings(preview,draft,items){
  const chosen=(draft.traits??[]).map(id=>items.find(i=>i.id===id)?.name).filter(Boolean);
  const issues=preview.errors.filter(issue=>
@@ -157,7 +167,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
    itemList(items,draft,"secondary",["armor","shield"],search[step])+
    (!preview.secondaryRequired?'<label class="hk-wz-no-secondary"><input class="hk-wz-field" type="checkbox" data-field="skipSecondary"'+
      (draft.skipSecondary?' checked':'')+'/> Начать без щита и брони (подтверждаю выбор; источник разрешает Мастеру определять начальную экипировку)</label>':'')+
-   '<p class="hk-wz-note">Вес выбранного: '+preview.carriedWeight+' / Нагрузка '+preview.carry+'. Эквипировка назначается при создании. Фокусировка требует отдельной настройки.</p>';
+   '<p class="hk-wz-note">Вес выбранного: '+preview.carriedWeight+' / Нагрузка '+preview.carry+'. Эквипировка назначается при создании. Фокусировка требует отдельной настройки.</p>'+starterReviewHTML(preview);
  }
  if(step===4){
   if(preview.starterCharms==="none")
@@ -190,6 +200,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
     '<div class="hk-wz-errors"><h4>Нужно исправить перед созданием</h4><ul>'+
     preview.errors.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></div>':
     '<p class="hk-wz-ok">Основные стартовые ограничения выполнены. Можно создать нового жука.</p>')+
+  starterReviewHTML(preview)+
   '<details><summary>Важные ограничения первой версии</summary><ul>'+
    preview.notes.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+
    '<li>Эффекты со статусом «решает Мастер» не будут выдаваться за автоматически работающие.</li></details>';

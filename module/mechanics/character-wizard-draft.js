@@ -8,6 +8,8 @@ import {wizardStartPolicy,allowedStarterItem} from "./wizard-start-policy.js";
 import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary} from "./character-wizard-trait-choices.js";
 import {startingProficiency} from "./proficiencies.js";
 import {isStandaloneTechnique} from "./technique-kind.js";
+import {calculateEffectiveSystem} from "./effects.js";
+import {reviewStarterLoadout} from "./starter-loadout-review.js";
 
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const str=v=>String(v??"").trim();
@@ -96,7 +98,15 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  if(marksUsed>marks)errors.push("Надетые амулеты используют больше доступных Меток.");
  const size=t?.size??"medium";
  const weight=[draft.primary,draft.secondary].filter(Boolean).reduce((sum,id)=>sum+carriedItemWeight(byId.get(id),size),0);
- const carry=Math.floor(t?.stats?.pow??0);
+ // Mirror the actor's effective stats at creation, not the unmodified size template.
+ const primary=byId.get(draft.primary),secondary=byId.get(draft.secondary),path=byId.get(draft.path);
+ const charms=charmIds.map(id=>byId.get(id)).filter(i=>i?.type==="charm");
+ const previewItems=[...traits,...[primary,secondary,...charms].filter(i=>i&&["weapon","shield","armor","focus","charm"].includes(i.type)).map(i=>({...i,system:{...i.system,equipped:i.type!=="focus",attuned:false}})),...(path?.type==="path"?[{...path,system:{...path.system,rank:1}}]:[])];
+ const effective=t?calculateEffectiveSystem({system:{...actor.system,
+  meta:{size:t.size,speed:t.meta.speed,hunger:t.meta.hungerStart,fright:t.meta.fright,appeal:t.meta.appeal,marks:{value:3,max:3}},
+  pools:{...Object.fromEntries(Object.entries(t.pools??{}).map(([k,v])=>[k,{value:v,max:v}])),satiety:{value:Math.max(10,hunger),max:Math.max(10,hunger)}}},items:previewItems}):null;
+ const carry=effective?Math.max(0,Math.floor(effective.stats.pow.value)+effective.attributeTraits.carryBonus):0;
+ const review=reviewStarterLoadout({primary,secondary,path,traits,charms,technique,policy,effective,carry,weight});
  if(weight>carry*2)errors.push("Стартовые предметы превышают удвоенную Нагрузку.");
  if(weight>carry)notes.push("Нагрузка превышена: некоторые действия потребуют больше Выносливости.");
  notes.push("Подчерты с неизвестным Голодом или неявным родителем пока выбираются только с Мастером. Техники и рецепты — следующие этапы.");
@@ -106,9 +116,9 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  return {valid:errors.length===0,errors:[...new Set(errors)],notes,
   name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,
   traitLimit,subtraitCount:selection.subCount,pathSummary,startingProficiency:proficiency.value,
-  hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
+  hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,review,
   startingTechnique:technique?.name??null,
-  preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
+  preparedTechniqueSlots:Math.floor(effective?.stats?.insight?.value??0),
   pathRank:draft.path?1:0,starterGeo:policy?.starterGeo??0,
   startMode,starterLabel:policy?.label??"Неизвестный режим",
   starterWeaponMaxPrice:policy?.weaponPriceMax??null,starterCharms:policy?.starterCharms??null,
