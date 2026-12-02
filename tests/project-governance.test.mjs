@@ -14,7 +14,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"79452fba90a683432feade42adf6ffb03d40bdf9");
+ assert.equal(hash,"8b22390e47e6e8c27d893d6155d4aabd1d76603a");
  assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
  assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
  assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
@@ -24,7 +24,7 @@ test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including c
 });
 test("standalone release contract pins the current owner-approved MASTER_PLAN addendum",()=>{
  const check=text("scripts/check_project_contract.mjs");
- assert.match(check,/79452fba90a683432feade42adf6ffb03d40bdf9/);
+ assert.match(check,/8b22390e47e6e8c27d893d6155d4aabd1d76603a/);
  assert.doesNotMatch(check,/0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9/);
  assert.match(check,/AUDIT-013–016/);
 });
@@ -452,4 +452,12 @@ test("cross-chat continuity: current state and source pins match active policy",
  assert.deepEqual(validate(),[]);
  state.blocks[0].status="ACCEPTED";delete state.blocks[0].acceptance;
  assert(validate().some(e=>e.includes("accepted block without acceptance evidence")));
+});
+
+test("active instructions point only to current state, not old checkpoints",()=>{
+for(const p of ["AGENTS.md","MASTER_PLAN.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt","docs/CHATGPT_HANDOFF.md","README.md"]){
+ const active=text(p);
+ assert(active.includes("WORK_STATE.json"),"missing current-state pointer: "+p);
+ assert(!/^(?:\*\*)?(?:КОНТРОЛЬНАЯ ТОЧКА|Контрольная точка|Оперативная контрольная точка|Исторический релиз|Следующая незавершённая задача:)/m.test(active),"historical checkpoint in active instructions: "+p);
+}
 });

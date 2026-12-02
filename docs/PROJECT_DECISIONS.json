@@ -28,7 +28,11 @@
       "other repository agents"
     ],
     "currentPolicy": "acceleratedWorkBuild20261202",
-    "historicalSnapshotsAreNotCurrentInstructions": true
+    "historicalSnapshotsAreNotCurrentInstructions": true,
+    "archiveIndex": "docs/archive/LEGACY_CHECKPOINTS_2026-12-02.md",
+    "legacySnapshotCommit": "9f57804b8798129a8a3a1a664bb423a32c4fdbbe",
+    "onlyCurrentWorkStateDefinesQueue": true,
+    "keepActiveDocsFreeOfHistoricalCheckpoints": true
   },
   "acceleratedWorkBuild20261202": {
     "ownerApproved": true,
@@ -545,16 +549,16 @@
   },
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "79452fba90a683432feade42adf6ffb03d40bdf9",
+    "gitBlobSha": "8b22390e47e6e8c27d893d6155d4aabd1d76603a",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-12-02",
-      "ownerDecision": "Предусмотреть смену чатов без потери контекста и качества исполнения.",
-      "section": "MP-00/02/10/11",
-      "scope": "Обязательная единая точка входа, машиночитаемая актуальная контрольная точка и передача кода/доказательств/следующих задач; не меняет правила игры и критерии приёмки.",
-      "previousGitBlobSha": "437816076492642f52119f1e39a3eb1c5970bffe",
-      "sourceCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8"
+      "ownerDecision": "Удалить старые контрольные точки из активных инструкций, чтобы новые чаты не путались.",
+      "section": "MP-00/10/11",
+      "scope": "Редакционная очистка активных документов и единый текущий WORK_STATE; нормативные требования, история решений и доказательства сохранены.",
+      "previousGitBlobSha": "79452fba90a683432feade42adf6ffb03d40bdf9",
+      "sourceCommit": "9f57804b8798129a8a3a1a664bb423a32c4fdbbe"
     },
     "amendmentHistory": [
       {
@@ -644,6 +648,14 @@
         "scope": "Обязательная единая точка входа, машиночитаемая актуальная контрольная точка и передача кода/доказательств/следующих задач; не меняет правила игры и критерии приёмки.",
         "previousGitBlobSha": "437816076492642f52119f1e39a3eb1c5970bffe",
         "sourceCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8"
+      },
+      {
+        "date": "2026-12-02",
+        "ownerDecision": "Удалить старые контрольные точки из активных инструкций, чтобы новые чаты не путались.",
+        "section": "MP-00/10/11",
+        "scope": "Редакционная очистка активных документов и единый текущий WORK_STATE; нормативные требования, история решений и доказательства сохранены.",
+        "previousGitBlobSha": "79452fba90a683432feade42adf6ffb03d40bdf9",
+        "sourceCommit": "9f57804b8798129a8a3a1a664bb423a32c4fdbbe"
       }
     ]
   },

@@ -1,25 +1,24 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 1,
+    "sequence": 2,
     "date": "2026-12-02",
-    "baseCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8",
-    "scope": "CONTINUITY_DOCUMENTATION_ONLY",
-    "summary": "Единый протокол передачи между чатами; игровой runtime не изменён.",
+    "baseCommit": "9f57804b8798129a8a3a1a664bb423a32c4fdbbe",
+    "scope": "ACTIVE_DOCUMENTATION_CLEANUP",
+    "summary": "Устаревшие контрольные точки удалены из активных инструкций; единственная текущая очередь в WORK_STATE.json, история закреплена в Git.",
     "changedPaths": [
-      "docs/START_HERE.md",
-      "docs/WORK_STATE.json",
-      "docs/CHATGPT_HANDOFF.md",
-      "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
-      "docs/PROJECT_DECISIONS.json",
       "MASTER_PLAN.md",
       "AGENTS.md",
       "docs/PROJECT_BOOTSTRAP.md",
-      "README.md",
       "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
-      "docs/DONOR_MECHANICS_STRATEGY_2026-12-02.md",
+      "docs/CHATGPT_HANDOFF.md",
+      "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+      "docs/START_HERE.md",
+      "README.md",
+      "docs/PROJECT_DECISIONS.json",
+      "docs/WORK_STATE.json",
       "docs/IMPLEMENTATION_STATUS.md",
-      "scripts/work-state-contract.mjs",
+      "docs/archive/LEGACY_CHECKPOINTS_2026-12-02.md",
       "scripts/check_project_contract.mjs",
       "tests/project-governance.test.mjs"
     ],
@@ -269,5 +268,6 @@
     }
   ],
   "uncommittedArtifacts": [],
-  "history": "docs/IMPLEMENTATION_STATUS.md"
+  "history": "docs/IMPLEMENTATION_STATUS.md",
+  "archive": "docs/archive/LEGACY_CHECKPOINTS_2026-12-02.md"
 }

@@ -30,7 +30,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"79452fba90a683432feade42adf6ffb03d40bdf9","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
+assert.equal(c.masterPlan.gitBlobSha,"8b22390e47e6e8c27d893d6155d4aabd1d76603a","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
 assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
 assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
 assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
@@ -194,3 +194,9 @@ console.log("Project contract valid: "+frozen.length+" frozen references, "+link
   " linked icons, "+revoked.length+" legacy foci, uniqueness guard active.");
 
 assert.deepEqual(workStateErrors({state:json("docs/WORK_STATE.json"),decisions:c,manifest:system,exists:p=>existsSync(new URL("../"+p,import.meta.url))}),[],"cross-chat continuity contract");
+
+for(const p of ["AGENTS.md","MASTER_PLAN.md","docs/PROJECT_BOOTSTRAP.md","docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt","docs/CHATGPT_HANDOFF.md","README.md"]){
+ const active=text(p);
+ assert(active.includes("WORK_STATE.json"),"missing current-state pointer: "+p);
+ assert(!/^(?:\*\*)?(?:КОНТРОЛЬНАЯ ТОЧКА|Контрольная точка|Оперативная контрольная точка|Исторический релиз|Следующая незавершённая задача:)/m.test(active),"historical checkpoint in active instructions: "+p);
+}
