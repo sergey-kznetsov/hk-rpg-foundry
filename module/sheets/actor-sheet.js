@@ -28,6 +28,7 @@ import {imbalanceState} from "../mechanics/turn-stamina.js";
 import {criticalStateLabel} from "../mechanics/damage-pools.js";
 import {canChooseCriticalState} from "../actions/critical-state-action.js";
 import {proficiencySkills} from "../mechanics/proficiencies.js";
+import {speedDisplay} from "../actions/speed-action.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -47,6 +48,7 @@ export class HKBugSheet extends ActorSheet {
     data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
     data.entangleStatus = activeEntanglement(this.actor);
     data.pendingGroundDash = Boolean(this.actor.getFlag("hk-rpg", "pendingGroundDash"));
+    data.turnSpeed = speedDisplay(this.actor);
     data.imbalance = imbalanceState(this.actor).value;
     data.paidImbalanceRemoval = Boolean(this.actor.getFlag("hk-rpg", "paidImbalanceRemoval"));
     data.criticalLabel = criticalStateLabel(this.actor);
@@ -98,6 +100,8 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-escape-grapple").on("click", async () => HK.escapeGrapple(this.actor));
     html.find(".hk-release-grapple").on("click", async () => HK.releaseGrapple(this.actor));
     html.find(".hk-ground-dash").on("click", async () => game.hk?.useGroundDash?.(this.actor));
+    html.find(".hk-speed-move").on("click", async () => {await game.hk?.useSpeedAction?.(this.actor,null,"move");this.render(false);});
+    html.find(".hk-speed-minor").on("click", async () => {await game.hk?.useSpeedAction?.(this.actor,null,"minor");this.render(false);});
     html.find(".hk-set-imbalance").on("click", async () => game.hk?.setImbalance?.(this.actor));
     html.find(".hk-remove-imbalance").on("click", async () => game.hk?.removeImbalance?.(this.actor));
     html.find(".hk-choose-critical").on("click", async () => game.hk?.chooseCriticalState?.(this.actor));
@@ -246,7 +250,10 @@ function refreshTimedCombatEffects(combat) {
     const glory = sheet.element.find("[data-glory-stamina]").data("gloryStamina");
     const critical = game.user?.isGM && game.users?.activeGM?.id === game.user.id &&
       Boolean(sheet.element.find(".hk-choose-critical").length) !== canChooseCriticalState(actor);
-    if (entangled || critical || glory !== staminaAvailability(actor).glory) sheet.render(false);
+    const speed=speedDisplay(actor);
+    const shown=sheet.element.find("[data-turn-speed]").attr("data-turn-speed")??"";
+    const current=speed.available?String(speed.remaining)+"/"+String(speed.maximum):"";
+    if (entangled || critical || glory !== staminaAvailability(actor).glory || shown!==current) sheet.render(false);
   }
 }
 

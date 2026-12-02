@@ -9,6 +9,7 @@ import { preparedTechniques } from "../mechanics/technique-kind.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 import {staminaAvailability} from "../mechanics/glory-stamina.js";
 import {isSourceBloomCharge} from "../mechanics/spell-long-shot.js";
+import {speedDisplay} from "../actions/speed-action.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -74,6 +75,7 @@ function renderPanel() {
   const soul = actor.system?.pools?.soul ?? {};
   const stam = actor.system?.pools?.stam ?? {};
   const glory = staminaAvailability(actor).glory;
+  const speed = speedDisplay(actor,selected.token);
 
   const html = $(`
     <aside id="hk-token-panel" class="hk-token-panel" data-glory-stamina="${glory}">
@@ -83,6 +85,7 @@ function renderPanel() {
           <b>${escapeHtml(actor.name)}</b>
           <div class="hk-muted">Сердца ${heart.value}/${HK.effectivePoolMax(actor,"heart")} · Душа ${soul.value}/${HK.effectivePoolMax(actor,"soul")} · Вын. ${stam.value}/${HK.effectivePoolMax(actor,"stam")}</div>
           ${glory ? `<div class="hk-muted">Выносливость Славы · ${glory}</div>` : ""}
+          ${speed.available ? `<div class="hk-muted">Скорость ${speed.remaining}/${speed.maximum}</div>` : ""}
         </div>
       </header>
       ${groupInitiativeVisible?groupButtons(controlled.length):""}
@@ -103,6 +106,7 @@ function renderPanel() {
         <div class="hk-panel-tags">${equipped.map(i => `<span title="${escapeHtml(i.detail)}">${escapeHtml(i.name)} · ${escapeHtml(i.label)}</span>`).join("") || `<span class="hk-muted">Ничего не надето</span>`}</div>
       </section>
       <footer>
+        ${speed.pending?button("Завершить расход Скорости","hk-panel-speed-move"):speed.available?button("Движение","hk-panel-speed-move")+button("Малое действие","hk-panel-speed-minor"):""}
         ${game.user?.isGM&&game.users?.activeGM?.id===game.user.id?button(actor.getFlag("hk-rpg","pendingGroundDash")?"Завершить Рывок":"Рывок", "hk-panel-dash", null, "Рывок по земле в ход жука"):""}
         ${game.user?.isGM?button("Вын. в начале хода", "hk-panel-recover", null, "Применить безопасное восстановление только в свой ход; спорные случаи разрешает Мастер"):""}
         ${button("Фокус", "hk-panel-focus", null, "Фокусировка Души")}
@@ -119,6 +123,8 @@ function renderPanel() {
   html.find(".hk-panel-use-consumable").on("click", async ev => HK.useConsumable(actor.items.get(ev.currentTarget.dataset.itemId), actor));
   html.find(".hk-panel-recover").on("click", async () => { await HK.recoverStamina(actor); renderPanel(); });
   html.find(".hk-panel-dash").on("click", async () => game.hk?.useGroundDash?.(actor, selected.token));
+  html.find(".hk-panel-speed-move").on("click", async () => {await game.hk?.useSpeedAction?.(actor,selected.token,"move");renderPanel();});
+  html.find(".hk-panel-speed-minor").on("click", async () => {await game.hk?.useSpeedAction?.(actor,selected.token,"minor");renderPanel();});
   html.find(".hk-panel-focus").on("click", async () => { await HK.focusSoul(actor); renderPanel(); });
   html.find(".hk-panel-open").on("click", () => actor.sheet?.render(true));
   bindGroupButtons(html);
@@ -172,9 +178,5 @@ Hooks.on("createItem", renderPanel);
 Hooks.on("updateItem", renderPanel);
 Hooks.on("deleteItem", renderPanel);
 Hooks.on("canvasReady", renderPanel);
-function refreshGloryDisplay() {
-  const selected = ownedControlledActor();
-  if (selected && $("#hk-token-panel").data("gloryStamina") !== staminaAvailability(selected.actor).glory) renderPanel();
-}
-Hooks.on("updateCombat", refreshGloryDisplay);
-Hooks.on("deleteCombat", refreshGloryDisplay);
+Hooks.on("updateCombat", refreshAfterSelection);
+Hooks.on("deleteCombat", refreshAfterSelection);

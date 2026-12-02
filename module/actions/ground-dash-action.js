@@ -13,15 +13,15 @@ const NS = "hk-rpg";
 const FLAG = "pendingGroundDash";
 const PATH = "flags.hk-rpg." + FLAG;
 const pending = new Set();
-const directions = [
+export const directions = [
   ["Вверх", 0, -1], ["Вверх вправо", 1, -1], ["Вправо", 1, 0], ["Вниз вправо", 1, 1],
   ["Вниз", 0, 1], ["Вниз влево", -1, 1], ["Влево", -1, 0], ["Вверх влево", -1, -1]
 ];
-function position(document) {
+export function position(document) {
   const { x, y, elevation } = document.toObject();
   return { x, y, elevation };
 }
-const samePosition = (a, b) => a && b && a.x === b.x && a.y === b.y && a.elevation === b.elevation;
+export const samePosition = (a, b) => a && b && a.x === b.x && a.y === b.y && a.elevation === b.elevation;
 const room = (id, actor) => (canvas.tokens?.placeables ?? []).find(row =>
   row.document?.uuid === id && row.actor?.uuid === actor.uuid);
 
@@ -41,7 +41,7 @@ function dashRules(actor, token) {
   return { cells: armor && armor.system.kind !== "light" ? 1 : 2, cost: 1 + surcharge };
 }
 
-function openRoute(token, origin, { dx, dy, cells }) {
+export function openRoute(token, origin, { dx, dy, cells }) {
   const grid = canvas.grid;
   const sceneRect = canvas.dimensions?.sceneRect;
   const { document } = token;
@@ -154,6 +154,7 @@ export async function useGroundDash(actor, selectedToken, locks) {
   try {
     const previous = readPaid(actor);
     if (previous) return await recoverGroundDash(actor, foundry.utils.deepClone(previous), locks);
+    if(actor.getFlag(NS,"pendingSpeedAction"))return ui.notifications.warn("Сначала завершите предыдущий расход Скорости.");
     const turn = sceneTurnForActor(actor, selectedToken);
     if (!turn || !canvas.grid?.isSquare) return ui.notifications.warn("Выберите токен жука на квадратной сетке в его ход.");
     const rules = dashRules(actor, turn.token);

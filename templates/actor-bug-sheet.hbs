@@ -46,6 +46,17 @@
   </section>
   {{/if}}
 
+  {{#if turnSpeed.available}}
+  <div class="hk-muted" data-turn-speed="{{turnSpeed.remaining}}/{{turnSpeed.maximum}}">Скорость в этот ход: {{turnSpeed.remaining}}/{{turnSpeed.maximum}}</div>
+  {{/if}}
+  {{#if turnSpeed.pending}}
+  <button type="button" class="hk-speed-move">Завершить оплаченный расход Скорости</button>
+  {{else}}
+  {{#if turnSpeed.available}}
+  <button type="button" class="hk-speed-move">Движение</button>
+  <button type="button" class="hk-speed-minor">Малое действие</button>
+  {{/if}}
+  {{/if}}
   {{#if isActiveGM}}
   <button type="button" class="hk-ground-dash">{{#if pendingGroundDash}}Завершить оплаченный Рывок{{else}}Рывок по земле{{/if}}</button>
   <button type="button" class="hk-set-imbalance">Учесть Дисбаланс</button>

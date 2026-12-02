@@ -1,7 +1,8 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-03: armor changes during combat cost Stamina (RUS v1.8 p.96).
 // Armor Stamina requires a confirmed GM operation. Weapon/sheath small actions
-// cost Speed (p.118), tracked manually rather than guessed from token movement.
+// cost Speed (p.118). combatManualSpeed retains its historical shape; the
+// action layer now confirms context and debits the shared turn ledger.
 const supported=new Set(["weapon","shield","armor","focus","charm","gear"]);
 const speedCost=raw=>{
  if(["л","легкий","лёгкий","light"].includes(String(raw??"").trim().toLowerCase()))return 1;

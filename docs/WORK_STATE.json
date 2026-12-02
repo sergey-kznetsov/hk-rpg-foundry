@@ -1,30 +1,39 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 2,
+    "sequence": 3,
     "date": "2026-12-02",
-    "baseCommit": "9f57804b8798129a8a3a1a664bb423a32c4fdbbe",
-    "scope": "ACTIVE_DOCUMENTATION_CLEANUP",
-    "summary": "Устаревшие контрольные точки удалены из активных инструкций; единственная текущая очередь в WORK_STATE.json, история закреплена в Git.",
+    "baseCommit": "7018e9d6f5d1cd53c326617b796f91f1531b5073",
+    "scope": "C_G_SHARED_TURN_SPEED",
+    "summary": "Общий бюджет Скорости, обычное движение, малые действия и смена экипировки; HUD, лист, восстановление оплаченной операции; исправлен shebang проверки контракта.",
     "changedPaths": [
-      "MASTER_PLAN.md",
-      "AGENTS.md",
-      "docs/PROJECT_BOOTSTRAP.md",
-      "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
-      "docs/CHATGPT_HANDOFF.md",
-      "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
-      "docs/START_HERE.md",
-      "README.md",
-      "docs/PROJECT_DECISIONS.json",
-      "docs/WORK_STATE.json",
-      "docs/IMPLEMENTATION_STATUS.md",
-      "docs/archive/LEGACY_CHECKPOINTS_2026-12-02.md",
+      "module/mechanics/turn-speed.js",
+      "tests/turn-speed.test.mjs",
+      "module/actions/speed-action.js",
+      "module/hk.js",
+      "module/actions/ground-dash-action.js",
+      "module/actions/action-chat-card.js",
+      "module/mechanics/equipment-toggle.js",
+      "module/sheets/actor-sheet.js",
+      "templates/actor-bug-sheet.hbs",
+      "module/ui/token-panel.js",
       "scripts/check_project_contract.mjs",
-      "tests/project-governance.test.mjs"
+      "docs/TURN_SPEED_2026-12-02.md",
+      "docs/DONOR_USAGE_2026-12-02.md",
+      "docs/INSTALL_AND_PLAY.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/WORK_STATE.json"
     ],
     "checks": {
       "gitPublication": "VERIFY_AFTER_COMMIT",
       "localSuite": "NOT_RUN",
+      "nodeFocused": {
+        "command": "node --experimental-default-type=module --test tests/turn-speed.test.mjs",
+        "version": "22.16.0",
+        "passed": 12,
+        "failed": 0,
+        "scope": "локальная копия turn-speed.js и теста; не весь runtime"
+      },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
       "githubActions": "NOT_RUN"
@@ -146,10 +155,11 @@
       "status": "PARTIAL",
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
-        "docs/CHATGPT_HANDOFF.md"
+        "docs/CHATGPT_HANDOFF.md",
+        "docs/TURN_SPEED_2026-12-02.md"
       ],
       "pending": [
-        "общий расход Скорости на ход: шаги, малые действия, экипировка; вынужденное движение и Рывок отдельно",
+        "живой QA общего расхода Скорости, обычных маршрутов, экипировки и Рывка; провокации, Отступление, особые маршруты и вынужденное перемещение, параллельные клиенты",
         "полный цикл ядов/горения и прочих ОУ; особые защиты, износ, ремонт, сопротивления",
         "парирование, приватная контратака и дополнительные интеграционные регрессии"
       ]
@@ -200,7 +210,8 @@
       "title": "Единый интерфейс игрока и Мастера",
       "status": "PARTIAL",
       "evidence": [
-        "docs/INSTALL_AND_PLAY.md"
+        "docs/INSTALL_AND_PLAY.md",
+        "docs/TURN_SPEED_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -223,14 +234,14 @@
   ],
   "next": {
     "primaryBlock": "C",
-    "scenario": "Обычное перемещение и малые действия в бою, RUS v1.8 печ. с. 116–118.",
+    "scenario": "Полный цикл ядов/горения и других ОУ по книге; одновременно проверить интеграцию Скорости на отдельном мире (см. TURN_SPEED_2026-12-02.md).",
     "entryFiles": [
-      "module/mechanics/scene-turn.js",
-      "module/mechanics/equipment-toggle.js",
-      "module/actions/ground-dash-action.js",
-      "module/hk.js"
+      "module/mechanics/delayed-damage.js",
+      "module/actions/bleeding-action.js",
+      "module/hk.js",
+      "module/actions/speed-action.js"
     ],
-    "acceptance": "Игрок перемещается и достаёт снаряжение в свой ход, остаток Скорости виден, повторного расхода нет; новый ход сбрасывает остаток по правилам, Рывок расходует Выносливость отдельно.",
+    "acceptance": "Источник-подтверждённое разрешение отсроченных эффектов, расходы и повтор без второго применения; отдельный сценарий движения и экипировки GM+игрок.",
     "parallelBlocks": [
       "A",
       "B",
@@ -265,6 +276,14 @@
       "detail": "Отчёт 0.4.106 описывает только частичный сценарий; полная сессия и новый кандидат не подтверждены.",
       "evidence": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
       "nextAction": "Проводить локальные проверки и отдельную живую приёмку по завершении блоков."
+    },
+    {
+      "id": "LOCAL_CHECKOUT_DNS",
+      "scope": "H",
+      "status": "BLOCKED",
+      "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
+      "evidence": "docs/TURN_SPEED_2026-12-02.md",
+      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh, затем изолированную Foundry; не выдавать 12 focused тестов за общую приёмку."
     }
   ],
   "uncommittedArtifacts": [],

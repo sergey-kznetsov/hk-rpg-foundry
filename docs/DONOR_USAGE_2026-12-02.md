@@ -12,3 +12,8 @@
 Нормативный источник для отложенного урона — The Unofficial Hollow Knight RPG RUS v1.8, с. 120. Исправление проверяемой записи запасов получено наблюдением в Foundry 13.347. Foundry разворачивает переданный плоский объект обновления, поэтому в вызов передаётся копия, а сверка ведётся по исходному плану.
 
 [Закреплённая донорская библиотека](https://github.com/sergey-kznetsov/uhk_rpg/tree/6215521cb9c745f66d500439dedc90876890b6f8/references/hkrpg)
+
+## Общая Скорость — 02.12.2026
+
+- LazySelkie `7e67b68` MIT, `references/hkrpg/lazyselkie/module/token.js`: кастомный HUD/ресурсные полосы, нет готового учёта бюджета хода. KEEP собственного интерфейса.
+- brj496 `1fcb499` MIT, `references/hkrpg/brj496/module/data/actor/templates/base-actor.mjs`: базовое поле speed, нет остатка хода. KEEP effectiveMeta и существующих ресурсов Фарлума. Код доноров не копировался; общая транзакция KEEP из action-engine, resource-plans, ground-dash. RUS v1.8 с. 8, 116–118, Foundry 13 preMoveToken / TokenDocument.move: https://foundryvtt.com/api/v13/functions/hookEvents.preMoveToken.html.

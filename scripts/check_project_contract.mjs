@@ -1,5 +1,5 @@
-import {workStateErrors} from "./work-state-contract.mjs";
 #!/usr/bin/env node
+import {workStateErrors} from "./work-state-contract.mjs";
 /* Canonical, fail-closed cross-chat governance (MP-00, MP-03, MP-09-A).
  * This checks repo files, not private conversation history or ChatGPT memory. */
 import assert from "node:assert/strict";

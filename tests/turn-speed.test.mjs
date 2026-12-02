@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {previewTurnSpeed,planTurnSpeedDebit,sameTurnSpeedPlan} from "../module/mechanics/turn-speed.js";
+const scope="C:1:A",next="C:2:A",linked="C:1:B";
+const actor=()=>({uuid:"Actor.A",isOwner:true,flags:{"hk-rpg":{}}});
+const debit=(a,s,max,cost)=>{
+ const p=planTurnSpeedDebit(a,s,max,cost);assert.equal(p.ok,true);a.flags["hk-rpg"].turnSpeed=p.updates["flags.hk-rpg.turnSpeed"];return p;
+};
+test("new turn starts at maximum",()=>assert.equal(previewTurnSpeed(actor(),scope,6).remaining,6));
+test("movement and minor actions share spent",()=>{const a=actor();debit(a,scope,6,2);assert.equal(debit(a,scope,6,4).remaining,0);});
+test("over budget rejected",()=>{const a=actor();debit(a,scope,6,2);assert.equal(planTurnSpeedDebit(a,scope,6,5).ok,false);});
+test("zero cost leaves budget unchanged",()=>{const a=actor();debit(a,scope,6,2);assert.equal(debit(a,scope,6,0).spent,2);});
+test("new round full",()=>{const a=actor();debit(a,scope,6,2);assert.equal(previewTurnSpeed(a,next,6).remaining,6);});
+test("linked combatant separate",()=>{const a=actor();debit(a,scope,6,2);debit(a,linked,6,3);assert.equal(previewTurnSpeed(a,scope,6).remaining,4);assert.equal(previewTurnSpeed(a,linked,6).remaining,3);});
+test("reduced speed cannot spend extra",()=>{const a=actor();debit(a,scope,6,2);assert.equal(previewTurnSpeed(a,scope,1).remaining,0);assert.equal(planTurnSpeedDebit(a,scope,1,1).ok,false);});
+test("reject fractional and negative",()=>{for(const cost of [1.5,-1,NaN,"1"])assert.equal(planTurnSpeedDebit(actor(),scope,6,cost).ok,false);});
+test("nonowner rejected",()=>assert.equal(previewTurnSpeed({...actor(),isOwner:false},scope,6).ok,false));
+test("malformed ledger rejected",()=>{const a=actor();a.flags["hk-rpg"].turnSpeed={records:[{scope,spent:-1}]};assert.equal(previewTurnSpeed(a,scope,6).ok,false);});
+test("duplicate scope rejected",()=>{const a=actor();a.flags["hk-rpg"].turnSpeed={records:[{scope,spent:1},{scope,spent:2}]};assert.equal(previewTurnSpeed(a,scope,6).ok,false);});
+test("stale plan rejected",()=>{const a=actor(),p=planTurnSpeedDebit(a,scope,6,1);debit(a,scope,6,1);assert.equal(sameTurnSpeedPlan(p,planTurnSpeedDebit(a,scope,6,1)),false);});

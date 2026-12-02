@@ -16,7 +16,7 @@ const statusLabels = {
   "applied": "последствие применено",
   "failed": "остановлено без подтверждения"
 };
-const poolLabels = { stam: "Выносливость", gloryStam: "Выносливость Славы", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
+const poolLabels = { speed: "Скорость", stam: "Выносливость", gloryStam: "Выносливость Славы", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
 function statusLabel(action) {
   const outcome = areaOutcomeForAction(action?.kind);
