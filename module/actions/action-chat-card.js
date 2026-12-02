@@ -72,7 +72,8 @@ function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
   const receipts = action.resolutions.filter(row =>
-    ["damage-applied", "grapple-applied", "escape-applied", "healing-applied", "entangle-applied", "charge-applied"].includes(row?.outcome));
+    ["damage-applied", "grapple-applied", "escape-applied", "healing-applied", "entangle-applied", "charge-applied",
+      "soul-focus-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
@@ -97,6 +98,8 @@ function showConsequenceReceipts(root, action) {
       text = [`${name}: ${details.damage} урона`];
     } else if (outcome === "healing-applied" && Number.isSafeInteger(details.restored) && details.restored >= 0) {
       text = [details.restored > 0 ? `${name}: Сердца +${details.restored}` : `${name}: Сердца полны`];
+    } else if (outcome === "soul-focus-applied") {
+      text = [details.result === "healed" ? `${name}: восстановлено Сердец ${details.restored}` : `${name}: Фокусировка прервана`];
     } else {
       continue;
     }

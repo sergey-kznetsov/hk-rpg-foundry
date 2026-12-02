@@ -2,6 +2,7 @@
 import { GLORY_STAMINA_PATH } from "./glory-stamina.js";
 import { resourceWriteConfirmed } from "./resource-plans.js";
 import { CRITICAL_STATE_PATH } from "./damage-pools.js";
+import { SOUL_FOCUS_PATH } from "./soul-focus.js";
 // MP-03: client-side write guards, NOT a server transaction or distributed lock.
 const whole=v=>Number.isSafeInteger(v)&&v>=0;
 export function validDamageMessageId(id){
@@ -39,6 +40,6 @@ export function sameDamageDefense(a,b){
 export function confirmedDamageWrite(actor,update,messageId){
   if(messageId&&!damageAlreadyApplied(actor,messageId))return false;
   const resources=Object.fromEntries(Object.entries(update).filter(([path])=>
-    path.startsWith("system.pools.")||[GLORY_STAMINA_PATH,CRITICAL_STATE_PATH].includes(path)));
+    path.startsWith("system.pools.")||[GLORY_STAMINA_PATH,CRITICAL_STATE_PATH,SOUL_FOCUS_PATH].includes(path)));
   return resourceWriteConfirmed(actor,resources);
 }

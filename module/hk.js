@@ -60,6 +60,7 @@ import {castCharge,resolveCharge} from "./actions/charge-action.js";
 import {useGroundDash} from "./actions/ground-dash-action.js";
 import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
 import {chooseCriticalState} from "./actions/critical-state-action.js";
+import {focusSoul,resolveSoulFocusForTurn} from "./actions/soul-focus-action.js";
 import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {actionMessageFlag,actionFromMessage,beginAction,configureAction,commitActionCost,resolveAction,publishAction,recordActionResolution} from "./actions/action-engine.js";
@@ -1401,11 +1402,8 @@ export const HK = {
     return HK.spendResources(actor,{stam:amount});
   },
 
-  async focusSoul(actor, options = {}) {
-    // RUS v1.8 p.121: the former instant 1 Soul -> 1 Heart shortcut was incorrect.
-    // A real focus needs a roll, deferred resolution and interruption handling.
-    // Until that lifecycle is implemented, never spend or heal on this shortcut.
-    return ui.notifications.warn("HKRPG: Фокусировку Души разрешает Мастер по с. 121: бросок, начало следующего хода и возможное прерывание. Автоматического списания и лечения нет.");
+  async focusSoul(actor) {
+    return focusSoul(HK,actor,actionResourceLocks);
   },
 
   async rest(actor, { long = false, sleepActions = null } = {}) {
@@ -1858,7 +1856,9 @@ Hooks.on("updateCombat",(combat,change)=>{
     })().catch(error=>console.error("HKRPG | attack-tax reset failed; next turn remains isolated",error));
   }
   const actor=combat.combatant?.actor;
-  if(actor?.isOwner)void HK.recoverStamina(actor,{combat}).catch(error=>
-    console.error("HKRPG | own-turn Stamina recovery failed; GM must inspect",error));
+  if(actor?.isOwner)void (async()=>{
+    await resolveSoulFocusForTurn(actor,combat,actionResourceLocks);
+    await HK.recoverStamina(actor,{combat});
+  })().catch(error=>console.error("HKRPG | own-turn resolution needs review",error));
 });
 

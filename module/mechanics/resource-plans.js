@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { activeGloryStamina, GLORY_STAMINA_PATH, planGloryStaminaSpend } from "./glory-stamina.js";
 import { CRITICAL_STATE_PATH, deathAtZeroStamina } from "./damage-pools.js";
+import { interruptSoulFocus, SOUL_FOCUS_PATH } from "./soul-focus.js";
 // MP-03: pure resource plans and verified same-document writes.
 // Local serialization only; never claim server atomicity or replay safety.
 const whole=v=>Number.isSafeInteger(v)&&v>=0;
@@ -26,6 +27,10 @@ export function planResourceDebit(actor,costs={}, {gloryStamina=0}={}){
         updates[CRITICAL_STATE_PATH]={mode:"dead"};
     }
     else updates["system.pools."+key+".value"]=value-normalCost;
+  }
+  if(before.stam!==undefined||before.soul!==undefined){
+    const interrupted=interruptSoulFocus(actor);
+    if(interrupted)updates[SOUL_FOCUS_PATH]=interrupted;
   }
   if(gloryStamina===0)return {ok:true,reason:null,before,updates};
   const glory=planGloryStaminaSpend(actor,gloryStamina);

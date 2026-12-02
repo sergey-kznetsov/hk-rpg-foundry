@@ -1,5 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { GLORY_STAMINA_PATH, planGloryStaminaSpend } from "./glory-stamina.js";
+import { interruptSoulFocus, SOUL_FOCUS_PATH } from "./soul-focus.js";
 /* HKRPG RUS v1.8, printed pp. 9, 119-120.
  * Incoming damage at verified Death's Door or unconsciousness goes to Stamina.
  * The choice to ENTER Death's Door / unconsciousness is GM-controlled.
@@ -80,6 +81,8 @@ export function previewDamagePools(actor,{damage=0,defenseCost=0,defenseGlory=0,
  if(pool==="stam"||paidFromNormal>0)updates["system.pools.stam.value"]=after.stam;
  if(pool==="soul")updates["system.pools.soul.value"]=after.soul;
  if(glory)updates[GLORY_STAMINA_PATH]=glory.after;
+ const interrupted=defenseCost>0?interruptSoulFocus(actor):null;
+ if(interrupted)updates[SOUL_FOCUS_PATH]=interrupted;
  if(deathAtZeroStamina(critical.managed,after.stam))updates[CRITICAL_STATE_PATH]={mode:"dead"};
  return {allowed:true,reason:null,pool,damage,defenseCost,
   ...(glory?{defenseGlory,gloryBefore:glory.before}:{}),
