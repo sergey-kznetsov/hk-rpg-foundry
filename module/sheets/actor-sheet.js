@@ -30,6 +30,8 @@ import {canChooseCriticalState} from "../actions/critical-state-action.js";
 import {proficiencySkills} from "../mechanics/proficiencies.js";
 import {speedDisplay} from "../actions/speed-action.js";
 import {standardODDisplay} from "../actions/standard-delayed-action.js";
+import {openMilestone,milestoneDisplay} from "../ui/milestone-ui.js";
+import {planTechniquePreparation} from "../mechanics/technique-kind.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -56,6 +58,10 @@ export class HKBugSheet extends ActorSheet {
     data.criticalLabel = criticalStateLabel(this.actor);
     data.canChooseCriticalState = canChooseCriticalState(this.actor);
     data.proficiencySkills = proficiencySkills(this.actor);
+    data.milestone = milestoneDisplay(this.actor);
+    data.isPlayerCharacter = this.actor.system?.kind==="character";
+    const prof=this.actor.getFlag("hk-rpg","proficiencies");
+    data.proficiencyMasteries=Array.isArray(prof)?prof.filter(p=>p?.rank===3&&typeof p.mastery==="string").map(p=>({name:p.name,mastery:p.mastery})):[];
     data.proficiencyStats = Object.entries(HK.statLabels).map(([key, name]) => ({ key, name }));
     data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
@@ -134,6 +140,7 @@ export class HKBugSheet extends ActorSheet {
       await chooseWeaponFromSourceCatalog(this.actor);
       this.render(false);
     });
+    html.find(".hk-award-milestone").on("click",async()=>{await openMilestone(this.actor);this.render(false);});
     html.find(".hk-preview-path-rank").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openPathAdvancement(this.actor,path);
@@ -190,7 +197,23 @@ export class HKBugSheet extends ActorSheet {
 
     html.find(".hk-toggle-prepared").on("click", async ev => {
       const item = this.actor.items.get(ev.currentTarget.dataset.itemId);
-      if (isStandaloneTechnique(item)) await item.update({ "system.prepared": !item.system?.prepared });
+      if(!isStandaloneTechnique(item)||!this.actor.isOwner)return;
+      if(this._hkTechniquePending)return;
+      this._hkTechniquePending=true;
+      try{
+        const inCombat=()=>[game.combat,game.combats?.viewed].some(c=>c?.started&&Array.from(c.combatants??[]).some(row=>row.actor?.uuid===this.actor.uuid));
+        const gm=()=>game.user?.isGM===true&&game.users?.activeGM?.id===game.user.id;
+        const userId=game.user.id,combat=inCombat();
+        const first=planTechniquePreparation(this.actor,item,{duringCombat:combat,gmConfirmed:gm()});
+        if(!first.ok)return ui.notifications.warn("Подготовка техники недоступна: "+first.reason);
+        const yes=await Dialog.confirm({title:"Подготовка техник",content:"<p>Подтвердите Отдых или разрешённое Мастером изменение подготовки. Ячейки общие для Искусств и Тайн.</p>",defaultYes:false});
+        if(!yes||game.user.id!==userId||inCombat()!==combat)return;
+        const live=planTechniquePreparation(this.actor,item,{duringCombat:combat,gmConfirmed:gm()});
+        if(!live.ok||live.before!==first.before||live.used!==first.used||live.max!==first.max)return ui.notifications.warn("Подготовка изменилась.");
+        await item.update(live.update);
+        if(this.actor.items.get(item.id)?.system?.prepared!==live.after)ui.notifications.warn("Подготовка не подтверждена.");
+        this.render(false);
+      }finally{this._hkTechniquePending=false;}
     });
 
     html.find(".hk-sync-token-size").on("click", async () => {

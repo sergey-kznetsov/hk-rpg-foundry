@@ -1,66 +1,50 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-// RUS v1.8 pp. 28, 47. The GM confirms a milestone and the rank choice;
-// changes go to ONE embedded Path Item only, never to base Actor pools.
+// Keep the existing Path plan; reserve/confirm the managed milestone on Actor.
 import {previewPathAdvancement,planPathAdvancement} from "../mechanics/path-advancement.js";
+import {milestonePathCredit,planMilestonePathClaim,planMilestonePathCompletion} from "../mechanics/milestone-progression.js";
+import {withProgressionLock,commitProgression} from "./milestone-ui.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function activeGM(){
- return game.user?.isGM===true&&(!game.users?.activeGM||game.users.activeGM.id===game.user.id);
+const owned=(actor,path)=>path?.parent?.uuid===actor.uuid&&actor.items?.get?.(path.id)===path;
+async function finish(actor,path,allowed){
+ const plan=planMilestonePathCompletion(actor,path);
+ if(!await commitProgression(actor,plan,allowed)){ui.notifications.warn("Ранг мог быть записан, но веха не закрыта. Повторно откройте тот же Путь для восстановления.");return false;}
+ return true;
 }
 export async function openPathAdvancement(actor,path){
- if(!activeGM()||!actor?.isOwner||!path||path.parent?.uuid!==actor.uuid){
-  ui.notifications.warn("Повышение Пути доступно только активному Мастеру для вложенного Item персонажа.");
-  return null;
- }
- const snapshot=previewPathAdvancement(actor,path);
- if(!snapshot.allowed){
-  ui.notifications.warn("Этот Путь нельзя повысить: "+snapshot.reason);
-  return null;
- }
- const options=snapshot.options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("");
- const mode=await Dialog.prompt({
-  title:"Повысить Путь: "+snapshot.pathName,
-  content:'<p><b>Веха подтверждается Мастером.</b> '+
-   esc(snapshot.pathName)+': Ранг '+snapshot.rank+' → '+snapshot.nextRank+
-   '. Каждый новый Ранг даёт +1 Метку.</p>'+
-   '<p>Текущий эффективный максимум «'+esc(snapshot.poolLabel)+'»: <b>'+
-   snapshot.poolMax+'/7</b>. Изменение не восстанавливает текущие ресурсы.</p>'+
-   (snapshot.warning?'<p>'+esc(snapshot.warning)+'</p>':"")+
-   '<label>Какой бонус получает персонаж?<select id="hk-path-rank-choice">'+options+'</select></label>'+
-   '<p>Малое Продвижение оформляется Мастером отдельно и записывается как ожидающее, а не как уже полученный бонус.</p>'+
-   (snapshot.mysticReminder?'<p>'+esc(snapshot.mysticReminder)+'</p>':""),
-  label:"Проверить и подтвердить",rejectClose:false,
-  callback:html=>String(html.find("#hk-path-rank-choice").val()??"")
+ return withProgressionLock(actor,async allowed=>{
+  if(!owned(actor,path))return null;
+  let ledger=milestonePathCredit(actor);
+  if(!ledger.ok)return ui.notifications.warn("Журнал вех повреждён.");
+  if(ledger.pending&&ledger.pending.pathId!==path.id)return ui.notifications.warn("Сначала завершите ранее выбранный Путь.");
+  if(ledger.pending&&path.system?.rank===ledger.pending.toRank){
+   if(await finish(actor,path,allowed)){ui.notifications.info("Ранее повышенный Ранг подтверждён без повторной выдачи.");actor.sheet?.render(false);}
+   return null;
+  }
+  const first=previewPathAdvancement(actor,path);
+  if(!first.allowed)return ui.notifications.warn("Путь недоступен: "+first.reason);
+  const options=first.options.filter(o=>!ledger.pending||o.value===ledger.pending.mode);
+  let mode=ledger.pending?.mode??null;
+  if(!mode){
+   mode=await Dialog.prompt({title:"Повысить Путь: "+first.pathName,content:"<p>"+esc(first.pathName)+": "+first.rank+" → "+first.nextRank+". +1 Метка. "+(ledger.managed?"Веха "+ledger.credit+".":"Для старого персонажа подтвердите веху вручную.")+"</p><select id='hkPathMode'>"+options.map(o=>"<option value='"+esc(o.value)+"'>"+esc(o.label)+"</option>").join("")+"</select><p>Текущие запасы не восстанавливаются.</p>"+(first.mysticReminder?"<p>"+esc(first.mysticReminder)+"</p>":""),label:"Выбрать",rejectClose:false,callback:html=>html.find("#hkPathMode").val()});
+  }
+  if(!mode||!allowed()||!owned(actor,path))return null;
+  const before=planPathAdvancement(actor,path,mode);
+  if(!before.allowed||before.rank!==first.rank||before.milestone!==first.milestone)return ui.notifications.warn("Данные Пути изменились.");
+  const ok=await Dialog.confirm({title:ledger.pending?"Завершить ранее зарезервированный Ранг":"Подтвердить Ранг Пути",content:"<p>"+esc(path.name)+": "+before.rank+" → "+before.nextRank+". "+esc(before.option.label)+"</p>",defaultYes:false});
+  if(!ok||!allowed()||!owned(actor,path))return null;
+  let live=planPathAdvancement(actor,path,mode);
+  if(!live.allowed||JSON.stringify(live.update)!==JSON.stringify(before.update))return ui.notifications.warn("Путь изменился; повторите выбор.");
+  ledger=milestonePathCredit(actor);
+  if(ledger.managed&&!ledger.pending){
+   const reserve=planMilestonePathClaim(actor,path,mode);
+   if(!await commitProgression(actor,reserve,allowed))return ui.notifications.warn("Награда не зарезервирована. Ранг не изменён.");
+  }
+  live=planPathAdvancement(actor,path,mode);
+  if(!allowed()||!owned(actor,path)||!live.allowed||JSON.stringify(live.update)!==JSON.stringify(before.update))return ui.notifications.warn("Ранг не подтверждён; проверьте зарезервированную награду.");
+  await path.update(structuredClone(live.update));
+  const saved=actor.items.get(path.id);
+  if(saved?.system?.rank!==live.nextRank||JSON.stringify(saved.flags?.["hk-rpg"]?.pathAdvancement)!==JSON.stringify(live.update["flags.hk-rpg.pathAdvancement"]))return ui.notifications.warn("Запись Пути не подтверждена. Не повторяйте награду без проверки.");
+  if(ledger.managed&&!await finish(actor,saved,allowed))return null;
+  ui.notifications.info("Путь "+saved.name+" повышен до Ранга "+live.nextRank+".");actor.sheet?.render(false);return live;
  });
- if(!mode)return null;
- const before=planPathAdvancement(actor,path,mode);
- if(!before.allowed){
-  ui.notifications.warn("Повышение отклонено: "+before.reason);
-  return null;
- }
- const confirmed=await Dialog.confirm({
-  title:"Веха и изменение Ранга",
-  content:'<p>Подтвердить Ранг <b>'+before.rank+' → '+before.nextRank+
-   '</b> для «'+esc(before.pathName)+'»?</p><p>'+
-   esc(before.option.label)+'. Ранг и выбранный способ повышения сохранятся в истории этого Пути. Старые ресурсы и другие предметы не изменятся.</p>',
-  defaultYes:false
- });
- if(!confirmed)return null;
- if(!activeGM()||!actor.isOwner||path.parent?.uuid!==actor.uuid)return null;
- const current=planPathAdvancement(actor,path,mode);
- if(!current.allowed||current.rank!==before.rank||current.poolMax!==before.poolMax||
-   current.waivedPoolRanks!==before.waivedPoolRanks){
-  ui.notifications.warn("Данные персонажа изменились после подтверждения. Повторите просмотр, ничего не записано.");
-  return null;
- }
- try{
-  await path.update(current.update);
-  ui.notifications.info("Путь "+path.name+" повышен до Ранга "+current.nextRank+
-   (current.option.minorManual?". Малое Продвижение ожидает разрешения Мастером.":"."));
-  actor.sheet?.render(false);
-  return current;
- }catch(error){
-  console.error("HKRPG | Path rank advancement failed",error);
-  ui.notifications.error("Не удалось записать повышение Пути. Ресурсы вручную не менялись.");
-  return null;
- }
 }

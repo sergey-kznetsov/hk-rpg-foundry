@@ -1533,6 +1533,8 @@ export const HK = {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
     if(!canActIndependently(actor))return ui.notifications.warn("Жук не может применять техники в этом состоянии.");
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
+    if(actor.system?.kind==="character"&&item.type==="art"&&item.system?.prepared!==true)
+      return ui.notifications.warn("HKRPG: Искусство не подготовлено. Фокусировку Искусства пока разрешает Мастер вручную.");
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===BLOOM_CHARGE_ID)return castCharge(HK,item,actor,actionResourceLocks);

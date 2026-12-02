@@ -1,20 +1,28 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 4,
+    "sequence": 5,
     "date": "2026-12-02",
-    "baseCommit": "886cdd3b2b808033b82c68bd12df119fdfc78f6b",
-    "scope": "A_C_G_STANDARD_DELAYED_DAMAGE",
-    "summary": "Обычные огонь и яд: общие preview, запись урона/уменьшения, снятие за Выносливость, GM и лист; прежнее Кровотечение сохранено.",
+    "baseCommit": "41c1c9b8c2809d23a27520fff47c7904ed841117",
+    "scope": "B_G_MILESTONE_START_PROGRESSION",
+    "summary": "Плавная прогрессия с простым стартом, вехи, числовые Малые Продвижения, Умения, Мастерство, кредит Ранга Пути, стартовая техника и лимит подготовки.",
     "changedPaths": [
-      "module/mechanics/standard-delayed-state.js",
-      "tests/standard-delayed-state.test.mjs",
-      "module/actions/standard-delayed-action.js",
-      "module/hk.js",
-      "module/mechanics/damage-transaction.js",
+      "module/mechanics/milestone-progression.js",
+      "tests/milestone-progression.test.mjs",
+      "module/ui/milestone-ui.js",
+      "module/mechanics/path-advancement.js",
+      "module/ui/path-advancement-ui.js",
+      "module/mechanics/effects.js",
+      "module/documents/actor.js",
+      "module/mechanics/technique-kind.js",
+      "module/mechanics/character-wizard-draft.js",
+      "module/ui/character-wizard.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "docs/STANDARD_OD_2026-12-02.md",
+      "tests/technique-preparation.test.mjs",
+      "module/documents/item.js",
+      "module/hk.js",
+      "docs/MILESTONE_PROGRESSION_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/INSTALL_AND_PLAY.md",
       "docs/IMPLEMENTATION_STATUS.md",
@@ -24,11 +32,11 @@
       "gitPublication": "VERIFY_AFTER_COMMIT",
       "localSuite": "NOT_RUN",
       "nodeFocused": {
-        "command": "node --experimental-default-type=module --test tests/standard-delayed-state.test.mjs",
+        "command": "node --experimental-default-type=module --test tests/milestone-progression.test.mjs tests/technique-preparation.test.mjs",
         "version": "22.16.0",
-        "passed": 11,
+        "passed": 14,
         "failed": 0,
-        "scope": "модель и тест с инъекцией контрактов preview; не runtime"
+        "scope": "две модели и их тесты; не runtime"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -139,11 +147,12 @@
       "title": "Создание и развитие персонажа",
       "status": "PARTIAL",
       "evidence": [
-        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "docs/MILESTONE_PROGRESSION_2026-12-02.md"
       ],
       "pending": [
-        "полный мастер вручную, все Черты и Пути, подготовка Искусств",
-        "малые продвижения, навыки и развитие за веху"
+        "live QA вех, старта, подготовки, восстановления награды; все Черты/Голод и варианты конструктора, школы Тайн, Искусства и рецепты; аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов",
+        "новый Путь, особые Малые Продвижения, Мастерства, изучение техники вместо Ранга Умения, Фокусировка Искусства и Отдых"
       ]
     },
     {
@@ -210,7 +219,8 @@
       "evidence": [
         "docs/INSTALL_AND_PLAY.md",
         "docs/TURN_SPEED_2026-12-02.md",
-        "docs/STANDARD_OD_2026-12-02.md"
+        "docs/STANDARD_OD_2026-12-02.md",
+        "docs/MILESTONE_PROGRESSION_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -232,19 +242,19 @@
     }
   ],
   "next": {
-    "primaryBlock": "C",
-    "scenario": "Покрытие оружия ядом и подтверждение попаданий/доз; снятие Кровотечения за Выносливость, отдельные исключения. Проверить TURN_SPEED и STANDARD_OD в отдельном мире.",
+    "primaryBlock": "B",
+    "scenario": "Расширить библиотеку самостоятельных Искусств и Тайн, выбор нового Пути/особых наград, закрыть оставшиеся варианты конструктора без выдуманного Голода. Приёмка MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD в отдельном мире.",
     "entryFiles": [
-      "module/mechanics/delayed-damage.js",
-      "module/actions/standard-delayed-action.js",
-      "module/actions/bleeding-action.js",
-      "module/hk.js",
-      "module/mechanics/damage-transaction.js"
+      "module/mechanics/milestone-progression.js",
+      "module/ui/milestone-ui.js",
+      "module/mechanics/character-wizard-draft.js",
+      "module/mechanics/mystic-secret-awards.js",
+      "module/mechanics/path-minor-advancements.js"
     ],
-    "acceptance": "Источник-подтверждённый расход, последствия и повтор без второго применения; независимая живая приёмка Скорости и ОУ.",
+    "acceptance": "Проверенный простой старт без лишних наград, последовательная прокачка, все источниковые варианты и GM+игрок.",
     "parallelBlocks": [
       "A",
-      "B",
+      "C",
       "D",
       "E",
       "F",

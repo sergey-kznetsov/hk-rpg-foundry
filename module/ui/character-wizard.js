@@ -1,6 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-06: first safe, guided creator; no changes before final confirmation.
-import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
+import {starterWizardCatalog,wizardDraftPreview,wizardActorData,starterTechniqueChoices} from "../mechanics/character-wizard-draft.js";
 import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
 import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
 import {bookProficiencies} from "../mechanics/proficiencies.js";
@@ -173,7 +173,8 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
   return '<p>Внешность и история не дают скрытых бонусов. Это ответы на вопросы «кто я?» и «почему я отправился в путь?».</p>'+
    '<label>Как выглядит жук?<textarea class="hk-wz-field" data-field="appearance" rows="4">'+esc(draft.appearance)+'</textarea></label>'+
    '<label>История персонажа<textarea class="hk-wz-field" data-field="history" rows="4">'+esc(draft.history)+'</textarea></label>'+
-   '<p class="hk-wz-note">Стартовые Искусства, Тайны и особые рецепты выбираются с Мастером.</p>';
+   '<h3>Одна стартовая техника (с. 47)</h3><p>Известная техника остаётся неподготовленной; остальные приобретаются в игре. Мистический ранг отдельно даёт выбор Тайны своего Пути. Если каталог неполон, выберите позже с Мастером.</p>'+
+   '<select class="hk-wz-field" data-field="startingTechnique"><option value="">Выбрать позже с Мастером</option>'+starterTechniqueChoices(items,items.find(i=>i.id===draft.path)).map(i=>'<option value="'+esc(i.id)+'"'+(draft.startingTechnique===i.id?' selected':'')+'>'+esc(i.name)+'</option>').join("")+'</select>';
  }
  return '<h3>'+esc(draft.name||"Безымянный жук")+'</h3>'+
   '<p>Размер: '+esc(templates[draft.size]?.label??"не выбран")+
@@ -181,6 +182,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
   ' · Метки: '+preview.marksUsed+'/'+preview.marks+
   ' · Нагрузка: '+preview.carriedWeight+'/'+preview.carry+
   ' · Ранг Пути: '+preview.pathRank+' · Гео: '+preview.starterGeo+'</p>'+
+  '<p>Веха 0 · '+esc(preview.startingTechnique??"Стартовая техника выбирается с Мастером позже")+'. Последующие награды выдаёт Мастер за вехи.</p>'+
   (preview.startingProficiency?'<p>Умение: '+esc(preview.startingProficiency.name)+' (ранг 1) · '+esc(preview.startingProficiency.skills.join(" · "))+'</p>':"")+
   '<p>Выбранные карточки: '+esc([...(draft.traits??[]),draft.path,draft.primary,draft.secondary,...(draft.charms??[])]
    .filter(Boolean).map(id=>items.find(i=>i.id===id)?.name??"неизвестная").join(" · "))+'</p>'+
@@ -199,7 +201,7 @@ export async function openCharacterWizard(HK){
  // preferred only if its provenance is complete and unambiguous.
  let documentedItems;
  try{
-  documentedItems=await loadDocumentedSourceItems({worldItems:Array.from(game.items??[])});
+  documentedItems=await loadDocumentedSourceItems({types:new Set(["trait","path","weapon","focus","armor","shield","charm","art","spell"])});
  }catch(error){
   console.error("HKRPG | wizard source verification failed",error);
   ui.notifications.error("HKRPG: нельзя проверить исходники каталога. Создание жука недоступно.");
@@ -219,7 +221,7 @@ export async function openCharacterWizard(HK){
  }catch(error){ /* registered settings unavailable in older test harnesses */ }
  const draft={name:"",size:"medium",startMode,traitLimit,traits:[],traitSelections:{},path:null,
   primary:null,secondary:null,skipSecondary:false,charms:[],appearance:"",history:"",
-  startingProficiency:"",customProficiencyName:"",customProficiencySkills:["","","",""]};
+  startingProficiency:"",customProficiencyName:"",customProficiencySkills:["","","",""],startingTechnique:""};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
  const render=()=>{
@@ -267,6 +269,7 @@ export async function openCharacterWizard(HK){
      if(group==="trait"&&!draft.traits.includes(id))delete draft.traitSelections[id];
     }else if(["path","primary","secondary"].includes(group)){
      draft[group]=draft[group]===id?null:id;
+     if(group==="path")draft.startingTechnique="";
      if(group==="secondary"&&draft.secondary)draft.skipSecondary=false;
     }
     redraw();
@@ -279,7 +282,9 @@ export async function openCharacterWizard(HK){
     if(!preview.valid){redraw();return;}
     const accepted=await Dialog.confirm({title:"Подтвердить создание",
      content:"<p>Будет создан <b>новый</b> персонаж «"+esc(draft.name)+"» со стартовыми предметами. Уже существующие жуки не изменятся.</p>",defaultYes:false});
-    if(!accepted)return;
+    if(!accepted||creating)return;
+    // A changed world policy must not silently allow an obsolete stronger draft.
+    if(game.settings.get("hk-rpg","wizardStartMode")!==startMode||startMode==="campaign"&&game.settings.get("hk-rpg","wizardCampaignTraitLimit")!==traitLimit){ui.notifications.warn("Мастер изменил правила старта. Откройте мастер создания заново.");return;}
     creating=true;redraw();
     try{
      const data=wizardActorData(draft,templates,catalog,{makeId:()=>foundry.utils.randomID(16)});

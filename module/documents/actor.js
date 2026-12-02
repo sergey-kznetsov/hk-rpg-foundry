@@ -11,6 +11,7 @@ import { traitSelectionWarnings } from "../mechanics/trait-selection.js";
 import { carriedItemWeight } from "../mechanics/equipment.js";
 import {validateActorUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
 import {minorAdvancementDerivedBonuses} from "../mechanics/path-minor-advancements.js";
+import {milestoneDerived} from "../mechanics/milestone-progression.js";
 
 import { hungerState, restFoodMinimum, satietyRules } from "../mechanics/rest.js";
 
@@ -65,6 +66,9 @@ export class HKActor extends Actor {
     const insight = n(s.effective?.stats?.insight?.value ?? s.stats?.insight?.value);
 
     const minorBonuses=minorAdvancementDerivedBonuses(this);
+    const milestoneBonuses=milestoneDerived(this);
+    minorBonuses.carry+=milestoneBonuses.carry;
+    minorBonuses.techSlots+=milestoneBonuses.techSlots;
     const carry = Math.floor(rawPow)+s.effective.attributeTraits.carryBonus+minorBonuses.carry;
     const carriedWeight = this.items.reduce((total, item) => total + carriedItemWeight(item,sizeKey(s)), 0);
     const hardLoad = Math.max(0, carry * 2);

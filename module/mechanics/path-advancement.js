@@ -3,6 +3,7 @@
 // martial rank improves Stamina, mystic rank improves Soul, never beyond 7.
 // A player may choose a Minor Advancement instead of a pool increase.
 // A Minor Advancement is NOT silently granted: the GM must resolve it.
+import {milestonePathCredit} from "./milestone-progression.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const text=v=>String(v??"").trim();
 const poolOf=type=>type==="martial"?"stam":type==="mystic"?"soul":null;
@@ -33,6 +34,9 @@ export function previewPathAdvancement(actor,path){
  if(rank===null||rank<1||rank>3||waived===null)
   return {...base,reason:"invalid-source-rank-or-progression"};
  if(rank===3)return {...base,reason:"max-rank-3"};
+ const milestone=milestonePathCredit(actor);
+ if(!milestone.ok)return {...base,reason:"invalid-milestone-ledger"};
+ if(milestone.managed&&(milestone.credit===null||milestone.pending&&(milestone.pending.pathId!==path.id||milestone.pending.fromRank!==rank)))return {...base,reason:"no-available-milestone-path-credit"};
  if(!text(path.system?.sourceLocator))return {...base,reason:"missing-source-locator"};
  const poolMax=state.effective?.pools?.[pool]?.max;
  if(!Number.isFinite(poolMax)||poolMax<0)
@@ -44,7 +48,8 @@ export function previewPathAdvancement(actor,path){
   {value:"minor-manual",label:"Вместо повышения запаса — Малое Продвижение (разрешает Мастер)",
    poolIncrease:0,minorManual:true}
  ];
- return {...base,allowed:true,reason:null,poolMax,options,
+ return {...base,allowed:true,reason:null,poolMax,options,milestone:milestone.managed?milestone.credit:null,
+  reservedMode:milestone.pending?.mode??null,
   warning:hasCap?"Достигнут предел запаса 7: повысить запас нельзя.":null,
   mysticReminder:pool==="soul"?"При повышении Ранга Мистического Пути жук также изучает одну Тайну этого Пути. Выбор и выдача Тайны осуществляются с Мастером.":null};
 }
@@ -52,7 +57,7 @@ export function planPathAdvancement(actor,path,mode){
  const preview=previewPathAdvancement(actor,path);
  if(!preview.allowed)return {...preview,allowed:false,mode,reason:preview.reason??"unavailable"};
  const option=preview.options.find(o=>o.value===mode);
- if(!option)return {...preview,allowed:false,mode,reason:"invalid-advancement-choice"};
+ if(!option||preview.reservedMode&&preview.reservedMode!==mode)return {...preview,allowed:false,mode,reason:"invalid-advancement-choice"};
  const prev=path.flags?.["hk-rpg"]?.pathAdvancement??{};
  const history=Array.isArray(prev.history)?prev.history:[];
  if(history.length>30)return {...preview,allowed:false,mode,reason:"progression-history-full"};
@@ -67,7 +72,7 @@ export function planPathAdvancement(actor,path,mode){
    ...prev,waivedPoolRanks:newWaived,
    pendingMinorAdvancements:pending+(option.minorManual?1:0),
    pendingMysticSecrets:pendingMystic+(preview.pool==="soul"?1:0),
-   history:[...history,{fromRank:preview.rank,toRank:preview.nextRank,
+   history:[...history,{...(preview.milestone!==null?{milestone:preview.milestone}:{}),fromRank:preview.rank,toRank:preview.nextRank,
     mode,fromPoolMax:preview.poolMax,toPoolMax:Math.min(7,preview.poolMax+option.poolIncrease),
     minorManual:option.minorManual}]
   }

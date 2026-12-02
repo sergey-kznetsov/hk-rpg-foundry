@@ -21,3 +21,7 @@
 ## Обычный ОУ — 02.12.2026
 
 brj496 `1fcb499` MIT, `references/hkrpg/brj496/module/helpers/effects.mjs` — повторно проверено разделение управления эффектами и их отображения; этот UI не содержит нужной транзакции начала хода. KEEP собственного `delayed-damage.js`, `bleeding-action.js`, `damage-transaction.js`, `resource-plans.js` и `action-engine.js`. Сторонний код и данные не перенесены. Нормативный источник RUS v1.8 с. 106–107, 120.
+
+## Вехи и подготовка — 02.12.2026
+
+brj496 `1fcb499` MIT: `references/hkrpg/brj496/module/data/actor/character.mjs`, `module/data/item/proficiency.mjs`, `path.mjs`, `technique.mjs` — проверены модели четырёх навыков, ранга 1–3, Мастерства и подготовки. KEEP своих флагов и движка, без копирования и смены формата существующих актёров. Книга RUS v1.8 с. 28, 45–48.

@@ -7,10 +7,15 @@ import {carriedItemWeight} from "./equipment.js";
 import {wizardStartPolicy,allowedStarterItem} from "./wizard-start-policy.js";
 import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary} from "./character-wizard-trait-choices.js";
 import {startingProficiency} from "./proficiencies.js";
+import {isStandaloneTechnique} from "./technique-kind.js";
 
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const str=v=>String(v??"").trim();
-const permitted=new Set(["trait","path","weapon","focus","armor","shield","charm"]);
+const permitted=new Set(["trait","path","weapon","focus","armor","shield","charm","art","spell"]);
+export function starterTechniqueChoices(items,path){
+ return Array.from(items??[]).filter(i=>isStandaloneTechnique(i)&&i.system?.rank===1&&str(i.system?.sourceLocator)&&
+  (path?.system?.category==="martial"?i.type==="art":path?.system?.category==="mystic"&&i.type==="spell"&&i.system?.mystery===path.name));
+}
 const unique=a=>new Set(a).size===a.length;
 export function isWizardSimpleTrait(item){
  if(item?.type!=="trait"||!item.system?.traitSpec?.sourceId)return false;
@@ -41,7 +46,7 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const all=Array.from(catalog),byId=new Map(all.map(i=>[i.id,i]));
  const traitIds=Array.isArray(draft.traits)?draft.traits:[];
  const charmIds=Array.isArray(draft.charms)?draft.charms:[];
- const keys=[...traitIds,...charmIds,draft.path,draft.primary,draft.secondary].filter(Boolean);
+ const keys=[...traitIds,...charmIds,draft.path,draft.primary,draft.secondary,draft.startingTechnique].filter(Boolean);
  if(!unique(keys))errors.push("Одна и та же карточка выбрана несколько раз.");
  for(const id of keys)if(!byId.has(id))errors.push("Один из предметов отсутствует в подтверждённом каталоге.");
  if(!str(draft.name))errors.push("Введите имя жука.");
@@ -83,6 +88,8 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
  if(policy?.starterCharms==="none"&&charmIds.length)
   errors.push("На простом старте Фарлума амулеты приобретаются в игре (правило кампании).");
  const pathSummary=wizardPathSummary(byId.get(draft.path));
+ const technique=draft.startingTechnique?starterTechniqueChoices(all,byId.get(draft.path)).find(i=>i.id===draft.startingTechnique):null;
+ if(draft.startingTechnique&&!technique)errors.push("Стартовая техника не соответствует Пути или подтверждённому каталогу.");
  if(draft.path&&!pathSummary)errors.push("Путь не имеет подтверждённой категории (воинский/мистический).");
  const marks=3+(pathSummary?pathSummary.marksIncrease:0);
  const marksUsed=charmIds.reduce((n,id)=>n+(Number(byId.get(id)?.system?.marks)||0),0);
@@ -100,6 +107,7 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
   name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,
   traitLimit,subtraitCount:selection.subCount,pathSummary,startingProficiency:proficiency.value,
   hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
+  startingTechnique:technique?.name??null,
   preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
   pathRank:draft.path?1:0,starterGeo:policy?.starterGeo??0,
   startMode,starterLabel:policy?.label??"Неизвестный режим",
@@ -119,7 +127,7 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
    throw Error("HKRPG wizard: invalid or duplicate embedded trait ID");
   newIds.set(worldId,embeddedId);
  }
- const selected=[...draft.traits,draft.path,draft.primary,draft.secondary,...draft.charms].filter(Boolean);
+ const selected=[...draft.traits,draft.path,draft.primary,draft.secondary,...draft.charms,draft.startingTechnique].filter(Boolean);
  const items=selected.map(id=>{
   const src=byId.get(id),copy=src.toObject?src.toObject(true):structuredClone(src);
   delete copy._id;delete copy.id;delete copy.folder;delete copy.sort;delete copy.ownership;
@@ -145,12 +153,14 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
     }};
   }
   if(["weapon","shield","armor","charm"].includes(src.type))copy.system.equipped=true;
+  if(isStandaloneTechnique(src))copy.system.prepared=false;
   if(src.type==="focus")copy.system.attuned=false; // Attunement requires rest and a known technique.
   return copy;
  });
  return {
   name:preview.name,type:"bug",
-  ...(preview.startingProficiency?{flags:{"hk-rpg":{proficiencies:[preview.startingProficiency]}}}:{}),
+  flags:{"hk-rpg":{milestoneProgression:{base:0,last:0,awards:[],pathClaims:[]},
+   ...(preview.startingProficiency?{proficiencies:[preview.startingProficiency]}:{})}},
   system:{
    kind:"character",
    builder:{sizeTemplate:t.key},

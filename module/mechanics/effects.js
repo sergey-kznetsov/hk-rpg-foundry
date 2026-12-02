@@ -14,6 +14,7 @@ import { bodyTraits } from "./body-traits.js";
 import {movementDefenseTraits} from "./movement-defense-traits.js";
 import {pathPoolContribution} from "./path-advancement.js";
 import {minorAdvancementEffects} from "./path-minor-advancements.js";
+import {milestoneEffects} from "./milestone-progression.js";
 import {mysticPathPassiveEffects,isReplacedMysticSeedEffect} from "./mystic-path-passives.js";
 import {martialPathSupplies,isReplacedMartialSupplySeed} from "./martial-path-bonuses.js";
 
@@ -216,6 +217,7 @@ export function calculateEffectiveSystem(actor) {
   const movementDefense=movementDefenseTraits(actor);
   const effectWarnings=[];
   const effects = collectItemEffects(actor,traitSelections,effectWarnings);
+  effects.push(...milestoneEffects(actor));
   if(body.softBody)effects.push({key:"pools.heart.max",mode:"add",value:4,label:"Мягкое Тело: +4 Сердца",sourceType:"trait"});
   if(body.legless)effects.push({key:"meta.speed",mode:"add",value:-1,label:"Безногий: −1 Скорость",sourceType:"trait"});
   if(movementDefense.groundSpeedDelta)effects.push({key:"meta.speed",mode:"add",value:movementDefense.groundSpeedDelta,label:"Воздушный: наземная Скорость",sourceType:"trait"});

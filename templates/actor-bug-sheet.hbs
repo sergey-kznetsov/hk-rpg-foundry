@@ -200,6 +200,13 @@
     </div>
   </section>
 
+  {{#if isPlayerCharacter}}
+  <section class="box"><h3>Развитие за вехи</h3>
+    {{#if milestone.valid}}{{#if milestone.managed}}<p>Последняя веха: {{milestone.last}}. Следующая: {{milestone.next}}.</p>{{#if milestone.credit}}<p>Ожидает Ранг Пути за веху {{milestone.credit}}. {{#if milestone.pending}}Оформление зарезервировано; откройте прежний Путь.{{/if}}</p>{{/if}}{{else}}<p>Мастер может подключить журнал вех без повторной выдачи прошлых наград.</p>{{/if}}
+    {{#if isActiveGM}}<button type="button" class="hk-award-milestone">{{#if milestone.managed}}Оформить следующую веху{{else}}Подключить учёт вех{{/if}}</button>{{/if}}
+    {{else}}<p>Журнал вех требует проверки Мастера.</p>{{/if}}
+    {{#each proficiencyMasteries as |p|}}<p>Мастерство: {{p.name}} — {{p.mastery}} (особый бонус разрешает Мастер).</p>{{/each}}
+  </section>{{/if}}
   {{#if proficiencySkills.length}}
   <section class="box">
     <h3>Навыки Умений</h3>
