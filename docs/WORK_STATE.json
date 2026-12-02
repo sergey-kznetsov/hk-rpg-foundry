@@ -1,34 +1,22 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 6,
+    "sequence": 7,
     "date": "2026-12-02",
-    "baseCommit": "1f582811d47eac00c9838057c736a0e290dfd0a7",
-    "scope": "B_D_F_G_MYSTIC_CATALOG_AND_COMMON_ARTS",
-    "summary": "51 новая Тайна, 13 общих Искусств; 54 Тайны семи школ, 15 самостоятельных Искусств, выдача за мистический Ранг с каноническим каталогом и восстановлением.",
+    "baseCommit": "1d776194649b35603aa70e56b1384e9d8c2ea3f4",
+    "scope": "B_G_MILESTONE_SOURCE_GRANTS",
+    "summary": "Одна техника вместо 1→2 Умения и новый Путь Ранга 1 за существующий кредит вехи; фиксированный embedded ID, резерв, восстановление, защита от повторов; адаптация принципа D&D Advancement.",
     "changedPaths": [
-      "data/rules-core.json",
-      "data/content-registry.json",
-      "docs/ASSET_GAPS.json",
-      "module/mechanics/mystic-secret-catalog.js",
-      "module/mechanics/mystic-secret-awards.js",
-      "module/ui/mystic-secret-awards-ui.js",
+      "module/mechanics/milestone-progression.js",
+      "module/mechanics/milestone-source-grants.js",
+      "module/ui/milestone-ui.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "module/ui/character-wizard.js",
-      "tests/mystic-secret-awards.test.mjs",
-      "tests/trait-runtime-technique-kinds.test.mjs",
-      "tests/body-traits.test.mjs",
-      "tests/senses-mystic-traits.test.mjs",
-      "tests/weapon-modifications.test.mjs",
-      "tests/movement-defense-traits.test.mjs",
-      "tests/source-food-focus.test.mjs",
-      "tests/source-potions-alcohol.test.mjs",
-      "tests/importer-readiness.test.mjs",
-      "scripts/check_project_contract.mjs",
-      "tests/project-governance.test.mjs",
-      "tests/all-mystic-schools.test.mjs",
-      "docs/MYSTIC_CATALOG_2026-12-02.md",
+      "module/mechanics/mystic-secret-awards.js",
+      "module/ui/path-advancement-ui.js",
+      "module/mechanics/path-minor-advancements.js",
+      "tests/milestone-source-grants.test.mjs",
+      "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
       "docs/INSTALL_AND_PLAY.md",
@@ -39,17 +27,17 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter; exact Git file contents",
-        "testedCodeCommit": "52477e5cb9cc434b6d5ec3d856f45b77f7a290bf",
-        "passed": 27,
+        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax checks",
+        "testedCodeCommit": "2d9e38c2bedd7be3aa72112c0188f6083f93dfe5",
+        "passed": 25,
         "failed": 0,
         "tests": [
-          "tests/all-mystic-schools.test.mjs",
-          "tests/mystic-secret-awards.test.mjs",
-          "ASSET_GAPS reconciliation"
+          "tests/milestone-source-grants.test.mjs (13)",
+          "tests/milestone-progression.test.mjs (9)",
+          "UI syntax (3)"
         ],
-        "scope": "pure plans, source metadata, registry schema/seed coverage, static UI anchors; not Node or Foundry",
-        "blobVerification": "docs/MYSTIC_CATALOG_2026-12-02.md"
+        "scope": "pure plans, recovery, older milestone regression, static syntax; not Node or Foundry",
+        "blobVerification": "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -162,12 +150,13 @@
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
-        "docs/MYSTIC_CATALOG_2026-12-02.md"
+        "docs/MYSTIC_CATALOG_2026-12-02.md",
+        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
       ],
       "pending": [
-        "живой QA простого старта, вех, Рангов и подготовки; все Черты/варианты Голода; специализированные Искусства оружия и рецепты",
-        "новый Путь, особые Малые Продвижения, Мастерства, изучение техники вместо Ранга Умения, Фокусировка Искусства и Отдых",
-        "аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов"
+        "живой QA простого старта, вех, Рангов, нового Пути, выдачи техники и подготовки; все Черты/варианты Голода; специализированные Искусства оружия (с. 51–56), рецепты",
+        "особые Малые Продвижения, Мастерства, Фокусировка Искусства и Отдых, обучение у наставника и в лагере; GM проверка условий и спорных случаев",
+        "аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
       ]
     },
     {
@@ -240,7 +229,8 @@
         "docs/TURN_SPEED_2026-12-02.md",
         "docs/STANDARD_OD_2026-12-02.md",
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
-        "docs/MYSTIC_CATALOG_2026-12-02.md"
+        "docs/MYSTIC_CATALOG_2026-12-02.md",
+        "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -263,16 +253,15 @@
   ],
   "next": {
     "primaryBlock": "B",
-    "scenario": "Перенести специализированные Искусства оружия с. 51–56; расширить выбор нового Пути/особых наград и освоение техники вместо Ранга Умения. Параллельно D — общий механизм подготовки/сотворения, отдельная живая приёмка MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
+    "scenario": "Перенести специализированные Искусства оружия (с. 51–56, сверить перемешанные колонки с. 53–54), расширить особые Малые Продвижения и Мастерства. Параллельно D — общий механизм подготовки/сотворения, отдельная живая приёмка MILESTONE_SOURCE_GRANTS, MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
     "entryFiles": [
       "data/rules-core.json",
-      "module/mechanics/mystic-secret-awards.js",
+      "module/mechanics/milestone-source-grants.js",
       "module/mechanics/milestone-progression.js",
-      "module/ui/milestone-ui.js",
-      "module/ui/path-advancement-ui.js",
-      "module/mechanics/path-minor-advancements.js"
+      "module/mechanics/path-minor-advancements.js",
+      "module/ui/milestone-ui.js"
     ],
-    "acceptance": "Простой старт без лишних наград, расширенные источниковые варианты, выдача и восстановление без повторов, отдельные живые сценарии GM+игрок.",
+    "acceptance": "Сохранить простой старт; последовательные награды и восстановление без повторов; источниковые условия и проверка GM+игрок.",
     "parallelBlocks": [
       "A",
       "C",
@@ -314,7 +303,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; 27 V8-проверок каталога и прежние локальные focused не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; 25 V8-проверок прогрессии и прежние focused не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],

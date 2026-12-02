@@ -15,6 +15,7 @@ export async function openPathAdvancement(actor,path){
   if(!owned(actor,path))return null;
   let ledger=milestonePathCredit(actor);
   if(!ledger.ok)return ui.notifications.warn("Журнал вех повреждён.");
+  if(ledger.pending?.fromRank===0)return ui.notifications.warn("Сначала завершите новый Путь кнопкой в журнале вех.");
   if(ledger.pending&&ledger.pending.pathId!==path.id)return ui.notifications.warn("Сначала завершите ранее выбранный Путь.");
   if(ledger.pending&&path.system?.rank===ledger.pending.toRank){
    if(await finish(actor,path,allowed)){ui.notifications.info("Ранее повышенный Ранг подтверждён без повторной выдачи.");actor.sheet?.render(false);}

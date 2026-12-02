@@ -3,6 +3,7 @@
 // KEEP the original stamped Item + Path completion contract; all seven schools.
 // Learning a high-complexity Secret is not permission to cast it.
 import {isStandaloneTechnique} from "./technique-kind.js";
+import {isUnconfirmedNewPath} from "./milestone-progression.js";
 import {MYSTIC_PATH_PAGES,MYSTIC_SECRET_SPECS} from "./mystic-secret-catalog.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const trimmed=v=>String(v??"").trim();
@@ -53,6 +54,7 @@ function orphanedGrants(actor,path,grants){
 export function previewMysticSecretAward(actor,path,sourceItems=[]){
  const base={allowed:false,reason:null,pathId:path?.id??null,pending:0,options:[],recoverable:[],snapshotId:null};
  if(actor?.system?.kind!=="character"||!embedded(actor,path))return {...base,reason:"not-an-embedded-character-path"};
+ if(isUnconfirmedNewPath(actor,path))return {...base,reason:"finish-new-path-first"};
  const state=mysticSecretState(path);
  if(!state.valid)return {...base,reason:state.reason};
  if(!state.pending)return {...base,reason:"no-pending-secret"};
@@ -92,6 +94,7 @@ export function buildMysticSpellItem(sourceItem,path){
 export function planMysticSecretCompletion(actor,path,item){
  const base={allowed:false,reason:null,update:null};
  if(actor?.system?.kind!=="character"||!embedded(actor,path)||!embedded(actor,item))return {...base,reason:"item-not-embedded-in-actor"};
+ if(isUnconfirmedNewPath(actor,path))return {...base,reason:"finish-new-path-first"};
  const state=mysticSecretState(path);
  if(!state.valid)return {...base,reason:state.reason};
  if(state.pending<1)return {...base,reason:"no-pending-secret"};

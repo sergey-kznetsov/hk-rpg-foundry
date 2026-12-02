@@ -30,7 +30,7 @@ import {canChooseCriticalState} from "../actions/critical-state-action.js";
 import {proficiencySkills} from "../mechanics/proficiencies.js";
 import {speedDisplay} from "../actions/speed-action.js";
 import {standardODDisplay} from "../actions/standard-delayed-action.js";
-import {openMilestone,milestoneDisplay} from "../ui/milestone-ui.js";
+import {openMilestone,milestoneDisplay,openNewPath} from "../ui/milestone-ui.js";
 import {planTechniquePreparation} from "../mechanics/technique-kind.js";
 
 export class HKBugSheet extends ActorSheet {
@@ -140,6 +140,7 @@ export class HKBugSheet extends ActorSheet {
       this.render(false);
     });
     html.find(".hk-award-milestone").on("click",async()=>{await openMilestone(this.actor);this.render(false);});
+    html.find(".hk-learn-new-path").on("click",async()=>{await openNewPath(this.actor);this.render(false);});
     html.find(".hk-preview-path-rank").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(path?.type==="path")await openPathAdvancement(this.actor,path);

@@ -3,6 +3,7 @@
 // Only four printed numerical options can be resolved automatically here.
 // The source Path Item owns a durable, auditable record; no base Actor writes.
 import {pathWaivedPoolRanks} from "./path-advancement.js";
+import {isUnconfirmedNewPath} from "./milestone-progression.js";
 
 const nat=value=>Number.isSafeInteger(value)&&value>=0?value:null;
 const stats=Object.freeze({
@@ -72,6 +73,7 @@ export function previewMinorAdvancement(actor,path){
   return {...base,reason:"path-not-embedded-in-actor"};
  if(actor?.system?.kind!=="character")
   return {...base,reason:"not-player-character"};
+ if(isUnconfirmedNewPath(actor,path))return {...base,reason:"finish-new-path-first"};
  const state=minorAdvancementState(path);
  if(!state.valid)return {...base,reason:state.reason};
  if(state.pending===0)return {...base,reason:"no-pending-minor-advancement",pending:0,awardsCount:state.awards.length};

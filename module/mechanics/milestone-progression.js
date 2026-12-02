@@ -10,17 +10,27 @@ const fail=reason=>({ok:false,reason});
 const flag=(actor,key)=>actor?.getFlag?.("hk-rpg",key)??actor?.flags?.["hk-rpg"]?.[key];
 const validMinor=a=>a&&(["speed","carry","tech"].includes(a.kind)&&Object.keys(a).length===1||a.kind==="stat"&&Object.hasOwn(stats,a.stat)&&Object.keys(a).length===2);
 const validProf=p=>p&&txt(p.name)&&[1,2,3].includes(p.rank)&&Array.isArray(p.skills)&&p.skills.length===4&&p.skills.every(txt)&&new Set(p.skills.map(norm)).size===4&&(!p.mastery||p.rank===3&&p.skills.some(s=>norm(s)===norm(p.mastery)));
+const itemId=v=>typeof v==="string"&&/^[A-Za-z0-9]{16}$/.test(v);
+const validSource=(id,type)=>typeof id==="string"&&new RegExp("^"+type+"-[0-9]{4,}$").test(id);
+const validTechnique=a=>a?.kind==="technique"&&["art","spell"].includes(a.type)&&validSource(a.contentId,a.type)&&txt(a.name)&&txt(a.proficiency)&&itemId(a.itemId)&&Object.keys(a).every(k=>["kind","type","contentId","name","proficiency","itemId"].includes(k));
+const validPathClaim=c=>c&&[2,4].includes(c.milestone)&&txt(c.pathId)&&[0,1,2].includes(c.fromRank)&&c.toRank===c.fromRank+1&&["pool","minor-manual"].includes(c.mode)&&typeof c.done==="boolean"&&(c.fromRank!==0||itemId(c.pathId)&&validSource(c.sourceId,"path")&&txt(c.name)&&["martial","mystic"].includes(c.category));
 export function readMilestone(actor){
  const value=flag(actor,"milestoneProgression");
  if(value==null)return {ok:true,managed:false};
  if(!nat(value.base)||!nat(value.last)||value.base>value.last||!Array.isArray(value.awards)||value.awards.length!==value.last-value.base)return fail("invalid-milestone-ledger");
  for(const [i,row] of value.awards.entries()){
   const n=value.base+i+1;
-  if(row?.milestone!==n||!(n%2===1?validMinor(row.award):row.award?.kind==="proficiency"&&txt(row.award.name)&&[1,2,3].includes(row.award.rank)))return fail("invalid-milestone-award");
+  if(row?.milestone!==n||!(n%2===1?validMinor(row.award):(row.award?.kind==="proficiency"&&txt(row.award.name)&&[1,2,3].includes(row.award.rank)||validTechnique(row.award))))return fail("invalid-milestone-award");
  }
  const pathClaims=value.pathClaims??[];
- if(!Array.isArray(pathClaims)||new Set(pathClaims.map(c=>c?.milestone)).size!==pathClaims.length||pathClaims.some(c=>!c||![2,4].includes(c.milestone)||!value.awards.some(r=>r.milestone===c.milestone)||!txt(c.pathId)||![1,2].includes(c.fromRank)||c.toRank!==c.fromRank+1||!["pool","minor-manual"].includes(c.mode)||typeof c.done!=="boolean"))return fail("invalid-path-claims");
- return {ok:true,managed:true,base:value.base,last:value.last,awards:value.awards,pathClaims};
+ if(!Array.isArray(pathClaims)||new Set(pathClaims.map(c=>c?.milestone)).size!==pathClaims.length||pathClaims.some(c=>!validPathClaim(c)||!value.awards.some(r=>r.milestone===c.milestone)))return fail("invalid-path-claims");
+ const techniques=value.awards.filter(r=>r.award.kind==="technique").map(r=>r.award);
+ const newPaths=pathClaims.filter(c=>c.fromRank===0);
+ const uniqueBy=(rows,key)=>new Set(rows.map(r=>r[key])).size===rows.length;
+ if(!uniqueBy(techniques,"contentId")||!uniqueBy(techniques,"itemId")||!uniqueBy(newPaths,"sourceId")||!uniqueBy(newPaths,"pathId")||pathClaims.filter(c=>!c.done).length>1)return fail("duplicate-grant-history");
+ const pendingTechnique=value.pendingTechnique??null;
+ if(pendingTechnique!==null&&(!pendingTechnique||pendingTechnique.milestone!==value.last+1||pendingTechnique.milestone%2!==0||!validTechnique(pendingTechnique.award)||techniques.some(a=>a.contentId===pendingTechnique.award.contentId||a.itemId===pendingTechnique.award.itemId)||value.awards.some(r=>[2,4].includes(r.milestone)&&!pathClaims.some(c=>c.milestone===r.milestone&&c.done))))return fail("invalid-pending-technique");
+ return {ok:true,managed:true,base:value.base,last:value.last,awards:value.awards,pathClaims,pendingTechnique};
 }
 export function milestoneBaseline(actor,base){
  const s=readMilestone(actor);
@@ -34,16 +44,25 @@ export function milestonePathCredit(actor){
  const used=new Set(s.pathClaims.map(c=>c.milestone));
  return {...s,pending,credit:pending?.milestone??s.awards.find(row=>[2,4].includes(row.milestone)&&!used.has(row.milestone))?.milestone??null};
 }
-const stateData=s=>({base:s.base,last:s.last,awards:s.awards,pathClaims:s.pathClaims});
+export const isUnconfirmedNewPath=(actor,path)=>{const s=milestonePathCredit(actor);return s.ok&&s.managed&&s.pending?.fromRank===0&&s.pending.pathId===path?.id;};
+export const milestoneStateData=s=>({base:s.base,last:s.last,awards:s.awards,pathClaims:s.pathClaims,pendingTechnique:s.pendingTechnique??null});
+const stateData=milestoneStateData;
 export function planMilestonePathClaim(actor,path,mode){
  const s=milestonePathCredit(actor);
- if(actor?.isOwner!==true||actor.system?.kind!=="character"||!s.ok||!s.managed||s.credit===null||s.pending||!txt(path?.id)||path.type!=="path"||!Array.from(actor.items??[]).includes(path)||![1,2].includes(path.system?.rank)||!["pool","minor-manual"].includes(mode))return fail("invalid-path-claim");
+ if(actor?.isOwner!==true||actor.system?.kind!=="character"||!s.ok||!s.managed||s.credit===null||s.pending||s.pendingTechnique||!txt(path?.id)||path.type!=="path"||!Array.from(actor.items??[]).includes(path)||![1,2].includes(path.system?.rank)||!["pool","minor-manual"].includes(mode))return fail("invalid-path-claim");
  const claim={milestone:s.credit,pathId:path.id,fromRank:path.system.rank,toRank:path.system.rank+1,mode,done:false};
  return {ok:true,claim,updates:{[MILESTONE_PATH]:{...stateData(s),pathClaims:[...s.pathClaims,claim]}}};
 }
 export function planMilestonePathCompletion(actor,path){
  const s=milestonePathCredit(actor),c=s.pending;
- if(actor?.isOwner!==true||!s.ok||!s.managed||!c||!Array.from(actor.items??[]).includes(path)||path?.id!==c.pathId||path.system?.rank!==c.toRank)return fail("path-claim-not-confirmed");
+ if(actor?.isOwner!==true||actor.system?.kind!=="character"||!s.ok||!s.managed||!c||!Array.from(actor.items??[]).includes(path)||path?.id!==c.pathId||path.type!=="path"||path.system?.rank!==c.toRank)return fail("path-claim-not-confirmed");
+ if(c.fromRank===0){
+  const f=path.flags?.["hk-rpg"]??{},stamp=f.milestonePathAward,record=f.pathAdvancement,minor=c.mode==="minor-manual";
+  if(f.contentId!==c.sourceId||f.sourceKey!=="path:The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed:"+c.name||path.name!==c.name||path.system?.category!==c.category||
+   stamp?.milestone!==c.milestone||stamp?.sourceId!==c.sourceId||f.sourceSynced!==true||
+   record?.waivedPoolRanks!==(minor?1:0)||record?.pendingMinorAdvancements!==(minor?1:0)||record?.pendingMysticSecrets!==(c.category==="mystic"?1:0)||
+   (record.minorAwards??[]).length!==0||(record.secretAwards??[]).length!==0)return fail("new-path-identity-not-confirmed");
+ }
  const history=path.flags?.["hk-rpg"]?.pathAdvancement?.history;
  if(!Array.isArray(history)||!history.some(h=>h.milestone===c.milestone&&h.fromRank===c.fromRank&&h.toRank===c.toRank&&h.mode===c.mode))return fail("path-history-not-confirmed");
  return {ok:true,updates:{[MILESTONE_PATH]:{...stateData(s),pathClaims:s.pathClaims.map(x=>x.milestone===c.milestone?{...x,done:true}:x)}}};
@@ -65,6 +84,7 @@ export function milestoneMinorOptions(actor){
 export function planMilestone(actor,number,choice){
  const s=readMilestone(actor);
  if(actor?.isOwner!==true||actor.system?.kind!=="character"||!s.ok||!s.managed||!nat(number)||number!==s.last+1)return fail("not-next-milestone");
+ if(s.pendingTechnique)return fail("resolve-pending-technique-first");
  if(milestonePathCredit(actor).credit!==null)return fail("resolve-pending-path-first");
  const updates={};let award;
  if(number%2===1){

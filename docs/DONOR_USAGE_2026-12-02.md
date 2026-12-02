@@ -29,3 +29,7 @@ brj496 `1fcb499` MIT: `references/hkrpg/brj496/module/data/actor/character.mjs`,
 ## Каталог Тайн и общих Искусств — 02.12.2026
 
 brj496/UHkRPG `1fcb4998594c4b3eb4012afffba697609e7c2625`, MIT, `references/hkrpg/brj496/module/data/item/technique.mjs` и `module/documents/item.mjs` — сверено разделение типа, сложности, подготовки, условий и броска. KEEP собственного `mystic-secret-awards`, `character-wizard-source-catalog`, `technique-kind`, `milestone-ui`; данных/кода сторонних реализаций не переносили. Источник карточек — RUS v1.8 с. 47, 49–50, 57–58, 61–70. 64 новых PARTIAL; без автоматической подмены эффектов.
+
+## Награды за вехи — 02.12.2026
+
+D&D 5e 5.3.3 в `uhk_rpg@6215521cb9c745f66d500439dedc90876890b6f8`, MIT: `source/module/documents/advancement/item-grant.mjs`, `item-choice.mjs`, `source/module/applications/advancement/item-choice-flow.mjs`, `advancement-manager.mjs`. ADAPT принцип выбора, источникового ID, записи added и keepId; KEEP своего журнала вех и восстановления, без переноса чужих классов/уровней. brj496 MIT `1fcb499`: `templates/actor/partials/actor-weapon-arts.hbs`, `templates/actor/tabs/actor-techniques.hbs`, `module/sheets/actor-sheet.mjs`; Bobafett89 MIT `b2d8c17`: `templates/SkillsSheets/ArtSheet.hbs`, `documents/hkrpgActors.mjs`, `documents/hkrpgItems.mjs` — сверено Prepared; готового безопасного механизма выдачи нет. Книга с. 28, 46–48. [Подробности](MILESTONE_SOURCE_GRANTS_2026-12-02.md).

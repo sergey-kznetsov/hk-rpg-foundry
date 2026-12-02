@@ -202,8 +202,8 @@
 
   {{#if isPlayerCharacter}}
   <section class="box"><h3>Развитие за вехи</h3>
-    {{#if milestone.valid}}{{#if milestone.managed}}<p>Последняя веха: {{milestone.last}}. Следующая: {{milestone.next}}.</p>{{#if milestone.credit}}<p>Ожидает Ранг Пути за веху {{milestone.credit}}. {{#if milestone.pending}}Оформление зарезервировано; откройте прежний Путь.{{/if}}</p>{{/if}}{{else}}<p>Мастер может подключить журнал вех без повторной выдачи прошлых наград.</p>{{/if}}
-    {{#if isActiveGM}}<button type="button" class="hk-award-milestone">{{#if milestone.managed}}Оформить следующую веху{{else}}Подключить учёт вех{{/if}}</button>{{/if}}
+    {{#if milestone.valid}}{{#if milestone.managed}}<p>Последняя веха: {{milestone.last}}. Следующая: {{milestone.next}}.</p>{{#if milestone.pendingTechnique}}<p>Ожидает оформления техника: {{milestone.pendingTechnique.award.name}}. Повторная выдача не требуется.</p>{{/if}}{{#if milestone.credit}}<p>Ожидает Ранг Пути за веху {{milestone.credit}}. {{#if milestone.pending}}{{#if milestone.newPathPending}}Новый Путь зарезервирован; завершите оформление.{{else}}Оформление зарезервировано; откройте прежний Путь.{{/if}}{{/if}}</p>{{#if isActiveGM}}{{#if milestone.pending}}{{#if milestone.newPathPending}}<button type="button" class="hk-learn-new-path">Завершить новый Путь</button>{{/if}}{{else}}<button type="button" class="hk-learn-new-path">Изучить новый Путь</button>{{/if}}{{/if}}{{/if}}{{else}}<p>Мастер может подключить журнал вех без повторной выдачи прошлых наград.</p>{{/if}}
+    {{#if isActiveGM}}<button type="button" class="hk-award-milestone">{{#if milestone.managed}}{{#if milestone.pendingTechnique}}Завершить изучение техники{{else}}Оформить следующую веху{{/if}}{{else}}Подключить учёт вех{{/if}}</button>{{/if}}
     {{else}}<p>Журнал вех требует проверки Мастера.</p>{{/if}}
     {{#each proficiencyMasteries as |p|}}<p>Мастерство: {{p.name}} — {{p.mastery}} (особый бонус разрешает Мастер).</p>{{/each}}
   </section>{{/if}}
