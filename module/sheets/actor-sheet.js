@@ -31,7 +31,9 @@ import {canChooseCriticalState} from "../actions/critical-state-action.js";
 import {proficiencySkills} from "../mechanics/proficiencies.js";
 import {speedDisplay} from "../actions/speed-action.js";
 import {standardODDisplay} from "../actions/standard-delayed-action.js";
-import {openMilestone,milestoneDisplay,openNewPath} from "../ui/milestone-ui.js";
+import {openMilestone,milestoneDisplay,openNewPath,openMasteryExample} from "../ui/milestone-ui.js";
+import {masteryProfiles} from "../mechanics/mastery-rules.js";
+import {specialMinorProfiles} from "../mechanics/special-minor-advancements.js";
 import {planTechniquePreparation} from "../mechanics/technique-kind.js";
 
 export class HKBugSheet extends ActorSheet {
@@ -61,8 +63,9 @@ export class HKBugSheet extends ActorSheet {
     data.proficiencySkills = proficiencySkills(this.actor);
     data.milestone = milestoneDisplay(this.actor);
     data.isPlayerCharacter = this.actor.system?.kind==="character";
-    const prof=this.actor.getFlag("hk-rpg","proficiencies");
-    data.proficiencyMasteries=Array.isArray(prof)?prof.filter(p=>p?.rank===3&&typeof p.mastery==="string").map(p=>({name:p.name,mastery:p.mastery})):[];
+    const naturalProfiles=specialMinorProfiles(this.actor);
+    data.proficiencyMasteries=masteryProfiles(this.actor).map(p=>({...p,label:p.label+(p.limit?"; "+(naturalProfiles.find(x=>x.sourceId==="mastery-etiquette")?.limit??p.limit)+" применений за сцену":"")}));
+    data.masteryCanConfirm=data.proficiencyMasteries.some(p=>p.example&&!p.selected&&!data.proficiencyMasteries.some(q=>q.active&&q.key===p.key));
     data.proficiencyStats = Object.entries(HK.statLabels).map(([key, name]) => ({ key, name }));
     data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
@@ -73,7 +76,7 @@ export class HKBugSheet extends ActorSheet {
     data.conditions = byType("condition");
     data.hasSourceBleeding = data.conditions.some(i=>i.flags?.["hk-rpg"]?.contentId==="condition-0002");
     const selection=inspectTraitSelections(this.actor);
-    data.traits=selection.rows.map(r=>({_id:r.id,name:r.name,hunger:r.hunger===null?"не определён":r.hunger,subtrait:r.subtrait}));
+    data.traits=selection.rows.map(r=>({_id:r.id,name:r.name,hunger:r.hunger===null?"не определён":r.hunger,subtrait:r.subtrait,minorDetail:naturalProfiles.find(p=>p.id===r.id&&(p.qualityBonus||p.modification||p.limit!==null))?.detail??""}));
     data.paths = byType("path").map(i=>({
       _id:i.id,name:i.name,system:i.system,
       poolBonus:pathPoolContribution(i),
@@ -141,6 +144,7 @@ export class HKBugSheet extends ActorSheet {
       this.render(false);
     });
     html.find(".hk-award-milestone").on("click",async()=>{await openMilestone(this.actor);this.render(false);});
+    html.find(".hk-confirm-mastery-example").on("click",async()=>{await openMasteryExample(this.actor);this.render(false);});
     html.find(".hk-learn-new-path").on("click",async()=>{await openNewPath(this.actor);this.render(false);});
     html.find(".hk-preview-path-rank").on("click", async ev => {
       const path=this.actor.items.get(ev.currentTarget.dataset.itemId);

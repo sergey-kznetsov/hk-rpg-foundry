@@ -1,34 +1,26 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 8,
+    "sequence": 9,
     "date": "2026-12-02",
-    "baseCommit": "eea57cf1fe359c1ab86ea1fefdc5d892a59cebc6",
-    "scope": "B_D_F_G_WEAPON_ARTS_CATALOG",
-    "summary": "34 специализированных Искусства; 49 самостоятельных Искусств, 54 Тайны; структурированные требования, стоимость и read-only проверка экипировки, адаптация brj496.",
+    "baseCommit": "6159ae7916854840b566f54b467652fef41ace9f",
+    "scope": "B_G_SPECIAL_MINOR_MASTERIES",
+    "summary": "Общий источник особых Малых Продвижений (природное Качество, выбранные модификации, лимиты Феромонов/Этичности); опциональные примеры Мастерства, расчёт Атлетики/Выживания и профиль Восприятия; общий GM-lock и readback.",
     "changedPaths": [
-      "data/rules-core.json",
-      "data/content-registry.json",
-      "docs/ASSET_GAPS.json",
-      "template.json",
-      "module/mechanics/art-requirements.js",
+      "module/mechanics/mastery-rules.js",
+      "module/mechanics/special-minor-advancements.js",
+      "module/mechanics/milestone-progression.js",
+      "module/mechanics/path-minor-advancements.js",
+      "module/mechanics/effects.js",
+      "module/documents/actor.js",
+      "module/ui/milestone-ui.js",
+      "module/ui/path-minor-advancement-ui.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "templates/item-generic-sheet.hbs",
-      "module/hk.js",
-      "tests/all-mystic-schools.test.mjs",
-      "tests/trait-runtime-technique-kinds.test.mjs",
-      "tests/source-potions-alcohol.test.mjs",
-      "tests/source-food-focus.test.mjs",
-      "tests/importer-readiness.test.mjs",
-      "tests/project-governance.test.mjs",
-      "tests/body-traits.test.mjs",
-      "tests/senses-mystic-traits.test.mjs",
-      "tests/weapon-modifications.test.mjs",
-      "tests/movement-defense-traits.test.mjs",
-      "tests/weapon-arts-catalog.test.mjs",
-      "module/sheets/item-sheets.js",
-      "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
+      "tests/special-minor-masteries.test.mjs",
+      "tests/mastery-derived-integration.test.mjs",
+      "tests/path-minor-advancements.test.mjs",
+      "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
       "docs/INSTALL_AND_PLAY.md",
@@ -39,19 +31,21 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax/data checks",
-        "testedCodeCommit": "a26ad7f7b75a92a796ac7c2659d98d9dce930973",
-        "secondCheckedCommit": "64e7ebc2b60ff0558f4d97623a63ef09a4e46557",
-        "passed": 25,
+        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax checks",
+        "testedCodeCommit": "bd2b58ba7bc14e3d764ae7355f03b9d6948ac179",
+        "secondCheckedCommit": "315300da47f4839fe97791df9c8b3966d521faf1",
+        "passed": 57,
         "failed": 0,
         "tests": [
-          "tests/weapon-arts-catalog.test.mjs (10)",
-          "tests/all-mystic-schools.test.mjs (9)",
-          "syntax (3)",
-          "asset gaps, schema, item count (3)"
+          "tests/special-minor-masteries.test.mjs (11)",
+          "tests/milestone-progression.test.mjs (9)",
+          "tests/milestone-source-grants.test.mjs (13)",
+          "tests/mastery-derived-integration.test.mjs (1)",
+          "tests/path-minor-advancements.test.mjs (14, final UI assertion separately)",
+          "syntax (9)"
         ],
-        "scope": "pure plans, source/catalog coverage, static syntax and structure; not Node or Foundry",
-        "blobVerification": "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
+        "scope": "pure plans, derived calculation, regressions, static UI and syntax; not Node or Foundry",
+        "blobVerification": "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -166,12 +160,13 @@
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
         "docs/MYSTIC_CATALOG_2026-12-02.md",
         "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
-        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
+        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
       ],
       "pending": [
         "живой QA простого старта, вех, Рангов, нового Пути, выдачи и подготовки 103 техник; все Черты/варианты Голода; рецепты",
-        "особые Малые Продвижения, Мастерства, улучшение природного оружия/инструментов, Фокусировка Искусства и Отдых, обучение у наставника и в лагере",
-        "аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
+        "специальные природные улучшения: полный набор модификаций и отдельные natural weapon Items, фактическое Качество/Износ/регенерация; дополнительные ограниченные способности и счётчики; ситуативные Мастерства и чувства; проверка старых ручных бонусов",
+        "Фокусировка Искусства, подготовка в Отдыхе, обучение у наставника и в лагере; аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
       ]
     },
     {
@@ -250,7 +245,8 @@
         "docs/MILESTONE_PROGRESSION_2026-12-02.md",
         "docs/MYSTIC_CATALOG_2026-12-02.md",
         "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
-        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
+        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -273,17 +269,17 @@
   ],
   "next": {
     "primaryBlock": "B",
-    "scenario": "Особые Малые Продвижения и Мастерства: природное Качество, допустимые модификации природного оружия/инструментов, ограниченные способности, Атлетика/Восприятие; сверить книгу и донор. Параллельно D — общая механика разрешения Искусств, подготовка/Фокусировка, отдельная живая приёмка WEAPON_ARTS_CATALOG, MILESTONE_SOURCE_GRANTS, MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
+    "scenario": "Фокусировка Искусства и подготовка при Отдыхе; обучение у наставника и в лагере, общий механизм разрешения Искусств D (предел в ход, Налог, расход, условия). Независимо — естественные атаки/Качество/Износ, счётчики ограниченных способностей и ситуативные Мастерства; аудит стартовых сочетаний и отдельная живая приёмка всех накопленных пакетов.",
     "entryFiles": [
-      "module/mechanics/path-minor-advancements.js",
-      "module/mechanics/milestone-progression.js",
-      "module/mechanics/proficiencies.js",
-      "module/documents/actor.js",
+      "module/mechanics/technique-kind.js",
       "module/mechanics/art-requirements.js",
-      "module/mechanics/weapon-modifications.js",
-      "module/hk.js"
+      "module/mechanics/rest.js",
+      "module/mechanics/special-minor-advancements.js",
+      "module/mechanics/mastery-rules.js",
+      "module/hk.js",
+      "module/ui/milestone-ui.js"
     ],
-    "acceptance": "Сохранить простой старт; корректные источниковые пределы и однократное продвижение; требования к классам и расходам; GM+игрок в отдельном мире.",
+    "acceptance": "Сохранить простой старт; подготовка и применение по книге, без двойных списаний и бесплатных наград; однократное продвижение; GM+игрок в отдельном мире.",
     "parallelBlocks": [
       "A",
       "C",
@@ -325,7 +321,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 25 focused V8/структура/синтаксис не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 57 focused V8/статические проверки не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],

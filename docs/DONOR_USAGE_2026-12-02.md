@@ -37,3 +37,7 @@ D&D 5e 5.3.3 в `uhk_rpg@6215521cb9c745f66d500439dedc90876890b6f8`, MIT: `source
 ## Специализированные Искусства — 02.12.2026
 
 brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/technique.mjs`, `module/data/item/weapon.mjs`, `templates/item/item-technique-sheet.hbs`. ADAPT раздельные класс/активация/стоимость, KEEP `attack.weaponTypes`, `shieldUsable`, исходниковый каталог/выдачу и Ячейки. Bobafett89 MIT `b2d8c178f54e0ad4f77dc255408c0454144ec117` `documents/hkrpgItems.mjs`: Prepared. Rose LINK_ONLY не копировался. Донор закреплён `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с. 48–56, с. 53 визуально. [Детали](WEAPON_ARTS_CATALOG_2026-12-02.md).
+
+## Особые Малые Продвижения и Мастерства — 02.12.2026
+
+brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/proficiency.mjs`, `module/data/actor/character.mjs`, `module/data/item/trait.mjs`, `module/helpers/effects.mjs` — связи naturalWeaponId/parentTraitId, mastery как отдельное состояние, load. ADAPT принцип, KEEP существующие журналы и effect/derived слой. Готового маршрута выдачи/лимитов не найдено; свой код. Донор `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с. 11, 13, 26, 45–47, 91–93. [Отчёт](SPECIAL_MINOR_MASTERIES_2026-12-02.md).

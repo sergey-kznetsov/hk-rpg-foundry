@@ -67,7 +67,7 @@ export class HKActor extends Actor {
 
     const minorBonuses=minorAdvancementDerivedBonuses(this);
     const milestoneBonuses=milestoneDerived(this);
-    minorBonuses.carry+=milestoneBonuses.carry;
+    minorBonuses.carry+=milestoneBonuses.carry+(s.effective.mastery?.carry??0);
     minorBonuses.techSlots+=milestoneBonuses.techSlots;
     const carry = Math.floor(rawPow)+s.effective.attributeTraits.carryBonus+minorBonuses.carry;
     const carriedWeight = this.items.reduce((total, item) => total + carriedItemWeight(item,sizeKey(s)), 0);

@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import {milestoneBaseline,milestonePathCredit,milestoneMinorOptions,planMilestone} from "../mechanics/milestone-progression.js";
 import {bookProficiencies} from "../mechanics/proficiencies.js";
+import {masteryProfiles,planMasteryExample} from "../mechanics/mastery-rules.js";
 import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
 import {previewMilestoneTechniques,planTechniqueReservation,planTechniqueRecovery,previewNewPaths,planNewPathReservation,planNewPathRecovery} from "../mechanics/milestone-source-grants.js";
 import {updateResourceFields,confirmedAttackDebitWrite} from "../mechanics/resource-plans.js";
@@ -71,7 +72,7 @@ export async function openMilestone(actor){
   const number=first.last+1,snapshot=JSON.stringify(first);
   const catalog=number%2===0?await loadDocumentedSourceItems({types:new Set(["art","spell"])}):[];
   if(!allowed())return null;
-  const choice=number%2?await select("Веха "+number,milestoneMinorOptions(actor),"Выберите одно Малое Продвижение. Качество природных предметов и специальные мастерства пока требуют отдельного решения."):await chooseProficiency(actor,catalog);
+  const choice=number%2?await select("Веха "+number,milestoneMinorOptions(actor),"Выберите одно Малое Продвижение. Для природного оружия записывается максимум Качества или одна модификация; Износ, специальные инструменты, существующие ручные бонусы и применения проверяет Мастер."):await chooseProficiency(actor,catalog);
   if(!choice||!allowed())return null;
   if(choice.kind==="technique"){
    const id=foundry.utils.randomID(16),plan=planTechniqueReservation(actor,number,choice,catalog,id);
@@ -142,5 +143,20 @@ export async function openNewPath(actor){
   const live=planNewPathReservation(actor,choice.sourceId,mode.value,current,id);
   if(!live.ok||JSON.stringify(live.updates)!==JSON.stringify(plan.updates)||!await commitProgression(actor,live,allowed))return ui.notifications.warn("Резервирование Пути не подтверждено.");
   return resumeGrant(actor,allowed,"path",false);
+ });
+}
+
+export async function openMasteryExample(actor){
+ return withProgressionLock(actor,async allowed=>{
+  const options=masteryProfiles(actor).filter(p=>p.example&&!p.selected&&!masteryProfiles(actor).some(q=>q.active&&q.key===p.key)).map(p=>({...p,label:p.name+" — "+p.mastery}));
+  const chosen=await select("Книжный пример Мастерства",options,"Только для уже выбранного Мастерства Ранга 3. Не включайте, если бонус уже внесён вручную.");
+  if(!chosen||!allowed())return null;
+  const first=planMasteryExample(actor,chosen.name,chosen.mastery);
+  if(!first.ok)return ui.notifications.warn("Пример Мастерства недоступен.");
+  const yes=await Dialog.confirm({title:"Подтвердить книжный пример",content:"<p>"+esc(first.example)+"</p><p>Это пример из с.46, не обязательная награда. Подтвердите отсутствие уже учтённого вручную бонуса. Атлетика меняет Нагрузку, Выживание — максимум Припасов, Восприятие отображает дальность чувств. Остальные условия вручную; текущие запасы не пополняются.</p>",defaultYes:false});
+  if(!yes||!allowed())return null;
+  const live=planMasteryExample(actor,chosen.name,chosen.mastery);
+  if(!live.ok||JSON.stringify(live.updates)!==JSON.stringify(first.updates)||!await commitProgression(actor,live,allowed))return ui.notifications.warn("Мастерство не подтверждено; проверьте лист.");
+  actor.sheet?.render(false);return live;
  });
 }

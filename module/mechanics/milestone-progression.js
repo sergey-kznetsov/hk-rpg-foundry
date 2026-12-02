@@ -1,5 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // RUS v1.8 pp. 28, 45–47. Managed progression starts at a GM-confirmed baseline.
+import {validSpecialMinorAward,specialMinorOptions} from "./special-minor-advancements.js";
 export const MILESTONE_PATH="flags.hk-rpg.milestoneProgression";
 export const PROFICIENCY_PATH="flags.hk-rpg.proficiencies";
 const nat=v=>Number.isSafeInteger(v)&&v>=0;
@@ -8,7 +9,7 @@ const norm=v=>txt(v).toLocaleLowerCase("ru-RU").replaceAll("ё","е");
 const stats={pow:"Мощь",grace:"Грация",shell:"Панцирь",insight:"Проницательность"};
 const fail=reason=>({ok:false,reason});
 const flag=(actor,key)=>actor?.getFlag?.("hk-rpg",key)??actor?.flags?.["hk-rpg"]?.[key];
-const validMinor=a=>a&&(["speed","carry","tech"].includes(a.kind)&&Object.keys(a).length===1||a.kind==="stat"&&Object.hasOwn(stats,a.stat)&&Object.keys(a).length===2);
+const validMinor=a=>a&&(["speed","carry","tech"].includes(a.kind)&&Object.keys(a).length===1||a.kind==="stat"&&Object.hasOwn(stats,a.stat)&&Object.keys(a).length===2||validSpecialMinorAward(a));
 const validProf=p=>p&&txt(p.name)&&[1,2,3].includes(p.rank)&&Array.isArray(p.skills)&&p.skills.length===4&&p.skills.every(txt)&&new Set(p.skills.map(norm)).size===4&&(!p.mastery||p.rank===3&&p.skills.some(s=>norm(s)===norm(p.mastery)));
 const itemId=v=>typeof v==="string"&&/^[A-Za-z0-9]{16}$/.test(v);
 const validSource=(id,type)=>typeof id==="string"&&new RegExp("^"+type+"-[0-9]{4,}$").test(id);
@@ -79,6 +80,7 @@ export function milestoneMinorOptions(actor){
  }
  if(!e.effects?.some(x=>x.key==="meta.speed"&&x.sourceType==="condition")&&Number.isFinite(e.meta.speed)&&Number.isFinite(actor.system.meta?.speed)&&Math.max(e.meta.speed,actor.system.meta.speed)<7&&e.meta.speed>=0)options.push({key:"speed",label:"+1 Скорость",award:{kind:"speed"}});
  options.push({key:"carry",label:"+1 Нагрузка",award:{kind:"carry"}},{key:"tech",label:"+1 Ячейка Техники",award:{kind:"tech"}});
+ options.push(...specialMinorOptions(actor));
  return options;
 }
 export function planMilestone(actor,number,choice){

@@ -199,11 +199,15 @@ test("UI is active-GM only, double-confirmed, stale-guarded and only writes one 
  const ui=raw("module/ui/path-minor-advancement-ui.js");
  const sheet=raw("module/sheets/actor-sheet.js");
  const tpl=raw("templates/actor-bug-sheet.hbs");
- assert(ui.includes("game.user?.isGM===true"));
+ const shared=raw("module/ui/milestone-ui.js");
+ assert(ui.includes("withProgressionLock(actor,async allowed=>"));
+ assert(shared.includes("game.user?.isGM===true")&&shared.includes("game.users?.activeGM?.id===game.user.id")&&shared.includes("busy.has(actor.uuid)"));
+ assert(ui.includes("if(!allowed()||!actor.isOwner"));
  assert(ui.includes("Dialog.prompt(")&&ui.includes("Dialog.confirm("));
  assert(ui.includes("defaultYes:false"));
  assert(ui.includes("current.snapshotId!==before.snapshotId"));
- assert(ui.includes("await path.update(current.update)"));
+ assert(ui.includes("await path.update(structuredClone(current.update))"));
+ assert(ui.includes("actor.items.get(path.id)?.flags")&&ui.includes("!==expected"));
  assert(!ui.includes("actor.update("));
  assert(!ui.includes("new Roll("));
  assert(sheet.includes(".hk-resolve-minor-advancement"));
