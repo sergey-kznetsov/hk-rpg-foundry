@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": {
+    "sequence": 1,
+    "date": "2026-12-02",
+    "baseCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8",
+    "scope": "CONTINUITY_DOCUMENTATION_ONLY",
+    "summary": "Единый протокол передачи между чатами; игровой runtime не изменён.",
+    "changedPaths": [
+      "docs/START_HERE.md",
+      "docs/WORK_STATE.json",
+      "docs/CHATGPT_HANDOFF.md",
+      "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+      "docs/PROJECT_DECISIONS.json",
+      "MASTER_PLAN.md",
+      "AGENTS.md",
+      "docs/PROJECT_BOOTSTRAP.md",
+      "README.md",
+      "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
+      "docs/DONOR_MECHANICS_STRATEGY_2026-12-02.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "scripts/work-state-contract.mjs",
+      "scripts/check_project_contract.mjs",
+      "tests/project-governance.test.mjs"
+    ],
+    "checks": {
+      "gitPublication": "VERIFY_AFTER_COMMIT",
+      "localSuite": "NOT_RUN",
+      "foundry": "NOT_RUN",
+      "zip": "NOT_BUILT",
+      "githubActions": "NOT_RUN"
+    }
+  },
+  "repository": {
+    "name": "sergey-kznetsov/hk-rpg-foundry",
+    "branch": "main",
+    "systemId": "hk-rpg",
+    "foundryMajor": 13
+  },
+  "policy": {
+    "decisionKey": "acceleratedWorkBuild20261202",
+    "continuityKey": "crossChatContinuity20261202",
+    "execution": "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+    "mode": "REUSE_FIRST_LARGE_BLOCKS",
+    "githubActions": "DO_NOT_RUN",
+    "newArt": "DEFER_UNTIL_FUNCTIONAL_CANDIDATE",
+    "originalWorldHn": "NO_MIGRATION"
+  },
+  "donor": {
+    "repository": "sergey-kznetsov/uhk_rpg",
+    "commit": "6215521cb9c745f66d500439dedc90876890b6f8",
+    "index": "references/hkrpg/README.md",
+    "machineIndex": "references/hkrpg/SOURCES.json",
+    "materials": "references/hkrpg/GAME_MATERIALS.md",
+    "inventory": "references/hkrpg/INVENTORY.json",
+    "usage": "docs/DONOR_USAGE_2026-12-02.md",
+    "snapshotFiles": 172,
+    "indexedFiles": 420,
+    "gitlinks": 8
+  },
+  "release": {
+    "publicVersion": "0.4.105",
+    "publicManifest": "system.json",
+    "publicZip": "dist/hk-rpg-0.4.105.zip",
+    "localCandidate": "0.4.106",
+    "localZip": "NOT_PUBLISHED",
+    "lastValidatedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782"
+  },
+  "lastAcceptance": {
+    "report": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+    "testedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782",
+    "evidenceType": "REPOSITORY_REPORT_NOT_RERUN_IN_THIS_CHECKPOINT",
+    "node": {
+      "status": "PASS_REPORTED",
+      "passed": 1018,
+      "failed": 0,
+      "version": "22.14.0"
+    },
+    "syntaxModules": 115,
+    "foundry": {
+      "version": "13.347",
+      "status": "PARTIAL_REPORTED",
+      "world": "farloom-acceptance",
+      "roles": [
+        "GM",
+        "player"
+      ],
+      "scenarios": [
+        "создание жука из данных конструктора",
+        "книжный НИП и инициатива",
+        "атака без цели, назначение цели, уклонение, урон",
+        "Целебная Пыльца",
+        "Кровотечение, повторный запуск без повторного урона",
+        "порция и отдых",
+        "установка ZIP и сохранение после перезапуска"
+      ]
+    },
+    "fullSessionAccepted": false
+  },
+  "content": {
+    "registry": "data/content-registry.json",
+    "records": 657,
+    "dataReady": 41,
+    "partial": 458,
+    "indexOnly": 158,
+    "done": 0,
+    "approvedActiveIcons": 281,
+    "assetGaps": "docs/ASSET_GAPS.json"
+  },
+  "sourceManifest": [
+    "The Unofficial Hollow Knight RPG - RUS v.1.8.pdf",
+    "Hollow Knight RPG - Лист Жука.pdf",
+    "Начальная_экипировка_и_состояния_жуков.pdf",
+    "ПЕРЕВОД The Duelist's Duelogue- Oakshade NPCs.docx",
+    "Журнал Скальда __ перевод.docx",
+    "Оукшейд - сеттинг для Hollow Knight.pdf",
+    "Lands_Beyond_Kingdom_Building_for_The_Unofficial_Hollow_Knight_RPG.pdf"
+  ],
+  "blocks": [
+    {
+      "id": "A",
+      "title": "Общий движок, ресурсы, последствия",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+      ],
+      "pending": [
+        "проверить все маршруты расхода и последствия через общий контракт, права, повтор, отмену и readback",
+        "интегрировать оставшиеся общие эффекты без дублирования"
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Создание и развитие персонажа",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+      ],
+      "pending": [
+        "полный мастер вручную, все Черты и Пути, подготовка Искусств",
+        "малые продвижения, навыки и развитие за веху"
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Бой, движение, состояния",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "docs/CHATGPT_HANDOFF.md"
+      ],
+      "pending": [
+        "общий расход Скорости на ход: шаги, малые действия, экипировка; вынужденное движение и Рывок отдельно",
+        "полный цикл ядов/горения и прочих ОУ; особые защиты, износ, ремонт, сопротивления",
+        "парирование, приватная контратака и дополнительные интеграционные регрессии"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Тайны, Искусства, амулеты",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "docs/DONOR_USAGE_2026-12-02.md"
+      ],
+      "pending": [
+        "полная подготовка и применение Искусств",
+        "все школы Тайн: цели, стоимость, сопротивление, области, длительность и последствия",
+        "пакетная привязка однотипных эффектов и отдельные исключения"
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Инвентарь, отдых, путешествия, социальные действия",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+      ],
+      "pending": [
+        "предметы, покупка, продажа, переноска, ремонт, Находки",
+        "полный отдых, Голод/Сытость и исключения, путешествия, социальные проверки"
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Контент, НИПы, бестиарий и компендиумы",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/DONOR_USAGE_2026-12-02.md",
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "data/content-registry.json"
+      ],
+      "pending": [
+        "проверить 458 PARTIAL и 158 INDEX_ONLY по источникам, не массово менять статусы",
+        "НИПы, бестиарий, журналы и кампании по разрешённым источникам",
+        "дальнейший аудит паков Rose и допустимых материалов WishToon без перепубликации"
+      ]
+    },
+    {
+      "id": "G",
+      "title": "Единый интерфейс игрока и Мастера",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/INSTALL_AND_PLAY.md"
+      ],
+      "pending": [
+        "связать все сценарии с листом, HUD, карточками, настройками GM",
+        "полный ручной проход и ошибки UX; сохранить Dice UI"
+      ]
+    },
+    {
+      "id": "H",
+      "title": "Интеграция и приёмка",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+      ],
+      "pending": [
+        "полная сессия GM+игрок от создания до развития и перезапуска",
+        "локальная сборка проверенного кандидата, отчёт, реестр доноров и инструкция",
+        "совместимость hn только на резервной копии и после разрешения"
+      ]
+    }
+  ],
+  "next": {
+    "primaryBlock": "C",
+    "scenario": "Обычное перемещение и малые действия в бою, RUS v1.8 печ. с. 116–118.",
+    "entryFiles": [
+      "module/mechanics/scene-turn.js",
+      "module/mechanics/equipment-toggle.js",
+      "module/actions/ground-dash-action.js",
+      "module/hk.js"
+    ],
+    "acceptance": "Игрок перемещается и достаёт снаряжение в свой ход, остаток Скорости виден, повторного расхода нет; новый ход сбрасывает остаток по правилам, Рывок расходует Выносливость отдельно.",
+    "parallelBlocks": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "rule": "Не считать primaryBlock единственной разрешённой задачей; продолжать независимые блоки в рамках большой итерации."
+  },
+  "blockers": [
+    {
+      "id": "DONOR_WISHTOON_ZIP",
+      "scope": "F",
+      "status": "BLOCKED",
+      "detail": "data.zip не прошёл проверку целостности; npcs.zip содержит 142 элемента, не доказанное число НИПов.",
+      "evidence": "docs/DONOR_USAGE_2026-12-02.md",
+      "nextAction": "Исследовать другие источники и не блокировать независимую сборку."
+    },
+    {
+      "id": "WORLD_HN",
+      "scope": "H",
+      "status": "BLOCKED",
+      "detail": "Оригинальный мир hn не мигрирован; доступ/разрешение на проверку отдельной копии необходимы.",
+      "evidence": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+      "nextAction": "Проверять отдельный мир, сохранять резервную копию."
+    },
+    {
+      "id": "FULL_E2E",
+      "scope": "H",
+      "status": "PENDING",
+      "detail": "Отчёт 0.4.106 описывает только частичный сценарий; полная сессия и новый кандидат не подтверждены.",
+      "evidence": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+      "nextAction": "Проводить локальные проверки и отдельную живую приёмку по завершении блоков."
+    }
+  ],
+  "uncommittedArtifacts": [],
+  "history": "docs/IMPLEMENTATION_STATUS.md"
+}

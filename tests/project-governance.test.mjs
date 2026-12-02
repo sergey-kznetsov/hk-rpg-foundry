@@ -1,3 +1,4 @@
+import {workStateErrors} from "../scripts/work-state-contract.mjs";
 /* Continuity must not depend on hidden memory or an older answer in a chat. */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +14,7 @@ const items=json("data/items-core.json"),rules=json("data/rules-core.json");
 const seeds={"items-core":items,"rules-core":rules};
 test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including canonical repository",()=>{
  const hash=execFileSync("git",["hash-object","MASTER_PLAN.md"],{encoding:"utf8"}).trim();
- assert.equal(hash,"437816076492642f52119f1e39a3eb1c5970bffe");
+ assert.equal(hash,"79452fba90a683432feade42adf6ffb03d40bdf9");
  assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
  assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
  assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
@@ -23,7 +24,7 @@ test("MASTER_PLAN.md preserves MP-1.0 and explicit owner amendments, including c
 });
 test("standalone release contract pins the current owner-approved MASTER_PLAN addendum",()=>{
  const check=text("scripts/check_project_contract.mjs");
- assert.match(check,/437816076492642f52119f1e39a3eb1c5970bffe/);
+ assert.match(check,/79452fba90a683432feade42adf6ffb03d40bdf9/);
  assert.doesNotMatch(check,/0c431fe78a2b614d8e1bfb4d2520bfff8b2fbed9/);
  assert.match(check,/AUDIT-013–016/);
 });
@@ -443,4 +444,12 @@ test("C4 111-116 links the final approved sheet, with death examples still resol
    assert.deepEqual([item.system.rarity, item.system.price, item.system.priceMode], [null, null, "unspecified"]);
   }
  }
+});
+
+test("cross-chat continuity: current state and source pins match active policy",()=>{
+ const state=json("docs/WORK_STATE.json"), manifest=json("system.json");
+ const validate=()=>workStateErrors({state,decisions:c,manifest,exists:p=>existsSync(new URL("../"+p,import.meta.url))});
+ assert.deepEqual(validate(),[]);
+ state.blocks[0].status="ACCEPTED";delete state.blocks[0].acceptance;
+ assert(validate().some(e=>e.includes("accepted block without acceptance evidence")));
 });

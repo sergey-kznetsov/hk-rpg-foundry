@@ -1,3 +1,4 @@
+import {workStateErrors} from "./work-state-contract.mjs";
 #!/usr/bin/env node
 /* Canonical, fail-closed cross-chat governance (MP-00, MP-03, MP-09-A).
  * This checks repo files, not private conversation history or ChatGPT memory. */
@@ -29,7 +30,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"437816076492642f52119f1e39a3eb1c5970bffe","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
+assert.equal(c.masterPlan.gitBlobSha,"79452fba90a683432feade42adf6ffb03d40bdf9","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
 assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
 assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
 assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
@@ -191,3 +192,5 @@ const trackedItemArt=execFileSync("git",["ls-files","-z","--","assets/items/"],{
 assert.deepEqual(itemArtErrors(registry,c.visualStyle.pendingApprovedBatches,trackedItemArt,p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex")),[],"duplicate or unaccounted item artwork");
 console.log("Project contract valid: "+frozen.length+" frozen references, "+linked.length+
   " linked icons, "+revoked.length+" legacy foci, uniqueness guard active.");
+
+assert.deepEqual(workStateErrors({state:json("docs/WORK_STATE.json"),decisions:c,manifest:system,exists:p=>existsSync(new URL("../"+p,import.meta.url))}),[],"cross-chat continuity contract");

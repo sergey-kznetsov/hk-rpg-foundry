@@ -6,6 +6,30 @@
   "branch": "main",
   "target": "HKRPG для Foundry VTT 13, полностью русскоязычная игровая система",
   "releaseVersion": "0.4.105",
+  "crossChatContinuity20261202": {
+    "ownerApproved": true,
+    "date": "2026-12-02",
+    "status": "ACTIVE",
+    "entrypoint": "docs/START_HERE.md",
+    "state": "docs/WORK_STATE.json",
+    "handoff": "docs/CHATGPT_HANDOFF.md",
+    "execution": "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+    "history": "docs/IMPLEMENTATION_STATUS.md",
+    "validation": "scripts/work-state-contract.mjs",
+    "stateRequiredAtStart": true,
+    "stateUpdatedWithFunctionalChanges": true,
+    "saveBeforeHandoff": true,
+    "readLiveMain": true,
+    "requiresCommitEvidence": true,
+    "noFalseAcceptance": true,
+    "appliesTo": [
+      "ChatGPT",
+      "ChatGPT Work",
+      "other repository agents"
+    ],
+    "currentPolicy": "acceleratedWorkBuild20261202",
+    "historicalSnapshotsAreNotCurrentInstructions": true
+  },
   "acceleratedWorkBuild20261202": {
     "ownerApproved": true,
     "date": "2026-12-02",
@@ -521,16 +545,16 @@
   },
   "masterPlan": {
     "path": "MASTER_PLAN.md",
-    "gitBlobSha": "437816076492642f52119f1e39a3eb1c5970bffe",
+    "gitBlobSha": "79452fba90a683432feade42adf6ffb03d40bdf9",
     "edition": "MP-1.0",
     "immutableExceptSeparateExplicitOwnerDecision": true,
     "lastExplicitAmendment": {
       "date": "2026-12-02",
-      "ownerDecision": "Высокая скорость производства, комплексная сборка полноценного Фарлума из существующего кода и готовых донорских решений; изображения после функциональной сборки.",
-      "section": "MP-02/03/04/05/06/07/08/09/10/11",
-      "scope": "REUSE_FIRST, крупные функциональные блоки, без микрорелизов и искусственных остановок; нормативные правила, критерии 1.0, лицензии, совместимость и QA сохраняются.",
-      "previousGitBlobSha": "b21cc4fc6172a12ce60230cb565f3a40183e9e2e",
-      "sourceCommit": "14439c0bc69842b0f6baa06ddf3ff2e462008292"
+      "ownerDecision": "Предусмотреть смену чатов без потери контекста и качества исполнения.",
+      "section": "MP-00/02/10/11",
+      "scope": "Обязательная единая точка входа, машиночитаемая актуальная контрольная точка и передача кода/доказательств/следующих задач; не меняет правила игры и критерии приёмки.",
+      "previousGitBlobSha": "437816076492642f52119f1e39a3eb1c5970bffe",
+      "sourceCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8"
     },
     "amendmentHistory": [
       {
@@ -612,6 +636,14 @@
         "scope": "REUSE_FIRST, крупные функциональные блоки, без микрорелизов и искусственных остановок; нормативные правила, критерии 1.0, лицензии, совместимость и QA сохраняются.",
         "previousGitBlobSha": "b21cc4fc6172a12ce60230cb565f3a40183e9e2e",
         "sourceCommit": "14439c0bc69842b0f6baa06ddf3ff2e462008292"
+      },
+      {
+        "date": "2026-12-02",
+        "ownerDecision": "Предусмотреть смену чатов без потери контекста и качества исполнения.",
+        "section": "MP-00/02/10/11",
+        "scope": "Обязательная единая точка входа, машиночитаемая актуальная контрольная точка и передача кода/доказательств/следующих задач; не меняет правила игры и критерии приёмки.",
+        "previousGitBlobSha": "437816076492642f52119f1e39a3eb1c5970bffe",
+        "sourceCommit": "21e0a4a7a07145b809ed5fe4efa915a94b6b97d8"
       }
     ]
   },
