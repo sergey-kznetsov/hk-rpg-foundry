@@ -6,6 +6,7 @@ import {inspectTraitSelections} from "./trait-selection.js";
 import {carriedItemWeight} from "./equipment.js";
 import {wizardStartPolicy,allowedStarterItem} from "./wizard-start-policy.js";
 import {wizardEligibleTrait,wizardTraitRows,wizardTraitChoiceErrors,wizardPathSummary} from "./character-wizard-trait-choices.js";
+import {startingProficiency} from "./proficiencies.js";
 
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const str=v=>String(v??"").trim();
@@ -30,6 +31,8 @@ export function starterWizardCatalog(items=[]){
 }
 export function wizardDraftPreview(draft={},templates={},catalog=[]){
  const errors=[],notes=[],t=templates[draft.size];
+ const proficiency=startingProficiency(draft);
+ if(proficiency.error)errors.push(proficiency.error);
  const startMode=draft.startMode??"book-medium",policy=wizardStartPolicy(startMode);
  if(!policy)errors.push("Режим стартового комплекта не подтверждён Мастером.");
  const traitLimit=startMode==="campaign"?
@@ -95,7 +98,7 @@ export function wizardDraftPreview(draft={},templates={},catalog=[]){
   :"Средний стартовый комплект — пример из дополнения: 200 Гео; не обязательный для всех кампаний.");
  return {valid:errors.length===0,errors:[...new Set(errors)],notes,
   name:str(draft.name),size:draft.size??null,traitCount:selection.mainCount,
-  traitLimit,subtraitCount:selection.subCount,pathSummary,
+  traitLimit,subtraitCount:selection.subCount,pathSummary,startingProficiency:proficiency.value,
   hunger,maxHunger,marks,marksUsed,carriedWeight:weight,carry,
   preparedTechniqueSlots:Math.floor(t?.stats?.insight??0),
   pathRank:draft.path?1:0,starterGeo:policy?.starterGeo??0,
@@ -147,6 +150,7 @@ export function wizardActorData(draft,templates,catalog,{makeId=null}={}){
  });
  return {
   name:preview.name,type:"bug",
+  ...(preview.startingProficiency?{flags:{"hk-rpg":{proficiencies:[preview.startingProficiency]}}}:{}),
   system:{
    kind:"character",
    builder:{sizeTemplate:t.key},

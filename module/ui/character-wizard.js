@@ -3,10 +3,11 @@
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
 import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
 import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
+import {bookProficiencies} from "../mechanics/proficiencies.js";
 import {allowedStarterItem,wizardStartPolicy} from "../mechanics/wizard-start-policy.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
- ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь","Как вы развиваетесь"],
+ ["Начало","Имя и размер"],["Черты","Особенности жука"],["Путь и Умение","Развитие и навыки"],
  ["Снаряжение","Оружие, защита"],["Амулеты","Метки и ограничения"],
  ["История","Внешность и прошлое"],["Проверка","Перед созданием"]
 ];
@@ -130,10 +131,20 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
    '<p class="hk-wz-note">Черты с ненапечатанной ценой Голода или неявными родительскими правилами пока остаются для решения Мастера. После выбора варианта или родителя ограничения пересчитываются.</p>';
  }
  if(step===2){
+  const choice=draft.startingProficiency;
+  const example=bookProficiencies.find(entry=>entry.key===choice);
+  const profOptions=[["","Выберите Умение"],...bookProficiencies.map(entry=>[entry.key,entry.name]),
+   ["custom","Своё Умение"],["later","Решить с Мастером позже"]];
   return '<p>'+esc(explain.path)+'</p>'+
    '<label>Найти Путь<input class="hk-wz-search" type="search" value="'+esc(search[step]??"")+'"/></label><button type="button" class="hk-wz-refresh">Найти</button>'+
    itemList(items,draft,"path",["path"],search[step])+
-    (preview.pathSummary?'<p class="hk-wz-note"><b>Выбран: '+esc(preview.pathSummary.name)+'.</b> '+esc(preview.pathSummary.rule)+'</p>':"");
+   (preview.pathSummary?'<p class="hk-wz-note"><b>Выбран: '+esc(preview.pathSummary.name)+'.</b> '+esc(preview.pathSummary.rule)+'</p>':"")+
+   '<h3>Стартовое Умение</h3><p>Первый ранг даёт один кубик к проверке каждого из четырёх навыков Умения. Характеристику выбирайте по ситуации.</p>'+
+   '<label>Умение <select class="hk-wz-field" data-field="startingProficiency">'+
+    profOptions.map(([key,label])=>'<option value="'+esc(key)+'"'+(choice===key?' selected':'')+'>'+esc(label)+'</option>').join("")+'</select></label>'+
+   (example?'<p>'+esc(example.skills.join(" · "))+'</p>':"")+
+   (choice==="custom"?'<label>Название <input type="text" class="hk-wz-field" data-field="customProficiencyName" value="'+esc(draft.customProficiencyName)+'"></label>'+
+    draft.customProficiencySkills.map((value,i)=>'<label>Навык '+(i+1)+' <input type="text" class="hk-wz-prof-skill" data-index="'+i+'" value="'+esc(value)+'"></label>').join(""):"");
  }
  if(step===3){
   return '<p>'+esc(explain.primary)+'</p>'+
@@ -162,7 +173,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
   return '<p>Внешность и история не дают скрытых бонусов. Это ответы на вопросы «кто я?» и «почему я отправился в путь?».</p>'+
    '<label>Как выглядит жук?<textarea class="hk-wz-field" data-field="appearance" rows="4">'+esc(draft.appearance)+'</textarea></label>'+
    '<label>История персонажа<textarea class="hk-wz-field" data-field="history" rows="4">'+esc(draft.history)+'</textarea></label>'+
-   '<p class="hk-wz-note">Искусства, Тайны, умения, социальные варианты черт и рецепты требуют следующих этапов конструктора. После создания доступно дальнейшее редактирование персонажа с Мастером.</p>';
+   '<p class="hk-wz-note">Стартовые Искусства, Тайны и особые рецепты выбираются с Мастером.</p>';
  }
  return '<h3>'+esc(draft.name||"Безымянный жук")+'</h3>'+
   '<p>Размер: '+esc(templates[draft.size]?.label??"не выбран")+
@@ -170,6 +181,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
   ' · Метки: '+preview.marksUsed+'/'+preview.marks+
   ' · Нагрузка: '+preview.carriedWeight+'/'+preview.carry+
   ' · Ранг Пути: '+preview.pathRank+' · Гео: '+preview.starterGeo+'</p>'+
+  (preview.startingProficiency?'<p>Умение: '+esc(preview.startingProficiency.name)+' (ранг 1) · '+esc(preview.startingProficiency.skills.join(" · "))+'</p>':"")+
   '<p>Выбранные карточки: '+esc([...(draft.traits??[]),draft.path,draft.primary,draft.secondary,...(draft.charms??[])]
    .filter(Boolean).map(id=>items.find(i=>i.id===id)?.name??"неизвестная").join(" · "))+'</p>'+
   (preview.errors.length?
@@ -206,7 +218,8 @@ export async function openCharacterWizard(HK){
   if(Number.isSafeInteger(cap)&&cap>=1&&cap<=7)traitLimit=cap;
  }catch(error){ /* registered settings unavailable in older test harnesses */ }
  const draft={name:"",size:"medium",startMode,traitLimit,traits:[],traitSelections:{},path:null,
-  primary:null,secondary:null,skipSecondary:false,charms:[],appearance:"",history:""};
+  primary:null,secondary:null,skipSecondary:false,charms:[],appearance:"",history:"",
+  startingProficiency:"",customProficiencyName:"",customProficiencySkills:["","","",""]};
  const search={},title="Создание жука — пошаговый мастер";
  let step=0,creating=false;
  const render=()=>{
@@ -228,7 +241,11 @@ export async function openCharacterWizard(HK){
     const field=event.currentTarget.dataset.field;
     draft[field]=field==="skipSecondary"?event.currentTarget.checked:event.currentTarget.value;
     if(field==="skipSecondary"&&draft.skipSecondary)draft.secondary=null;
-    if(field==="skipSecondary")redraw();
+    if(field==="skipSecondary"||field==="startingProficiency")redraw();
+   });
+   html.on("input change",".hk-wz-prof-skill",event=>{
+    const index=Number(event.currentTarget.dataset.index);
+    if(Number.isInteger(index)&&index>=0&&index<4)draft.customProficiencySkills[index]=event.currentTarget.value;
    });
    html.on("input",".hk-wz-search",event=>{
     search[step]=event.currentTarget.value;

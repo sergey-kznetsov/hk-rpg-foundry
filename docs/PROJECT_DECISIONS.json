@@ -119,6 +119,15 @@
     "validation": "Tests, CI and Foundry not run under current owner instructions.",
     "next": "Extend selectable Glory costs to grapple escapes and resolve movement costs through the shared action engine. Then connect other source-confirmed Glory grants."
   },
+  "sessionCore20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "combat": "Grapple escapes and opposition use confirmed normal and Glory Stamina costs. Straight ground dashes move the token and settle with the stored payment. Imbalance can be set by the GM and removed for Stamina. GM confirms Death's Door or unconsciousness at zero Hearts, with subsequent damage using Stamina.",
+    "character": "The wizard stores one starting book or custom proficiency and its four skills. The sheet uses the selected attribute with the shared d6 check and the proficiency rank.",
+    "inventoryAndNpcs": "The sheet searches the bundled documented book catalog and lets the active GM grant inventory. The Actor directory creates one separate copy of a documented encounter NPC.",
+    "validation": "Tests, CI and Foundry not run under current owner instructions.",
+    "next": "Complete the remaining core encounter mechanics, play-ready starting Arts and Mysteries, applying time-based effects, advancement beyond the first proficiency rank, and more documented creatures."
+  },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",

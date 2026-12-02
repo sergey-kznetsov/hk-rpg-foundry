@@ -227,12 +227,12 @@ export const HK = {
   countSuccesses(roll,successAt=5) { return HK._resultsFromRoll(roll).filter(v => v >= successAt).length; },
   hasSix(roll) { return HK._resultsFromRoll(roll).some(v => v === 6); },
 
-  rollCheck(actor, { statKey, skillKey = null } = {}) {
+  rollCheck(actor, { statKey, skillKey = null, proficiencyKey = null } = {}) {
     const currentCombat = () => [game.combats?.viewed, game.combat].find(combat =>
       combat?.started && combat.id &&
       Array.from(combat.combatants ?? []).some(combatant => combatant.actor?.uuid === actor?.uuid)
     ) ?? null;
-    return rollCheckAction(HK, actor, { statKey, skillKey, currentCombat });
+    return rollCheckAction(HK, actor, { statKey, skillKey, proficiencyKey, currentCombat });
   },
 
   async rollPool({ dice, speaker, flavor, successAt=5 }) {

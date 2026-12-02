@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { actionMessageFlag, beginAction, commitActionCost, configureAction, publishAction, resolveAction } from "./action-engine.js";
 import { chooseGloryStamina } from "../ui/glory-stamina-dialog.js";
+import { proficiencySkills } from "../mechanics/proficiencies.js";
 
 const pendingChecks = new Set();
 
@@ -19,19 +20,21 @@ async function chooseCombatSkillMode() {
   return ["active", "passive"].includes(mode) ? mode : null;
 }
 
-export async function rollCheckAction(HK, actor, { statKey, skillKey = null, currentCombat = () => null } = {}) {
+export async function rollCheckAction(HK, actor, { statKey, skillKey = null, proficiencyKey = null, currentCombat = () => null } = {}) {
   if (!actor?.uuid || actor.isOwner !== true) return ui.notifications.warn("У вас нет права бросать за этого жука.");
-  if (!Object.hasOwn(HK.statLabels, statKey) || (skillKey !== null && !Object.hasOwn(HK.skillLabels, skillKey))) {
+  if (!Object.hasOwn(HK.statLabels, statKey) || (skillKey !== null && !Object.hasOwn(HK.skillLabels, skillKey)) ||
+      (proficiencyKey !== null && (skillKey !== null || !proficiencySkills(actor).some(skill => skill.key === proficiencyKey)))) {
     return ui.notifications.warn("Выберите характеристику и доступный навык.");
   }
   if (pendingChecks.has(actor.uuid)) return null;
   pendingChecks.add(actor.uuid);
   let costPaid = false;
   try {
-    const combatId = skillKey ? currentCombat()?.id ?? null : null;
+    const usesSkill = skillKey !== null || proficiencyKey !== null;
+    const combatId = usesSkill ? currentCombat()?.id ?? null : null;
     const mode = combatId ? await chooseCombatSkillMode() : "ordinary";
     if (!mode) return null;
-    if (skillKey && (currentCombat()?.id ?? null) !== combatId) {
+    if (usesSkill && (currentCombat()?.id ?? null) !== combatId) {
       return ui.notifications.warn("Сражение изменилось. Откройте проверку заново.");
     }
 
@@ -41,15 +44,17 @@ export async function rollCheckAction(HK, actor, { statKey, skillKey = null, cur
     const stamina = mode === "active" ? 1 : 0;
     const costs = { stam: stamina };
     const glory = await chooseGloryStamina(actor, stamina);
-    if (glory === null || (skillKey && (currentCombat()?.id ?? null) !== combatId)) return null;
+    if (glory === null || (usesSkill && (currentCombat()?.id ?? null) !== combatId)) return null;
     const statDice = HK.checkStatDice(actor, statKey);
-    const skillDice = skillKey ? HK.effectiveSkill(actor, skillKey) : 0;
+    const proficiency = proficiencyKey === null ? null : proficiencySkills(actor).find(skill => skill.key === proficiencyKey);
+    if (proficiencyKey !== null && !proficiency) return ui.notifications.warn("Умение изменилось. Откройте проверку заново.");
+    const skillDice = proficiency?.rank ?? (skillKey ? HK.effectiveSkill(actor, skillKey) : 0);
     const modifier = HK.conditionalTraitModifiers(actor).statDice;
     const dice = Math.max(0, Math.floor(statDice + skillDice + modifier));
     const reroll = Boolean(HK.effectiveStatHalf(actor, statKey));
     const configured = configureAction(action, {
       costs: { stam: stamina - glory, ...(glory ? { gloryStam: glory } : {}) },
-      parameters: { statKey, skillKey, mode, statDice, skillDice, modifier, reroll }
+      parameters: { statKey, skillKey, ...(proficiency ? { proficiencyKey } : {}), mode, statDice, skillDice, modifier, reroll }
     });
     if (!configured.ok) return ui.notifications.warn("Проверку не удалось подготовить.");
     const committed = await commitActionCost(action, {
@@ -60,7 +65,8 @@ export async function rollCheckAction(HK, actor, { statKey, skillKey = null, cur
     costPaid = stamina > 0;
 
     const name = HK.statLabels[statKey];
-    const label = skillKey ? name + " + " + HK.skillLabels[skillKey] : name;
+    const skillName = proficiency?.name ?? (skillKey ? HK.skillLabels[skillKey] : null);
+    const label = skillName ? name + " + " + skillName : name;
     const title = mode === "active" ? "Действие навыка · 1 Выносливость" + (glory ? " Славы" : "") :
       mode === "passive" ? "Пассивная проверка навыка" : "Проверка";
     const speaker = ChatMessage.getSpeaker({ actor });

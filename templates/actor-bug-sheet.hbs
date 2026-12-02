@@ -182,6 +182,23 @@
     </div>
   </section>
 
+  {{#if proficiencySkills.length}}
+  <section class="box">
+    <h3>Навыки Умений</h3>
+    <div class="skills-grid">
+      {{#each proficiencySkills as |skill|}}
+      <div class="row">
+        <span>{{skill.name}} · +{{skill.rank}}d6</span>
+        <select aria-label="Характеристика для проверки {{skill.name}}">
+          {{#each ../proficiencyStats as |stat|}}<option value="{{stat.key}}">{{stat.name}}</option>{{/each}}
+        </select>
+        <button type="button" class="hk-roll-proficiency" data-skill="{{skill.key}}">{{localize "HKRPG.RollCheck"}}</button>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
   <section class="box"><h3>{{localize "HKRPG.Skills"}}</h3><div class="skills-grid">
     <div class="row"><label>{{localize "HKRPG.SkillSoldier"}}</label><input type="number" name="system.skills.soldier.rank" value="{{system.skills.soldier.rank}}"/><span class="hk-muted">{{system.effective.skills.soldier.rank}}</span><button type="button" class="hk-roll-skill" data-stat="pow" data-skill="soldier">{{localize "HKRPG.RollCheck"}}</button></div>
     <div class="row"><label>{{localize "HKRPG.SkillScout"}}</label><input type="number" name="system.skills.scout.rank" value="{{system.skills.scout.rank}}"/><span class="hk-muted">{{system.effective.skills.scout.rank}}</span><button type="button" class="hk-roll-skill" data-stat="grace" data-skill="scout">{{localize "HKRPG.RollCheck"}}</button></div>

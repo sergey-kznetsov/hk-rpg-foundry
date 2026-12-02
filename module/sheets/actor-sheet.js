@@ -27,6 +27,7 @@ import {staminaAvailability} from "../mechanics/glory-stamina.js";
 import {imbalanceState} from "../mechanics/turn-stamina.js";
 import {criticalStateLabel} from "../mechanics/damage-pools.js";
 import {canChooseCriticalState} from "../actions/critical-state-action.js";
+import {proficiencySkills} from "../mechanics/proficiencies.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -50,6 +51,8 @@ export class HKBugSheet extends ActorSheet {
     data.paidImbalanceRemoval = Boolean(this.actor.getFlag("hk-rpg", "paidImbalanceRemoval"));
     data.criticalLabel = criticalStateLabel(this.actor);
     data.canChooseCriticalState = canChooseCriticalState(this.actor);
+    data.proficiencySkills = proficiencySkills(this.actor);
+    data.proficiencyStats = Object.entries(HK.statLabels).map(([key, name]) => ({ key, name }));
     data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
@@ -143,6 +146,11 @@ export class HKBugSheet extends ActorSheet {
     });
     html.find(".hk-roll").on("click", async ev => this._rollStat(ev.currentTarget.dataset.stat));
     html.find(".hk-roll-skill").on("click", async ev => this._rollSkill(ev.currentTarget.dataset.stat, ev.currentTarget.dataset.skill));
+    html.find(".hk-roll-proficiency").on("click", async ev => {
+      const { currentTarget } = ev;
+      const statKey = currentTarget.closest(".row")?.querySelector("select")?.value;
+      if (statKey) await HK.rollCheck(this.actor, { statKey, proficiencyKey: currentTarget.dataset.skill });
+    });
 
     html.find(".hk-apply-size-template").on("click", async () => {
       const key = html.find("[name='system.builder.sizeTemplate']")?.val?.() ?? "medium";
