@@ -41,3 +41,7 @@ brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/
 ## Особые Малые Продвижения и Мастерства — 02.12.2026
 
 brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/proficiency.mjs`, `module/data/actor/character.mjs`, `module/data/item/trait.mjs`, `module/helpers/effects.mjs` — связи naturalWeaponId/parentTraitId, mastery как отдельное состояние, load. ADAPT принцип, KEEP существующие журналы и effect/derived слой. Готового маршрута выдачи/лимитов не найдено; свой код. Донор `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с. 11, 13, 26, 45–47, 91–93. [Отчёт](SPECIAL_MINOR_MASTERIES_2026-12-02.md).
+
+## Фокусировка Искусства и Отдых — 02.12.2026
+
+brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/technique.mjs`, `module/sheets/actor-sheet.mjs`, `module/documents/item.mjs` — prepared, activation/costType, Ячейки. ADAPT разделение подготовленности и активации; KEEP собственной общей soulFocus, прерывания в ресурсных/защитных планах, turn scope, слотов, Item validator. Донор закреплён `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с.48,121–122. [Отчёт](ART_FOCUS_REST_2026-12-02.md).

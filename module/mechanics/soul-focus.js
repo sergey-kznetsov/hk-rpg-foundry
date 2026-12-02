@@ -1,6 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 export const SOUL_FOCUS_PATH = "flags.hk-rpg.soulFocus";
-export const readSoulFocus = actor => actor?.getFlag?.("hk-rpg", "soulFocus");
+export const readSoulFocus = actor => actor?.getFlag?.("hk-rpg", "soulFocus") ?? actor?.flags?.["hk-rpg"]?.soulFocus;
 
 export function soulFocusCombat(focus) {
   const state = globalThis.game;

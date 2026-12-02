@@ -34,7 +34,9 @@ import {standardODDisplay} from "../actions/standard-delayed-action.js";
 import {openMilestone,milestoneDisplay,openNewPath,openMasteryExample} from "../ui/milestone-ui.js";
 import {masteryProfiles} from "../mechanics/mastery-rules.js";
 import {specialMinorProfiles} from "../mechanics/special-minor-advancements.js";
-import {planTechniquePreparation} from "../mechanics/technique-kind.js";
+import {planTechniquePreparation,actorInStartedCombat} from "../mechanics/technique-kind.js";
+import {readSoulFocus} from "../mechanics/soul-focus.js";
+import {openRestPreparation,acquirePreparationLock,releasePreparationLock} from "../ui/rest-preparation-ui.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -87,7 +89,10 @@ export class HKBugSheet extends ActorSheet {
       minorAwards:minorAdvancementState(i).awards.map(describeMinorAward).join("; "),
       nightmareFlame:nightmareFlameState(this.actor,i)
     }));
-    data.arts = byType("art").filter(isStandaloneTechnique).map(i=>({_id:i.id,name:i.name,system:i.system,artPreview:previewArtRequirements(this.actor,i)}));
+    const focus=readSoulFocus(this.actor);
+    data.artFocus=focus?.kind==="art"?focus:null;
+    data.artFocusLabel=({waiting:"ожидает следующего хода",ready:"одно применение готово",interrupted:"прервана"})[focus?.phase]??"проверьте журнал";
+    data.arts = byType("art").filter(isStandaloneTechnique).map(i=>({_id:i.id,name:i.name,system:i.system,artPreview:previewArtRequirements(this.actor,i),focused:focus?.kind==="art"&&focus.itemId===i.id?focus.phase:null}));
     data.spells = byType("spell").filter(isStandaloneTechnique).map(i=>({
       _id:i.id,name:i.name,system:i.system,
       bloomChargeLongShot:isSourceBloomCharge(this.actor,i)&&!!slingLongShotPath(this.actor)
@@ -183,8 +188,16 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-resolve-od").on("click", async () => {await game.hk?.resolveStandardODTurn?.(this.actor);this.render(false);});
     html.find(".hk-burn-od").on("click", async () => {await game.hk?.burnStandardOD?.(this.actor);this.render(false);});
     html.find(".hk-focus-soul").on("click", async () => HK.focusSoul(this.actor));
-    html.find(".hk-rest-short").on("click", async () => HK.rest(this.actor, { long: false }));
-    html.find(".hk-rest-long").on("click", async () => HK.rest(this.actor, { long: true }));
+    html.find(".hk-focus-art").on("click", async ev => {await HK.focusArt(this.actor,this.actor.items.get(ev.currentTarget.dataset.itemId));this.render(false);});
+    html.find(".hk-discard-art-focus").on("click", async()=>{await HK.discardArtFocus(this.actor);this.render(false);});
+    const restThenPrepare=async long=>{
+      const result=await HK.rest(this.actor,{long,returnReceipt:true});
+      if(result?.ok===true&&!result.dead&&this.actor.system?.kind==="character"&&
+       await Dialog.confirm({title:"Подготовка после Отдыха",content:"<p>Изменить подготовленный набор Искусств и Тайн? Отдых уже оформлен; запасы повторно не изменятся.</p>",defaultYes:false}))await openRestPreparation(this.actor,{restConfirmed:true});
+    };
+    html.find(".hk-rest-short").on("click",async()=>restThenPrepare(false));
+    html.find(".hk-rest-long").on("click",async()=>restThenPrepare(true));
+    html.find(".hk-rest-preparation").on("click",async()=>openRestPreparation(this.actor));
 
     html.find(".hk-attack").on("click", async ev => {
       const weapon = this.actor.items.get(ev.currentTarget.dataset.itemId);
@@ -203,10 +216,9 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-toggle-prepared").on("click", async ev => {
       const item = this.actor.items.get(ev.currentTarget.dataset.itemId);
       if(!isStandaloneTechnique(item)||!this.actor.isOwner)return;
-      if(this._hkTechniquePending)return;
-      this._hkTechniquePending=true;
+      const prepLock=acquirePreparationLock(this.actor);if(!prepLock)return;
       try{
-        const inCombat=()=>[game.combat,game.combats?.viewed].some(c=>c?.started&&Array.from(c.combatants??[]).some(row=>row.actor?.uuid===this.actor.uuid));
+        const inCombat=()=>actorInStartedCombat(this.actor,[...Array.from(game.combats??[]),game.combat,game.combats?.viewed]);
         const gm=()=>game.user?.isGM===true&&game.users?.activeGM?.id===game.user.id;
         const userId=game.user.id,combat=inCombat();
         const first=planTechniquePreparation(this.actor,item,{duringCombat:combat,gmConfirmed:gm()});
@@ -218,7 +230,7 @@ export class HKBugSheet extends ActorSheet {
         await item.update(live.update);
         if(this.actor.items.get(item.id)?.system?.prepared!==live.after)ui.notifications.warn("Подготовка не подтверждена.");
         this.render(false);
-      }finally{this._hkTechniquePending=false;}
+      }finally{releasePreparationLock(prepLock);}
     });
 
     html.find(".hk-sync-token-size").on("click", async () => {

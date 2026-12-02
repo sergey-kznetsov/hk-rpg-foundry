@@ -63,6 +63,7 @@ import {useSpeedAction,useEquipmentSpeed,preventUnaccountedTurnMove} from "./act
 import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
 import {chooseCriticalState} from "./actions/critical-state-action.js";
 import {focusSoul,resolveSoulFocusForTurn} from "./actions/soul-focus-action.js";
+import {focusArt,resolveArtFocusForTurn,discardArtFocus,recordManualArt} from "./actions/art-focus-action.js";
 import {BLEEDING_PATH,resolveBleedingTurn} from "./actions/bleeding-action.js";
 import {STANDARD_OD_PATH} from "./mechanics/standard-delayed-state.js";
 import {resolveStandardODTurn,validStandardODReceipt,manageStandardOD,burnStandardOD} from "./actions/standard-delayed-action.js";
@@ -1413,8 +1414,10 @@ export const HK = {
   async focusSoul(actor) {
     return focusSoul(HK,actor,actionResourceLocks);
   },
+  async focusArt(actor,item){return focusArt(actor,item,actionResourceLocks);},
+  async discardArtFocus(actor){return discardArtFocus(actor,actionResourceLocks);},
 
-  async rest(actor, { long = false, sleepActions = null } = {}) {
+  async rest(actor, { long = false, sleepActions = null, returnReceipt = false } = {}) {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     if(criticalDamageState(actor).dead)return ui.notifications.warn("Жук погиб. Отдых ему недоступен.");
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Продолжительный отдых разрешите вручную или заполните варианты черт.");
@@ -1454,7 +1457,7 @@ export const HK = {
     }
     try{await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.glorySoulManual?" Бледный пух: запас Души полон; +1 Душа Славы — учтите вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});}
     catch(error){console.error("HKRPG | rest chat failed after confirmed write",error);}
-    return updates;
+    return returnReceipt?{ok:true,updates,dead:p.state.dead}:updates;
     }finally{pendingResourceWrites.delete(lock);}
   },
 
@@ -1534,8 +1537,10 @@ export const HK = {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
     if(!canActIndependently(actor))return ui.notifications.warn("Жук не может применять техники в этом состоянии.");
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
-    if(actor.system?.kind==="character"&&item.type==="art"&&item.system?.prepared!==true)
-      return ui.notifications.warn("HKRPG: Искусство не подготовлено. Фокусировку Искусства пока разрешает Мастер вручную.");
+    if(actor.system?.kind==="character"&&item.type==="art"){
+      if(!actor.isOwner||item.parent!==actor)return ui.notifications.warn("Искусство не принадлежит жуку.");
+      return recordManualArt(actor,item,actionResourceLocks);
+    }
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===BLOOM_CHARGE_ID)return castCharge(HK,item,actor,actionResourceLocks);
@@ -1872,6 +1877,7 @@ Hooks.on("updateCombat",(combat,change)=>{
     // Do not recover resources for a turn which ended while damage was resolving.
     if(game.combat?.id!==combat.id||game.combat?.combatant?.actor?.uuid!==actor.uuid)return;
     await resolveSoulFocusForTurn(actor,combat,actionResourceLocks);
+    await resolveArtFocusForTurn(actor,combat,actionResourceLocks);
     await HK.recoverStamina(actor,{combat});
   })().catch(error=>console.error("HKRPG | own-turn resolution needs review",error));
 });

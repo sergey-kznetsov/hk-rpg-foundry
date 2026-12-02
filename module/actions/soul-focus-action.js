@@ -58,7 +58,7 @@ async function settle(actor, focus, locks, { discard = false } = {}) {
 
 export async function resolveSoulFocusForTurn(actor, combat, locks) {
   const focus = readSoulFocus(actor);
-  if (!soulFocusDue(focus, combat)) return false;
+  if (focus?.kind==="art" || !soulFocusDue(focus, combat)) return false;
   try {
     return await settle(actor, focus, locks);
   } catch (error) {
@@ -106,6 +106,7 @@ export async function focusSoul(HK, actor, locks) {
   let costPaid = false;
   try {
     const previous = readSoulFocus(actor);
+    if (previous?.kind==="art") return ui.notifications.warn("Сначала завершите или отмените Фокусировку Искусства.");
     if (previous) return await continueFocus(actor, previous, locks);
     const turn = sceneTurnForActor(actor);
     const soul = actor.system?.pools?.soul?.value;

@@ -1,26 +1,23 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 9,
+    "sequence": 10,
     "date": "2026-12-02",
-    "baseCommit": "6159ae7916854840b566f54b467652fef41ace9f",
-    "scope": "B_G_SPECIAL_MINOR_MASTERIES",
-    "summary": "Общий источник особых Малых Продвижений (природное Качество, выбранные модификации, лимиты Феромонов/Этичности); опциональные примеры Мастерства, расчёт Атлетики/Выживания и профиль Восприятия; общий GM-lock и readback.",
+    "baseCommit": "34dcaea001ba51a992476ad8c8f9848eb7514c91",
+    "scope": "B_D_G_ART_FOCUS_REST_PREPARATION",
+    "summary": "Общий журнал Фокусировки, одно право неподготовленного Искусства после следующего хода, GM-учёт ручного применения/реакций; подготовка набора при Отдыхе с отдельным readback и блокировкой.",
     "changedPaths": [
-      "module/mechanics/mastery-rules.js",
-      "module/mechanics/special-minor-advancements.js",
-      "module/mechanics/milestone-progression.js",
-      "module/mechanics/path-minor-advancements.js",
-      "module/mechanics/effects.js",
-      "module/documents/actor.js",
-      "module/ui/milestone-ui.js",
-      "module/ui/path-minor-advancement-ui.js",
+      "module/mechanics/art-focus.js",
+      "module/actions/art-focus-action.js",
+      "module/mechanics/soul-focus.js",
+      "module/actions/soul-focus-action.js",
+      "module/hk.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "tests/special-minor-masteries.test.mjs",
-      "tests/mastery-derived-integration.test.mjs",
-      "tests/path-minor-advancements.test.mjs",
-      "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
+      "module/mechanics/technique-kind.js",
+      "module/ui/rest-preparation-ui.js",
+      "tests/art-focus-rest.test.mjs",
+      "docs/ART_FOCUS_REST_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
       "docs/INSTALL_AND_PLAY.md",
@@ -31,21 +28,19 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter and static syntax checks",
-        "testedCodeCommit": "bd2b58ba7bc14e3d764ae7355f03b9d6948ac179",
-        "secondCheckedCommit": "315300da47f4839fe97791df9c8b3966d521faf1",
-        "passed": 57,
+        "engine": "V8 connector sandbox with test/assert/fs adapter and static syntax/data checks",
+        "testedCodeCommit": "a7770f61f72c8cd32d977f6fc2b956f3c4c24166",
+        "passed": 37,
         "failed": 0,
         "tests": [
-          "tests/special-minor-masteries.test.mjs (11)",
-          "tests/milestone-progression.test.mjs (9)",
-          "tests/milestone-source-grants.test.mjs (13)",
-          "tests/mastery-derived-integration.test.mjs (1)",
-          "tests/path-minor-advancements.test.mjs (14, final UI assertion separately)",
-          "syntax (9)"
+          "tests/art-focus-rest.test.mjs (12)",
+          "tests/technique-preparation.test.mjs (5)",
+          "tests/rest.test.mjs (8)",
+          "syntax (8)",
+          "integration wiring (4)"
         ],
-        "scope": "pure plans, derived calculation, regressions, static UI and syntax; not Node or Foundry",
-        "blobVerification": "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
+        "scope": "pure plans, prior Rest/preparation regressions, static syntax and wiring; not Node or Foundry",
+        "blobVerification": "docs/ART_FOCUS_REST_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -161,12 +156,13 @@
         "docs/MYSTIC_CATALOG_2026-12-02.md",
         "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
-        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
+        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
+        "docs/ART_FOCUS_REST_2026-12-02.md"
       ],
       "pending": [
         "живой QA простого старта, вех, Рангов, нового Пути, выдачи и подготовки 103 техник; все Черты/варианты Голода; рецепты",
-        "специальные природные улучшения: полный набор модификаций и отдельные natural weapon Items, фактическое Качество/Износ/регенерация; дополнительные ограниченные способности и счётчики; ситуативные Мастерства и чувства; проверка старых ручных бонусов",
-        "Фокусировка Искусства, подготовка в Отдыхе, обучение у наставника и в лагере; аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
+        "специальные природные улучшения: полный набор модификаций, natural weapon Items, Качество/Износ/регенерация; ограниченные способности и счётчики; ситуативные Мастерства и чувства; проверка старых ручных бонусов",
+        "обучение в Лагере и у наставника; живая приёмка Фокусировки Искусства/Отдыха; аудит стартовой экипировки и черт без новых неподтверждённых лимитов; журнал начального Пути для удалённых карточек"
       ]
     },
     {
@@ -193,9 +189,11 @@
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/DONOR_USAGE_2026-12-02.md",
         "docs/MYSTIC_CATALOG_2026-12-02.md",
-        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md"
+        "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
+        "docs/ART_FOCUS_REST_2026-12-02.md"
       ],
       "pending": [
+        "Фокусировка Искусства и учёт факта ручного применения реализованы как кандидат: проверить live, покрытие расходов/прерывания, Реакции/спец. исключения/отложенные Усиления; полноценные боевые эффекты, Налог и списание стоимости не реализованы",
         "49 самостоятельных Искусств с artRules: общий механизм типов действия, пределов, расходов и разрешения целей/эффектов; 34 новых manualResolution; контекст парности/тяжёлого/природного оружия",
         "54 карточки Тайн и 15 самостоятельных Искусств: полное разрешение затрат, бросков, целей, сложности, длительности и исключений; новые 64 manualResolution",
         "полная подготовка и применение Искусств",
@@ -246,7 +244,8 @@
         "docs/MYSTIC_CATALOG_2026-12-02.md",
         "docs/MILESTONE_SOURCE_GRANTS_2026-12-02.md",
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
-        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md"
+        "docs/SPECIAL_MINOR_MASTERIES_2026-12-02.md",
+        "docs/ART_FOCUS_REST_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -269,15 +268,15 @@
   ],
   "next": {
     "primaryBlock": "B",
-    "scenario": "Фокусировка Искусства и подготовка при Отдыхе; обучение у наставника и в лагере, общий механизм разрешения Искусств D (предел в ход, Налог, расход, условия). Независимо — естественные атаки/Качество/Износ, счётчики ограниченных способностей и ситуативные Мастерства; аудит стартовых сочетаний и отдельная живая приёмка всех накопленных пакетов.",
+    "scenario": "Обучение Искусствам/Тайнам в Лагере и у наставника: source-backed выбор, подтверждение условия GM, контроль расхода Действий Лагеря/повторов без бесплатных наград. Аудит стартовых сочетаний. Параллельно D — разрешение Искусств, исключения Реакций/Усилений, оплата и боевые эффекты; природные атаки/Износ и ограниченные способности; отдельная живая приёмка накопленных пакетов.",
     "entryFiles": [
-      "module/mechanics/technique-kind.js",
-      "module/mechanics/art-requirements.js",
       "module/mechanics/rest.js",
-      "module/mechanics/special-minor-advancements.js",
-      "module/mechanics/mastery-rules.js",
-      "module/hk.js",
-      "module/ui/milestone-ui.js"
+      "module/mechanics/technique-kind.js",
+      "module/mechanics/art-focus.js",
+      "module/actions/art-focus-action.js",
+      "module/mechanics/milestone-source-grants.js",
+      "module/ui/milestone-ui.js",
+      "module/hk.js"
     ],
     "acceptance": "Сохранить простой старт; подготовка и применение по книге, без двойных списаний и бесплатных наград; однократное продвижение; GM+игрок в отдельном мире.",
     "parallelBlocks": [
@@ -321,7 +320,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 57 focused V8/статические проверки не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh и Foundry-приёмку; 37 focused V8/статических проверок не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],
