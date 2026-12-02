@@ -8,12 +8,14 @@ import {updateResourceFields,confirmedAttackDebitWrite} from "../mechanics/resou
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const busy=new Set();
 export const progressionGM=actor=>actor?.isOwner===true&&actor.system?.kind==="character"&&game.user?.isGM===true&&game.users?.activeGM?.id===game.user.id;
+export function acquireProgressionLock(actor){if(!progressionGM(actor)||!actor.uuid||busy.has(actor.uuid))return null;busy.add(actor.uuid);return actor.uuid;}
+export function releaseProgressionLock(key){if(key)busy.delete(key);}
 export async function withProgressionLock(actor,fn){
- if(!progressionGM(actor)||!actor.uuid||busy.has(actor.uuid))return null;
- const id=game.user.id;busy.add(actor.uuid);
+ const key=acquireProgressionLock(actor);if(!key)return null;
+ const id=game.user.id;
  try{return await fn(()=>progressionGM(actor)&&game.user.id===id);}
  catch(error){console.error("HKRPG | progression",error);ui.notifications.warn("Прогрессия не подтверждена; сверьте журнал и лист перед повтором.");return null;}
- finally{busy.delete(actor.uuid);}
+ finally{releaseProgressionLock(key);}
 }
 export async function commitProgression(actor,plan,allowed){
  if(!plan?.ok||!allowed())return false;

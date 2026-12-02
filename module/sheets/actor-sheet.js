@@ -32,6 +32,7 @@ import {proficiencySkills} from "../mechanics/proficiencies.js";
 import {speedDisplay} from "../actions/speed-action.js";
 import {standardODDisplay} from "../actions/standard-delayed-action.js";
 import {openMilestone,milestoneDisplay,openNewPath,openMasteryExample} from "../ui/milestone-ui.js";
+import {campDisplay,openCampLearning,openManualCampAction,closeCamp} from "../ui/camp-learning-ui.js";
 import {masteryProfiles} from "../mechanics/mastery-rules.js";
 import {specialMinorProfiles} from "../mechanics/special-minor-advancements.js";
 import {planTechniquePreparation,actorInStartedCombat} from "../mechanics/technique-kind.js";
@@ -64,6 +65,7 @@ export class HKBugSheet extends ActorSheet {
     data.canChooseCriticalState = canChooseCriticalState(this.actor);
     data.proficiencySkills = proficiencySkills(this.actor);
     data.milestone = milestoneDisplay(this.actor);
+    data.camp=campDisplay(this.actor);
     data.isPlayerCharacter = this.actor.system?.kind==="character";
     const naturalProfiles=specialMinorProfiles(this.actor);
     data.proficiencyMasteries=masteryProfiles(this.actor).map(p=>({...p,label:p.label+(p.limit?"; "+(naturalProfiles.find(x=>x.sourceId==="mastery-etiquette")?.limit??p.limit)+" применений за сцену":"")}));
@@ -198,6 +200,9 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-rest-short").on("click",async()=>restThenPrepare(false));
     html.find(".hk-rest-long").on("click",async()=>restThenPrepare(true));
     html.find(".hk-rest-preparation").on("click",async()=>openRestPreparation(this.actor));
+    html.find(".hk-camp-learning").on("click",async()=>{await openCampLearning(this.actor);this.render(false);});
+    html.find(".hk-camp-manual").on("click",async()=>{await openManualCampAction(this.actor);this.render(false);});
+    html.find(".hk-camp-close").on("click",async()=>{await closeCamp(this.actor);this.render(false);});
 
     html.find(".hk-attack").on("click", async ev => {
       const weapon = this.actor.items.get(ev.currentTarget.dataset.itemId);

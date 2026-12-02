@@ -43,3 +43,15 @@ export function planRestPreparation(actor,selectedIds,{duringCombat=false,restCo
 export function actorInStartedCombat(actor,combats=[]){
  return Array.from(combats??[]).some(c=>c?.started&&Array.from(c.combatants??[]).some(row=>row.actor?.uuid===actor?.uuid));
 }
+
+// Prevent a Camp-reserved or historically awarded technique being issued
+// again through a milestone or Path, even if its Item has been removed.
+export function campTechniqueClaimed(actor,item){
+ const s=actor?.getFlag?.("hk-rpg","campLearning")??actor?.flags?.["hk-rpg"]?.campLearning;
+ if(s==null)return false;
+ if(s.version!==1||!Array.isArray(s.learned)||!Object.hasOwn(s,"pending"))return true;
+ const norm=v=>typeof v==="string"?v.trim().toLocaleLowerCase("ru-RU").replaceAll("ё","е"):"";
+ const cid=item?.flags?.["hk-rpg"]?.contentId;
+ return [...s.learned,...(s.pending?[s.pending]:[])].some(g=>!g||typeof g.contentId!=="string"||
+  (cid&&g.contentId===cid)||g.type===item?.type&&norm(g.name)&&norm(g.name)===norm(item?.name));
+}

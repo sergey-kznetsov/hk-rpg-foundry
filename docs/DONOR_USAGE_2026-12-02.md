@@ -45,3 +45,7 @@ brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/
 ## Фокусировка Искусства и Отдых — 02.12.2026
 
 brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/item/technique.mjs`, `module/sheets/actor-sheet.mjs`, `module/documents/item.mjs` — prepared, activation/costType, Ячейки. ADAPT разделение подготовленности и активации; KEEP собственной общей soulFocus, прерывания в ресурсных/защитных планах, turn scope, слотов, Item validator. Донор закреплён `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с.48,121–122. [Отчёт](ART_FOCUS_REST_2026-12-02.md).
+
+## Действия Лагеря и обучение — 02.12.2026
+
+brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/actor/character.mjs`, `module/data/item/technique.mjs`, `module/sheets/actor-sheet.mjs`. KEEP собственного планировщика Отдыха, canonical loader, staged grants, общей блокировки и readback; отдельный источник и ID выдачи по ранее исследованной архитектуре D&D Advancement. Готового маршрута накопительного лагерного обучения в рассмотренных модулях нет. Донор закреплён `6215521cb9c745f66d500439dedc90876890b6f8`. Книга с.46–47,57–58,122–123. [Отчёт](CAMP_LEARNING_2026-12-02.md).

@@ -8,6 +8,9 @@ import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effecti
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, rerollIndices } from "./mechanics/combat.js";
 import {canActIndependently,criticalDamageState,CRITICAL_STATE_PATH,previewDamagePools} from "./mechanics/damage-pools.js";
 import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,updateResourceFields,resourceWriteBusy,validRestResources,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
+import {readCamp,planCampRest} from "./mechanics/camp-learning.js";
+import {acquireProgressionLock,releaseProgressionLock,progressionGM} from "./ui/milestone-ui.js";
+import {actorInStartedCombat as campInCombat} from "./mechanics/technique-kind.js";
 import {staminaAvailability} from "./mechanics/glory-stamina.js";
 import {chooseGloryStamina} from "./ui/glory-stamina-dialog.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
@@ -1423,7 +1426,12 @@ export const HK = {
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Продолжительный отдых разрешите вручную или заполните варианты черт.");
     const lock=acquireResourceWrite(actor);
     if(!lock)return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
+    let progressionLock=null;
     try{
+    if(actor.system?.kind==="character"&&progressionGM(actor)){
+      progressionLock=acquireProgressionLock(actor);
+      if(!progressionLock)return ui.notifications.warn("Другая операция прогрессии или Лагеря выполняется.");
+    }
     if(sleepActions===null){
       let choice=null;
       await Dialog.prompt({title:long?"Продолжительный отдых":"Перерыв",
@@ -1443,6 +1451,24 @@ export const HK = {
     const p=planRest(input);
     if(p.blocked)return ui.notifications.warn("Сытость ниже -100: жук погиб. Отдых отменён.");
     const updates={};
+    if(actor.system?.kind==="character"){
+      const camp=readCamp(actor),gm=()=>game.user?.isGM===true&&game.users?.activeGM?.id===game.user.id;
+      const inCombat=()=>campInCombat(actor,[...Array.from(game.combats??[]),game.combat,game.combats?.viewed]);
+      if(!camp.ok||camp.pending)return ui.notifications.warn("Сначала проверьте или завершите журнал обучения Лагеря.");
+      if(camp.managed&&!gm())return ui.notifications.warn("Учтённый Отдых оформляет активный Мастер.");
+      if(gm()){
+        if(!progressionLock)return ui.notifications.warn("Полномочия изменились, повторите Отдых.");
+        if(inCombat())return ui.notifications.warn("Учтённый Отдых доступен вне активного боя.");
+        const yes=await Dialog.confirm({title:"Подтвердить фактический Отдых",content:"<p>Мастер подтверждает, что группа действительно отдыхает. Сон: "+p.sleepActions+"/"+p.campActions+". "+(camp.remaining?"Предыдущий Лагерь: неиспользованных действий "+camp.remaining+". Они будут закрыты без награды. ":"")+"Не создавайте новый Отдых для повторной попытки обучения. Мастер ограничивает частоту Перерывов.</p>",defaultYes:false});
+        if(!yes||!gm()||!actor.isOwner||inCombat()||JSON.stringify(readCamp(actor).ledger)!==JSON.stringify(camp.ledger)||
+          actor.system.pools?.satiety?.value!==input.satiety||actor.system.pools?.heart?.value!==input.heart||actor.system.pools?.soul?.value!==input.soul||
+          restFoodMinimum(actor.items)!==input.minimum||JSON.stringify(physiologyTraits(actor.items,actor.system))!==JSON.stringify(input.physiology)||JSON.stringify(sensoryMysticTraits(actor.items,actor.system))!==JSON.stringify(input.mystic)||JSON.stringify(bodyTraits(actor.items,actor.system))!==JSON.stringify(input.body)||
+          HK.effectiveMeta(actor,"hunger")!==input.hunger||HK.effectivePoolMax(actor,"heart")!==input.heartMax||HK.effectivePoolMax(actor,"soul")!==input.soulMax||criticalDamageState(actor).dead)return;
+        const plan=planCampRest(actor,{long,sleepActions:p.sleepActions,dead:p.state.dead,id:foundry.utils.randomID(16),confirmed:true,discardRemaining:true});
+        if(!plan.ok)return ui.notifications.warn("Лагерь не оформлен: "+plan.reason);
+        Object.assign(updates,plan.updates);
+      }
+    }
     if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
     if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
     if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
@@ -1458,7 +1484,7 @@ export const HK = {
     try{await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<b>${esc(actor.name)}</b>: ${long?"продолжительный отдых":"перерыв"}. Сон: ${p.sleepActions}/${p.campActions}; Сытость -${p.loss} (итог ${p.satiety}); Сердца ${p.heart}; Душа ${p.soul}.${p.fullAttributeRecovery?" Линька: восстановите весь урон Характеристикам вручную.":p.attributeRecovery?" Восстановление 1 урона всем Характеристикам — примените вручную.":""}${p.glorySoulManual?" Бледный пух: запас Души полон; +1 Душа Славы — учтите вручную.":""}${p.state.dead?" Жук погиб от голода.":""}${p.campActions>p.sleepActions?" Остальные Действия Лагеря разрешаются отдельно.":""}`});}
     catch(error){console.error("HKRPG | rest chat failed after confirmed write",error);}
     return returnReceipt?{ok:true,updates,dead:p.state.dead}:updates;
-    }finally{pendingResourceWrites.delete(lock);}
+    }finally{releaseProgressionLock(progressionLock);pendingResourceWrites.delete(lock);}
   },
 
   async useConsumable(item, actor = item?.actor) {

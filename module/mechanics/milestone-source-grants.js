@@ -3,7 +3,7 @@
 // D&D donor item-grant/item-choice use source identity per advancement;
 // KEEP HK's own staged Actor/Item writes, with a preallocated embedded ID.
 import {MILESTONE_PATH,milestonePathCredit,milestoneStateData,planMilestonePathCompletion} from "./milestone-progression.js";
-import {isStandaloneTechnique} from "./technique-kind.js";
+import {isStandaloneTechnique,campTechniqueClaimed} from "./technique-kind.js";
 import {isBookMysticPath,isBookMysticSecret} from "./mystic-secret-awards.js";
 const namespace="hk-rpg",book="The Unofficial Hollow Knight RPG RUS v1.8 — core rules seed";
 const txt=v=>typeof v==="string"?v.trim():"";
@@ -21,13 +21,13 @@ function canonical(i,type){
   f?.sourceSynced===true&&f.sourceKey===expectedKey(i)&&txt(i.system?.description)&&txt(i.system?.sourceLocator)&&
   ["PARTIAL","DATA_READY","VERIFIED","DONE"].includes(f.contentState);
 }
-const known=(a,source)=>items(a).some(i=>i.type===source.type&&(sourceId(i)===sourceId(source)||norm(i.name)===norm(source.name)));
+const known=(a,source)=>items(a).some(i=>i.type===source.type&&(sourceId(i)===sourceId(source)||norm(i.name)===norm(source.name)))||(isStandaloneTechnique(source)&&campTechniqueClaimed(a,source));
 function profRows(a){
  const rows=a.getFlag?.(namespace,"proficiencies")??a.flags?.[namespace]?.proficiencies??[];
  if(!Array.isArray(rows)||rows.some(p=>!txt(p?.name)||![1,2,3].includes(p.rank)||!Array.isArray(p.skills)||p.skills.length!==4||!p.skills.every(txt)||new Set(p.skills.map(norm)).size!==4)||new Set(rows.map(p=>norm(p.name))).size!==rows.length)return [];
  return rows.filter(p=>p.rank===1);
 }
-function techniqueAllowed(a,i){
+export function techniqueAllowed(a,i){
  if(!isStandaloneTechnique(i)||!["art","spell"].includes(i.type)||!canonical(i,i.type)||![1,2,3].includes(i.system.rank))return false;
  if(i.type==="art")return i.system.manualResolution===true;
  return isBookMysticSecret(i)&&items(a).some(p=>isBookMysticPath(p)&&p.name===i.system.mystery);
@@ -69,7 +69,7 @@ export function planTechniqueRecovery(a,catalog=[]){
  if(!owner(a)||!s.ok||!s.managed||!p||s.credit!==null)return fail("no-reserved-technique");
  const award=p.award,marked=items(a).filter(i=>i.id===award.itemId||i.flags?.[namespace]?.milestoneTechniqueAward?.milestone===p.milestone);
  if(marked.length){
-  if(marked.length!==1||!stampedTechnique(marked[0],p,a)||items(a).some(i=>i!==marked[0]&&i.type===award.type&&(sourceId(i)===award.contentId||norm(i.name)===norm(award.name))))return fail("reserved-technique-conflict");
+  if(marked.length!==1||!stampedTechnique(marked[0],p,a)||campTechniqueClaimed(a,marked[0])||items(a).some(i=>i!==marked[0]&&i.type===award.type&&(sourceId(i)===award.contentId||norm(i.name)===norm(award.name))))return fail("reserved-technique-conflict");
   // If the original choice was changed while a grant was in flight, stop.
   if(!profRows(a).some(x=>norm(x.name)===norm(award.proficiency)))return fail("proficiency-changed");
   return {ok:true,stage:"complete",award,item:marked[0],...ledger(s,{last:p.milestone,awards:[...s.awards,p],pendingTechnique:null})};

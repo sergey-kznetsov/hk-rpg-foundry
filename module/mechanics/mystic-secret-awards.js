@@ -2,7 +2,7 @@
 // RUS v1.8 pp. 47, 57–58, 61–70. One Secret learned for each Mystic Path rank.
 // KEEP the original stamped Item + Path completion contract; all seven schools.
 // Learning a high-complexity Secret is not permission to cast it.
-import {isStandaloneTechnique} from "./technique-kind.js";
+import {isStandaloneTechnique,campTechniqueClaimed} from "./technique-kind.js";
 import {isUnconfirmedNewPath} from "./milestone-progression.js";
 import {MYSTIC_PATH_PAGES,MYSTIC_SECRET_SPECS} from "./mystic-secret-catalog.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:null;
@@ -65,7 +65,7 @@ export function previewMysticSecretAward(actor,path,sourceItems=[]){
  const knownIds=new Set([...state.grants.map(x=>x.contentId),...known.map(contentId)]);
  const knownNames=new Set([...state.grants.map(x=>nameNorm(x.name)),...known.map(i=>nameNorm(i.name))]);
  const options=Array.from(sourceItems??[]).filter(i=>isBookMysticSecret(i,path.name))
-  .filter(i=>!knownIds.has(contentId(i))&&!knownNames.has(nameNorm(i.name)))
+  .filter(i=>!knownIds.has(contentId(i))&&!knownNames.has(nameNorm(i.name))&&!campTechniqueClaimed(actor,i))
   .map(i=>{const s=bookById(contentId(i));return {value:s.id,name:s.name,sourceItemId:i.id??null,complexity:s.complexity,minimumRank:s.rank,castingRankSufficient:state.rank>=s.rank};})
   .filter((x,i,arr)=>arr.findIndex(y=>y.value===x.value)===i);
  if(!options.length)return {...base,reason:"no-eligible-source-mystic-secrets",pending:state.pending};
@@ -98,6 +98,7 @@ export function planMysticSecretCompletion(actor,path,item){
  const state=mysticSecretState(path);
  if(!state.valid)return {...base,reason:state.reason};
  if(state.pending<1)return {...base,reason:"no-pending-secret"};
+ if(campTechniqueClaimed(actor,item))return {...base,reason:"camp-technique-already-claimed"};
  if(!ownedStamp(item,path)||invalidStamps(actor,path))return {...base,reason:"invalid-stamped-secret"};
  if(state.grants.some(a=>a.itemId===item.id||a.contentId===contentId(item)))return {...base,reason:"secret-already-recorded"};
  const pending=orphanedGrants(actor,path,state.grants);
