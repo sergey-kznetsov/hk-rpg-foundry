@@ -7,7 +7,9 @@
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, rerollIndices } from "./mechanics/combat.js";
 import {previewDamagePools} from "./mechanics/damage-pools.js";
-import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,planAttackDebitWrite,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
+import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
+import {staminaAvailability} from "./mechanics/glory-stamina.js";
+import {chooseGloryStamina} from "./ui/glory-stamina-dialog.js";
 import {planEquipmentToggle,confirmedEquipmentToggle} from "./mechanics/equipment-toggle.js";
 import {validDamageMessageId,validateDamageInput,damageAuthority,damageOperationContext,damageAlreadyApplied,sameDamageDefense,confirmedDamageWrite} from "./mechanics/damage-transaction.js";
 import {previewBleedingTurn,previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd} from "./mechanics/delayed-damage.js";
@@ -53,6 +55,8 @@ import {rollCheckAction} from "./actions/check-action.js";
 import {activateBombardierFall,areaTargetMatches,areaTargetsFromMessage,isBombardierFall} from "./actions/area-action.js";
 import {applyHealingPollen,castHealingPollen,POLLEN_ID} from "./actions/pollen-action.js";
 import {castEntangle,ENTANGLE_ID,escapeEntangle,resolveEntangle} from "./actions/entangle-action.js";
+import {castCharge,resolveCharge} from "./actions/charge-action.js";
+import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {commitActionCost,actionMessageFlag,actionFromMessage} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
@@ -288,11 +292,10 @@ export const HK = {
 
     const rawDamage = payload.amount;
     const defenseCost=payload.defenseCost??0;
-    if(defenseCost>n(targetActor.system?.pools?.stam?.value))return ui.notifications.warn("Недостаточно Выносливости для защиты.");
     const requestedPool=payload.targetPool??"heart";
     if(requestedPool!=="heart"&&!game.user?.isGM)
       return ui.notifications.warn("Урон по отдельному запасу подтверждает Мастер.");
-    const beforePool=previewDamagePools(targetActor,{damage:0,defenseCost,requestedPool});
+    const beforePool=previewDamagePools(targetActor,{damage:0,defenseCost,defenseGlory:payload.defenseGlory,requestedPool});
     if(!beforePool.allowed)
       return ui.notifications.warn("Урон не применён: "+beforePool.reason+". Требуется проверка Мастера.");
     const damageType = String(payload.damageType ?? "physical");
@@ -342,12 +345,14 @@ export const HK = {
       return ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
     const update={...plan.updates};
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
-    try{await targetActor.update(update);}
+    let updatedTarget;
+    try{updatedTarget=await targetActor.update(update);}
     catch(error){
       console.error("HKRPG | damage write failed or uncertain",error);
       return ui.notifications.warn("Результат списания не подтверждён. Проверьте запасы и отметку карточки перед повтором.");
     }
-    if(!confirmedDamageWrite(targetActor,update,payload.messageId))
+    if(!confirmedDamageWrite(targetActor,update,payload.messageId)&&
+       !(updatedTarget?.uuid===targetActor.uuid&&confirmedDamageWrite(updatedTarget,update,payload.messageId)))
       return ui.notifications.warn("Списание или отметка карточки не подтверждены. Проверьте запасы перед повтором.");
 
     let armorWear="none";
@@ -951,13 +956,13 @@ export const HK = {
         "). Для обычной атаки дождитесь своего хода; для ответной — отправьте приватный запрос Мастеру из карточки атаки в чате.");
     const baseTax=Math.max(0,(documented?0:n(weapon.system?.cost?.stamTax))+surcharge);
     const stamTax=baseTax+(documented?taxPreview.tax:0);
-    const investMax=documented?Math.max(0,n(actor.system?.pools?.stam?.value)):
+    const stamina=staminaAvailability(actor);
+    if(stamina.total===null)return ui.notifications.warn("HKRPG: некорректная Выносливость.");
+    const investMax=documented?stamina.total:
       Math.max(0,n(weapon.system?.cost?.stamInvestMax));
-    const currentStam=actor.system?.pools?.stam?.value;
-    if(!Number.isSafeInteger(currentStam)||currentStam<0)return ui.notifications.warn("HKRPG: некорректная Выносливость.");
     const weaponSnapshot=JSON.stringify(weapon.system??{});
     const attackCombat=combatContext?.id??null;
-    const maxInvest=Math.min(investMax,Math.max(0,currentStam-stamTax));
+    const maxInvest=Math.min(investMax,Math.max(0,stamina.total-stamTax));
 
     if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
     let invested = documented?1:0;
@@ -975,7 +980,7 @@ export const HK = {
         <p><b>${esc(actor.name)}</b> атакует: <b>${esc(weapon.name)}</b>.</p>
         <p><b>Цель не закрепляется за броском.</b> ${targetActor ? "Текущий Target «"+esc(targetActor.name)+"» используется только для оценки расстояния." : "Можно бросить без Target, затем объявить цель."} Защищающийся откроет меню правой кнопкой мыши по числу успехов в чате.</p>
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
-        <p>Выносливость: сейчас <b>${currentStam}</b>; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
+        <p>Выносливость: сейчас <b>${stamina.normal}</b>${stamina.glory?` + ${stamina.glory} Славы`:""}; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
       </div>
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack?'<div class="form-group"><label>Дополнительные придатки для этого захвата (0–2)</label><input id="hkGrappleAppendages" type="number" min="0" max="2" step="1" value="0"/></div>':""}
@@ -1043,9 +1048,11 @@ export const HK = {
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend=attackStaminaSpend({invested,turnTax:stamTax});
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
+    const glorySpend=await chooseGloryStamina(actor,spend);
+    if(glorySpend===null)return null;
     const reachPenalty=grappleAttack?reachGrapplePowPenalty(w,grappleAtReach):0;
     const configured=configureWeaponAttackAction(attackAction,{
-      staminaCost:spend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
+      staminaCost:spend,glorySpend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
       measuredDistance:distSq,rangePenalty,combatId:attackCombat,
       grappleOptions:grappleAttack?{appendageDice,reachPenalty}:undefined
     });
@@ -1063,18 +1070,16 @@ export const HK = {
          actor.system?.derived?.character?.encumbrance==="blocked"||
          (battle()?.id??null)!==attackCombat)
         return ui.notifications.warn("HKRPG: оружие, нагрузка или бой изменились. Откройте атаку заново.");
-      const available=actor.system?.pools?.stam?.value;
-      if(available!==currentStam)
+      const available=staminaAvailability(actor);
+      if(JSON.stringify(available)!==JSON.stringify(stamina))
         return ui.notifications.warn("Выносливость изменилась во время выбора. Откройте атаку заново.");
-      if(!Number.isSafeInteger(available)||available<0||spend>available)
-        return ui.notifications.warn("Недостаточно Выносливости.");
       const rechecked=documented?previewAttackTurnTax(actor,battle(),attackerToken):null;
       if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
         return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
-      const update=planAttackDebitWrite(available,spend,{
-        turnRecord:documented&&rechecked.writeCounter?rechecked.record:null
-      });
-      if(!update)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
+      const debit=planResourceDebit(actor,{stam:spend},{gloryStamina:glorySpend});
+      if(!debit.ok)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
+      const update={...debit.updates};
+      if(documented&&rechecked.writeCounter)update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
       const committed=await commitActionCost(attackAction,{
         lockKey:"attack:"+actor.uuid,
         // A zero-cost action can still need a turn counter write.
@@ -1290,11 +1295,14 @@ export const HK = {
     return previewTurnStamina(actor,combat);
   },
 
-  async spendResources(actor,costs) {
+  async spendResources(actor,costs,{gloryStamina}={}) {
+    if(!actor?.isOwner)return false;
+    const glory=gloryStamina??await chooseGloryStamina(actor,costs?.stam??0);
+    if(glory===null)return false;
     const key=acquireResourceWrite(actor);
     if(!key)return false;
     try{
-      const plan=planResourceDebit(actor,costs);
+      const plan=planResourceDebit(actor,costs,{gloryStamina:glory});
       if(!plan.ok)return false;
       const result=await commitResourcePlan(actor,plan);
       if(!result.ok){
@@ -1436,6 +1444,7 @@ export const HK = {
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
+    if(item.getFlag?.("hk-rpg","contentId")===BLOOM_CHARGE_ID)return castCharge(HK,item,actor,actionResourceLocks);
     if (item.system?.manualResolution === true) return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");
     if(!actor.isOwner||item.parent!==actor)return ui.notifications.warn("HKRPG: техника не принадлежит этому персонажу.");
     const soulCost=item.system?.cost?.soul===undefined?0:item.system.cost.soul;
@@ -1522,6 +1531,7 @@ function bindDamageButtons(message,html){
      "area-apply":({control})=>HK.handleChatDamageButton(control,message),
      "healing-apply":()=>applyHealingPollen(message,actionResourceLocks),
      "entangle-apply":()=>resolveEntangle(HK,message,actionResourceLocks),
+     "charge-apply":()=>resolveCharge(message,actionResourceLocks),
      "grapple-confirm":()=>HK.confirmGrappleFromChat(message)
    });
    // A native Foundry Roll total is a separate ChatMessage. Its persisted

@@ -8,6 +8,8 @@ import {renderActionChatCard} from "../actions/action-chat-card.js";
 import {defenseResponses,reactionAttackFromMessage,rollDefenseAction} from "../actions/defense-action.js";
 import {areaTargetMatches,areaTargetsFromMessage} from "../actions/area-action.js";
 import {requestCounterattackApproval} from "./counterattack-approval.js";
+import {staminaAvailability} from "../mechanics/glory-stamina.js";
+import {chooseGloryStamina} from "./glory-stamina-dialog.js";
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pending=new Set();
 function mustUseGM(actor){
@@ -105,11 +107,11 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
    !defenseResponses(game.messages,message.id,actor.uuid).length);
  };
  if(pending.has(key)||!responseIsOpen())return null;
- const methods=availableDefenseMethods(actor,attack);
+ const methods=availableDefenseMethods(actor,attack,{allowGlory:true});
  if(!methods.length)return null;
  pending.add(key);
  try{
-  const stamina=Math.max(0,Number(actor.system?.pools?.stam?.value)||0);
+  const stamina=staminaAvailability(actor).total??0;
   if(preferredMethod&&!methods.some(m=>m.value===preferredMethod)){
   ui.notifications.warn("Выбранная реакция недоступна этому жуку. Выберите другой способ.");
   return null;
@@ -141,6 +143,14 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   });
   if(!answer)return null;
   if(!responseIsOpen())return null;
+  const preview=defenseReactionPreview(actor,attack,{...answer,allowGlory:true});
+  if(!preview.allowed){
+   ui.notifications.warn("Защита недоступна: "+preview.reason+". Повторите выбор.");
+   return null;
+  }
+  const glorySpend=await chooseGloryStamina(actor,preview.cost);
+  if(glorySpend===null||!responseIsOpen())return null;
+  answer.glorySpend=glorySpend;
   const rolled=await rollDefenseAction({
    actor,attackMessage:message,attack,request:answer,
    tokenUuid:targetToken?.document?.uuid??(resolved?.actor?resolved.uuid:null),

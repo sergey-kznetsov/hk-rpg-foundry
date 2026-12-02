@@ -2,8 +2,10 @@
 import { actionFromMessage, actionMessageFlag, beginAction, configureAction, publishAction, recordActionResolution, resolveAction } from "./action-engine.js";
 import { renderActionChatCard } from "./action-chat-card.js";
 import { areaTargetMatches, areaTargetsFromMessage } from "./area-action.js";
-import { commitMysteryCost, isActiveGM, prepareBloomCast } from "./mystery-cast.js";
-import { activeEntanglement, entanglementIsCurrent } from "../mechanics/entanglement.js";
+import { commitMysteryCost, isActiveGM, prepareBloomCast, mysteryCharacteristicPool, rollMysteryCharacteristic } from "./mystery-cast.js";
+import { activeEntanglement } from "../mechanics/entanglement.js";
+import { combatWindowIsCurrent, shortCombatWindow } from "../mechanics/combat-expiry.js";
+import { occupiedSquareCells as offsets, squareCellDistance } from "../mechanics/square-range.js";
 import { validDamageMessageId } from "../mechanics/damage-transaction.js";
 
 // RUS v1.8 pp. 6, 57–59, 67, 116. The initial opposed roll is a specific
@@ -19,9 +21,7 @@ const escape = text => String(text ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
 
-const offsets = token => (token.document?.getOccupiedGridSpaceOffsets?.() ?? [])
-  .filter(cell => Number.isSafeInteger(cell?.i) && Number.isSafeInteger(cell?.j));
-const near = (a, b) => Math.abs(a.i - b.i) <= 1 && Math.abs(a.j - b.j) <= 1;
+const near = (a, b) => squareCellDistance(a, b) <= 1;
 const sameCell = (a, b) => a.i === b.i && a.j === b.j;
 const cellName = cell => `ряд ${cell.i + 1}, столбец ${cell.j + 1}`;
 function centersInReach(caster, grid) {
@@ -63,20 +63,6 @@ async function chooseStat(title, hint, stats) {
     callback: html => { stat = html.find("#hkEntangleStat").val(); }
   });
   return stats.some(([key]) => key === stat) ? stat : null;
-}
-
-function poolFor(HK, actor, stat) {
-  return {
-    dice: Math.max(0, Math.floor(HK.checkStatDice(actor, stat) + HK.conditionalTraitModifiers(actor).statDice)),
-    reroll: Boolean(HK.effectiveStatHalf(actor, stat))
-  };
-}
-
-async function rollCharacteristic(HK, actor, stat, label, pool) {
-  const speaker = ChatMessage.getSpeaker({ actor });
-  const name = HK.statLabels[stat];
-  const { roll, succ } = await HK.rollPool({ dice: pool.dice, speaker, flavor: `${label}: ${name} (${pool.dice}d6)` });
-  return pool.reroll ? HK.rerollOneFailureFromHalf({ roll, speaker, label: name }) : succ;
 }
 
 export async function castEntangle(HK, item, actor, locks) {
@@ -144,10 +130,8 @@ export async function castEntangle(HK, item, actor, locks) {
         HK.effectiveStat(actor, "insight") !== duration || HK.effectiveStatHalf(actor, "insight")) {
       return ui.notifications.warn(fresh.reason ?? "Область, ход или запасы изменились. Подтвердите сотворение заново.");
     }
-    const window = {
-      combatId: fresh.combat.id, casterCombatantId: fresh.combat.combatant.id,
-      expiresRound: fresh.combat.round + duration
-    };
+    const window = shortCombatWindow(fresh.combat, duration);
+    if (!window) return ui.notifications.warn("Не удалось определить срок действия лоз.");
     const started = beginAction({
       kind: "entangle", actor, item,
       target: { mode: "area", sceneId: fresh.sceneId, recipients: targets.map(({ actorUuid, tokenUuid }) => ({ actorUuid, tokenUuid })) },
@@ -156,12 +140,12 @@ export async function castEntangle(HK, item, actor, locks) {
     if (!started.ok) return null;
     const { action } = started;
     const escapeSuccesses = choice.enhanced ? 3 : 2;
-    const pool = poolFor(HK, actor, choice.stat);
+    const pool = mysteryCharacteristicPool(HK, actor, choice.stat);
     configureAction(action, { costs: { soul: cost }, parameters: { stat: choice.stat, duration, escapeSuccesses } });
     if (!(await commitMysteryCost(action, actor, fresh)).ok)
       return ui.notifications.warn("Списание Души или запись сотворения не подтверждены. Проверьте запасы.");
     paid = true;
-    const successes = targets.length ? await rollCharacteristic(HK, actor, choice.stat, item.name, pool) : 0;
+    const successes = targets.length ? await rollMysteryCharacteristic(HK, actor, choice.stat, item.name, pool) : 0;
     resolveAction(action, { successes });
     publishAction(action, { awaitingResolution: targets.length > 0 });
     return await ChatMessage.create({
@@ -193,7 +177,7 @@ function liveEntangle(messageId, source, sourceArea) {
       action.parameters?.escapeSuccesses !== source.parameters.escapeSuccesses ||
       JSON.stringify(action.context?.window) !== JSON.stringify(source.context.window) ||
       JSON.stringify(areaTargetsFromMessage(live, "entangle")) !== JSON.stringify(sourceArea) ||
-      !entanglementIsCurrent(action.context?.window) || canvas?.scene?.id !== sourceArea.sceneId) return null;
+      !combatWindowIsCurrent(action.context?.window) || canvas?.scene?.id !== sourceArea.sceneId) return null;
   return live;
 }
 
@@ -213,8 +197,7 @@ async function saveResistance(HK, target, token, message, action, locks, userId,
   const lock = locks.acquireResourceWrite(target);
   if (!lock) return null;
   try {
-    const pool = poolFor(HK, target, stat);
-    const successes = await rollCharacteristic(HK, target, stat, "Сопротивление Запутыванию", pool);
+    const successes = await rollMysteryCharacteristic(HK, target, stat, "Сопротивление Запутыванию");
     const live = readLive();
     if (!live || !Number.isSafeInteger(successes) || successes < 0 || !stillMatches(sourceArea, token)) return null;
     await live.setFlag(NS, key, { actionId: action.id, targetUuid: target.uuid, stat, successes });
@@ -327,7 +310,7 @@ export async function escapeEntangle(HK, actor, locks) {
     if (!stat || !sourceIsCurrent()) return;
     lock = locks.acquireResourceWrite(actor);
     if (!lock) return ui.notifications.warn("Состояние жука занято другой операцией.");
-    const successes = await rollCharacteristic(HK, actor, stat, "Освобождение из лоз", poolFor(HK, actor, stat));
+    const successes = await rollMysteryCharacteristic(HK, actor, stat, "Освобождение из лоз");
     if (!sourceIsCurrent() || !Number.isSafeInteger(successes) || successes < 0) return;
     if (successes < effect.escapeSuccesses) return ui.notifications.info("Жук остаётся запутанным в лозах.");
     const returned = await actor.update({ "flags.hk-rpg.entangledByBloom": null });

@@ -16,7 +16,7 @@ const statusLabels = {
   "applied": "последствие применено",
   "failed": "остановлено без подтверждения"
 };
-const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
+const poolLabels = { stam: "Выносливость", gloryStam: "Выносливость Славы", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
 function statusLabel(action) {
   const outcome = areaOutcomeForAction(action?.kind);
@@ -72,7 +72,7 @@ function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
   const receipts = action.resolutions.filter(row =>
-    ["damage-applied", "grapple-applied", "healing-applied", "entangle-applied"].includes(row?.outcome));
+    ["damage-applied", "grapple-applied", "healing-applied", "entangle-applied", "charge-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
@@ -86,6 +86,11 @@ function showConsequenceReceipts(root, action) {
       text = [`${name}: ${details.caught ? "цель схвачена" : "цель защитилась"}`];
     } else if (outcome === "entangle-applied" && typeof details.caught === "boolean") {
       text = [`${name}: ${details.caught ? "запутан в лозах" : "сопротивление успешно"}, успехов: ${details.successes}`];
+    } else if (outcome === "charge-applied") {
+      text = [name];
+      if (details.resisted) text.push("сопротивление успешно");
+      if (details.loss > 0) text.push("−" + details.loss + " Сытости");
+      if (details.grant) text.push("+1 Выносливость Славы");
     } else if (outcome === "damage-applied" && Number.isSafeInteger(details.damage) && details.damage >= 0) {
       text = [`${name}: ${details.damage} урона`];
     } else if (outcome === "healing-applied" && Number.isSafeInteger(details.restored) && details.restored >= 0) {
@@ -93,7 +98,11 @@ function showConsequenceReceipts(root, action) {
     } else {
       continue;
     }
-    if (details.defenseCost > 0) text.push(`защита −${details.defenseCost} Выносливости`);
+    if (details.defenseCost > 0) {
+      const glory = details.defenseGlory || 0;
+      if (details.defenseCost > glory) text.push(`защита −${details.defenseCost - glory} обычной Выносливости`);
+      if (glory) text.push(`защита −${glory} Выносливости Славы`);
+    }
     if (details.armorWear === "applied") text.push("броня −1 Прочность");
     if (details.armorWear === "manual") text.push("Прочность проверить вручную");
     const row = doc.createElement("li");

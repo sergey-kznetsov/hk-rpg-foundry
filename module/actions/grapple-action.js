@@ -82,10 +82,11 @@ export async function resolveGrappleAction(message, { actorFromUuid, acquireReso
 
     let defenseSuccesses = null;
     const defenseCost = recorded.defenseCost ?? 0;
+    const defenseGlory = recorded.defenseGlory ?? 0;
     if (recorded.kind === "resolved") {
       const accepted = await Dialog.confirm({
         title: "Подтвердить захват: " + target.name,
-        content: `<p>Успехи захвата: ${attack.successes}. Успехи защиты: ${recorded.successes}. Расход Выносливости: ${defenseCost}.</p>`,
+        content: `<p>Успехи захвата: ${attack.successes}. Успехи защиты: ${recorded.successes}. Расход Выносливости: ${defenseCost}${defenseGlory ? " (из них Славы: " + defenseGlory + ")" : ""}.</p>`,
         defaultYes: false
       });
       if (accepted) defenseSuccesses = Math.min(attack.successes, recorded.successes);
@@ -118,17 +119,17 @@ export async function resolveGrappleAction(message, { actorFromUuid, acquireReso
       if (!sameDefense(readDefense(fresh))) return ui.notifications.warn("Ответ защиты изменился. Подтвердите результат заново.");
     }
     const result = await confirmGrapple({
-      target, attackMessageId: key, payload: { ...saved, targetUuid: target.uuid }, defenseSuccesses, defenseCost
+      target, attackMessageId: key, payload: { ...saved, targetUuid: target.uuid }, defenseSuccesses, defenseCost, defenseGlory
     });
     if (!result.ok) return ui.notifications.warn("Результат захвата не подтверждён (" + result.reason + "). Проверьте состояние цели.");
 
     const receipt = await recordActionResolution(fresh.live, {
       targetUuid: target.uuid, outcome: "grapple-applied",
-      details: { targetName: target.name, remaining: result.remaining, caught: result.caught, defenseCost }
+      details: { targetName: target.name, remaining: result.remaining, caught: result.caught, defenseCost, defenseGlory }
     });
     const defenseReceipt = recorded.reply ? await recordActionResolution(recorded.reply, {
       targetUuid: target.uuid, outcome: "defense-applied", settleDeferredCost: true,
-      details: { attackMessageId: key, staminaSpent: defenseCost }
+      details: { attackMessageId: key, staminaSpent: defenseCost, glorySpent: defenseGlory }
     }) : null;
     if (!receipt.ok || defenseReceipt?.ok === false) ui.notifications.warn("Захват учтён. Статус карточек требует проверки.");
     const description = result.caught

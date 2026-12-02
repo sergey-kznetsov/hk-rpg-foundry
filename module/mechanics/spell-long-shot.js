@@ -5,6 +5,7 @@
 // Never spend Soul or apply target effects from this preview.
 import {slingLongShotPath,previewSlingLongShot} from "./sling-long-shot.js";
 import {isBookBloomPath,isBookBloomSecret} from "./mystic-secret-awards.js";
+export const BLOOM_CHARGE_ID = "spell-0003";
 
 const validDistance=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
 const validStat=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;

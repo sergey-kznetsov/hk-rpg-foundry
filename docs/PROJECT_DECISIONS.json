@@ -109,6 +109,16 @@
     "validation": "Tests, CI and Foundry not run under current owner instructions.",
     "next": "Implement the lifecycle of temporary Glory Stamina, then use it in the two-target Charge Mystery with Shell versus Insight resistance."
   },
+  "chargeGloryStamina20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "source": "Hollow Knight RPG RUS v1.8, printed pp. 6, 8–9, 57–59, 67, 116",
+    "cast": "Active GM casts an embedded prepared book Charge on the square grid for 2 Soul during the caster's turn. The two roles may point to the same bug. The first role loses 10 Satiety unless it wins or ties an opposing Shell versus Insight check. The second role independently receives one timed Glory Stamina.",
+    "resources": "Spend normal and Glory Stamina in a ratio chosen by the bug for weapon attacks, recorded defense responses, active skill checks and generic techniques. Glory is not part of the ordinary maximum or turn recovery. Each Charge expires at the caster's turn after the caster's whole Insight in rounds. Target grants and Satiety are stamped by application to prevent repeat writes.",
+    "manual": "Greater range and Long Shot, cover, mixed elevations, shared Actor tokens, unusual duration, NPC variants, hunger below -100, and defense replies in which the chosen Glory has expired. Other grants and unsupported cost routes remain manual.",
+    "validation": "Tests, CI and Foundry not run under current owner instructions.",
+    "next": "Extend selectable Glory costs to grapple escapes and resolve movement costs through the shared action engine. Then connect other source-confirmed Glory grants."
+  },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",

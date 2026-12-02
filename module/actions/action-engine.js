@@ -8,7 +8,12 @@
 // licensed dnd5e 5.3.3 Activities, without importing D&D rules or data models.
 
 export const ACTION_SCHEMA_VERSION = 1;
-const AREA_OUTCOMES = { "area-attack": "damage-applied", heal: "healing-applied", entangle: "entangle-applied" };
+const AREA_OUTCOMES = {
+  "area-attack": "damage-applied",
+  heal: "healing-applied",
+  entangle: "entangle-applied",
+  charge: "charge-applied"
+};
 export const areaOutcomeForAction = kind => Object.hasOwn(AREA_OUTCOMES, kind) ? AREA_OUTCOMES[kind] : null;
 
 const COST_PHASE = "cost-committed";

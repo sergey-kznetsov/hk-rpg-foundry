@@ -1,4 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+import { GLORY_STAMINA_PATH, planGloryStaminaSpend } from "./glory-stamina.js";
 /* HKRPG RUS v1.8, printed pp. 9, 119-120.
  * Incoming damage at verified Death's Door or unconsciousness goes to Stamina.
  * The choice to ENTER Death's Door / unconsciousness is GM-controlled.
@@ -26,9 +27,10 @@ export function criticalDamageState(actor) {
 // Called AFTER any parry, dodge, damage reduction, Shell and Absorption.
 // Stamina used to defend and Stamina damaged by the hit must be subtracted
 // in the SAME Actor.update, instead of overwriting one debit with the other.
-export function previewDamagePools(actor,{damage=0,defenseCost=0,requestedPool="heart"}={}){
+export function previewDamagePools(actor,{damage=0,defenseCost=0,defenseGlory=0,requestedPool="heart"}={}){
  if(!actor?.uuid||actor.isOwner===false)return blocked("target-unavailable");
- if(!whole(damage)||!whole(defenseCost))return blocked("invalid-damage-or-cost");
+ if(!whole(damage)||!whole(defenseCost)||!whole(defenseGlory)||defenseGlory>defenseCost)
+  return blocked("invalid-damage-or-cost");
  if(!["heart","stam","soul"].includes(requestedPool))
   return blocked("unknown-damage-pool");
  const pools=actor.system?.pools??{};
@@ -38,7 +40,10 @@ export function previewDamagePools(actor,{damage=0,defenseCost=0,requestedPool="
  if(!critical.allowed)return blocked(critical.reason);
  if(critical.active&&heart!==0)return blocked("critical-status-with-hearts");
  if(critical.unconscious&&defenseCost>0)return blocked("unconscious-cannot-defend");
- if(defenseCost>stam)return blocked("insufficient-defense-stamina");
+ const paidFromNormal=defenseCost-defenseGlory;
+ if(paidFromNormal>stam)return blocked("insufficient-defense-stamina");
+ const glory=defenseGlory?planGloryStaminaSpend(actor,defenseGlory):null;
+ if(defenseGlory&&!glory)return blocked("insufficient-glory-stamina");
  if(critical.active&&requestedPool==="soul")
   return blocked("critical-soul-damage-needs-gm");
  if(heart===0&&!critical.active&&requestedPool==="heart")
@@ -46,19 +51,22 @@ export function previewDamagePools(actor,{damage=0,defenseCost=0,requestedPool="
  const pool=critical.active?"stam":requestedPool;
  if(critical.active&&stam===0&&damage>0)return blocked("already-at-zero-stamina");
  const before={heart,stam,soul};
- const after={heart,stam:stam-defenseCost,soul};
+ const after={heart,stam:stam-paidFromNormal,soul};
  after[pool]=Math.max(0,after[pool]-damage);
  const updates={};
  if(pool==="heart")updates["system.pools.heart.value"]=after.heart;
- if(pool==="stam"||defenseCost>0)updates["system.pools.stam.value"]=after.stam;
+ if(pool==="stam"||paidFromNormal>0)updates["system.pools.stam.value"]=after.stam;
  if(pool==="soul")updates["system.pools.soul.value"]=after.soul;
+ if(glory)updates[GLORY_STAMINA_PATH]=glory.after;
  return {allowed:true,reason:null,pool,damage,defenseCost,
+  ...(glory?{defenseGlory,gloryBefore:glory.before}:{}),
   critical:critical.active,deathsDoor:critical.deathsDoor,unconscious:critical.unconscious,
   previous:before[pool],next:after[pool],before,after,updates};
 }
 export function sameDamagePoolSnapshot(a,b){
  return Boolean(a?.allowed&&b?.allowed&&a.pool===b.pool&&
   a.critical===b.critical&&a.deathsDoor===b.deathsDoor&&a.unconscious===b.unconscious&&
-  a.defenseCost===b.defenseCost&&a.before.heart===b.before.heart&&
+  a.defenseCost===b.defenseCost&&a.defenseGlory===b.defenseGlory&&
+  JSON.stringify(a.gloryBefore)===JSON.stringify(b.gloryBefore)&&a.before.heart===b.before.heart&&
   a.before.stam===b.before.stam&&a.before.soul===b.before.soul);
 }

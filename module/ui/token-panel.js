@@ -7,6 +7,8 @@
 import { HK } from "../hk.js";
 import { preparedTechniques } from "../mechanics/technique-kind.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
+import {staminaAvailability} from "../mechanics/glory-stamina.js";
+import {isSourceBloomCharge} from "../mechanics/spell-long-shot.js";
 
 function n(value, fallback = 0) {
   const parsed = Number(value);
@@ -63,21 +65,24 @@ function renderPanel() {
   const weapons = actor.items.filter(i => i.type === "weapon" && i.system?.equipped === true);
   const prepared=preparedTechniques(actor.items);
   const arts=prepared.filter(i=>i.type==="art"&&i.system?.manualResolution!==true);
-  const spells=prepared.filter(i=>i.type==="spell"&&i.system?.manualResolution!==true);
+  const spells=prepared.filter(i=>i.type==="spell"&&(i.system?.manualResolution!==true||
+    (game.user?.isGM && game.users?.activeGM?.id===game.user.id && isSourceBloomCharge(actor,i))));
   const consumables = actor.items.filter(i => i.type === "consumable" && n(i.system?.quantity, 1) > 0);
   const equipped = actorPlayStatuses(actor).filter(p=>["armor","shield","focus","charm","gear"].includes(p.type)&&p.equipped||p.type==="focus"&&p.usable);
 
   const heart = actor.system?.pools?.heart ?? {};
   const soul = actor.system?.pools?.soul ?? {};
   const stam = actor.system?.pools?.stam ?? {};
+  const glory = staminaAvailability(actor).glory;
 
   const html = $(`
-    <aside id="hk-token-panel" class="hk-token-panel">
+    <aside id="hk-token-panel" class="hk-token-panel" data-glory-stamina="${glory}">
       <header>
         <img src="${escapeHtml(actor.img)}"/>
         <div>
           <b>${escapeHtml(actor.name)}</b>
           <div class="hk-muted">Сердца ${heart.value}/${HK.effectivePoolMax(actor,"heart")} · Душа ${soul.value}/${HK.effectivePoolMax(actor,"soul")} · Вын. ${stam.value}/${HK.effectivePoolMax(actor,"stam")}</div>
+          ${glory ? `<div class="hk-muted">Выносливость Славы · ${glory}</div>` : ""}
         </div>
       </header>
       ${groupInitiativeVisible?groupButtons(controlled.length):""}
@@ -165,3 +170,9 @@ Hooks.on("createItem", renderPanel);
 Hooks.on("updateItem", renderPanel);
 Hooks.on("deleteItem", renderPanel);
 Hooks.on("canvasReady", renderPanel);
+function refreshGloryDisplay() {
+  const selected = ownedControlledActor();
+  if (selected && $("#hk-token-panel").data("gloryStamina") !== staminaAvailability(selected.actor).glory) renderPanel();
+}
+Hooks.on("updateCombat", refreshGloryDisplay);
+Hooks.on("deleteCombat", refreshGloryDisplay);

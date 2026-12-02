@@ -1,4 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
+import { GLORY_STAMINA_PATH } from "./glory-stamina.js";
+import { resourceWriteConfirmed } from "./resource-plans.js";
 // MP-03: client-side write guards, NOT a server transaction or distributed lock.
 const whole=v=>Number.isSafeInteger(v)&&v>=0;
 export function validDamageMessageId(id){
@@ -7,7 +9,8 @@ export function validDamageMessageId(id){
 }
 export function validateDamageInput(payload={}){
   return validDamageMessageId(payload.messageId)&&whole(payload.amount)&&
-    (payload.defenseCost===undefined||whole(payload.defenseCost));
+    (payload.defenseCost===undefined||whole(payload.defenseCost))&&
+    (payload.defenseGlory===undefined||(whole(payload.defenseGlory)&&payload.defenseGlory<=(payload.defenseCost??0)));
 }
 export function damageAuthority(game,actor,messageId,context=null){
   const user=game?.user,world=game?.world?.id,uuid=actor?.uuid;
@@ -34,10 +37,6 @@ export function sameDamageDefense(a,b){
 }
 export function confirmedDamageWrite(actor,update,messageId){
   if(messageId&&!damageAlreadyApplied(actor,messageId))return false;
-  for(const [path,value]of Object.entries(update)){
-    if(!path.startsWith("system.pools."))continue;
-    const actual=path.split(".").reduce((o,k)=>o?.[k],actor);
-    if(actual!==value)return false;
-  }
-  return true;
+  const resources=Object.fromEntries(Object.entries(update).filter(([path])=>path.startsWith("system.pools.")||path===GLORY_STAMINA_PATH));
+  return resourceWriteConfirmed(actor,resources);
 }

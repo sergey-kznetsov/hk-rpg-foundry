@@ -31,6 +31,9 @@ export async function rollDefenseAction({ actor, attackMessage, attack, request,
   }
   const plan = defenseReactionPreview(actor, attack, request);
   if (!plan.allowed) return { ok: false, reason: plan.reason };
+  const glorySpend = request.glorySpend ?? 0;
+  if (!Number.isSafeInteger(glorySpend) || glorySpend < 0 || glorySpend > plan.cost)
+    return { ok: false, reason: "invalid-glory-stamina" };
   const attackActionId = actionFromMessage(attackMessage)?.id ?? null;
   const started = beginAction({
     kind: "defense",
@@ -48,7 +51,7 @@ export async function rollDefenseAction({ actor, attackMessage, attack, request,
     invested: plan.invested
   };
   const configured = configureAction(action, {
-    costs: { stam: plan.cost },
+    costs: { stam: plan.cost - glorySpend, ...(glorySpend ? { gloryStam: glorySpend } : {}) },
     parameters,
     deferCost: true
   });
@@ -81,7 +84,8 @@ export async function rollDefenseAction({ actor, attackMessage, attack, request,
     ok: true, action, rolls, plan,
     response: {
       attackMessageId: attackMessage.id, actionId: attackActionId, targetUuid: actor.uuid,
-      ...parameters, ...result, cost: plan.cost, defenseActionId: action.id
+      ...parameters, ...result, cost: plan.cost, defenseActionId: action.id,
+      ...(glorySpend ? { glorySpend } : {})
     }
   };
 }
@@ -103,6 +107,9 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     return invalid("stale-attack-or-investment");
   }
   const defenseAction = actionFromMessage(reply);
+  const glorySpend = response.glorySpend ?? 0;
+  if (!Number.isSafeInteger(glorySpend) || glorySpend < 0 || glorySpend > response.cost ||
+      (glorySpend > 0 && !defenseAction)) return invalid("invalid-glory-stamina");
   if (response.defenseActionId != null || reply.getFlag("hk-rpg", "action") != null) {
     if (!defenseAction || defenseAction.id !== response.defenseActionId || defenseAction.kind !== "defense" ||
         defenseAction.status !== "awaiting-resolution" || defenseAction.actorUuid !== actor.uuid ||
@@ -110,7 +117,8 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
         defenseAction.context?.attackMessageId !== attackMessage.id ||
         defenseAction.context.attackActionId !== (attackAction?.id ?? null) ||
         defenseAction.costs?.deferred !== true || defenseAction.costs.committed !== false ||
-        defenseAction.costs.values?.stam !== response.cost) {
+        defenseAction.costs.values?.stam !== response.cost - glorySpend ||
+        (defenseAction.costs.values?.gloryStam ?? 0) !== glorySpend) {
       return invalid("defense-action-mismatch");
     }
     const matches = (snapshot, fields) => fields.every(key => snapshot?.[key] === response[key]);
@@ -120,7 +128,7 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
       return invalid("defense-action-mismatch");
     }
   }
-  const plan = defenseReactionPreview(actor, attack, response);
+  const plan = defenseReactionPreview(actor, attack, { ...response, allowGlory: false });
   if (!plan.allowed || plan.cost !== response.cost || plan.dice !== response.dice ||
       (defenseAction && plan.invested !== response.invested)) return invalid("reaction-no-longer-available");
   const rolls = reply.rolls ?? [];
@@ -135,13 +143,14 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     successes = verified;
   }
   const parried = ["shield", "weapon"].includes(response.method);
+  const payment = { defenseCost: plan.cost, ...(glorySpend ? { defenseGlory: glorySpend } : {}) };
   if (attack.grapple === true) {
-    return { kind: "resolved", reply, response, successes, method: response.method, defenseCost: plan.cost };
+    return { kind: "resolved", reply, response, successes, method: response.method, ...payment };
   }
   if (attack.area === true && attack.fixedDamage === true) {
     return {
       kind: "resolved", reply, response, successes, method: response.method,
-      payload: { ...attack, amount: successes < attack.successes ? attack.amount : 0, defenseCost: plan.cost }
+      payload: { ...attack, amount: successes < attack.successes ? attack.amount : 0, ...payment }
     };
   }
   const calculated = resolvedParryDamage({
@@ -158,7 +167,7 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     payload: {
       ...attack, amount: calculated.amount,
       degradeArmor: calculated.remaining > 0 && attack.degradeArmor,
-      defenseCost: plan.cost
+      ...payment
     }
   };
 }

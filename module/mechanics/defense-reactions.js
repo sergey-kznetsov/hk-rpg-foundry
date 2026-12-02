@@ -5,11 +5,12 @@ import {checkStatDice,effectiveStat,effectiveStatHalf,selectEquippedArmor,sumAct
 import {shieldUsable,shieldParryProfile} from "./equipment.js";
 import {effectiveWeaponStats} from "./weapon-modifications.js";
 import {activeEntanglement} from "./entanglement.js";
+import {staminaAvailability} from "./glory-stamina.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
  const s=actor?.system??{},items=Array.from(actor?.items??[]),owned=actor?.isOwner!==false;
- const current=nat(s.pools?.stam?.value),invest=nat(request.invested);
+ const stamina=staminaAvailability(actor),invest=nat(request.invested);
  const armor=selectEquippedArmor(items),armortax=nat(armor?.system?.defense?.reactionStamTax);
  const loadtax=nat(s.derived?.staminaSurcharge),baseCost=1+armortax+loadtax;
  const status=s.combat?.statuses??{};
@@ -22,6 +23,10 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  if(method==="none")return {...base,allowed:owned,description:"Не защищаться. Мастер применяет оставшийся урон, ПУ и Впитывание."};
  if(!owned)return {...base,reason:"not-owned"};
  if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
+ const glory=request.glorySpend??0;
+ if(!Number.isSafeInteger(glory)||glory<0||glory>stamina.glory||glory>baseCost+invest)
+  return {...base,reason:"invalid-glory-stamina"};
+ const current=request.allowGlory===true?stamina.total:nat(stamina.normal)+glory;
  if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
  const conditions=sumActiveConditionModifier(items,"defenseDiceDelta");
  // checkStatDice() already incorporates encumbrance for Grace/Power.
@@ -69,16 +74,16 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  }
  return {...base,reason:"unknown-method"};
 }
-export function availableDefenseMethods(actor={},attack={}){
+export function availableDefenseMethods(actor={},attack={},{allowGlory=false}={}){
  const options=[{value:"none",label:"Не защищаться"}];
- const dodge=defenseReactionPreview(actor,attack,{method:"dodge",invested:0});
+ const dodge=defenseReactionPreview(actor,attack,{method:"dodge",invested:0,allowGlory});
  if(dodge.allowed)options.push({value:"dodge",label:"Уклонение — Грация",cost:dodge.cost,dice:dodge.dice});
  for(const weapon of Array.from(actor?.items??[]).filter(i=>i.type==="weapon"&&i.system?.equipped===true)){
-  const p=defenseReactionPreview(actor,attack,{method:"weapon",weaponId:weapon.id,invested:0});
+  const p=defenseReactionPreview(actor,attack,{method:"weapon",weaponId:weapon.id,invested:0,allowGlory});
   if(p.allowed)options.push({value:"weapon",weaponId:weapon.id,label:"Парировать оружием: "+weapon.name,cost:p.cost,dice:p.dice});
  }
  for(const shield of Array.from(actor?.items??[]).filter(i=>i.type==="shield"&&shieldUsable(i.system))){
-  const p=defenseReactionPreview(actor,attack,{method:"shield",shieldId:shield.id,invested:0});
+  const p=defenseReactionPreview(actor,attack,{method:"shield",shieldId:shield.id,invested:0,allowGlory});
   if(p.allowed)options.push({value:"shield",shieldId:shield.id,label:"Парировать: "+shield.name,cost:p.cost,dice:p.dice});
  }
  return options;

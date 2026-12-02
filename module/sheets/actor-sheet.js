@@ -22,6 +22,7 @@ import {slingLongShotPath} from "../mechanics/sling-long-shot.js";
 import {openBloomChargeLongShot} from "../ui/spell-long-shot-ui.js";
 import {chooseWeaponFromSourceCatalog} from "../ui/source-weapon-picker.js";
 import {activeEntanglement} from "../mechanics/entanglement.js";
+import {staminaAvailability} from "../mechanics/glory-stamina.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -40,6 +41,7 @@ export class HKBugSheet extends ActorSheet {
     data.system = this.actor.system;
     data.grappleStatus = this.actor.system?.combat?.statuses?.grappled ?? null;
     data.entangleStatus = activeEntanglement(this.actor);
+    data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
     data.canControlMysticFlame = this.actor.isOwner === true;
@@ -215,16 +217,18 @@ export class HKBugSheet extends ActorSheet {
   }
 }
 
-function refreshEntangleSheets(combat) {
+function refreshTimedCombatEffects(combat) {
   for (const sheet of Object.values(ui.windows ?? {})) {
-    if (!(sheet instanceof HKBugSheet) || !sheet.rendered ||
-        sheet.actor.getFlag("hk-rpg", "entangledByBloom")?.combatId !== combat.id) continue;
-    const displayed = Boolean(sheet.element.find(".hk-entangle-status").length);
-    if (displayed !== Boolean(activeEntanglement(sheet.actor))) sheet.render(false);
+    if (!(sheet instanceof HKBugSheet) || !sheet.rendered) continue;
+    const actor = sheet.actor;
+    const entangled = actor.getFlag("hk-rpg", "entangledByBloom")?.combatId === combat.id &&
+      Boolean(sheet.element.find(".hk-entangle-status").length) !== Boolean(activeEntanglement(actor));
+    const glory = sheet.element.find("[data-glory-stamina]").data("gloryStamina");
+    if (entangled || glory !== staminaAvailability(actor).glory) sheet.render(false);
   }
 }
 
 Hooks.on("updateCombat", (combat, changes) => {
-  if (["round", "turn", "started"].some(key => Object.hasOwn(changes, key))) refreshEntangleSheets(combat);
+  if (["round", "turn", "started"].some(key => Object.hasOwn(changes, key))) refreshTimedCombatEffects(combat);
 });
-Hooks.on("deleteCombat", refreshEntangleSheets);
+Hooks.on("deleteCombat", refreshTimedCombatEffects);

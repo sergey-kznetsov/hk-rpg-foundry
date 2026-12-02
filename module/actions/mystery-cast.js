@@ -7,10 +7,10 @@ import { confirmedAttackDebitWrite, planResourceDebit } from "../mechanics/resou
 
 export const isActiveGM = () => game.user?.isGM === true && game.users?.activeGM?.id === game.user.id;
 
-export function prepareBloomCast(item, actor, { contentId, soul, requireCombat = false }) {
+export function prepareBloomCast(item, actor, { contentId, soul, requireCombat = false, allowManualResolution = false }) {
   if (!item || item.parent !== actor || actor?.items?.get?.(item.id) !== item || actor.isOwner !== true ||
       item.getFlag("hk-rpg", "contentId") !== contentId || !isBookBloomSecret(item) ||
-      item.system.manualResolution === true || item.system.prepared !== true ||
+      (!allowManualResolution && item.system.manualResolution === true) || item.system.prepared !== true ||
       !Array.from(actor.items).some(isBookBloomPath)) {
     return { reason: "Нужна изученная и подготовленная Тайна жука с Путём Цветения." };
   }
@@ -35,6 +35,20 @@ export function prepareBloomCast(item, actor, { contentId, soul, requireCombat =
   const debit = planResourceDebit(actor, { soul });
   if (!debit.ok) return { reason: `Для сотворения нужно ${soul} Души.` };
   return { sceneId, grid, tokens, caster, combat, turn, debit };
+}
+
+export function mysteryCharacteristicPool(HK, actor, stat) {
+  return {
+    dice: Math.max(0, Math.floor(HK.checkStatDice(actor, stat) + HK.conditionalTraitModifiers(actor).statDice)),
+    reroll: Boolean(HK.effectiveStatHalf(actor, stat))
+  };
+}
+
+export async function rollMysteryCharacteristic(HK, actor, stat, label, pool = mysteryCharacteristicPool(HK, actor, stat)) {
+  const speaker = ChatMessage.getSpeaker({ actor });
+  const name = HK.statLabels[stat];
+  const { roll, succ } = await HK.rollPool({ dice: pool.dice, speaker, flavor: `${label}: ${name} (${pool.dice}d6)` });
+  return pool.reroll ? HK.rerollOneFailureFromHalf({ roll, speaker, label: name }) : succ;
 }
 
 export function commitMysteryCost(action, actor, { debit, turn }) {

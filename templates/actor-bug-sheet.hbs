@@ -93,11 +93,12 @@
       <div class="row"><label>{{localize "HKRPG.Insight"}}</label><input type="number" name="system.stats.insight.value" value="{{system.stats.insight.value}}"/><label>.5</label><input type="checkbox" name="system.stats.insight.half" {{checked system.stats.insight.half}}/><span class="hk-muted">{{localize "HKRPG.Effective"}}: {{system.effective.stats.insight.value}}</span><button type="button" class="hk-roll" data-stat="insight">{{localize "HKRPG.RollCheck"}}</button></div>
     </div>
 
-    <div class="box">
+    <div class="box" data-glory-stamina="{{gloryStamina}}">
       <h3>{{localize "HKRPG.Pools"}}</h3>
       <div class="row"><label>{{localize "HKRPG.Heart"}}</label><input type="number" name="system.pools.heart.value" value="{{system.pools.heart.value}}"/> / <input type="number" name="system.pools.heart.max" value="{{system.pools.heart.max}}"/><span class="hk-muted">{{localize "HKRPG.EffectiveMax"}}: {{system.effective.pools.heart.max}}</span></div>
       <div class="row"><label>{{localize "HKRPG.Soul"}}</label><input type="number" name="system.pools.soul.value" value="{{system.pools.soul.value}}"/> / <input type="number" name="system.pools.soul.max" value="{{system.pools.soul.max}}"/><span class="hk-muted">{{localize "HKRPG.EffectiveMax"}}: {{system.effective.pools.soul.max}}</span></div>
       <div class="row"><label>{{localize "HKRPG.Stam"}}</label><input type="number" name="system.pools.stam.value" value="{{system.pools.stam.value}}"/> / <input type="number" name="system.pools.stam.max" value="{{system.pools.stam.max}}"/><span class="hk-muted">{{localize "HKRPG.EffectiveMax"}}: {{system.effective.pools.stam.max}}</span></div>
+      {{#if gloryStamina}}<div class="row"><label>Выносливость Славы</label><span>{{gloryStamina}}</span></div>{{/if}}
       <div class="row"><label>{{localize "HKRPG.Satiety"}}</label><input type="number" name="system.pools.satiety.value" value="{{system.pools.satiety.value}}"/> / <input type="number" name="system.pools.satiety.max" value="{{system.pools.satiety.max}}"/></div>
       <div class="row"><label>{{localize "HKRPG.Supplies"}}</label><input type="number" name="system.pools.supplies.value" value="{{system.pools.supplies.value}}"/> / <input type="number" name="system.pools.supplies.max" value="{{system.pools.supplies.max}}"/></div>
       <div class="row"><label>{{localize "HKRPG.Essence"}}</label><input type="number" name="system.pools.essence.value" value="{{system.pools.essence.value}}"/> / <input type="number" name="system.pools.essence.max" value="{{system.pools.essence.max}}"/></div>

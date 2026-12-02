@@ -1,5 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { actionMessageFlag, beginAction, commitActionCost, configureAction, publishAction, resolveAction } from "./action-engine.js";
+import { chooseGloryStamina } from "../ui/glory-stamina-dialog.js";
 
 const pendingChecks = new Set();
 
@@ -39,23 +40,20 @@ export async function rollCheckAction(HK, actor, { statKey, skillKey = null, cur
     const { action } = started;
     const stamina = mode === "active" ? 1 : 0;
     const costs = { stam: stamina };
+    const glory = await chooseGloryStamina(actor, stamina);
+    if (glory === null || (skillKey && (currentCombat()?.id ?? null) !== combatId)) return null;
     const statDice = HK.checkStatDice(actor, statKey);
     const skillDice = skillKey ? HK.effectiveSkill(actor, skillKey) : 0;
     const modifier = HK.conditionalTraitModifiers(actor).statDice;
     const dice = Math.max(0, Math.floor(statDice + skillDice + modifier));
     const reroll = Boolean(HK.effectiveStatHalf(actor, statKey));
     const configured = configureAction(action, {
-      costs, parameters: { statKey, skillKey, mode, statDice, skillDice, modifier, reroll }
+      costs: { stam: stamina - glory, ...(glory ? { gloryStam: glory } : {}) },
+      parameters: { statKey, skillKey, mode, statDice, skillDice, modifier, reroll }
     });
     if (!configured.ok) return ui.notifications.warn("Проверку не удалось подготовить.");
-    if (stamina > 0) {
-      const currentStamina = actor.system?.pools?.stam?.value;
-      if (!Number.isSafeInteger(currentStamina) || currentStamina < stamina) {
-        return ui.notifications.warn("Для действия навыка нужна 1 Выносливость.");
-      }
-    }
     const committed = await commitActionCost(action, {
-      perform: () => stamina > 0 ? HK.spendResources(actor, costs) : true,
+      perform: () => stamina > 0 ? HK.spendResources(actor, costs, { gloryStamina: glory }) : true,
       confirm: spent => spent === true
     });
     if (!committed.ok) return ui.notifications.warn("Проверьте запасы жука. Стоимость действия навыка не подтверждена.");
@@ -63,7 +61,7 @@ export async function rollCheckAction(HK, actor, { statKey, skillKey = null, cur
 
     const name = HK.statLabels[statKey];
     const label = skillKey ? name + " + " + HK.skillLabels[skillKey] : name;
-    const title = mode === "active" ? "Действие навыка · 1 Выносливость" :
+    const title = mode === "active" ? "Действие навыка · 1 Выносливость" + (glory ? " Славы" : "") :
       mode === "passive" ? "Пассивная проверка навыка" : "Проверка";
     const speaker = ChatMessage.getSpeaker({ actor });
     const { roll, succ, message } = await HK.rollPool({ dice, speaker, flavor: `${title}: ${label} (${dice}d6)` });

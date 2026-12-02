@@ -10,7 +10,7 @@ export function planDamageConsequence(actor, { beforePool, requestedPool, amount
   const damage = damageAfterVulnerability(reduced.finalDamage, resistance);
   if (damage === null) return { ok: false, reason: "invalid-damage" };
   const plan = previewDamagePools(actor, {
-    damage, defenseCost: beforePool.defenseCost, requestedPool
+    damage, defenseCost: beforePool.defenseCost, defenseGlory: beforePool.defenseGlory, requestedPool
   });
   if (!plan.allowed || !sameDamagePoolSnapshot(beforePool, plan)) {
     return { ok: false, reason: plan.reason ?? "stale-pool-snapshot" };
@@ -30,7 +30,7 @@ export async function publishDamageReceipts({ attackMessage, defenseReply, actor
       outcome: "damage-applied",
       details: {
         targetName: actor.name, damage, pool: plan.pool, previous: plan.previous, next: plan.next,
-        defenseCost: plan.defenseCost, armorWear
+        defenseCost: plan.defenseCost, defenseGlory: plan.defenseGlory, armorWear
       }
     });
     if (!receipt.ok) failures.push({ card: "attack", reason: receipt.reason });
@@ -40,7 +40,7 @@ export async function publishDamageReceipts({ attackMessage, defenseReply, actor
       targetUuid: actor.uuid,
       outcome: "defense-applied",
       settleDeferredCost: true,
-      details: { attackMessageId, staminaSpent: plan.defenseCost }
+      details: { attackMessageId, staminaSpent: plan.defenseCost, glorySpent: plan.defenseGlory }
     });
     if (!receipt.ok) failures.push({ card: "defense", reason: receipt.reason });
   }
