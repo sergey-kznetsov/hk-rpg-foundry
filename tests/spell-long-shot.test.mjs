@@ -221,7 +221,10 @@ test("book-verified spell limitations: cast costs/rolls/status are strictly GM m
 test("existing usable spell/GM manual guards are unchanged; new control is source gated",()=>{
  const hk=read("module/hk.js"),sheet=read("module/sheets/actor-sheet.js");
  const tpl=read("templates/actor-bug-sheet.hbs");
- assert(hk.includes('if (item.system?.manualResolution === true) return ui.notifications.warn'));
+ const manual=hk.indexOf('if (item.system?.manualResolution === true) {');
+ const warning=hk.indexOf('return ui.notifications.warn("HKRPG: эта техника разрешается Мастером вручную; ресурсы не списаны.");',manual);
+ const spend=hk.indexOf('if(!await HK.spendResources(actor,{soul:soulCost,stam:stamCost}))',manual);
+ assert(manual>=0&&warning>manual&&spend>warning);
  assert(sheet.includes("isSourceBloomCharge(this.actor,i)&&!!slingLongShotPath(this.actor)"));
  assert(sheet.includes('html.find(".hk-preview-spell-long-shot")'));
  assert(tpl.includes('class="hk-preview-spell-long-shot"'));

@@ -1,7 +1,7 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "Фарлум — накопительное обновление 0.4.106; адаптация API Foundry 13/14. Живая приёмка V14 ещё не завершена.",
+  "description": "Фарлум — накопительное обновление 0.4.106, адаптация API Foundry 13/14; проверка в живой V14 ещё не завершена.",
   "version": "0.4.106",
   "compatibility": {
     "minimum": 13,

@@ -153,7 +153,8 @@ test("integration performs read-only preflight, one Actor update and no blind He
  assert.match(source,/const beforePool=previewDamagePools\(targetActor,\{damage:0,defenseCost,defenseGlory:payload\.defenseGlory,requestedPool\}\)/);
  const consequences=readFileSync(new URL("../module/actions/damage-action.js",import.meta.url),"utf8");
  assert.match(consequences,/sameDamagePoolSnapshot\(beforePool, plan\)/);
- assert.match(source,/const update=\{\.\.\.plan\.updates\}/);
+ assert.match(source,/const update=\{\.\.\.plan\.updates,\.\.\.\(artDefense\?\.updates\?\?\{\}\)\};/);
+ assert(source.includes('updateResourceFields(targetActor,update)'));
  assert.match(source,/pendingActorDamage\.add\(lock\)/);
  assert.match(source,/finally\{pendingActorDamage\.delete\(lock\);\}/);
  assert.match(source,/if\(payload\.messageId\)update\[/);

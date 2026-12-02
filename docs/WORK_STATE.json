@@ -34,7 +34,13 @@
       "docs/CHATGPT_HANDOFF.md",
       "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
       "README.md",
-      "docs/FOUNDRY_14_RELEASE_2026-12-02.md"
+      "docs/FOUNDRY_14_RELEASE_2026-12-02.md",
+      "tests/approved-description-restore.test.mjs",
+      "tests/world-readiness.test.mjs",
+      "tests/damage-pools.test.mjs",
+      "tests/path-advancement.test.mjs",
+      "tests/sling-long-shot.test.mjs",
+      "tests/spell-long-shot.test.mjs"
     ],
     "checks": {
       "gitPublication": "VERIFY_AFTER_COMMIT",
@@ -52,7 +58,7 @@
       },
       "foundry": "NOT_RUN",
       "zip": "PENDING_CONTROLLED_BUILD",
-      "githubActions": "OWNER_AUTHORIZED_SINGLE_RELEASE_PENDING"
+      "githubActions": "CORRECTIVE_RELEASE_PENDING"
     }
   },
   "repository": {
@@ -98,13 +104,20 @@
     "lastValidatedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782",
     "previousPublicVersion": "0.4.105",
     "previousPublicZip": "dist/hk-rpg-0.4.105.zip",
-    "publicationStatus": "PENDING_CONTROLLED_BUILD",
+    "publicationStatus": "PENDING_CORRECTIVE_BUILD",
     "foundryCompatibility": {
       "minimum": 13,
       "verified": 13,
       "maximum": 14,
       "targetBuild": "14.371",
       "liveStatus": "NOT_RUN"
+    },
+    "firstControlledAttempt": {
+      "runId": 46873836065,
+      "sourceCommit": "9dd906b721eec3f477f9281bfaf03e90aaadc8cf",
+      "nodePassed": 1172,
+      "nodeFailed": 9,
+      "status": "FAILED_STALE_REGRESSION_ASSERTIONS"
     }
   },
   "lastAcceptance": {

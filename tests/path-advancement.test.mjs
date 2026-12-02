@@ -178,11 +178,20 @@ test("initial Mystic Path wizard records pending first Secret, without inventing
 test("GM-only source UI has explicit milestone, double-confirmation, single Path write and no dice changes",()=>{
  const ui=raw("module/ui/path-advancement-ui.js"),sheet=raw("module/sheets/actor-sheet.js");
  const tpl=raw("templates/actor-bug-sheet.hbs"),effects=raw("module/mechanics/effects.js");
- assert(ui.includes("game.user?.isGM===true"));
+ const milestone=raw("module/ui/milestone-ui.js");
+ assert(ui.includes("return withProgressionLock(actor,async allowed=>{"));
+ assert(milestone.includes('actor?.isOwner===true&&actor.system?.kind==="character"&&game.user?.isGM===true&&game.users?.activeGM?.id===game.user.id'));
+ assert(milestone.includes("fn(()=>progressionGM(actor)&&game.user.id===id)"));
  assert(ui.includes("Dialog.prompt("));
  assert(ui.includes("Dialog.confirm("));
  assert(ui.includes("defaultYes:false"));
- assert(ui.includes("await path.update(current.update)"));
+ assert(ui.includes("if(!ok||!allowed()||!owned(actor,path))return null;"));
+ assert(ui.includes("await path.update(structuredClone(live.update));"));
+ assert(ui.indexOf("const reserve=planMilestonePathClaim(actor,path,mode);")>=0);
+ assert(ui.indexOf("commitProgression(actor,reserve,allowed)")<ui.indexOf("await path.update("));
+ assert(ui.includes("const saved=actor.items.get(path.id);"));
+ assert(ui.includes("if(ledger.managed&&!await finish(actor,saved,allowed))return null;"));
+ assert.equal((ui.match(/await path\.update\(/g)||[]).length,1);
  assert(!ui.includes("actor.update("));
  assert(!ui.includes("new Roll("));
  assert(sheet.includes(".hk-preview-path-rank"));

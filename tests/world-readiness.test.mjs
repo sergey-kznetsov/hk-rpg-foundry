@@ -22,19 +22,19 @@ const fixture=()=>{
  const all=[...targets.targets.entries()].map(([key,t],i)=>make(key,t,"item-"+i));
  return {items:all,actors:[]};
 };
-test("all 459 Item targets and 281 approved icons get a write-free source preflight",()=>{
+test("all 557 Item targets and 281 approved icons get a write-free source preflight",()=>{
  const world=fixture(),before=JSON.stringify(world);
  const report=inspectWorldReadiness(registry,seeds,world,{templates});
  assert.equal(report.dryRun,true);assert.equal(report.writeOperations,0);
  assert.equal(report.foundryE2EVerified,false);
- assert.equal(report.source.itemCards,459);
+ assert.equal(report.source.itemCards,557);
  assert.equal(report.source.approvedIcons,281);
  assert.deepEqual(report.source.sourceErrors,[]);
- assert.equal(report.world.libraryItems,459);
+ assert.equal(report.world.libraryItems,557);
  assert.equal(report.world.actors,0);
- assert.equal(report.world.provenManagedItems,459);
- assert.equal(report.migration.descriptions.inspected,459);
- assert.equal(report.migration.descriptions.planned,459);
+ assert.equal(report.world.provenManagedItems,557);
+ assert.equal(report.migration.descriptions.inspected,557);
+ assert.equal(report.migration.descriptions.planned,557);
  assert.equal(report.migration.icons.planned,0);
  assert.equal(report.migration.blockers.length,0);
  assert.equal(report.requiresWorldBackupBeforeApply,true);
@@ -101,7 +101,7 @@ test("GM-only API performs fetches and snapshot reads but no settings or documen
  try{
   const r=await previewWorldReadiness();
   assert.equal(r.dryRun,true);assert.equal(r.writeOperations,0);assert.equal(reads,2);
-  assert.equal(r.source.itemCards,459);assert.equal(updates,0);assert.equal(settings,0);
+  assert.equal(r.source.itemCards,557);assert.equal(updates,0);assert.equal(settings,0);
   globalThis.game.user={id:"player",isGM:false};
   globalThis.fetch=async()=>{throw Error("unauthorized fetch");};
   assert.equal((await previewWorldReadiness()).skipped,"not-active-gm");
@@ -135,7 +135,7 @@ test("shareable world readiness summary contains only counts and fixed reason la
  assert.equal(summary.dryRun,true);
  assert.equal(summary.writeOperations,0);
  assert.equal(summary.foundryE2EVerified,false);
- assert.equal(summary.source.itemCards,459);
+ assert.equal(summary.source.itemCards,557);
  assert.equal(summary.source.approvedIcons,281);
  assert.equal(summary.source.reviewReasons["hunger-unprinted"],10);
  assert.equal(summary.source.reviewReasons["rarity-unprinted"],4);
