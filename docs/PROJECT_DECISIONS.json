@@ -59,7 +59,25 @@
     "publicVersion": "0.4.105",
     "lastLocalCandidate": "0.4.106",
     "localAcceptanceReport": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
-    "document": "docs/WORK_ACCELERATED_BUILD_2026-12-02.md"
+    "document": "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+    "executionClarification": {
+      "date": "2026-12-02",
+      "ownerApproved": true,
+      "status": "ACTIVE",
+      "priority": "ADAPT_INTEGRATE_VERIFY_BEFORE_NEW_IMPLEMENTATION",
+      "donorAsImplementationSource": true,
+      "doNotUseDonorOnlyAsArchitectureReference": true,
+      "newCodeOnlyForProvenGapsOrIntegration": true,
+      "preferCommonExecutorsAndDeclarativeParameters": true,
+      "wholeFamilyCoverage": true,
+      "specializedHandlersOnlyForRealExceptions": true,
+      "parallelIndependentSubsystemsWhereAvailable": true,
+      "batchRegressionChecks": true,
+      "oneConciseReportPerFunctionalBlock": true,
+      "doNotStopAtPaymentDescriptionOrSingleCard": true,
+      "maintainExistingRuleLicenseCompatibilityAndAcceptanceConstraints": true,
+      "firstPackage": "D: общий исполнитель Искусств/Тайн/эффектов, групповой охват 49 Искусств, 54 Тайн и амулетов; затем Черты/Пути, параллельно независимые блоки; не заявлять готовность непокрытых элементов."
+    }
   },
   "donorMechanicsStrategy20261202": {
     "ownerApproved": true,
