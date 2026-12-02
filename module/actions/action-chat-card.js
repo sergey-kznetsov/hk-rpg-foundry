@@ -72,7 +72,7 @@ function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
   const receipts = action.resolutions.filter(row =>
-    ["damage-applied", "grapple-applied", "healing-applied", "entangle-applied", "charge-applied"].includes(row?.outcome));
+    ["damage-applied", "grapple-applied", "escape-applied", "healing-applied", "entangle-applied", "charge-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
@@ -84,6 +84,8 @@ function showConsequenceReceipts(root, action) {
     let text;
     if (outcome === "grapple-applied" && typeof details.caught === "boolean") {
       text = [`${name}: ${details.caught ? "цель схвачена" : "цель защитилась"}`];
+    } else if (outcome === "escape-applied" && typeof details.escaped === "boolean") {
+      text = [`${name}: ${details.escaped ? "захват снят" : "захват сохраняется"}`];
     } else if (outcome === "entangle-applied" && typeof details.caught === "boolean") {
       text = [`${name}: ${details.caught ? "запутан в лозах" : "сопротивление успешно"}, успехов: ${details.successes}`];
     } else if (outcome === "charge-applied") {
@@ -129,7 +131,8 @@ export function bindActionChatCard(message, html, handlers = {}) {
       control.hidden = true;
       continue;
     }
-    if ((areaOutcomeForAction(action.kind) || action.kind === "grapple") && action.status === "applied") {
+    if (action.status === "applied" && (areaOutcomeForAction(action.kind) || action.kind === "grapple" ||
+        control.dataset.hkAction === "escape-resolve")) {
       control.hidden = true;
       continue;
     }

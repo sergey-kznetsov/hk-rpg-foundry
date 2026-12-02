@@ -2,7 +2,8 @@
 /* Safe Foundry-document mutations for explicitly confirmed grapples.
  * No global Foundry references at module evaluation time, to allow tests. */
 import {grappleStatus,escapeCheck,opposedEscapeResult,holderResistanceDice} from "./grapple.js";
-import {planResourceDebit,resourceWriteConfirmed} from "./resource-plans.js";
+import {commitResourcePlan,planResourceDebit,resourceWriteConfirmed} from "./resource-plans.js";
+import {staminaAvailability} from "./glory-stamina.js";
 const NS="hk-rpg";
 const idOk=id=>typeof id==="string"&&/^[A-Za-z0-9_-]+$/.test(id);
 function current(actor){return actor?.system?.combat?.statuses?.grappled??null;}
@@ -44,20 +45,17 @@ export function previewEscape(actor,{stat="pow",extraStamina=0}={}){
   if(!status)return {valid:false,reason:"not-grappled"};
   const integer=Number(extraStamina);
   if(!Number.isInteger(integer)||integer<0)return {valid:false,reason:"invalid-extra-stamina"};
-  const st=Number(actor.system?.pools?.stam?.value??0);
+  const st=staminaAvailability(actor).total;
   const check=escapeCheck({stat,statDice:0,extraStamina,required:status.escapeRequired});
   if(!check.valid)return check;
-  if(st<check.cost)return {...check,valid:false,reason:"not-enough-stamina"};
+  if(st===null||st<check.cost)return {...check,valid:false,reason:"not-enough-stamina"};
   return {...check,status};
 }
-export async function spendEscapeStamina(actor,preview){
-  if(!preview?.valid||!current(actor)||current(actor)?.attackMessageId!==preview.status.attackMessageId)
+export async function spendEscapeStamina(actor,preview,{glorySpend=0}={}){
+  if(!preview?.valid||JSON.stringify(current(actor))!==JSON.stringify(preview.status))
     return {ok:false,reason:"grapple-changed"};
-  const available=Number(actor.system?.pools?.stam?.value??0);
-  if(!Number.isFinite(available)||available<preview.cost)
-    return {ok:false,reason:"not-enough-stamina"};
-  await actor.update({"system.pools.stam.value":available-preview.cost});
-  return {ok:true,spent:preview.cost};
+  const plan=planResourceDebit(actor,{stam:preview.cost},{gloryStamina:glorySpend});
+  return plan.ok?commitResourcePlan(actor,plan):plan;
 }
 export async function finishEscape(actor,{status,successes}={}){
   const active=current(actor);
@@ -67,7 +65,8 @@ export async function finishEscape(actor,{status,successes}={}){
   if(!check.valid)return {ok:false,reason:check.reason};
   if(check.opposed)return {ok:true,escaped:null,opposed:true,successes:check.successes};
   if(check.escaped){
-    await actor.update({"system.combat.statuses.grappled":null});
+    const updated=await actor.update({"system.combat.statuses.grappled":null});
+    if(current(updated?.uuid===actor.uuid?updated:actor))return {ok:false,reason:"write-unconfirmed"};
     return {ok:true,escaped:true,opposed:false,successes:check.successes};
   }
   return {ok:true,escaped:false,opposed:false,successes:check.successes};
@@ -96,20 +95,28 @@ export async function resolveOpposedEscape({target,attemptMessageId,attempt,
   if(!result.valid)return {ok:false,reason:result.reason};
   const patch={["flags.hk-rpg.resolvedEscapeAttempts."+attemptMessageId]:true};
   if(result.escaped===true)patch["system.combat.statuses.grappled"]=null;
-  await target.update(patch);
+  const updated=await target.update(patch);
+  const saved=updated?.uuid===target.uuid?updated:target;
+  if(saved.getFlag(NS,"resolvedEscapeAttempts")?.[attemptMessageId]!==true||
+    (result.escaped===true&&current(saved)))return {ok:false,reason:"write-unconfirmed"};
   return {ok:true,...result};
 }
 export function prepareHolderResistance(actor,{powDice=0,naturalWeaponBonus=0,
   appendageBonus=0,investedStamina=0}={}){
-  const availableStamina=Number(actor?.system?.pools?.stam?.value??0);
+  const availableStamina=staminaAvailability(actor).total??0;
   return holderResistanceDice({powDice,naturalWeaponBonus,appendageBonus,
     investedStamina,availableStamina});
 }
-export async function spendHolderResistance(actor,preview){
+export async function spendHolderResistance(actor,preview,{glorySpend=0,attemptMessageId=null}={}){
   if(!actor||!preview?.valid)return {ok:false,reason:"invalid-resistance"};
-  const currentStamina=Number(actor.system?.pools?.stam?.value);
-  if(!Number.isFinite(currentStamina)||currentStamina<preview.cost)
-    return {ok:false,reason:"not-enough-stamina"};
-  if(preview.cost)await actor.update({"system.pools.stam.value":currentStamina-preview.cost});
-  return {ok:true,spent:preview.cost};
+  const plan=planResourceDebit(actor,{stam:preview.cost},{gloryStamina:glorySpend});
+  if(!plan.ok||attemptMessageId===null)return plan.ok?commitResourcePlan(actor,plan):plan;
+  if(!idOk(attemptMessageId)||actor.getFlag(NS,"paidGrappleResistance")?.[attemptMessageId])
+    return {ok:false,reason:"resistance-already-paid"};
+  const updates={...plan.updates,["flags.hk-rpg.paidGrappleResistance."+attemptMessageId]:{
+    cost:preview.cost,glorySpend
+  }};
+  const updated=await actor.update(updates);
+  const saved=updated?.uuid===actor.uuid?updated:actor;
+  return resourceWriteConfirmed(saved,updates)?{ok:true}:{ok:false,reason:"write-unconfirmed"};
 }

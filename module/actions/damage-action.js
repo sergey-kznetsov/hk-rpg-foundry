@@ -1,5 +1,5 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-import { recordActionResolution } from "./action-engine.js";
+import { actionFromMessage, recordActionResolution } from "./action-engine.js";
 import { resolveDamage } from "../mechanics/combat.js";
 import { previewDamagePools, sameDamagePoolSnapshot } from "../mechanics/damage-pools.js";
 import { damageAfterVulnerability } from "../mechanics/damage-resistances.js";
@@ -24,7 +24,7 @@ export function planDamageConsequence(actor, { beforePool, requestedPool, amount
 // Only called after the target's resource and damage stamp readback.
 export async function publishDamageReceipts({ attackMessage, defenseReply, actor, attackMessageId, damage, plan, armorWear }) {
   const failures = [];
-  if (attackMessage) {
+  if (attackMessage && actionFromMessage(attackMessage)?.kind !== "escape") {
     const receipt = await recordActionResolution(attackMessage, {
       targetUuid: actor.uuid,
       outcome: "damage-applied",
