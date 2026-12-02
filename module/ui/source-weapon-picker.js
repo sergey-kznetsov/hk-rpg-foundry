@@ -1,7 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // Select actual, source-verified weapon rather than creating a blank "Оружие".
 // Adding gear is a manual GM award/purchase, NOT a purchase automation.
-import {verifiedWizardSourceItems} from "../mechanics/character-wizard-source-catalog.js";
+import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
 import {effectiveWeaponStats} from "../mechanics/weapon-modifications.js";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export function verifiedWeaponPickerCatalog(items=[]){
@@ -23,18 +23,13 @@ export async function chooseWeaponFromSourceCatalog(actor){
  if(!game.user?.isGM||(game.users?.activeGM&&game.users.activeGM.id!==game.user.id)||
   !actor?.isOwner||actor.type!=="bug")return ui.notifications.warn(
    "Выдачу оружия из каталога подтверждает активный Мастер.");
- let registry,items,rules;
+ let source;
  try{
-  const fetched=await Promise.all(["content-registry.json","items-core.json","rules-core.json"]
-   .map(file=>fetch("systems/hk-rpg/data/"+file,{cache:"no-cache"})));
-  if(fetched.some(r=>!r.ok))throw Error("source-not-loaded");
-  [registry,items,rules]=await Promise.all(fetched.map(r=>r.json()));
+  source=await loadDocumentedSourceItems({types:new Set(["weapon"])});
  }catch(error){
   ui.notifications.error("Каталог исходников недоступен. Никаких предметов не добавлено.");
   return null;
  }
- const source=verifiedWizardSourceItems({registry,books:[
-  {seed:"items-core",data:items},{seed:"rules-core",data:rules}],worldItems:[]});
  const weapons=verifiedWeaponPickerCatalog(source);
  if(!weapons.length)return ui.notifications.warn("В подтверждённом каталоге нет оружия.");
  let picked=null;

@@ -21,6 +21,7 @@ import {isSourceBloomCharge} from "../mechanics/spell-long-shot.js";
 import {slingLongShotPath} from "../mechanics/sling-long-shot.js";
 import {openBloomChargeLongShot} from "../ui/spell-long-shot-ui.js";
 import {chooseWeaponFromSourceCatalog} from "../ui/source-weapon-picker.js";
+import {openSourceCatalog} from "../ui/source-catalog.js";
 import {activeEntanglement} from "../mechanics/entanglement.js";
 import {staminaAvailability} from "../mechanics/glory-stamina.js";
 
@@ -106,6 +107,10 @@ export class HKBugSheet extends ActorSheet {
     });
 
     html.find(".hk-open-character-wizard").on("click", () => game.hk?.openCharacterWizard?.());
+    html.find(".hk-open-source-catalog").on("click", async () => {
+      await openSourceCatalog(this.actor);
+      this.render(false);
+    });
     html.find(".hk-choose-source-weapon").on("click",async()=>{
       await chooseWeaponFromSourceCatalog(this.actor);
       this.render(false);

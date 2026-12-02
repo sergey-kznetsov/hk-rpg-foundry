@@ -2,7 +2,7 @@
 // MP-06: first safe, guided creator; no changes before final confirmation.
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData} from "../mechanics/character-wizard-draft.js";
 import {wizardPathSummary,wizardBlockedTraitReason} from "../mechanics/character-wizard-trait-choices.js";
-import {verifiedWizardSourceItems} from "../mechanics/character-wizard-source-catalog.js";
+import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
 import {allowedStarterItem,wizardStartPolicy} from "../mechanics/wizard-start-policy.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const steps=[
@@ -187,14 +187,7 @@ export async function openCharacterWizard(HK){
  // preferred only if its provenance is complete and unambiguous.
  let documentedItems;
  try{
-  const paths=["content-registry.json","items-core.json","rules-core.json"];
-  const responses=await Promise.all(paths.map(file=>
-   fetch("systems/hk-rpg/data/"+file,{cache:"no-cache"})));
-  if(responses.some(response=>!response.ok))throw Error("source file unavailable");
-  const [registry,items,rules]=await Promise.all(responses.map(response=>response.json()));
-  documentedItems=verifiedWizardSourceItems({registry,books:[
-   {seed:"items-core",data:items},{seed:"rules-core",data:rules}
-  ],worldItems:Array.from(game.items??[])});
+  documentedItems=await loadDocumentedSourceItems({worldItems:Array.from(game.items??[])});
  }catch(error){
   console.error("HKRPG | wizard source verification failed",error);
   ui.notifications.error("HKRPG: нельзя проверить исходники каталога. Создание жука недоступно.");

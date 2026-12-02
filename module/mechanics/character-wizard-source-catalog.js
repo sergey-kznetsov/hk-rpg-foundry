@@ -7,7 +7,7 @@ const states=new Set(["PARTIAL","DATA_READY","VERIFIED","DONE"]);
 const text=value=>typeof value==="string"?value.trim():"";
 const entries=value=>value&&typeof value==="object"&&!Array.isArray(value)?Object.entries(value):[];
 
-export function verifiedWizardSourceItems({registry,books,worldItems=[]}={}){
+export function verifiedWizardSourceItems({registry,books,worldItems=[],types=kinds}={}){
  if(!Array.isArray(registry?.records)||!Array.isArray(books)||books.length!==2)
   throw Error("HKRPG wizard: source registry and both seed books required");
  const records=new Map();
@@ -33,7 +33,7 @@ export function verifiedWizardSourceItems({registry,books,worldItems=[]}={}){
    if(!Array.isArray(list))continue;
    for(const entry of list){
     const type=entry?.type??group,name=text(entry?.name);
-    if(!kinds.has(type)||!name||!entry.system||typeof entry.system!=="object"||
+    if(!types.has(type)||!name||!entry.system||typeof entry.system!=="object"||
        Array.isArray(entry.system)||!text(entry.system.description))continue;
     const source=entry.system.source??entry.source??data.source;
     const key=type+":"+source+":"+name,record=records.get(key);
@@ -52,4 +52,14 @@ export function verifiedWizardSourceItems({registry,books,worldItems=[]}={}){
   }
  }
  return result;
+}
+
+export async function loadDocumentedSourceItems({worldItems=[],types}={}){
+ const responses=await Promise.all(["content-registry.json","items-core.json","rules-core.json"]
+  .map(file=>fetch("systems/hk-rpg/data/"+file,{cache:"no-cache"})));
+ if(responses.some(response=>!response.ok))throw Error("HKRPG: source file unavailable");
+ const [registry,items,rules]=await Promise.all(responses.map(response=>response.json()));
+ return verifiedWizardSourceItems({registry,books:[
+  {seed:"items-core",data:items},{seed:"rules-core",data:rules}
+ ],worldItems,types});
 }
