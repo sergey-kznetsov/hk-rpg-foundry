@@ -1,5 +1,6 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { activeGloryStamina, GLORY_STAMINA_PATH, planGloryStaminaSpend } from "./glory-stamina.js";
+import { CRITICAL_STATE_PATH, deathAtZeroStamina } from "./damage-pools.js";
 // MP-03: pure resource plans and verified same-document writes.
 // Local serialization only; never claim server atomicity or replay safety.
 const whole=v=>Number.isSafeInteger(v)&&v>=0;
@@ -19,7 +20,11 @@ export function planResourceDebit(actor,costs={}, {gloryStamina=0}={}){
     if(!whole(value))return blocked("invalid-resource");
     if(value<normalCost)return blocked("insufficient-"+key);
     before[key]=value;
-    if(key==="stam")Object.assign(updates,planAttackDebitWrite(value,normalCost));
+    if(key==="stam"){
+      Object.assign(updates,planAttackDebitWrite(value,normalCost));
+      if(normalCost>0&&deathAtZeroStamina(actor.getFlag?.("hk-rpg","criticalState")?.mode,value-normalCost))
+        updates[CRITICAL_STATE_PATH]={mode:"dead"};
+    }
     else updates["system.pools."+key+".value"]=value-normalCost;
   }
   if(gloryStamina===0)return {ok:true,reason:null,before,updates};

@@ -25,6 +25,8 @@ import {openSourceCatalog} from "../ui/source-catalog.js";
 import {activeEntanglement} from "../mechanics/entanglement.js";
 import {staminaAvailability} from "../mechanics/glory-stamina.js";
 import {imbalanceState} from "../mechanics/turn-stamina.js";
+import {criticalStateLabel} from "../mechanics/damage-pools.js";
+import {canChooseCriticalState} from "../actions/critical-state-action.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -46,6 +48,8 @@ export class HKBugSheet extends ActorSheet {
     data.pendingGroundDash = Boolean(this.actor.getFlag("hk-rpg", "pendingGroundDash"));
     data.imbalance = imbalanceState(this.actor).value;
     data.paidImbalanceRemoval = Boolean(this.actor.getFlag("hk-rpg", "paidImbalanceRemoval"));
+    data.criticalLabel = criticalStateLabel(this.actor);
+    data.canChooseCriticalState = canChooseCriticalState(this.actor);
     data.gloryStamina = staminaAvailability(this.actor).glory;
     data.pendingWeaponUpgrade = this.actor.getFlag("hk-rpg","weaponUpgradePending") ?? null;
     data.isActiveGM = game.user?.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);
@@ -93,6 +97,7 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-ground-dash").on("click", async () => game.hk?.useGroundDash?.(this.actor));
     html.find(".hk-set-imbalance").on("click", async () => game.hk?.setImbalance?.(this.actor));
     html.find(".hk-remove-imbalance").on("click", async () => game.hk?.removeImbalance?.(this.actor));
+    html.find(".hk-choose-critical").on("click", async () => game.hk?.chooseCriticalState?.(this.actor));
     html.find(".hk-escape-entangle").on("click", async () => {
       await game.hk?.escapeEntangle?.(this.actor);
       this.render(false);
@@ -236,7 +241,9 @@ function refreshTimedCombatEffects(combat) {
     const entangled = actor.getFlag("hk-rpg", "entangledByBloom")?.combatId === combat.id &&
       Boolean(sheet.element.find(".hk-entangle-status").length) !== Boolean(activeEntanglement(actor));
     const glory = sheet.element.find("[data-glory-stamina]").data("gloryStamina");
-    if (entangled || glory !== staminaAvailability(actor).glory) sheet.render(false);
+    const critical = game.user?.isGM && game.users?.activeGM?.id === game.user.id &&
+      Boolean(sheet.element.find(".hk-choose-critical").length) !== canChooseCriticalState(actor);
+    if (entangled || critical || glory !== staminaAvailability(actor).glory) sheet.render(false);
   }
 }
 

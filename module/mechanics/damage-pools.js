@@ -7,8 +7,14 @@ import { GLORY_STAMINA_PATH, planGloryStaminaSpend } from "./glory-stamina.js";
 const whole = value => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 const blocked = reason => ({allowed:false,reason,updates:null});
 const itemContentId = item => item?.flags?.["hk-rpg"]?.contentId ?? null;
+export const CRITICAL_STATE_PATH = "flags.hk-rpg.criticalState";
+
+export function deathAtZeroStamina(managed, stamina) {
+ return stamina===0&&["death-door","unconscious"].includes(managed);
+}
 
 export function criticalDamageState(actor) {
+ const managed=actor?.getFlag?.("hk-rpg","criticalState")?.mode;
  const items=Array.from(actor?.items??[]).filter(item=>item?.type==="condition");
  const doors=items.filter(item=>itemContentId(item)==="condition-0010"||item.name==="Врата Смерти");
  if(doors.length>1)return {allowed:false,reason:"duplicate-deaths-door"};
@@ -17,11 +23,26 @@ export function criticalDamageState(actor) {
  if(doors.length===1&&(!whole(doors[0].system?.stacks?.value)||doors[0].system.stacks.value>1))
   return {allowed:false,reason:"invalid-deaths-door-stacks"};
  const statuses=actor?.system?.combat?.statuses??{};
- const deathsDoor=statuses.deathsDoor===true||statuses.deathDoor===true||
+ const deathsDoor=managed==="death-door"||statuses.deathsDoor===true||statuses.deathDoor===true||
   (doors.length===1&&doors[0].system.stacks.value===1);
- const unconscious=statuses.unconscious===true||
+ const unconscious=managed==="unconscious"||statuses.unconscious===true||
   items.some(item=>item.name==="Без сознания"||item.name==="Потеря сознания");
- return {allowed:true,reason:null,deathsDoor,unconscious,active:deathsDoor||unconscious};
+ return {allowed:true,reason:null,deathsDoor,unconscious,active:deathsDoor||unconscious,
+  ...(managed?{managed,dead:managed==="dead"||deathAtZeroStamina(managed,actor.system?.pools?.stam?.value)}:{})};
+}
+
+export function canActIndependently(actor) {
+ const state=criticalDamageState(actor);
+ const mode=actor?.getFlag?.("hk-rpg","criticalState")?.mode;
+ return mode!=="dead"&&mode!=="unconscious"&&!state.unconscious&&!state.dead;
+}
+
+export function criticalStateLabel(actor) {
+ const state=criticalDamageState(actor);
+ if(state.dead)return "Жук погиб";
+ if(state.unconscious)return "Без сознания";
+ if(state.deathsDoor)return "У Врат Смерти";
+ return actor?.system?.pools?.heart?.value===0?"Сердца на нуле":null;
 }
 
 // Called AFTER any parry, dodge, damage reduction, Shell and Absorption.
@@ -38,6 +59,7 @@ export function previewDamagePools(actor,{damage=0,defenseCost=0,defenseGlory=0,
  if(!whole(heart)||!whole(stam)||!whole(soul))return blocked("invalid-pool-state");
  const critical=criticalDamageState(actor);
  if(!critical.allowed)return blocked(critical.reason);
+ if(critical.dead)return blocked("target-dead");
  if(critical.active&&heart!==0)return blocked("critical-status-with-hearts");
  if(critical.unconscious&&defenseCost>0)return blocked("unconscious-cannot-defend");
  const paidFromNormal=defenseCost-defenseGlory;
@@ -58,14 +80,16 @@ export function previewDamagePools(actor,{damage=0,defenseCost=0,defenseGlory=0,
  if(pool==="stam"||paidFromNormal>0)updates["system.pools.stam.value"]=after.stam;
  if(pool==="soul")updates["system.pools.soul.value"]=after.soul;
  if(glory)updates[GLORY_STAMINA_PATH]=glory.after;
+ if(deathAtZeroStamina(critical.managed,after.stam))updates[CRITICAL_STATE_PATH]={mode:"dead"};
  return {allowed:true,reason:null,pool,damage,defenseCost,
   ...(glory?{defenseGlory,gloryBefore:glory.before}:{}),
+  ...(critical.managed?{managedCritical:critical.managed}:{}),
   critical:critical.active,deathsDoor:critical.deathsDoor,unconscious:critical.unconscious,
   previous:before[pool],next:after[pool],before,after,updates};
 }
 export function sameDamagePoolSnapshot(a,b){
  return Boolean(a?.allowed&&b?.allowed&&a.pool===b.pool&&
-  a.critical===b.critical&&a.deathsDoor===b.deathsDoor&&a.unconscious===b.unconscious&&
+  a.critical===b.critical&&a.deathsDoor===b.deathsDoor&&a.unconscious===b.unconscious&&a.managedCritical===b.managedCritical&&
   a.defenseCost===b.defenseCost&&a.defenseGlory===b.defenseGlory&&
   JSON.stringify(a.gloryBefore)===JSON.stringify(b.gloryBefore)&&a.before.heart===b.before.heart&&
   a.before.stam===b.before.stam&&a.before.soul===b.before.soul);

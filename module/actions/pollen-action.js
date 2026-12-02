@@ -146,7 +146,7 @@ export async function applyHealingPollen(message, locks) {
         const max = effectivePoolMax(target, "heart");
         const critical = criticalDamageState(target);
         if (!Number.isSafeInteger(current) || !Number.isSafeInteger(max) ||
-            current < 1 || max < 1 || !critical.allowed || critical.active) {
+            current < 1 || max < 1 || !critical.allowed || critical.active || critical.dead) {
           ui.notifications.warn(target.name + ": Мастер разрешает лечение в этом состоянии вручную.");
           continue;
         }

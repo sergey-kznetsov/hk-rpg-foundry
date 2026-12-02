@@ -8,6 +8,15 @@
     </div>
   </header>
 
+  {{#if criticalLabel}}
+  <section class="box">
+    <h3>{{criticalLabel}}</h3>
+    {{#if isActiveGM}}{{#if canChooseCriticalState}}
+    <button type="button" class="hk-choose-critical">Подтвердить состояние</button>
+    {{/if}}{{/if}}
+  </section>
+  {{/if}}
+
   {{#if grappleStatus}}
   <section class="box hk-grapple-status">
     <h3>Состояние: Схвачен</h3>

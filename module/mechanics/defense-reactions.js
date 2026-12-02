@@ -6,6 +6,7 @@ import {shieldUsable,shieldParryProfile} from "./equipment.js";
 import {effectiveWeaponStats} from "./weapon-modifications.js";
 import {activeEntanglement} from "./entanglement.js";
 import {staminaAvailability} from "./glory-stamina.js";
+import {canActIndependently} from "./damage-pools.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
@@ -22,6 +23,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
   gmMustConfirm:true};
  if(method==="none")return {...base,allowed:owned,description:"Не защищаться. Мастер применяет оставшийся урон, ПУ и Впитывание."};
  if(!owned)return {...base,reason:"not-owned"};
+ if(!canActIndependently(actor))return {...base,reason:"actor-cannot-defend"};
  if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
  const glory=request.glorySpend??0;
  if(!Number.isSafeInteger(glory)||glory<0||glory>stamina.glory||glory>baseCost+invest)

@@ -7,6 +7,8 @@
 // configuration, consumption, resolution, and chat follow-ups seen in the MIT-
 // licensed dnd5e 5.3.3 Activities, without importing D&D rules or data models.
 
+import { canActIndependently } from "../mechanics/damage-pools.js";
+
 export const ACTION_SCHEMA_VERSION = 1;
 const AREA_OUTCOMES = {
   "area-attack": "damage-applied",
@@ -69,6 +71,7 @@ export function beginAction({ kind, actor, item = null, user = null, target = {}
   const gmItem = kind === "area-attack" && !actor && item?.uuid && item.isOwner === true &&
     game?.user?.isGM === true && game.users?.activeGM?.id === game.user.id;
   if (!gmItem && (!actor?.uuid || actor.isOwner !== true)) return fail("actor-unavailable");
+  if (actor && !canActIndependently(actor)) return fail("actor-cannot-act");
   if (item?.actor?.uuid && item.actor.uuid !== actor?.uuid) return fail("item-actor-mismatch");
   if (item && item.isOwner === false) return fail("item-unavailable");
 

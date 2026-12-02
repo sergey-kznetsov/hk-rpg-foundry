@@ -6,7 +6,7 @@
 // module/hk.js
 import { effectiveMeta, effectivePoolMax, effectiveSkill, effectiveStat, effectiveStatHalf, checkStatDice, selectEquippedArmor, damageAfterAbsorption, conditionalTraitModifiers, sumActiveConditionModifier } from "./mechanics/effects.js";
 import { attackDice, attackDamage, resolvedParryDamage, defenseProfile, rerollIndices } from "./mechanics/combat.js";
-import {previewDamagePools} from "./mechanics/damage-pools.js";
+import {canActIndependently,criticalDamageState,CRITICAL_STATE_PATH,previewDamagePools} from "./mechanics/damage-pools.js";
 import {planResourceDebit,planPoolReconciliation,resourcePlanCurrent,commitResourcePlan,resourceWriteConfirmed,resourceWriteBusy,validRestResources,confirmedAttackDebitWrite} from "./mechanics/resource-plans.js";
 import {staminaAvailability} from "./mechanics/glory-stamina.js";
 import {chooseGloryStamina} from "./ui/glory-stamina-dialog.js";
@@ -58,6 +58,7 @@ import {castEntangle,ENTANGLE_ID,escapeEntangle,resolveEntangle} from "./actions
 import {castCharge,resolveCharge} from "./actions/charge-action.js";
 import {useGroundDash} from "./actions/ground-dash-action.js";
 import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
+import {chooseCriticalState} from "./actions/critical-state-action.js";
 import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {actionMessageFlag,actionFromMessage,beginAction,configureAction,commitActionCost,resolveAction,publishAction,recordActionResolution} from "./actions/action-engine.js";
@@ -395,13 +396,14 @@ export const HK = {
       " Сопротивление "+resistance.resistanceDice+"d6 (совпавший вид урона).":"";
     const vulnerabilityNote=vulnerabilityExtra>0?
       " Уязвимость +"+vulnerabilityExtra+" невпитываемого урона.":"";
-    const criticalNote=plan.critical&&plan.next===0?
-      " По правилам жук у Врат Смерти/без сознания погибает при 0 Выносливости; статус подтверждает Мастер.":
-      plan.pool==="heart"&&plan.next===0&&dealtDamage>0?
-      " Сердца достигли 0: решение о Вратах Смерти, потере сознания или смерти принимает Мастер.":"";
+    const needsCriticalChoice=plan.pool==="heart"&&plan.next===0&&dealtDamage>0;
+    const criticalNote=plan.updates[CRITICAL_STATE_PATH]?.mode==="dead"?" Жук погиб.":
+      plan.critical&&plan.next===0?" При 0 Выносливости жук погибает. Старый статус сверяет Мастер.":
+      needsCriticalChoice?" Сердца достигли 0. Мастер подтверждает состояние жука.":"";
     try{await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${dealtDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); ${poolLabel}: ${plan.previous} → ${plan.next}.${resistanceNote}${vulnerabilityNote}${criticalNote}</p></div>`
+      ...(needsCriticalChoice?{flags:{"hk-rpg":{criticalTargetUuid:targetActor.uuid}}}:{}),
+      content: `<div class="hk-chat-card"><h3>HKRPG: урон применён</h3><p><b>${esc(targetActor.name)}</b> получает <b>${dealtDamage}</b> урона от <b>${esc(sourceName)}</b>.</p><p class="hk-muted">Сырой урон: ${rawDamage}; после ПУ: ${afterDR}; ПУ: ${targetDR}; впитано: ${absorbSucc}; поглощено: ${absorbed} (показатель ${absorption}); ${poolLabel}: ${plan.previous} → ${plan.next}.${resistanceNote}${vulnerabilityNote}${criticalNote}</p>${needsCriticalChoice?'<button type="button" class="hk-chat-critical-state">Мастер: решить состояние жука</button>':""}</div>`
     });}catch(error){console.error("HKRPG | damage chat failed after saved Actor debit",error);}
 
     return { target: targetActor, rawDamage, afterDR, targetDR, absorbSucc, absorption,
@@ -1407,6 +1409,7 @@ export const HK = {
 
   async rest(actor, { long = false, sleepActions = null } = {}) {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    if(criticalDamageState(actor).dead)return ui.notifications.warn("Жук погиб. Отдых ему недоступен.");
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Продолжительный отдых разрешите вручную или заполните варианты черт.");
     const lock=acquireResourceWrite(actor);
     if(!lock)return ui.notifications.warn("HKRPG: другая операция с запасами уже выполняется.");
@@ -1422,6 +1425,8 @@ export const HK = {
     if(long&&!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: Голод изменился во время выбора сна; отдых не применён.");
     const pools=actor.system.pools??{};
     if(!actor.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
+    const critical=criticalDamageState(actor);
+    if(critical.dead)return ui.notifications.warn("Жук погиб. Отдых ему недоступен.");
     const input={long,sleepActions,satiety:pools.satiety?.value,hunger:HK.effectiveMeta(actor,"hunger"),minimum:restFoodMinimum(actor.items),physiology:physiologyTraits(actor.items,actor.system),
       heart:pools.heart?.value,heartMax:HK.effectivePoolMax(actor,"heart"),soul:pools.soul?.value,soulMax:HK.effectivePoolMax(actor,"soul"),mystic:sensoryMysticTraits(actor.items,actor.system),body:bodyTraits(actor.items,actor.system)};
     if(!validRestResources(input))return ui.notifications.warn("HKRPG: некорректные запасы или число действий Сна; отдых не выполнен.");
@@ -1431,6 +1436,8 @@ export const HK = {
     if(p.satiety!==n(pools.satiety?.value))updates["system.pools.satiety.value"]=p.satiety;
     if(p.heart!==n(pools.heart?.value))updates["system.pools.heart.value"]=p.heart;
     if(p.soul!==n(pools.soul?.value))updates["system.pools.soul.value"]=p.soul;
+    if(actor.getFlag("hk-rpg","deathDoorSinceRest"))updates["flags.hk-rpg.deathDoorSinceRest"]=false;
+    if(critical.managed&&p.heart>0)updates[CRITICAL_STATE_PATH]=null;
     try{
       if(Object.keys(updates).length)await actor.update(updates);
       if(!resourceWriteConfirmed(actor,updates))throw Error("rest write not confirmed");
@@ -1518,6 +1525,7 @@ export const HK = {
 
   async useTechnique(item, actor = item?.actor) {
     if (!item || !["art", "spell"].includes(item.type) || !actor) return ui.notifications.warn("Нужно Искусство или Тайна на листе жука.");
+    if(!canActIndependently(actor))return ui.notifications.warn("Жук не может применять техники в этом состоянии.");
     if (!isStandaloneTechnique(item)) return ui.notifications.warn("HKRPG: это способность Пути или НИПа, а не самостоятельная техника.");
     if(item.getFlag?.("hk-rpg","contentId")===POLLEN_ID)return castHealingPollen(item,actor,actionResourceLocks);
     if(item.getFlag?.("hk-rpg","contentId")===ENTANGLE_ID)return castEntangle(HK,item,actor,actionResourceLocks);
@@ -1638,6 +1646,19 @@ function bindDamageButtons(message,html){
        finally{button.disabled=false;}
      });
    }
+   for(const button of root?.querySelectorAll(".hk-chat-critical-state")??[]){
+     button.hidden=!game.user?.isGM||game.users?.activeGM?.id!==game.user.id;
+     if(button.hidden||boundDamageButtons.has(button))continue;
+     boundDamageButtons.add(button);
+     button.addEventListener("click",async ev=>{
+       ev.preventDefault();button.disabled=true;
+       try{
+         const uuid=message.getFlag("hk-rpg","criticalTargetUuid");
+         const actor=typeof uuid==="string"?await actorFromUuid(uuid):null;
+         if(actor)await chooseCriticalState(actor,actionResourceLocks);
+       }finally{button.disabled=false;}
+     });
+   }
    for(const button of root?.querySelectorAll(".hk-chat-apply-grapple")??[]){
      if(boundDamageButtons.has(button))continue;
      boundDamageButtons.add(button);
@@ -1735,6 +1756,7 @@ function exposeHKApi() {
     useGroundDash: (actor, token) => useGroundDash(actor,token,actionResourceLocks),
     removeImbalance: actor => removeImbalance(actor,actionResourceLocks),
     setImbalance: actor => setImbalance(actor,actionResourceLocks),
+    chooseCriticalState: actor => chooseCriticalState(actor,actionResourceLocks),
     escapeGrapple: actor => HK.escapeGrapple(actor),
     escapeEntangle: actor => escapeEntangle(HK,actor,actionResourceLocks),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),
