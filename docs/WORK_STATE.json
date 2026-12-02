@@ -1,42 +1,55 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 5,
+    "sequence": 6,
     "date": "2026-12-02",
-    "baseCommit": "41c1c9b8c2809d23a27520fff47c7904ed841117",
-    "scope": "B_G_MILESTONE_START_PROGRESSION",
-    "summary": "Плавная прогрессия с простым стартом, вехи, числовые Малые Продвижения, Умения, Мастерство, кредит Ранга Пути, стартовая техника и лимит подготовки.",
+    "baseCommit": "1f582811d47eac00c9838057c736a0e290dfd0a7",
+    "scope": "B_D_F_G_MYSTIC_CATALOG_AND_COMMON_ARTS",
+    "summary": "51 новая Тайна, 13 общих Искусств; 54 Тайны семи школ, 15 самостоятельных Искусств, выдача за мистический Ранг с каноническим каталогом и восстановлением.",
     "changedPaths": [
-      "module/mechanics/milestone-progression.js",
-      "tests/milestone-progression.test.mjs",
-      "module/ui/milestone-ui.js",
-      "module/mechanics/path-advancement.js",
-      "module/ui/path-advancement-ui.js",
-      "module/mechanics/effects.js",
-      "module/documents/actor.js",
-      "module/mechanics/technique-kind.js",
-      "module/mechanics/character-wizard-draft.js",
-      "module/ui/character-wizard.js",
+      "data/rules-core.json",
+      "data/content-registry.json",
+      "docs/ASSET_GAPS.json",
+      "module/mechanics/mystic-secret-catalog.js",
+      "module/mechanics/mystic-secret-awards.js",
+      "module/ui/mystic-secret-awards-ui.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "tests/technique-preparation.test.mjs",
-      "module/documents/item.js",
-      "module/hk.js",
-      "docs/MILESTONE_PROGRESSION_2026-12-02.md",
+      "module/ui/character-wizard.js",
+      "tests/mystic-secret-awards.test.mjs",
+      "tests/trait-runtime-technique-kinds.test.mjs",
+      "tests/body-traits.test.mjs",
+      "tests/senses-mystic-traits.test.mjs",
+      "tests/weapon-modifications.test.mjs",
+      "tests/movement-defense-traits.test.mjs",
+      "tests/source-food-focus.test.mjs",
+      "tests/source-potions-alcohol.test.mjs",
+      "tests/importer-readiness.test.mjs",
+      "scripts/check_project_contract.mjs",
+      "tests/project-governance.test.mjs",
+      "tests/all-mystic-schools.test.mjs",
+      "docs/MYSTIC_CATALOG_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
-      "docs/INSTALL_AND_PLAY.md",
       "docs/IMPLEMENTATION_STATUS.md",
+      "docs/INSTALL_AND_PLAY.md",
       "docs/WORK_STATE.json"
     ],
     "checks": {
       "gitPublication": "VERIFY_AFTER_COMMIT",
       "localSuite": "NOT_RUN",
-      "nodeFocused": {
-        "command": "node --experimental-default-type=module --test tests/milestone-progression.test.mjs tests/technique-preparation.test.mjs",
-        "version": "22.16.0",
-        "passed": 14,
+      "nodeFocused": "NOT_RUN",
+      "focusedJavaScript": {
+        "engine": "V8 connector sandbox with synchronous test/assert/fs adapter; exact Git file contents",
+        "testedCodeCommit": "52477e5cb9cc434b6d5ec3d856f45b77f7a290bf",
+        "passed": 27,
         "failed": 0,
-        "scope": "две модели и их тесты; не runtime"
+        "tests": [
+          "tests/all-mystic-schools.test.mjs",
+          "tests/mystic-secret-awards.test.mjs",
+          "ASSET_GAPS reconciliation"
+        ],
+        "scope": "pure plans, source metadata, registry schema/seed coverage, static UI anchors; not Node or Foundry",
+        "blobVerification": "docs/MYSTIC_CATALOG_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -111,9 +124,9 @@
   },
   "content": {
     "registry": "data/content-registry.json",
-    "records": 657,
+    "records": 721,
     "dataReady": 41,
-    "partial": 458,
+    "partial": 522,
     "indexOnly": 158,
     "done": 0,
     "approvedActiveIcons": 281,
@@ -148,11 +161,13 @@
       "status": "PARTIAL",
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
-        "docs/MILESTONE_PROGRESSION_2026-12-02.md"
+        "docs/MILESTONE_PROGRESSION_2026-12-02.md",
+        "docs/MYSTIC_CATALOG_2026-12-02.md"
       ],
       "pending": [
-        "live QA вех, старта, подготовки, восстановления награды; все Черты/Голод и варианты конструктора, школы Тайн, Искусства и рецепты; аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов",
-        "новый Путь, особые Малые Продвижения, Мастерства, изучение техники вместо Ранга Умения, Фокусировка Искусства и Отдых"
+        "живой QA простого старта, вех, Рангов и подготовки; все Черты/варианты Голода; специализированные Искусства оружия и рецепты",
+        "новый Путь, особые Малые Продвижения, Мастерства, изучение техники вместо Ранга Умения, Фокусировка Искусства и Отдых",
+        "аудит сочетаний стартовой экипировки и черт без новых неподтверждённых лимитов"
       ]
     },
     {
@@ -177,9 +192,11 @@
       "status": "PARTIAL",
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
-        "docs/DONOR_USAGE_2026-12-02.md"
+        "docs/DONOR_USAGE_2026-12-02.md",
+        "docs/MYSTIC_CATALOG_2026-12-02.md"
       ],
       "pending": [
+        "54 карточки Тайн и 15 самостоятельных Искусств: полное разрешение затрат, бросков, целей, сложности, длительности и исключений; новые 64 manualResolution",
         "полная подготовка и применение Искусств",
         "все школы Тайн: цели, стоимость, сопротивление, области, длительность и последствия",
         "пакетная привязка однотипных эффектов и отдельные исключения"
@@ -204,9 +221,11 @@
       "evidence": [
         "docs/DONOR_USAGE_2026-12-02.md",
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
-        "data/content-registry.json"
+        "data/content-registry.json",
+        "docs/MYSTIC_CATALOG_2026-12-02.md"
       ],
       "pending": [
+        "64 новых PARTIAL, проверить поля и локаторы, оставшиеся специализированные Искусства, ритуалы и рецепты; графика 64 добавлена в ASSET_GAPS, новые изображения отложены",
         "проверить 458 PARTIAL и 158 INDEX_ONLY по источникам, не массово менять статусы",
         "НИПы, бестиарий, журналы и кампании по разрешённым источникам",
         "дальнейший аудит паков Rose и допустимых материалов WishToon без перепубликации"
@@ -220,7 +239,8 @@
         "docs/INSTALL_AND_PLAY.md",
         "docs/TURN_SPEED_2026-12-02.md",
         "docs/STANDARD_OD_2026-12-02.md",
-        "docs/MILESTONE_PROGRESSION_2026-12-02.md"
+        "docs/MILESTONE_PROGRESSION_2026-12-02.md",
+        "docs/MYSTIC_CATALOG_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -243,15 +263,16 @@
   ],
   "next": {
     "primaryBlock": "B",
-    "scenario": "Расширить библиотеку самостоятельных Искусств и Тайн, выбор нового Пути/особых наград, закрыть оставшиеся варианты конструктора без выдуманного Голода. Приёмка MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD в отдельном мире.",
+    "scenario": "Перенести специализированные Искусства оружия с. 51–56; расширить выбор нового Пути/особых наград и освоение техники вместо Ранга Умения. Параллельно D — общий механизм подготовки/сотворения, отдельная живая приёмка MYSTIC_CATALOG, MILESTONE_PROGRESSION, TURN_SPEED и STANDARD_OD.",
     "entryFiles": [
+      "data/rules-core.json",
+      "module/mechanics/mystic-secret-awards.js",
       "module/mechanics/milestone-progression.js",
       "module/ui/milestone-ui.js",
-      "module/mechanics/character-wizard-draft.js",
-      "module/mechanics/mystic-secret-awards.js",
+      "module/ui/path-advancement-ui.js",
       "module/mechanics/path-minor-advancements.js"
     ],
-    "acceptance": "Проверенный простой старт без лишних наград, последовательная прокачка, все источниковые варианты и GM+игрок.",
+    "acceptance": "Простой старт без лишних наград, расширенные источниковые варианты, выдача и восстановление без повторов, отдельные живые сценарии GM+игрок.",
     "parallelBlocks": [
       "A",
       "C",
@@ -293,7 +314,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; focused 12 и 11 тестов не заменяют полный набор."
+      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; 27 V8-проверок каталога и прежние локальные focused не заменяют полный Node-набор."
     }
   ],
   "uncommittedArtifacts": [],

@@ -38,8 +38,9 @@ const embeddedSpell=(src,p,id="embedded-1")=>{
  const obj=buildBloomSpellItem(src,p);
  return {...obj,id,_id:id};
 };
-test("three independently learnable Bloom Secrets match exact book and registry identifiers",()=>{
- assert.equal(rules.spell.length,10);
+const bloomIds=[...spec.map(x=>x[0]),...["Амрита","Дар цветения","Дружочек-Бутончик","Спокойствие","Симбиотическое семя"].map(name=>registry.find(r=>r.type==="spell"&&r.name===name).id)];
+test("published Bloom IDs remain stable and all eight Secrets are available",()=>{
+ assert.equal(rules.spell.length,61);
  assert.deepEqual(spec.map(([id,name,range])=>[id,spell(id).name,spell(id).system.range]),spec);
  for(const [id,name]of spec){
   const item=spell(id);
@@ -48,28 +49,28 @@ test("three independently learnable Bloom Secrets match exact book and registry 
   assert.match(item.system.sourceLocator,/57–58, 67/);
   assert.equal(registry.find(x=>x.id===id).state,"PARTIAL");
  }
- assert.equal(catalog.filter(isBookBloomSecret).length,3);
+ assert.equal(catalog.filter(isBookBloomSecret).length,8);
  assert.equal(catalog.filter(s=>s.system.techniqueKind==="pathAbility").length,5);
  assert.equal(catalog.filter(s=>s.system.techniqueKind==="npcAbility").length,2);
 });
 test("all seeded pathAbilities and NPC-only spells are rejected despite nominal rank 1",()=>{
- for(const item of catalog.filter(x=>!spec.some(([id])=>x.flags["hk-rpg"].contentId===id))){
+ for(const item of catalog.filter(x=>!isStandaloneTechnique(x))){
   assert.equal(isBookBloomSecret(item),false,item.name);
  }
 });
-test("Bloom rank 1 from the character wizard has exactly three source-book choices",()=>{
+test("Bloom rank 1 from the character wizard has eight source-book choices",()=>{
  const p=path(),a=actor(p),before=JSON.stringify({p,a});
  const preview=previewBloomSecretAward(a,p,catalog);
  assert.equal(preview.allowed,true);
  assert.equal(preview.pending,1);
- assert.deepEqual(preview.options.map(x=>x.value),spec.map(x=>x[0]));
+ assert.deepEqual(preview.options.map(x=>x.value),bloomIds);
  assert.equal(JSON.stringify({p,a}),before);
 });
 test("ranks 1-3 can learn only outstanding, never more grants than ranks",()=>{
  for(const rank of [1,2,3]){
   const p=path("Цветение",rank,rank),a=actor(p);
   assert.equal(bloomSecretState(p).valid,true);
-  assert.equal(previewBloomSecretAward(a,p,catalog).options.length,3);
+  assert.equal(previewBloomSecretAward(a,p,catalog).options.length,8);
  }
  const p=path("Цветение",2,3);
  assert.equal(bloomSecretState(p).valid,false);
@@ -110,7 +111,7 @@ test("player cannot learn source spell twice even when prior copy has no provena
   id:"custom",type:"spell",name:"Запутывание",system:{prepared:false},flags:{}
  }]);
  const options=previewBloomSecretAward(a,p,catalog).options;
- assert.deepEqual(options.map(x=>x.value),["spell-0001","spell-0003"]);
+ assert.deepEqual(options.map(x=>x.value),bloomIds.filter(id=>id!=="spell-0002"));
  assert.equal(planBloomSecretAward(a,p,catalog,"spell-0002").allowed,false);
 });
 test("only exact catalog choice is permitted and original Actor/World Item are unchanged",()=>{
@@ -178,7 +179,7 @@ test("interrupted second write recovers one stamped embedded Secret without crea
  assert.equal(previewBloomSecretAward(a,p,catalog).allowed,true);
  assert.equal(previewBloomSecretAward(a,p,catalog).pending,1);
  assert.deepEqual(previewBloomSecretAward(a,p,catalog).options.map(x=>x.value),
-  ["spell-0001","spell-0003"]);
+  bloomIds.filter(id=>id!=="spell-0002"));
 });
 test("multiple interrupted grants or foreign-path stamped spells never auto-finalize",()=>{
  const p=path("Цветение",3,3),a=actor(p);
@@ -235,11 +236,12 @@ test("only embedded character Paths can award; NPCs and detached Path Items are 
 test("UI uses active GM double confirmation, one create, then stamped Path completion",()=>{
  const ui=read("module/ui/mystic-secret-awards-ui.js"),sheet=read("module/sheets/actor-sheet.js");
  const hbs=read("templates/actor-bug-sheet.hbs");
- assert(ui.includes("game.user?.isGM===true"));
+ assert(ui.includes("withProgressionLock(actor"));
+ assert(read("module/ui/milestone-ui.js").includes("game.user?.isGM===true"));
  assert(ui.includes("actor.createEmbeddedDocuments(\"Item\",[copy])"));
- assert(ui.includes("await path.update(plan.update)"));
- assert(ui.includes("const busy=new Set()"));
- assert(ui.includes("previewBloomSecretRecovery(actor,path)"));
+ assert(ui.includes("await path.update(structuredClone(plan.update))"));
+ assert(read("module/ui/milestone-ui.js").includes("const busy=new Set()"));
+ assert(ui.includes("previewMysticSecretRecovery(actor,path)"));
  assert(ui.includes("defaultYes:false"));
  assert(!ui.includes("actor.update("));
  assert(!ui.includes("new Roll("));

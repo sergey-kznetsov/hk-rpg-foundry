@@ -125,9 +125,9 @@ for(const doc of [bootstrap,instructions,agents]){
 }
 assert.deepEqual(
  [registry.records.length,...["DATA_READY","PARTIAL","INDEX_ONLY","DONE"].map(x=>registry.records.filter(r=>r.state===x).length)],
- [c.gameplayMechanics.currentContentRegistry.records,c.gameplayMechanics.currentContentRegistry.dataReady,
- c.gameplayMechanics.currentContentRegistry.partial,c.gameplayMechanics.currentContentRegistry.indexOnly,
- c.gameplayMechanics.currentContentRegistry.done],
+ [json("docs/WORK_STATE.json").content.records,json("docs/WORK_STATE.json").content.dataReady,
+ json("docs/WORK_STATE.json").content.partial,json("docs/WORK_STATE.json").content.indexOnly,
+ json("docs/WORK_STATE.json").content.done],
  "contract statistics stale; update state together with source changes"
 );
 assert.equal(c.visualStyle.baselineApprovedCount,41);

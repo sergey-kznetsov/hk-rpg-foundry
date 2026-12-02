@@ -9,7 +9,7 @@ const seeds=read("data/rules-core.json").items.trait,idx=read("data/trait-source
 const item=(name,id,selection={})=>{const row=seeds.find(x=>x.name===name);assert(row,"unknown seed "+name);return {id,name,type:"trait",system:{...row.system,traitSelection:selection}};};
 const actor=items=>({items,system:{kind:"bug",stats:{shell:{value:3,half:0}},pools:{soul:{value:1,max:3}}}});
 test("ten source-backed PARTIAL traits retain unique IDs, book pages and no unapproved images",()=>{
- assert.equal(seeds.length,131);assert.equal(idx.existing,131);assert.equal(idx.missing,0);assert.equal(reg.records.length,657);
+ assert.equal(seeds.length,131);assert.equal(idx.existing,131);assert.equal(idx.missing,0);assert.equal(reg.records.length,721);
  for(let n=83;n<=92;n++){
   const id="trait-"+String(n).padStart(4,"0"),src="trait-src-"+String(n).padStart(3,"0");
   const e=idx.entries.find(x=>x.indexId===src),r=reg.records.find(x=>x.id===id),s=seeds.find(x=>x.name===e?.name);

@@ -174,7 +174,7 @@ function stepBody(draft,templates,items,step,search,blockedTraits=[]){
    '<label>Как выглядит жук?<textarea class="hk-wz-field" data-field="appearance" rows="4">'+esc(draft.appearance)+'</textarea></label>'+
    '<label>История персонажа<textarea class="hk-wz-field" data-field="history" rows="4">'+esc(draft.history)+'</textarea></label>'+
    '<h3>Одна стартовая техника (с. 47)</h3><p>Известная техника остаётся неподготовленной; остальные приобретаются в игре. Мистический ранг отдельно даёт выбор Тайны своего Пути. Если каталог неполон, выберите позже с Мастером.</p>'+
-   '<select class="hk-wz-field" data-field="startingTechnique"><option value="">Выбрать позже с Мастером</option>'+starterTechniqueChoices(items,items.find(i=>i.id===draft.path)).map(i=>'<option value="'+esc(i.id)+'"'+(draft.startingTechnique===i.id?' selected':'')+'>'+esc(i.name)+'</option>').join("")+'</select>';
+   '<select class="hk-wz-field" data-field="startingTechnique"><option value="">Выбрать позже с Мастером</option>'+starterTechniqueChoices(items,items.find(i=>i.id===draft.path)).map(i=>'<option value="'+esc(i.id)+'"'+(draft.startingTechnique===i.id?' selected':'')+'>'+esc(i.name+(i.system?.manualResolution?" (решает Мастер)":""))+'</option>').join("")+'</select>';
  }
  return '<h3>'+esc(draft.name||"Безымянный жук")+'</h3>'+
   '<p>Размер: '+esc(templates[draft.size]?.label??"не выбран")+

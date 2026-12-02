@@ -1,119 +1,56 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
-// RUS v1.8 pp. 47, 57-58, 67: GM chooses a real Bloom Secret.
-// First write creates a stamped embedded Spell, second acknowledges the grant.
-// If the second write fails, an explicit recovery action finalizes the first.
-import {previewBloomSecretAward,previewBloomSecretRecovery,
- planBloomSecretAward,planBloomSecretCompletion,buildBloomSpellItem}
- from "../mechanics/mystic-secret-awards.js";
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const activeGM=()=>game.user?.isGM===true&&
- (!game.users?.activeGM||game.users.activeGM.id===game.user.id);
-const busy=new Set();
-const owns=(actor,path)=>activeGM()&&actor?.isOwner===true&&
- path?.parent?.uuid===actor?.uuid;
-
-async function finishGrant(actor,path,spell){
- if(!owns(actor,path))return null;
- const plan=planBloomSecretCompletion(actor,path,spell);
- if(!plan.allowed){
-  ui.notifications.error("Тайна уже создана, но оформление требует проверки Мастера: "+plan.reason+
-   ". Не создавайте вторую копию.");
-  return null;
- }
- try{
-  await path.update(plan.update);
-  ui.notifications.info("Тайна «"+spell.name+"» изучена. Ожидающих Тайн: "+(plan.pending-1)+
-   ". Подготовка в Ячейке Техники выполняется отдельно.");
-  actor.sheet?.render(false);
-  return plan;
- }catch(err){
-  console.error("HKRPG | Bloom Secret confirmation failed",err);
-  ui.notifications.error("Тайна создана, но запись Пути не завершена. "+
-   "Повторно откройте выдачу и выберите «Завершить оформление». Вторую копию не создавайте.");
-  return null;
- }
+// Seven schools, canonical bundled source library. KEEP resumable two-document
+// grant and share the progression lock with the milestone/Path UI.
+import {previewMysticSecretAward,previewMysticSecretRecovery,planMysticSecretAward,
+ planMysticSecretCompletion,buildMysticSpellItem} from "../mechanics/mystic-secret-awards.js";
+import {loadDocumentedSourceItems} from "../mechanics/character-wizard-source-catalog.js";
+import {withProgressionLock} from "./milestone-ui.js";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const owned=(actor,path)=>path?.parent?.uuid===actor.uuid&&actor.items?.get?.(path.id)===path;
+const sources=()=>loadDocumentedSourceItems({types:new Set(["spell"])});
+async function finishGrant(actor,path,item,allowed){
+ if(!allowed()||!owned(actor,path))return null;
+ const liveItem=actor.items.get(item?.id),plan=planMysticSecretCompletion(actor,path,liveItem);
+ if(!plan.allowed)return ui.notifications.warn("Тайна уже создана, но оформление требует проверки: "+plan.reason+". Не создавайте вторую копию.");
+ const expected=plan.update["flags.hk-rpg.pathAdvancement"];
+ await path.update(structuredClone(plan.update));
+ if(JSON.stringify(actor.items.get(path.id)?.flags?.["hk-rpg"]?.pathAdvancement)!==JSON.stringify(expected))
+  return ui.notifications.warn("Выдача не подтверждена. Откройте тот же Путь для восстановления.");
+ ui.notifications.info("Изучена Тайна «"+liveItem.name+"». Ожидающих: "+(plan.pending-1)+". Подготовка отдельно.");
+ actor.sheet?.render(false);return plan;
 }
-export async function openBloomSecretAward(actor,path){
- if(!owns(actor,path)){
-  ui.notifications.warn("Выдавать Тайны может только активный Мастер для вложенного Пути персонажа.");
-  return null;
- }
- const key=actor.uuid+"/"+path.id;
- if(busy.has(key))return null;
- busy.add(key);
- try{
-  const sources=Array.from(game.items??[]);
-  const preview=previewBloomSecretAward(actor,path,sources);
-  if(preview.reason==="incomplete-grant-recover-first"){
-   const recovery=previewBloomSecretRecovery(actor,path);
-   if(!recovery.allowed){
-    ui.notifications.error("Не удалось восстановить выдачу: "+recovery.reason);
-    return null;
-   }
-   const confirmed=await Dialog.confirm({
-    title:"Завершить ранее созданную Тайну",
-    content:'<p>Тайна «'+esc(recovery.recoveryItem.name)+
-     '» уже находится у жука. Требуется только отметить её в истории Пути '+esc(path.name)+
-     ', не создавая новую копию.</p>',
-    defaultYes:false
-   });
-   if(!confirmed||!owns(actor,path))return null;
-   const again=previewBloomSecretRecovery(actor,path);
-   if(!again.allowed||again.recoveryItem?.id!==recovery.recoveryItem.id||
-    JSON.stringify(again.recoveryPlan.update)!==JSON.stringify(recovery.recoveryPlan.update)){
-    ui.notifications.warn("Данные выдачи изменились. Повторите подтверждение.");
-    return null;
-   }
-   return finishGrant(actor,path,again.recoveryItem);
+export async function openMysticSecretAward(actor,path){
+ return withProgressionLock(actor,async allowed=>{
+  if(!owned(actor,path))return null;
+  // Recovery must work even when the source library is temporarily unavailable.
+  const recovery=previewMysticSecretRecovery(actor,path);
+  if(recovery.allowed){
+   const yes=await Dialog.confirm({title:"Завершить ранее созданную Тайну",content:"<p>«"+esc(recovery.recoveryItem.name)+"» уже находится у жука. Записать её в историю Пути без создания копии?</p>",defaultYes:false});
+   if(!yes||!allowed()||!owned(actor,path))return null;
+   const again=previewMysticSecretRecovery(actor,path);
+   if(!again.allowed||again.recoveryItem?.id!==recovery.recoveryItem.id||JSON.stringify(again.recoveryPlan.update)!==JSON.stringify(recovery.recoveryPlan.update))return ui.notifications.warn("Данные выдачи изменились.");
+   return finishGrant(actor,path,again.recoveryItem,allowed);
   }
-  if(!preview.allowed){
-   ui.notifications.warn("Нет доступных проверенных Тайн для выдачи: "+preview.reason+
-    ". Другие Пути требуют отдельного наполнения каталога.");
-   return null;
-  }
-  const options=preview.options.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.name)+'</option>').join("");
-  const choice=await Dialog.prompt({
-   title:"Изучить Тайну Цветения",
-   content:'<p>Книга RUS v1.8, с. 47, 57–58, 67. Ожидающих Тайн: <b>'+preview.pending+
-    '</b>. Доступны только три самостоятельные Тайны Цветения из подтверждённого каталога.</p>'+
-    '<label>Тайна:<select id="hk-mystic-secret-choice">'+options+'</select></label>'+
-    '<p>Новая Тайна будет создана в листе персонажа как неподготовленная. '+
-    'Ячейки Техник и Душа не расходуются при изучении.</p>',
-   label:"Проверить выбор",rejectClose:false,
-   callback:html=>String(html.find("#hk-mystic-secret-choice").val()??"")
-  });
-  if(!choice)return null;
-  const planned=planBloomSecretAward(actor,path,sources,choice);
-  if(!planned.allowed){ui.notifications.warn("Выбор Тайны отклонён: "+planned.reason);return null;}
-  const confirmed=await Dialog.confirm({
-   title:"Подтвердить изучение Тайны",
-   content:'<p>Изучить Тайну «'+esc(planned.choice.name)+'» на Пути Цветения?</p>'+
-    '<p>Она будет добавлена как неподготовленная и останется у персонажа. '+
-    'Это создаёт ровно одну карточку Тайны и уменьшает счётчик ожидающих наград на один.</p>',
-   defaultYes:false
-  });
-  if(!confirmed||!owns(actor,path))return null;
-  const current=planBloomSecretAward(actor,path,Array.from(game.items??[]),choice);
-  if(!current.allowed||current.snapshotId!==planned.snapshotId||
-   current.sourceItem?.id!==planned.sourceItem?.id){
-   ui.notifications.warn("Персонаж или источник изменились; ничего не создано.");
-   return null;
-  }
-  const copy=buildBloomSpellItem(current.sourceItem,path);
-  if(!copy){ui.notifications.error("Данные подтверждённой Тайны недоступны.");return null;}
-  let created;
-  try{
-   created=await actor.createEmbeddedDocuments("Item",[copy]);
-  }catch(error){
-   console.error("HKRPG | Creating learned Bloom Secret failed",error);
-   ui.notifications.error("Запись Тайны прервана. Проверьте лист, прежде чем повторять.");
-   return null;
-  }
-  if(created?.length!==1){
-   ui.notifications.error("Невозможно подтвердить создание одной Тайны. Проверьте лист.");
-   return null;
-  }
-  return await finishGrant(actor,path,created[0]);
- }finally{busy.delete(key);}
+  const catalog=await sources();
+  if(!allowed()||!owned(actor,path))return null;
+  const first=previewMysticSecretAward(actor,path,catalog);
+  if(!first.allowed)return ui.notifications.warn("Выдача Тайны недоступна: "+first.reason);
+  const options=first.options.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.name)+" — Сложность "+x.complexity+(x.castingRankSufficient?"":" (применение с Ранга "+x.minimumRank+")")+'</option>').join("");
+  const choice=await Dialog.prompt({title:"Изучить Тайну: "+path.name,content:'<p>Ожидает Тайн: '+first.pending+'. Один Ранг даёт одну Тайну школы (с. 47). Изучение не означает подготовку или разрешение сотворять заклинание.</p><select id="hkMysticSecret">'+options+'</select><p>Новые сложные эффекты разрешает Мастер. Базовая Сложность не должна превышать удвоенный Мистический Ранг (с. 57–58).</p>',label:"Проверить выбор",rejectClose:false,callback:html=>String(html.find("#hkMysticSecret").val()??"")});
+  if(!choice||!allowed()||!owned(actor,path))return null;
+  const planned=planMysticSecretAward(actor,path,catalog,choice);
+  if(!planned.allowed||planned.snapshotId!==first.snapshotId)return ui.notifications.warn("Данные изменились.");
+  const confirmed=await Dialog.confirm({title:"Подтвердить изучение",content:"<p>Изучить «"+esc(planned.choice.name)+"» на Пути «"+esc(path.name)+"»? Одна неподготовленная карточка, без расхода Души и Ячеек.</p>"+(!planned.choice.castingRankSufficient?"<p>Требуемый Ранг для базового сотворения ещё не достигнут.</p>":""),defaultYes:false});
+  if(!confirmed||!allowed()||!owned(actor,path))return null;
+  const liveCatalog=await sources();
+  if(!allowed()||!owned(actor,path))return null;
+  const live=planMysticSecretAward(actor,path,liveCatalog,choice);
+  if(!live.allowed||live.snapshotId!==planned.snapshotId||JSON.stringify(live.sourceItem)!==JSON.stringify(planned.sourceItem))return ui.notifications.warn("Источник или персонаж изменился. Ничего не создано.");
+  const copy=buildMysticSpellItem(live.sourceItem,path);
+  if(!copy)return ui.notifications.warn("Данные Тайны недоступны.");
+  const created=await actor.createEmbeddedDocuments("Item",[copy]);
+  if(created?.length!==1)return ui.notifications.warn("Создание не подтверждено. Проверьте лист перед повтором.");
+  return finishGrant(actor,path,created[0],allowed);
+ });
 }
+export const openBloomSecretAward=openMysticSecretAward;

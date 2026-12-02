@@ -44,7 +44,7 @@ test("path and NPC reference cards do not consume preparation slots; unknown/cus
  const all=["art","spell"].flatMap(type=>rules[type].map(r=>({type,...structuredClone(r),system:{...r.system,prepared:true}})));
  assert.equal(all.filter(i=>i.system.techniqueKind==="pathAbility").length,14);
  assert.equal(all.filter(i=>i.system.techniqueKind==="npcAbility").length,2);
- assert.equal(preparedTechniques(all).length,5);
+ assert.equal(preparedTechniques(all).length,69);
  assert.equal(isStandaloneTechnique(row("spell","Заряд")),true);
  assert.equal(isStandaloneTechnique({type:"art",system:{}}),true);
  assert.equal(isStandaloneTechnique({type:"path",system:{}}),false);

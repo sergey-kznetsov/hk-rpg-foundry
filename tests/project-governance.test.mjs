@@ -48,7 +48,7 @@ test("each project chat has a fixed repo-first bootstrap including the source bo
 test("source, gameplay, release state and live Foundry blocker stay honest",()=>{
  const version=json("system.json").version;
  assert.equal(c.releaseVersion,version);
- const counts=c.gameplayMechanics.currentContentRegistry;
+ const counts=json("docs/WORK_STATE.json").content;
  assert.equal(counts.records,registry.records.length);
  assert.equal(counts.dataReady,registry.records.filter(r=>r.state==="DATA_READY").length);
  assert.equal(counts.partial,registry.records.filter(r=>r.state==="PARTIAL").length);
@@ -182,7 +182,7 @@ test("book-based fields are mandatory for all documented Items, not only illustr
  const report=execFileSync(process.execPath,["scripts/audit_all_item_fields.mjs"],{
   cwd:new URL("../",import.meta.url),encoding:"utf8"
  });
- assert.match(report,/"explicitCount":459/);
+ assert.match(report,/"explicitCount":523/);
  assert.match(report,/"illustrated":281/);
  assert.match(report,/"errors":0/);
  assert.match(text("MASTER_PLAN.md"),/Полный перенос всех полей из книги/);
@@ -242,12 +242,12 @@ test("all 15 book Paths have rank-by-rank full descriptions and exact source pag
  assert.equal(c.itemDescriptionContract.allItemFields.checkpoints.foundryVerified,false);
 });
 
-test("release restores source fields for all 459 source-backed Item types",async()=>{
+test("restoration targets all current source-backed Items and preserves release checkpoint",async()=>{
  const {sourceDescriptionTargets}=await import("../module/content/approved-description-plan.js");
  const selected=sourceDescriptionTargets(registry,seeds);
  assert.deepEqual(selected.errors,[]);
  assert.equal(selected.approved,281);
- assert.equal(selected.targets.size,459);
+ assert.equal(selected.targets.size,523);
  assert.equal(c.itemDescriptionContract.restorationImplementation.sourceBackedTargets,459);
  const manifest=json("system.json");
  assert.equal(manifest.version,c.releaseVersion);

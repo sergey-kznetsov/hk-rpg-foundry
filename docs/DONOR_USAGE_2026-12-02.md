@@ -25,3 +25,7 @@ brj496 `1fcb499` MIT, `references/hkrpg/brj496/module/helpers/effects.mjs` — �
 ## Вехи и подготовка — 02.12.2026
 
 brj496 `1fcb499` MIT: `references/hkrpg/brj496/module/data/actor/character.mjs`, `module/data/item/proficiency.mjs`, `path.mjs`, `technique.mjs` — проверены модели четырёх навыков, ранга 1–3, Мастерства и подготовки. KEEP своих флагов и движка, без копирования и смены формата существующих актёров. Книга RUS v1.8 с. 28, 45–48.
+
+## Каталог Тайн и общих Искусств — 02.12.2026
+
+brj496/UHkRPG `1fcb4998594c4b3eb4012afffba697609e7c2625`, MIT, `references/hkrpg/brj496/module/data/item/technique.mjs` и `module/documents/item.mjs` — сверено разделение типа, сложности, подготовки, условий и броска. KEEP собственного `mystic-secret-awards`, `character-wizard-source-catalog`, `technique-kind`, `milestone-ui`; данных/кода сторонних реализаций не переносили. Источник карточек — RUS v1.8 с. 47, 49–50, 57–58, 61–70. 64 новых PARTIAL; без автоматической подмены эффектов.
