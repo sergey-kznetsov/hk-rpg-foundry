@@ -4644,24 +4644,26 @@
     "ownerDecision": "Использовать GitHub Actions для единой проверки и упаковки существующих предметов при смене версии; не расходовать минуты на рутинные push.",
     "workflowsEnabledOnlyForControlledRelease": true,
     "lastControlledRelease": {
-      "version": "0.4.64",
+      "version": "0.4.106",
       "workflow": "HKRPG controlled release",
-      "runId": 46589017634,
-      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46589017634",
+      "runId": 46874525230,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46874525230",
       "status": "SUCCESS",
-      "testsPassed": 460,
+      "testsPassed": 1181,
       "testsFailed": 0,
       "itemFieldAudit": {
-        "documented": 410,
+        "documented": 557,
         "illustrated": 281,
         "errors": 0,
-        "warnings": 12
+        "warnings": 15
       },
-      "zipPath": "dist/hk-rpg-0.4.64.zip",
-      "zipBytes": 13516460,
-      "zipBlobSha": "05b68b67bdd333ccf704c22b8c316a503944d431",
-      "sourceFilesInZip": 344,
-      "releaseCommit": "30c8f93e65fef758500b6d525043f1a42900fccc"
+      "zipPath": "dist/hk-rpg-0.4.106.zip",
+      "zipBytes": 14592092,
+      "zipBlobSha": "3db69c689dc5bacd65657cf12bf0ed157af1ccc3",
+      "sourceFilesInZip": 442,
+      "sourceCommit": "c7794afc1f1f9d648466f27a8837ce8726e3ceda",
+      "releaseCommit": "ec9f0613dbb2797eb0543b41221cd79f31bbfd55",
+      "liveFoundry14": "NOT_RUN"
     }
   },
   "itemDescriptionContract": {
@@ -6245,6 +6247,29 @@
     "preserveExistingWorldData": true,
     "worldHn": "NO_MIGRATION",
     "report": "docs/FOUNDRY_14_RELEASE_2026-12-02.md",
-    "correctiveBuild": "Повтор контролируемой сборки того же неопубликованного 0.4.106 после устранения девяти регрессионных несоответствий; не новый релиз и не разрешение на рутинные Actions."
+    "correctiveBuild": "Повтор контролируемой сборки того же неопубликованного 0.4.106 после устранения девяти регрессионных несоответствий; не новый релиз и не разрешение на рутинные Actions.",
+    "releaseStatus": "PUBLISHED_VERIFIED_BY_CI",
+    "releaseEvidence": {
+      "version": "0.4.106",
+      "workflow": "HKRPG controlled release",
+      "runId": 46874525230,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46874525230",
+      "status": "SUCCESS",
+      "testsPassed": 1181,
+      "testsFailed": 0,
+      "itemFieldAudit": {
+        "documented": 557,
+        "illustrated": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "zipPath": "dist/hk-rpg-0.4.106.zip",
+      "zipBytes": 14592092,
+      "zipBlobSha": "3db69c689dc5bacd65657cf12bf0ed157af1ccc3",
+      "sourceFilesInZip": 442,
+      "sourceCommit": "c7794afc1f1f9d648466f27a8837ce8726e3ceda",
+      "releaseCommit": "ec9f0613dbb2797eb0543b41221cd79f31bbfd55",
+      "liveFoundry14": "NOT_RUN"
+    }
   }
 }

@@ -5,7 +5,7 @@
     "date": "2026-12-02",
     "baseCommit": "348971f4d9cf2c1522999d412361710fe5eddb21",
     "scope": "H_G_FOUNDRY14_COMPAT_CONTROLLED_RELEASE",
-    "summary": "Адаптация API V13/V14, регистрация листов через актуальный DocumentSheetConfig, native HTML/JQuery совместимость каталога и чата, сохранение прежних схем/UUID; инициирован запрошенный владельцем накопительный релиз 0.4.106. Живая Foundry 14 не проверена.",
+    "summary": "Адаптация API V13/V14, регистрация листов через актуальный DocumentSheetConfig, native HTML/JQuery совместимость каталога и чата, сохранение прежних схем/UUID; инициирован запрошенный владельцем накопительный релиз 0.4.106. Живая Foundry 14 не проверена. ZIP 0.4.106 опубликован, CI 1181/1181; исходники и сборочный коммит совпадают по всем файлам, кроме нового ZIP.",
     "changedPaths": [
       "module/foundry-compat.js",
       "module/hk.js",
@@ -40,10 +40,11 @@
       "tests/damage-pools.test.mjs",
       "tests/path-advancement.test.mjs",
       "tests/sling-long-shot.test.mjs",
-      "tests/spell-long-shot.test.mjs"
+      "tests/spell-long-shot.test.mjs",
+      "dist/hk-rpg-0.4.106.zip"
     ],
     "checks": {
-      "gitPublication": "VERIFY_AFTER_COMMIT",
+      "gitPublication": "PASS_MAIN_ZIP_AND_SOURCE_MATCH",
       "localSuite": "NOT_RUN_DNS",
       "focusedJavaScript": {
         "engine": "V8 connector sandbox with test/assert adapters",
@@ -57,8 +58,15 @@
         "scope": "mock API only; not live Foundry"
       },
       "foundry": "NOT_RUN",
-      "zip": "PENDING_CONTROLLED_BUILD",
-      "githubActions": "CORRECTIVE_RELEASE_PENDING"
+      "zip": "PASS_PUBLISHED",
+      "githubActions": "PASS",
+      "controlledNodeSuite": {
+        "status": "PASS",
+        "passed": 1181,
+        "failed": 0,
+        "runId": 46874525230,
+        "sourceCommit": "c7794afc1f1f9d648466f27a8837ce8726e3ceda"
+      }
     }
   },
   "repository": {
@@ -99,12 +107,12 @@
     "publicVersion": "0.4.106",
     "publicManifest": "system.json",
     "publicZip": "dist/hk-rpg-0.4.106.zip",
-    "localCandidate": "0.4.106",
+    "localCandidate": "0.4.107",
     "localZip": "NOT_BUILT_LOCALLY",
-    "lastValidatedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782",
+    "lastValidatedCodeCommit": "c7794afc1f1f9d648466f27a8837ce8726e3ceda",
     "previousPublicVersion": "0.4.105",
     "previousPublicZip": "dist/hk-rpg-0.4.105.zip",
-    "publicationStatus": "PENDING_CORRECTIVE_BUILD",
+    "publicationStatus": "PUBLISHED_VERIFIED_BY_CI",
     "foundryCompatibility": {
       "minimum": 13,
       "verified": 13,
@@ -118,6 +126,28 @@
       "nodePassed": 1172,
       "nodeFailed": 9,
       "status": "FAILED_STALE_REGRESSION_ASSERTIONS"
+    },
+    "lastControlledValidation": {
+      "version": "0.4.106",
+      "workflow": "HKRPG controlled release",
+      "runId": 46874525230,
+      "runUrl": "https://github.com/sergey-kznetsov/hk-rpg-foundry/actions/runs/46874525230",
+      "status": "SUCCESS",
+      "testsPassed": 1181,
+      "testsFailed": 0,
+      "itemFieldAudit": {
+        "documented": 557,
+        "illustrated": 281,
+        "errors": 0,
+        "warnings": 15
+      },
+      "zipPath": "dist/hk-rpg-0.4.106.zip",
+      "zipBytes": 14592092,
+      "zipBlobSha": "3db69c689dc5bacd65657cf12bf0ed157af1ccc3",
+      "sourceFilesInZip": 442,
+      "sourceCommit": "c7794afc1f1f9d648466f27a8837ce8726e3ceda",
+      "releaseCommit": "ec9f0613dbb2797eb0543b41221cd79f31bbfd55",
+      "liveFoundry14": "NOT_RUN"
     }
   },
   "lastAcceptance": {
@@ -322,7 +352,7 @@
   ],
   "next": {
     "primaryBlock": "D",
-    "scenario": "Сначала подтвердить фактическое состояние контролируемого релиза 0.4.106 (Actions, версия ZIP, соответствие исходникам), проверить Foundry 14.371 в изолированном мире и регрессию V13 при доступной среде. Далее прежний большой пакет D: Крупный функциональный пакет D: общий исполнитель целей и эффектов (в том числе для 54 Тайн) с источниковыми параметрами, существующими проверками, противодействием, длительностью и повтором; завершить связанный контур внеочередных атак Реакций и провокаций (Шквал Удачи, Всплеск Отчаяния, Подбивающий/Олений Удар, Паучий Гамбит, Парирование скорпиона), не переписывая обычную атаку. Приоритет адаптации реального донорского кода; пакетная работа, параллельно B/C/E/F/G при наличии среды. Живая QA Бальдра и Аспида, особенно keepId/readback перенаправления и смена хода. Не считать 8 профилей или оплату полной автоматизацией.",
+    "scenario": "Релиз 0.4.106 подтверждён CI; проверить Foundry 14.371 в изолированном мире и регрессию V13 при доступной среде. Далее прежний большой пакет D: Крупный функциональный пакет D: общий исполнитель целей и эффектов (в том числе для 54 Тайн) с источниковыми параметрами, существующими проверками, противодействием, длительностью и повтором; завершить связанный контур внеочередных атак Реакций и провокаций (Шквал Удачи, Всплеск Отчаяния, Подбивающий/Олений Удар, Паучий Гамбит, Парирование скорпиона), не переписывая обычную атаку. Приоритет адаптации реального донорского кода; пакетная работа, параллельно B/C/E/F/G при наличии среды. Живая QA Бальдра и Аспида, особенно keepId/readback перенаправления и смена хода. Не считать 8 профилей или оплату полной автоматизацией.",
     "entryFiles": [
       "module/mechanics/art-reactions.js",
       "module/actions/art-reflection-action.js",
