@@ -1,11 +1,12 @@
 {
   "id": "hk-rpg",
   "title": "Unofficial Hollow Knight RPG",
-  "description": "HKRPG Foundry 13: MP-03 боевые исправления, выбор снаряжения, частные запросы Мастеру и GM-настройки старта; 0.4.105.",
-  "version": "0.4.105",
+  "description": "Фарлум — накопительное обновление 0.4.106; адаптация API Foundry 13/14. Живая приёмка V14 ещё не завершена.",
+  "version": "0.4.106",
   "compatibility": {
     "minimum": 13,
-    "verified": 13
+    "verified": 13,
+    "maximum": 14
   },
   "authors": [
     {
@@ -13,8 +14,9 @@
     }
   ],
   "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.105.zip",
+  "download": "https://raw.githubusercontent.com/sergey-kznetsov/hk-rpg-foundry/main/dist/hk-rpg-0.4.106.zip",
   "esmodules": [
+    "module/foundry-compat.js",
     "module/mechanics/effects.js",
     "module/hk.js",
     "module/content/actor-enrichment.js",

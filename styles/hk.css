@@ -116,3 +116,6 @@
 .hk-action-card .hk-attack-reaction-number:focus-visible {
  outline:2px solid currentColor;outline-offset:2px;
 }
+
+/* AppV1 tabs: keep this rule local to HK sheets in V14. */
+.hk.sheet .tab[data-tab]:not(.active) { display: none; }

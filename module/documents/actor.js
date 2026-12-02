@@ -1,3 +1,4 @@
+import {foundryBinding} from "../foundry-compat.js";
 /*
  * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
  * Licensed under the repository LICENSE; attribution is required for authorized use.
@@ -43,7 +44,7 @@ function buildWarnings({ system, traitCount, hunger, hungerMax, usedMarks, marks
   return warnings;
 }
 
-export class HKActor extends Actor {
+export class HKActor extends (foundryBinding("Actor")) {
   async _preUpdate(changes,options,user) {
     const verdict=validateActorUpgradeWrite(this,changes,options,user);
     if(!verdict.ok){

@@ -1,3 +1,4 @@
+import {addDirectoryButton} from "../foundry-compat.js";
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { isActiveGM } from "../actions/mystery-cast.js";
 import { sourceKey } from "../content/sync-plan.js";
@@ -105,9 +106,5 @@ export async function openBookNpc() {
 
 Hooks.on("renderActorDirectory", (app, html) => {
   if (!isActiveGM()) return;
-  const root = html?.find ? html : $(html);
-  const header = root.find(".directory-header").first();
-  if (!header.length || header.find(".hk-open-book-npc").length) return;
-  header.append('<button type="button" class="hk-open-book-npc">Книжные НИПы</button>');
-  header.find(".hk-open-book-npc").on("click", openBookNpc);
+  addDirectoryButton(html,{className:"hk-open-book-npc",label:"Книжные НИПы",callback:openBookNpc});
 });

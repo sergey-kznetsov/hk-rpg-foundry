@@ -1,9 +1,10 @@
+import {foundryBinding} from "../foundry-compat.js";
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // Foundry VTT 13 Combat Tracker initiative: sum Grace d6, NOT default d20.
 // Route native tracker / roll-all / roll-NPC controls through HK's recorded
 // initiative workflow, preserving token identity and ownership.
 import {linkedCombatSceneId,combatMatchesSelection} from "../mechanics/group-initiative-combat.js";
-export class HKCombat extends Combat {
+export class HKCombat extends (foundryBinding("Combat")) {
  async rollInitiative(ids,options={}){
   const stillViewed=()=>Boolean(
    (game.combats?.viewed?.id===this.id||game.combat?.id===this.id)&&

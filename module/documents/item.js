@@ -1,3 +1,4 @@
+import {foundryBinding} from "../foundry-compat.js";
 /*
  * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
  * Licensed under the repository LICENSE; attribution is required for authorized use.
@@ -8,7 +9,7 @@ import { shieldDurabilityMax } from "../mechanics/equipment.js";
 import {validateWeaponUpgradeWrite} from "../mechanics/weapon-upgrade-purchase.js";
 import {validateFocusDocumentWrite} from "../mechanics/focus-rules.js";
 import {isStandaloneTechnique,planTechniquePreparation} from "../mechanics/technique-kind.js";
-export class HKItem extends Item {
+export class HKItem extends (foundryBinding("Item")) {
   async _preUpdate(changes,options,user) {
     const verdict=validateWeaponUpgradeWrite(this,changes,options,user);
     if(!verdict.ok){

@@ -1,3 +1,4 @@
+import {foundryBinding} from "../foundry-compat.js";
 /*
  * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
  * Licensed under the repository LICENSE; attribution is required for authorized use.
@@ -40,7 +41,7 @@ import {planTechniquePreparation,actorInStartedCombat} from "../mechanics/techni
 import {readSoulFocus} from "../mechanics/soul-focus.js";
 import {openRestPreparation,acquirePreparationLock,releasePreparationLock} from "../ui/rest-preparation-ui.js";
 
-export class HKBugSheet extends ActorSheet {
+export class HKBugSheet extends (foundryBinding("ActorSheet")) {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["hk", "sheet", "actor"],

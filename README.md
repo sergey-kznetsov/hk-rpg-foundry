@@ -1,5 +1,7 @@
 # Unofficial Hollow Knight RPG — Foundry VTT System
 
+**Новое решение владельца от 02.12.2026 — Foundry 14 и накопительный релиз.** Целевая совместимость теперь Foundry V13 и V14 (ориентир 14.371). Сохранять прежний интерфейс и документы, проверять обе генерации; не утверждать `verified:14` без фактической проверки. Оригинальный мир hn не мигрировать. Владелец отдельно разрешил один существующий контролируемый release workflow для запрошенного накопительного обновления; это не отменяет запрет рутинных Actions. См. `foundry14Release20261202` в PROJECT_DECISIONS.json и фактическую публикацию в WORK_STATE.json. Это уточнение имеет приоритет над прежними упоминаниями только Foundry 13 и запрета Actions именно для разрешённого релиза.
+
 Фарлум — русскоязычная игровая система The Unofficial Hollow Knight RPG для Foundry VTT 13.
 
 **Разработка и продолжение в любом чате/Work:** [START_HERE.md](docs/START_HERE.md) · [WORK_STATE.json](docs/WORK_STATE.json) · [сообщение для нового чата](docs/CHATGPT_HANDOFF.md). Текущая версия, состояние, доказательства и очередь работ хранятся в WORK_STATE.json; не в README. [Мастер-план](MASTER_PLAN.md) · [AGENTS.md](AGENTS.md) · [обязательное задание Work](docs/WORK_ACCELERATED_BUILD_2026-12-02.md) · [правила доноров](docs/DONOR_MECHANICS_STRATEGY_2026-12-02.md).

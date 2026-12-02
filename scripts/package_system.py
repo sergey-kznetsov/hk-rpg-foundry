@@ -61,7 +61,7 @@ def main():
         offline_manifest = dict(manifest, version=args.candidate_version)
         offline_manifest.pop("manifest", None)
         offline_manifest.pop("download", None)
-        offline_manifest["description"] = "Фарлум для Foundry VTT 13. Локальный кандидат для установки из ZIP."
+        offline_manifest["description"] = "Фарлум для Foundry VTT 13/14. Локальный кандидат для установки из ZIP."
         payload["system.json"] = (json.dumps(offline_manifest, ensure_ascii=False, indent=2) + "\n").encode()
         if not args.check:
             target.parent.mkdir(parents=True, exist_ok=True)

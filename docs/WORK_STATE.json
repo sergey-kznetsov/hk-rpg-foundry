@@ -1,57 +1,69 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 15,
+    "sequence": 16,
     "date": "2026-12-02",
-    "baseCommit": "a65236de17a254f2d59968a1f7c024a9f82b5783",
-    "scope": "D_C_G_ART_REACTION_FAMILY",
-    "summary": "8 источниковых Реакций с профилями триггеров; Хватка Бальдра и Уклонение Аспида через штатные ответы защиты, GM-валидацию, Впитывание/парирование, общий расход и журнал урона; восстанавливаемое перенаправление Аспида. 6 остальных Реакций — ручное разрешение с точным триггером.",
+    "baseCommit": "348971f4d9cf2c1522999d412361710fe5eddb21",
+    "scope": "H_G_FOUNDRY14_COMPAT_CONTROLLED_RELEASE",
+    "summary": "Адаптация API V13/V14, регистрация листов через актуальный DocumentSheetConfig, native HTML/JQuery совместимость каталога и чата, сохранение прежних схем/UUID; инициирован запрошенный владельцем накопительный релиз 0.4.106. Живая Foundry 14 не проверена.",
     "changedPaths": [
-      "module/mechanics/art-reactions.js",
-      "module/actions/art-reflection-action.js",
-      "module/mechanics/defense-reactions.js",
-      "module/actions/defense-action.js",
-      "module/ui/incoming-defense.js",
-      "module/mechanics/damage-transaction.js",
+      "module/foundry-compat.js",
       "module/hk.js",
-      "module/actions/art-focus-action.js",
-      "tests/art-reactions.test.mjs",
-      "tests/art-reflection-action.test.mjs",
-      "docs/ART_REACTION_FAMILY_2026-12-02.md",
-      "docs/INSTALL_AND_PLAY.md",
-      "docs/DONOR_USAGE_2026-12-02.md",
+      "module/documents/actor.js",
+      "module/documents/item.js",
+      "module/documents/combat.js",
+      "module/documents/combatant.js",
+      "module/sheets/actor-sheet.js",
+      "module/sheets/item-sheets.js",
+      "module/ui/character-wizard.js",
+      "module/ui/book-npc.js",
+      "module/ui/foundation-check.js",
+      "styles/hk.css",
+      "scripts/verify_local.sh",
+      "scripts/package_system.py",
+      "tests/foundry-compat.test.mjs",
+      "system.json",
+      "docs/WORK_STATE.json",
+      "docs/PROJECT_DECISIONS.json",
       "docs/IMPLEMENTATION_STATUS.md",
-      "docs/WORK_STATE.json"
+      "docs/INSTALL_AND_PLAY.md",
+      "AGENTS.md",
+      "docs/START_HERE.md",
+      "docs/PROJECT_BOOTSTRAP.md",
+      "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
+      "docs/CHATGPT_HANDOFF.md",
+      "docs/WORK_ACCELERATED_BUILD_2026-12-02.md",
+      "README.md",
+      "docs/FOUNDRY_14_RELEASE_2026-12-02.md"
     ],
     "checks": {
       "gitPublication": "VERIFY_AFTER_COMMIT",
-      "localSuite": "NOT_RUN",
-      "nodeFocused": "NOT_RUN",
+      "localSuite": "NOT_RUN_DNS",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with split import/assert/test/fs/URL/clone adapters, synthetic Foundry/fixture adapters and static syntax checks",
-        "testedCodeCommit": "bad0170052301d61e3809917ce0476f30b35ebb8",
-        "passed": 49,
+        "engine": "V8 connector sandbox with test/assert adapters",
+        "testedCodeCommit": "79726b03cba4efe191eabb192503da6e0feb1fee",
+        "passed": 15,
         "failed": 0,
         "tests": [
-          "tests/art-reactions.test.mjs (15 scenarios in three batches)",
-          "tests/art-reflection-action.test.mjs (4 mocked publication scenarios)",
-          "tests/damage-transaction.test.mjs (9)",
-          "tests/defense-reactions.test.mjs (10 scenarios and 1 static integration check)",
-          "syntax (10 JS/MJS)"
+          "tests/foundry-compat.test.mjs (3 scenarios)",
+          "syntax (12 JS/MJS)"
         ],
-        "scope": "19 new scenarios, 19 regression scenarios, 1 static integration check, 10 syntax checks; not full Node, Foundry or ZIP",
-        "blobVerification": "docs/ART_REACTION_FAMILY_2026-12-02.md"
+        "scope": "mock API only; not live Foundry"
       },
       "foundry": "NOT_RUN",
-      "zip": "NOT_BUILT",
-      "githubActions": "NOT_RUN"
+      "zip": "PENDING_CONTROLLED_BUILD",
+      "githubActions": "OWNER_AUTHORIZED_SINGLE_RELEASE_PENDING"
     }
   },
   "repository": {
     "name": "sergey-kznetsov/hk-rpg-foundry",
     "branch": "main",
     "systemId": "hk-rpg",
-    "foundryMajor": 13
+    "foundryMajor": 14,
+    "targetFoundryGenerations": [
+      13,
+      14
+    ]
   },
   "policy": {
     "decisionKey": "acceleratedWorkBuild20261202",
@@ -62,7 +74,8 @@
     "newArt": "DEFER_UNTIL_FUNCTIONAL_CANDIDATE",
     "originalWorldHn": "NO_MIGRATION",
     "executionClarification": "acceleratedWorkBuild20261202.executionClarification",
-    "implementationPriority": "ADAPT_INTEGRATE_VERIFY_BEFORE_NEW_IMPLEMENTATION"
+    "implementationPriority": "ADAPT_INTEGRATE_VERIFY_BEFORE_NEW_IMPLEMENTATION",
+    "controlledReleaseException": "foundry14Release20261202"
   },
   "donor": {
     "repository": "sergey-kznetsov/uhk_rpg",
@@ -77,12 +90,22 @@
     "gitlinks": 8
   },
   "release": {
-    "publicVersion": "0.4.105",
+    "publicVersion": "0.4.106",
     "publicManifest": "system.json",
-    "publicZip": "dist/hk-rpg-0.4.105.zip",
+    "publicZip": "dist/hk-rpg-0.4.106.zip",
     "localCandidate": "0.4.106",
-    "localZip": "NOT_PUBLISHED",
-    "lastValidatedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782"
+    "localZip": "NOT_BUILT_LOCALLY",
+    "lastValidatedCodeCommit": "7d523829c1924fa018db97bf39d46b6c435bc782",
+    "previousPublicVersion": "0.4.105",
+    "previousPublicZip": "dist/hk-rpg-0.4.105.zip",
+    "publicationStatus": "PENDING_CONTROLLED_BUILD",
+    "foundryCompatibility": {
+      "minimum": 13,
+      "verified": 13,
+      "maximum": 14,
+      "targetBuild": "14.371",
+      "liveStatus": "NOT_RUN"
+    }
   },
   "lastAcceptance": {
     "report": "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
@@ -260,7 +283,8 @@
         "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md",
         "docs/ART_PAYMENT_2026-12-02.md",
         "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
-        "docs/ART_REACTION_FAMILY_2026-12-02.md"
+        "docs/ART_REACTION_FAMILY_2026-12-02.md",
+        "docs/FOUNDRY_14_RELEASE_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -272,9 +296,11 @@
       "title": "Интеграция и приёмка",
       "status": "PARTIAL",
       "evidence": [
-        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "docs/FOUNDRY_14_RELEASE_2026-12-02.md"
       ],
       "pending": [
+        "Приёмка Foundry 14.371 и регрессия V13; проверка запуска, листов/диалогов, каталога, боя, токенов, перезапуска, Мастера+игрока в отдельном мире; многоуровневые сцены V14 отдельно, без переноса hn.",
         "полная сессия GM+игрок от создания до развития и перезапуска",
         "локальная сборка проверенного кандидата, отчёт, реестр доноров и инструкция",
         "совместимость hn только на резервной копии и после разрешения"
@@ -283,7 +309,7 @@
   ],
   "next": {
     "primaryBlock": "D",
-    "scenario": "Крупный функциональный пакет D: общий исполнитель целей и эффектов (в том числе для 54 Тайн) с источниковыми параметрами, существующими проверками, противодействием, длительностью и повтором; завершить связанный контур внеочередных атак Реакций и провокаций (Шквал Удачи, Всплеск Отчаяния, Подбивающий/Олений Удар, Паучий Гамбит, Парирование скорпиона), не переписывая обычную атаку. Приоритет адаптации реального донорского кода; пакетная работа, параллельно B/C/E/F/G при наличии среды. Живая QA Бальдра и Аспида, особенно keepId/readback перенаправления и смена хода. Не считать 8 профилей или оплату полной автоматизацией.",
+    "scenario": "Сначала подтвердить фактическое состояние контролируемого релиза 0.4.106 (Actions, версия ZIP, соответствие исходникам), проверить Foundry 14.371 в изолированном мире и регрессию V13 при доступной среде. Далее прежний большой пакет D: Крупный функциональный пакет D: общий исполнитель целей и эффектов (в том числе для 54 Тайн) с источниковыми параметрами, существующими проверками, противодействием, длительностью и повтором; завершить связанный контур внеочередных атак Реакций и провокаций (Шквал Удачи, Всплеск Отчаяния, Подбивающий/Олений Удар, Паучий Гамбит, Парирование скорпиона), не переписывая обычную атаку. Приоритет адаптации реального донорского кода; пакетная работа, параллельно B/C/E/F/G при наличии среды. Живая QA Бальдра и Аспида, особенно keepId/readback перенаправления и смена хода. Не считать 8 профилей или оплату полной автоматизацией.",
     "entryFiles": [
       "module/mechanics/art-reactions.js",
       "module/actions/art-reflection-action.js",
@@ -340,6 +366,14 @@
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
       "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh, новые тесты Реакций/Усилений и прежние регрессии, затем живой GM+игрок. 49 целевых V8 проверок не заменяют Node/Foundry."
+    },
+    {
+      "id": "FOUNDRY14_LIVE",
+      "scope": "H",
+      "status": "PENDING",
+      "detail": "API V14 сверено с документацией; живой Foundry 14.371 и многоуровневые сцены не доступны. Маркер verified остаётся 13.",
+      "evidence": "docs/FOUNDRY_14_RELEASE_2026-12-02.md",
+      "nextAction": "Проверить отдельную установку Foundry 14.371, GM+игрок; после приёмки обновить verified."
     }
   ],
   "uncommittedArtifacts": [],

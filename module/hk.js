@@ -1,3 +1,4 @@
+import {registerSystemSheet,rootElement} from "./foundry-compat.js";
 /*
  * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
  * Licensed under the repository LICENSE; attribution is required for authorized use.
@@ -1683,7 +1684,7 @@ export const HK = {
 const foodUsesInFlight=new Set();
 const boundDamageButtons=new WeakSet();
 function bindDamageButtons(message,html){
-   const root=html?.querySelectorAll?html:html?.[0];
+   const root=rootElement(html);
    bindCounterattackApproval(message,root);
    bindActionChatCard(message,root,{
      "attack-react":()=>openAttackReactionMenu(HK,message),
@@ -1897,12 +1898,10 @@ Hooks.once("init", () => {
   // Native Combat Tracker initiative button must use the HK d6 sum.
   CONFIG.Combat.documentClass = HKCombat;
   CONFIG.Combatant.documentClass = HKCombatant;
-  Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet("hk-rpg", HKBugSheet, { types: ["bug"], makeDefault: true });
-  Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("hk-rpg", HKWeaponSheet, { types: ["weapon"], makeDefault: true });
-  Items.registerSheet("hk-rpg", HKArmorSheet, { types: ["armor"], makeDefault: true });
-  Items.registerSheet("hk-rpg", HKGenericItemSheet, { types: ["shield", "focus", "condition", "trait", "path", "art", "spell", "charm", "consumable", "gear"], makeDefault: true });
+  registerSystemSheet("Actor",HKBugSheet,["bug"]);
+  registerSystemSheet("Item",HKWeaponSheet,["weapon"]);
+  registerSystemSheet("Item",HKArmorSheet,["armor"]);
+  registerSystemSheet("Item",HKGenericItemSheet,["shield","focus","condition","trait","path","art","spell","charm","consumable","gear"]);
 });
 
 Hooks.once("ready", () => {

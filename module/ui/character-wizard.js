@@ -1,3 +1,4 @@
+import {addDirectoryButton} from "../foundry-compat.js";
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 // MP-06: first safe, guided creator; no changes before final confirmation.
 import {starterWizardCatalog,wizardDraftPreview,wizardActorData,starterTechniqueChoices} from "../mechanics/character-wizard-draft.js";
@@ -319,10 +320,5 @@ export async function openCharacterWizard(HK){
 // Player-facing entry point; the system's own character sheet also has a button.
 // Foundry 13's directory hook is optional; no world state changes on render.
 Hooks.on("renderActorDirectory",(app,html)=>{
- const root=html?.find?html:$(html);
- if(root.find(".hk-open-character-wizard").length)return;
- const host=root.find(".directory-header").first();
- if(!host.length)return;
- host.append('<button type="button" class="hk-open-character-wizard">Создать жука пошагово</button>');
- host.find(".hk-open-character-wizard").on("click",()=>game.hk?.openCharacterWizard?.());
+ addDirectoryButton(html,{className:"hk-open-character-wizard",label:"Создать жука пошагово",callback:()=>game.hk?.openCharacterWizard?.()});
 });

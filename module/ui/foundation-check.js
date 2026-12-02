@@ -250,7 +250,7 @@ export async function openFoundationConflictReview(){
 export function registerFoundationReadinessMenu(){
  const DialogV2=globalThis.foundry?.applications?.api?.DialogV2;
  if(!DialogV2||!globalThis.game?.settings?.registerMenu)
-  throw Error("HKRPG: Foundry 13 DialogV2 and settings menu required");
+  throw Error("HKRPG: Foundry 13/14 DialogV2 and settings menu required");
  class FoundationReadinessMenu extends DialogV2 {
   constructor(){
    super({
@@ -269,7 +269,7 @@ export function registerFoundationReadinessMenu(){
  game.settings.registerMenu("hk-rpg",MENU_KEY,{
   name:"Фарлум: проверка мира",
   label:"Проверить мир (без изменений)",
-  hint:"Проверка импортированных документов и предварительный план импорта для Foundry 13. Ничего не изменяет.",
+  hint:"Проверка импортированных документов и предварительный план импорта для Foundry 13/14. Ничего не изменяет.",
   icon:"fa-solid fa-shield-halved",
   type:FoundationReadinessMenu,
   restricted:true

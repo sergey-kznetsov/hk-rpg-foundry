@@ -1,3 +1,4 @@
+import {foundryBinding} from "../foundry-compat.js";
 /*
  * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
  * Licensed under the repository LICENSE; attribution is required for authorized use.
@@ -13,7 +14,7 @@ import {isStandaloneTechnique,techniqueKindLabel} from "../mechanics/technique-k
 import {previewArtRequirements} from "../mechanics/art-requirements.js";
 import {activateBombardierFall,isBombardierFall} from "../actions/area-action.js";
 
-class HKBaseItemSheet extends ItemSheet {
+class HKBaseItemSheet extends (foundryBinding("ItemSheet")) {
   getData(options) {
     const data = super.getData(options);
     data.system = this.item.system;
