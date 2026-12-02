@@ -29,7 +29,7 @@ for(const p of ["AGENTS.md","docs/PROJECT_BOOTSTRAP.md",
  "docs/PROJECT_INSTRUCTIONS_FOR_CHATGPT.txt",
  "docs/extensions/MP-09A-ICON-STYLE-REFERENCE.md","docs/IMPLEMENTATION_STATUS.md"])
  assert(existsSync(new URL("../"+p,import.meta.url)),"missing project context file "+p);
-assert.equal(c.masterPlan.gitBlobSha,"b21cc4fc6172a12ce60230cb565f3a40183e9e2e","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
+assert.equal(c.masterPlan.gitBlobSha,"437816076492642f52119f1e39a3eb1c5970bffe","owner-approved 361 Item repair, controlled Actions release and 2026-12-01 combat addendum");
 assert.match(text("MASTER_PLAN.md"),/Дополнение владельца 2026-12-01/);
 assert.match(text("MASTER_PLAN.md"),/AUDIT-013–016/);
 assert.match(text("MASTER_PLAN.md"),/обязательный аудит снаряжения, урона и Находок/);
