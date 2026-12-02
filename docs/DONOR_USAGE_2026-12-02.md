@@ -17,3 +17,7 @@
 
 - LazySelkie `7e67b68` MIT, `references/hkrpg/lazyselkie/module/token.js`: кастомный HUD/ресурсные полосы, нет готового учёта бюджета хода. KEEP собственного интерфейса.
 - brj496 `1fcb499` MIT, `references/hkrpg/brj496/module/data/actor/templates/base-actor.mjs`: базовое поле speed, нет остатка хода. KEEP effectiveMeta и существующих ресурсов Фарлума. Код доноров не копировался; общая транзакция KEEP из action-engine, resource-plans, ground-dash. RUS v1.8 с. 8, 116–118, Foundry 13 preMoveToken / TokenDocument.move: https://foundryvtt.com/api/v13/functions/hookEvents.preMoveToken.html.
+
+## Обычный ОУ — 02.12.2026
+
+brj496 `1fcb499` MIT, `references/hkrpg/brj496/module/helpers/effects.mjs` — повторно проверено разделение управления эффектами и их отображения; этот UI не содержит нужной транзакции начала хода. KEEP собственного `delayed-damage.js`, `bleeding-action.js`, `damage-transaction.js`, `resource-plans.js` и `action-engine.js`. Сторонний код и данные не перенесены. Нормативный источник RUS v1.8 с. 106–107, 120.

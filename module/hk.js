@@ -63,6 +63,8 @@ import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
 import {chooseCriticalState} from "./actions/critical-state-action.js";
 import {focusSoul,resolveSoulFocusForTurn} from "./actions/soul-focus-action.js";
 import {BLEEDING_PATH,resolveBleedingTurn} from "./actions/bleeding-action.js";
+import {STANDARD_OD_PATH} from "./mechanics/standard-delayed-state.js";
+import {resolveStandardODTurn,validStandardODReceipt,manageStandardOD,burnStandardOD} from "./actions/standard-delayed-action.js";
 import {BLOOM_CHARGE_ID} from "./mechanics/spell-long-shot.js";
 import {preventEntangledMovement} from "./mechanics/entanglement.js";
 import {actionMessageFlag,actionFromMessage,beginAction,configureAction,commitActionCost,resolveAction,publishAction,recordActionResolution} from "./actions/action-engine.js";
@@ -283,7 +285,7 @@ export const HK = {
       + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
-  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null,bleedingReceipt=null} = {}) {
+  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null,bleedingReceipt=null,standardODReceipt=null} = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if(!validateDamageInput(payload))return ui.notifications.warn("Некорректная величина урона, стоимость защиты или ID операции.");
     const operationContext=damageOperationContext(game,targetActor);
@@ -351,6 +353,10 @@ export const HK = {
       return ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
     const update={...plan.updates};
     if(bleedingReceipt)update[BLEEDING_PATH]=bleedingReceipt;
+    if(standardODReceipt){
+      if(!validStandardODReceipt(targetActor,standardODReceipt,payload))return ui.notifications.warn("HKRPG: запись ОУ изменилась.");
+      update[STANDARD_OD_PATH]=standardODReceipt.state;
+    }
     if(payload.messageId)update[`flags.hk-rpg.appliedDamage.${payload.messageId}`]=true;
     let updatedTarget;
     try{updatedTarget=await updateResourceFields(targetActor,update);}
@@ -1731,6 +1737,9 @@ function exposeHKApi() {
     resolveBleedingTurn: actor => resolveBleedingTurn(actor,game.combat,{
       applyDamage:HK.applyAttackDamageToActor,locks:actionResourceLocks,notify:true
     }),
+    resolveStandardODTurn: actor => resolveStandardODTurn(actor,game.combat,{applyDamage:HK.applyAttackDamageToActor,notify:true}),
+    manageStandardOD: actor => manageStandardOD(actor,actionResourceLocks),
+    burnStandardOD: actor => burnStandardOD(actor,actionResourceLocks),
     previewDelayedDamageMerge,previewOrdinaryStatusMerge,previewDelayedDamageBurn,
     previewDelayedDamageTick,previewPoisonCoating,previewPoisonHit,previewPoisonSceneEnd,
     previewAttackTurnTax: (actor, options={}) => previewAttackTurnTax(actor,options.combat===undefined?game.combat:options.combat,options.sourceToken??null),
@@ -1850,6 +1859,9 @@ Hooks.on("updateCombat",(combat,change)=>{
   const actor=combat.combatant?.actor;
   if(actor?.isOwner)void (async()=>{
     await resolveBleedingTurn(actor,combat,{applyDamage:HK.applyAttackDamageToActor,locks:actionResourceLocks});
+    await resolveStandardODTurn(actor,combat,{applyDamage:HK.applyAttackDamageToActor});
+    // Do not recover resources for a turn which ended while damage was resolving.
+    if(game.combat?.id!==combat.id||game.combat?.combatant?.actor?.uuid!==actor.uuid)return;
     await resolveSoulFocusForTurn(actor,combat,actionResourceLocks);
     await HK.recoverStamina(actor,{combat});
   })().catch(error=>console.error("HKRPG | own-turn resolution needs review",error));

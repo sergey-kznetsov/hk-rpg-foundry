@@ -46,6 +46,13 @@
   </section>
   {{/if}}
 
+  <section class="box">
+    <h3>Обычный отложенный урон</h3>
+    {{#if standardOD.valid}}<div>Огонь: {{standardOD.fire}} · Яд: {{standardOD.poison}}</div>
+      {{#if standardOD.active}}<button type="button" class="hk-burn-od">Снять ОУ за Выносливость</button>{{/if}}
+      {{#if isActiveGM}}<button type="button" class="hk-manage-od">Учесть обычный ОУ</button>{{#if standardOD.active}}<button type="button" class="hk-resolve-od">Разрешить ОУ в начале хода</button>{{/if}}{{/if}}
+    {{else}}<p>Запись ОУ требует проверки Мастера.</p>{{/if}}
+  </section>
   {{#if turnSpeed.available}}
   <div class="hk-muted" data-turn-speed="{{turnSpeed.remaining}}/{{turnSpeed.maximum}}">Скорость в этот ход: {{turnSpeed.remaining}}/{{turnSpeed.maximum}}</div>
   {{/if}}

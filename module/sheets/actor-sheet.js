@@ -29,6 +29,7 @@ import {criticalStateLabel} from "../mechanics/damage-pools.js";
 import {canChooseCriticalState} from "../actions/critical-state-action.js";
 import {proficiencySkills} from "../mechanics/proficiencies.js";
 import {speedDisplay} from "../actions/speed-action.js";
+import {standardODDisplay} from "../actions/standard-delayed-action.js";
 
 export class HKBugSheet extends ActorSheet {
   static get defaultOptions() {
@@ -49,6 +50,7 @@ export class HKBugSheet extends ActorSheet {
     data.entangleStatus = activeEntanglement(this.actor);
     data.pendingGroundDash = Boolean(this.actor.getFlag("hk-rpg", "pendingGroundDash"));
     data.turnSpeed = speedDisplay(this.actor);
+    data.standardOD = standardODDisplay(this.actor);
     data.imbalance = imbalanceState(this.actor).value;
     data.paidImbalanceRemoval = Boolean(this.actor.getFlag("hk-rpg", "paidImbalanceRemoval"));
     data.criticalLabel = criticalStateLabel(this.actor);
@@ -165,6 +167,9 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-roll-initiative").on("click", async () => HK.rollInitiative(this.actor));
     html.find(".hk-recover-stamina").on("click", async () => HK.recoverStamina(this.actor));
     html.find(".hk-preview-bleeding-turn").on("click", async () => game.hk?.resolveBleedingTurn?.(this.actor));
+    html.find(".hk-manage-od").on("click", async () => {await game.hk?.manageStandardOD?.(this.actor);this.render(false);});
+    html.find(".hk-resolve-od").on("click", async () => {await game.hk?.resolveStandardODTurn?.(this.actor);this.render(false);});
+    html.find(".hk-burn-od").on("click", async () => {await game.hk?.burnStandardOD?.(this.actor);this.render(false);});
     html.find(".hk-focus-soul").on("click", async () => HK.focusSoul(this.actor));
     html.find(".hk-rest-short").on("click", async () => HK.rest(this.actor, { long: false }));
     html.find(".hk-rest-long").on("click", async () => HK.rest(this.actor, { long: true }));

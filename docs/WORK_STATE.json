@@ -1,24 +1,20 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 3,
+    "sequence": 4,
     "date": "2026-12-02",
-    "baseCommit": "7018e9d6f5d1cd53c326617b796f91f1531b5073",
-    "scope": "C_G_SHARED_TURN_SPEED",
-    "summary": "Общий бюджет Скорости, обычное движение, малые действия и смена экипировки; HUD, лист, восстановление оплаченной операции; исправлен shebang проверки контракта.",
+    "baseCommit": "886cdd3b2b808033b82c68bd12df119fdfc78f6b",
+    "scope": "A_C_G_STANDARD_DELAYED_DAMAGE",
+    "summary": "Обычные огонь и яд: общие preview, запись урона/уменьшения, снятие за Выносливость, GM и лист; прежнее Кровотечение сохранено.",
     "changedPaths": [
-      "module/mechanics/turn-speed.js",
-      "tests/turn-speed.test.mjs",
-      "module/actions/speed-action.js",
+      "module/mechanics/standard-delayed-state.js",
+      "tests/standard-delayed-state.test.mjs",
+      "module/actions/standard-delayed-action.js",
       "module/hk.js",
-      "module/actions/ground-dash-action.js",
-      "module/actions/action-chat-card.js",
-      "module/mechanics/equipment-toggle.js",
+      "module/mechanics/damage-transaction.js",
       "module/sheets/actor-sheet.js",
       "templates/actor-bug-sheet.hbs",
-      "module/ui/token-panel.js",
-      "scripts/check_project_contract.mjs",
-      "docs/TURN_SPEED_2026-12-02.md",
+      "docs/STANDARD_OD_2026-12-02.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/INSTALL_AND_PLAY.md",
       "docs/IMPLEMENTATION_STATUS.md",
@@ -28,11 +24,11 @@
       "gitPublication": "VERIFY_AFTER_COMMIT",
       "localSuite": "NOT_RUN",
       "nodeFocused": {
-        "command": "node --experimental-default-type=module --test tests/turn-speed.test.mjs",
+        "command": "node --experimental-default-type=module --test tests/standard-delayed-state.test.mjs",
         "version": "22.16.0",
-        "passed": 12,
+        "passed": 11,
         "failed": 0,
-        "scope": "локальная копия turn-speed.js и теста; не весь runtime"
+        "scope": "модель и тест с инъекцией контрактов preview; не runtime"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -130,7 +126,8 @@
       "title": "Общий движок, ресурсы, последствия",
       "status": "PARTIAL",
       "evidence": [
-        "docs/LOCAL_ACCEPTANCE_2026-12-02.md"
+        "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
+        "docs/STANDARD_OD_2026-12-02.md"
       ],
       "pending": [
         "проверить все маршруты расхода и последствия через общий контракт, права, повтор, отмену и readback",
@@ -156,11 +153,12 @@
       "evidence": [
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/CHATGPT_HANDOFF.md",
-        "docs/TURN_SPEED_2026-12-02.md"
+        "docs/TURN_SPEED_2026-12-02.md",
+        "docs/STANDARD_OD_2026-12-02.md"
       ],
       "pending": [
         "живой QA общего расхода Скорости, обычных маршрутов, экипировки и Рывка; провокации, Отступление, особые маршруты и вынужденное перемещение, параллельные клиенты",
-        "полный цикл ядов/горения и прочих ОУ; особые защиты, износ, ремонт, сопротивления",
+        "проверить обычный ОУ огня/яда в Foundry; снятие Кровотечения, покрытие оружия и расход доз, специальные яды/горение, сопротивления, износ и ремонт",
         "парирование, приватная контратака и дополнительные интеграционные регрессии"
       ]
     },
@@ -211,7 +209,8 @@
       "status": "PARTIAL",
       "evidence": [
         "docs/INSTALL_AND_PLAY.md",
-        "docs/TURN_SPEED_2026-12-02.md"
+        "docs/TURN_SPEED_2026-12-02.md",
+        "docs/STANDARD_OD_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -234,14 +233,15 @@
   ],
   "next": {
     "primaryBlock": "C",
-    "scenario": "Полный цикл ядов/горения и других ОУ по книге; одновременно проверить интеграцию Скорости на отдельном мире (см. TURN_SPEED_2026-12-02.md).",
+    "scenario": "Покрытие оружия ядом и подтверждение попаданий/доз; снятие Кровотечения за Выносливость, отдельные исключения. Проверить TURN_SPEED и STANDARD_OD в отдельном мире.",
     "entryFiles": [
       "module/mechanics/delayed-damage.js",
+      "module/actions/standard-delayed-action.js",
       "module/actions/bleeding-action.js",
       "module/hk.js",
-      "module/actions/speed-action.js"
+      "module/mechanics/damage-transaction.js"
     ],
-    "acceptance": "Источник-подтверждённое разрешение отсроченных эффектов, расходы и повтор без второго применения; отдельный сценарий движения и экипировки GM+игрок.",
+    "acceptance": "Источник-подтверждённый расход, последствия и повтор без второго применения; независимая живая приёмка Скорости и ОУ.",
     "parallelBlocks": [
       "A",
       "B",
@@ -283,7 +283,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh, затем изолированную Foundry; не выдавать 12 focused тестов за общую приёмку."
+      "nextAction": "В Work/локальной рабочей копии выполнить verify_local.sh и Foundry-приёмку; focused 12 и 11 тестов не заменяют полный набор."
     }
   ],
   "uncommittedArtifacts": [],
