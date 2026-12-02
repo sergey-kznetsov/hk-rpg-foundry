@@ -36,7 +36,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
    description:"Уклонение (Грация): каждый успех снимает успех атаки. Перемещение на 1 клетку даёт Дисбаланс; для площадной атаки перемещение обязательно и выполняется вручную."};
  }
  if(method==="weapon"){
-  if(attack.parryable!==true)return {...base,reason:"unparryable"};
+  if(attack.area===true||attack.parryable!==true)return {...base,reason:"unparryable"};
   const weapon=items.find(i=>i.id===request.weaponId&&i.type==="weapon"&&i.system?.equipped===true);
   if(!weapon)return {...base,reason:"weapon-unavailable"};
   const effective=effectiveWeaponStats(weapon.system??{});
@@ -52,7 +52,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
    description:"Парирование оружием: Мощь. Каждая дополнительно вложенная Выносливость даёт 2 кубика, максимум вложений равен Качеству. Дистанционные атаки: −1 кубик."};
  }
  if(method==="shield"){
-  if(attack.parryable!==true)return {...base,reason:"unparryable",description:"Площадные атаки и некоторые заклинания нельзя парировать обычным щитом."};
+  if(attack.area===true||attack.parryable!==true)return {...base,reason:"unparryable",description:"Площадные атаки и некоторые заклинания нельзя парировать обычным щитом."};
   const shield=items.find(i=>i.id===request.shieldId&&i.type==="shield"&&shieldUsable(i.system));
   if(!shield)return {...base,reason:"shield-unavailable"};
   const profile=shieldParryProfile({

@@ -19,6 +19,10 @@ const statusLabels = {
 const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
 function statusLabel(action) {
+  if (action?.kind === "area-attack") {
+    const count = action.resolutions?.filter(row => row?.outcome === "damage-applied").length ?? 0;
+    return `разрешено целей: ${count} из ${action.target?.recipients?.length ?? 0}`;
+  }
   if (action?.kind === "defense" && action.status === "awaiting-resolution") return "ожидает решения Мастера";
   if (action?.kind === "defense" && action.status === "applied") return "защита учтена";
   if (action?.kind === "grapple" && action.status === "applied") return "захват разрешён";
@@ -46,7 +50,8 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
     .map(([pool, amount]) => `${poolLabels[pool] ?? pool}: ${amount}`);
   const target = action?.target?.mode === "post-roll"
     ? "объявляется после броска"
-    : action?.target?.selectedUuid ? "назначена" : "не требуется";
+    : action?.target?.mode === "area" ? "жуки в подтверждённой области"
+      : action?.target?.selectedUuid ? "назначена" : "не требуется";
   return `<div class="hk-chat-card hk-action-card" data-hk-action-kind="${esc(action?.kind)}" data-hk-action-id="${esc(action?.id)}">
     <header class="hk-action-card__header">
       <h3>${esc(title)}</h3>
@@ -109,7 +114,7 @@ export function bindActionChatCard(message, html, handlers = {}) {
       control.hidden = true;
       continue;
     }
-    if (action.kind === "grapple" && action.status === "applied") {
+    if (["grapple", "area-attack"].includes(action.kind) && action.status === "applied") {
       control.hidden = true;
       continue;
     }

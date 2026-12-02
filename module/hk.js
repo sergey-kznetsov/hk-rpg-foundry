@@ -49,6 +49,8 @@ import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
 import {checkRecordedDefense,defenseResponses,reactionAttackFromMessage} from "./actions/defense-action.js";
 import {applyDamageBatch,planDamageConsequence,publishDamageReceipts} from "./actions/damage-action.js";
 import {resolveGrappleAction} from "./actions/grapple-action.js";
+import {rollCheckAction} from "./actions/check-action.js";
+import {activateBombardierFall,areaTargetMatches,areaTargetsFromMessage,isBombardierFall} from "./actions/area-action.js";
 import {commitActionCost,actionMessageFlag,actionFromMessage} from "./actions/action-engine.js";
 import {renderActionChatCard,bindActionChatCard} from "./actions/action-chat-card.js";
 import {beginWeaponAttackAction,configureWeaponAttackAction,resolveWeaponAttackAction,publishWeaponAttackAction} from "./actions/attack-action.js";
@@ -208,6 +210,14 @@ export const HK = {
   _resultsFromRoll(roll) { const term = roll.terms?.find(t => Array.isArray(t?.results)); return term?.results?.map(r => r.result) ?? []; },
   countSuccesses(roll,successAt=5) { return HK._resultsFromRoll(roll).filter(v => v >= successAt).length; },
   hasSix(roll) { return HK._resultsFromRoll(roll).some(v => v === 6); },
+
+  rollCheck(actor, { statKey, skillKey = null } = {}) {
+    const currentCombat = () => [game.combats?.viewed, game.combat].find(combat =>
+      combat?.started && combat.id &&
+      Array.from(combat.combatants ?? []).some(combatant => combatant.actor?.uuid === actor?.uuid)
+    ) ?? null;
+    return rollCheckAction(HK, actor, { statKey, skillKey, currentCombat });
+  },
 
   async rollPool({ dice, speaker, flavor, successAt=5 }) {
     const d = Math.max(0, Math.floor(Number(dice) || 0));
@@ -443,6 +453,18 @@ export const HK = {
 
     const mode = button.dataset.mode ?? "stored";
     let actors = [];
+    const area = payload.area===true ? areaTargetsFromMessage(message) : null;
+    const tokenForAreaActor = (targetArea, actorUuid) => (canvas?.tokens?.placeables??[]).find(token=>
+      token.actor?.uuid===actorUuid&&areaTargetMatches(targetArea,token,canvas?.scene?.id));
+    if(payload.area===true||mode==="area"){
+      if(payload.area!==true||mode!=="area"||!area||canvas?.scene?.id!==area.sceneId)
+        return ui.notifications.warn("Для обрушения откройте исходную сцену и используйте кнопку площадного действия.");
+      const currentTargets=area.recipients.map(({actorUuid})=>tokenForAreaActor(area,actorUuid)?.actor);
+      if(currentTargets.some(actor=>!actor))
+        ui.notifications.warn("Некоторые исходные токены больше недоступны. Проверьте их последствия вручную.");
+      actors=currentTargets.filter(actor=>actor&&!damageAlreadyApplied(actor,message.id));
+      if(!actors.length) return ui.notifications.info("Среди доступных целей обрушения нет оставшихся для применения.");
+    }
     if (mode === "stored") actors = [await actorFromUuid(saved.targetUuid)];
     if (mode === "targeted") actors = selectedTargetActors().targeted;
     if (mode === "controlled") actors = selectedTargetActors().controlled;
@@ -495,12 +517,22 @@ export const HK = {
           return {status:"invalid-defense"};
         }
         let resolved;
-        if(recorded.kind==="resolved")resolved=recorded.payload;
+        if(recorded.kind==="resolved"){
+          if(area&&recorded.method==="dodge"){
+            const confirmed=await Dialog.confirm({
+              title:"Уклонение от обрушения: "+actor.name,
+              content:"<p>Подтвердите, что жук выполнил обязательное перемещение на 1 клетку и Дисбаланс учтён. При отмене эта цель останется ожидающей.</p>",
+              defaultYes:false
+            });
+            if(!confirmed)return {status:"cancelled"};
+          }
+          resolved=recorded.payload;
+        }
         else if(mode==="choose-parry")resolved=await HK.resolveShieldParry(actor,payload);
         else{
           {
             const confirm=await Dialog.confirm({
-             title:"HKRPG: реакция не получена",
+             title:"Реакция не получена: "+actor.name,
              content:"<p>Для этой цели не найден ответ защиты. Применить атаку без реакции?</p><p>Отмена оставит запасы без изменений. Защищающийся может открыть меню правой кнопкой по числу успехов атаки.</p>",
              defaultYes:false});
             if(!confirm)return {status:"cancelled"};
@@ -513,6 +545,10 @@ export const HK = {
           const live=game.messages?.get?.(message.id);
           if(!live||JSON.stringify(live.getFlag("hk-rpg","attackDamage"))!==attackSnapshot||
              (actionFromMessage(live)?.id??null)!==attackActionId)return false;
+          if(area){
+            const liveArea=areaTargetsFromMessage(live);
+            if(JSON.stringify(liveArea)!==JSON.stringify(area)||!tokenForAreaActor(liveArea,actor.uuid))return false;
+          }
           const current=checkRecordedDefense({actor,attackMessage:live,attack:payload,
             messages:game.messages,users:game.users});
           return current.kind===recorded.kind&&current.reply?.id===recorded.reply?.id&&
@@ -1317,6 +1353,7 @@ export const HK = {
   },
 
   async useConsumable(item, actor = item?.actor) {
+    if(isBombardierFall(item)&&game.user?.isGM)return activateBombardierFall(item);
     if(!item||!actor||!actor.isOwner)
       return ui.notifications.warn("HKRPG: нельзя использовать чужой предмет.");
     if(!inspectTraitSelections(actor).hungerComplete)return ui.notifications.warn("HKRPG: неопределённый Голод. Приём пищи разрешите вручную или заполните варианты черт.");
@@ -1473,6 +1510,7 @@ function bindDamageButtons(message,html){
    bindActionChatCard(message,root,{
      "attack-react":()=>openAttackReactionMenu(HK,message),
      "attack-apply":({control})=>HK.handleChatDamageButton(control,message),
+     "area-apply":({control})=>HK.handleChatDamageButton(control,message),
      "grapple-confirm":()=>HK.confirmGrappleFromChat(message)
    });
    // A native Foundry Roll total is a separate ChatMessage. Its persisted
@@ -1593,6 +1631,7 @@ function exposeHKApi() {
     rollInitiative: (actor, options) => HK.rollInitiative(actor, options),
     rollSelectedInitiatives: options => HK.rollSelectedInitiatives(options),
     rollWeaponAttack: (actor, weapon, options) => HK.rollWeaponAttack(actor, weapon, options),
+    rollCheck: (actor, options) => HK.rollCheck(actor, options),
     escapeGrapple: actor => HK.escapeGrapple(actor),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),
     releaseGrapple: actor => HK.releaseGrapple(actor),

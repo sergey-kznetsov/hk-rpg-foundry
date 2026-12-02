@@ -10,6 +10,7 @@ import {WEAPON_MODIFICATIONS,WEAPON_UPGRADES,WEAPON_TYPES,weaponModificationCost
 import {previewOwnedWeaponUpgrade,purchaseWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {focusUpgradeQuote} from "../mechanics/focus-rules.js";
 import {isStandaloneTechnique,techniqueKindLabel} from "../mechanics/technique-kind.js";
+import {activateBombardierFall,isBombardierFall} from "../actions/area-action.js";
 
 class HKBaseItemSheet extends ItemSheet {
   getData(options) {
@@ -44,6 +45,7 @@ class HKBaseItemSheet extends ItemSheet {
     data.techniqueKindLabel=techniqueKindLabel(this.item);
     data.isCharm = this.item.type === "charm";
     data.isConsumable = this.item.type === "consumable";
+    data.canResolveBombardierFall=Boolean(game.user?.isGM&&game.users?.activeGM?.id===game.user.id&&isBombardierFall(this.item));
     data.isGear = this.item.type === "gear";
     if(data.isGear){
       const s=this.item.system??{};
@@ -250,6 +252,14 @@ export class HKArmorSheet extends HKBaseItemSheet {
 }
 
 export class HKGenericItemSheet extends HKBaseItemSheet {
+  activateListeners(html) {
+    super.activateListeners(html);
+    html.find(".hk-resolve-bombardier-fall").on("click", async event => {
+      event.preventDefault();
+      await activateBombardierFall(this.item);
+    });
+  }
+
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["hk", "sheet", "item"],

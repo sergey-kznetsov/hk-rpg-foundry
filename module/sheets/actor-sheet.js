@@ -201,24 +201,10 @@ export class HKBugSheet extends ActorSheet {
   }
 
   async _rollStat(statKey) {
-    const dice = Math.max(0,HK.checkStatDice(this.actor, statKey)+HK.conditionalTraitModifiers(this.actor).statDice);
-    const rerollFromHalf = HK.effectiveStatHalf(this.actor, statKey) ? 1 : 0;
-    const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-    const { roll } = await HK.rollPool({ dice, speaker, flavor: `Проверка: ${HK.statLabels[statKey] ?? statKey} (${dice}d6)` });
-    if (rerollFromHalf > 0) await HK.rerollOneFailureFromHalf({ roll, speaker, label: HK.statLabels[statKey] ?? statKey });
+    return HK.rollCheck(this.actor, { statKey });
   }
 
   async _rollSkill(statKey, skillKey) {
-    const statDice = HK.checkStatDice(this.actor, statKey);
-    const skillDice = HK.effectiveSkill(this.actor, skillKey);
-    const modifier=HK.conditionalTraitModifiers(this.actor).statDice;
-    const dice = Math.max(0,statDice + skillDice + modifier);
-    const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-    const { roll } = await HK.rollPool({
-      dice,
-      speaker,
-      flavor: `Проверка навыка: ${HK.statLabels[statKey] ?? statKey}+${HK.skillLabels[skillKey] ?? skillKey} (${statDice}+${skillDice}; модификатор ${modifier} = ${dice}d6)`
-    });
-    if (HK.effectiveStatHalf(this.actor, statKey)) await HK.rerollOneFailureFromHalf({ roll, speaker, label: HK.statLabels[statKey] ?? statKey });
+    return HK.rollCheck(this.actor, { statKey, skillKey });
   }
 }

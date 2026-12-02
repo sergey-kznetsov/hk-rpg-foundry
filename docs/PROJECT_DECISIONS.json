@@ -78,6 +78,16 @@
     },
     "next": "Reuse the shared action flow for combat skill checks and source-confirmed area actions. Keep reaction movement and disputed effects under GM control."
   },
+  "combatChecksAndArea20261202": {
+    "date": "2026-12-02",
+    "status": "IMPLEMENTED_NOT_TESTED",
+    "source": "Hollow Knight RPG RUS v1.8, printed pp. 5, 109, 116, 118–119",
+    "checks": "Shared sheet and API check lifecycle with native d6 and half-stat reroll. In a started combat, the user confirms an active skill action for 1 Stamina or declares a GM-authorized passive check.",
+    "area": "The active GM confirms a triggered source-backed Bombardier's Fall and locks the selected scene tokens to its card. Resolve the trap's fixed two successes and four soakable damage separately per target. Full dodge negates the hit and the GM confirms required movement and Imbalance.",
+    "manual": "Placement, consumption, cover, movement, falling, and rubble conditions. Ordinary weapon attacks still declare the recipient after rolling.",
+    "validation": "Tests, CI and Foundry not run under current owner instructions.",
+    "next": "Connect a source-confirmed Mystery to shared targeting, Soul consumption and consequence resolution."
+  },
   "delayedDamagePoisonPreview20261201": {
     "status": "SOURCE_PREVIEW_CANDIDATE_LOCAL_FULL_SUITE_BLOCKED",
     "source": "RUS v1.8 printed pp. 106–107, 120",

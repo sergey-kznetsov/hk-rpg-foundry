@@ -204,7 +204,11 @@
     {{#if system.trapRules.fixedSuccesses}}<div class="row"><label>Фиксированные успехи</label><span>{{system.trapRules.fixedSuccesses}}</span></div>{{/if}}
     {{#if system.reusable}}<p>Повторная установка — 1 Выносливость; поднятие активированной или обезвреженной ловушки требует Концентрации.</p>{{/if}}
     <p><b>Эффект:</b> {{system.trapRules.effect}}</p>
-    <p class="hk-muted">Скрытие, клетки активации, разрешение атаки и последствия — вручную. Карточка не создаёт ловушку на сцене автоматически.</p>
+    <p class="hk-muted">Скрытие, установка и клетки активации остаются в ведении Мастера.</p>
+    {{#if canResolveBombardierFall}}
+    <p>Назначьте Target каждому жуку под обрушением и откройте одну карточку сработавшей ловушки.</p>
+    <button type="button" class="hk-resolve-bombardier-fall">Мастер: разыграть обрушение</button>
+    {{/if}}
     {{/if}}
     {{#if system.poisonRules.effect}}
     <div class="row"><label>Вес</label><span>Лёгкий</span></div>

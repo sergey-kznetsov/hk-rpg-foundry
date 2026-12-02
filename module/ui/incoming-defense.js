@@ -6,6 +6,7 @@ import {damageAlreadyApplied} from "../mechanics/damage-transaction.js";
 import {actionFromMessage,actionMessageFlag} from "../actions/action-engine.js";
 import {renderActionChatCard} from "../actions/action-chat-card.js";
 import {defenseResponses,reactionAttackFromMessage,rollDefenseAction} from "../actions/defense-action.js";
+import {areaTargetMatches,areaTargetsFromMessage} from "../actions/area-action.js";
 import {requestCounterattackApproval} from "./counterattack-approval.js";
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pending=new Set();
@@ -20,9 +21,11 @@ export async function openAttackReactionMenu(HK,message){
  const attack=reactionAttackFromMessage(message);
  if(!message?.id||!Number.isSafeInteger(attack?.successes)||attack.successes<1)
   return null;
+ const area=attack.area===true?areaTargetsFromMessage(message):null;
  const tokens=Array.from(canvas?.tokens?.placeables??[]).filter(token=>{
   const actor=token?.actor;
   return Boolean(token?.document?.uuid&&actor?.uuid&&actor.isOwner&&!mustUseGM(actor)&&
+   (attack.area!==true||areaTargetMatches(area,token,canvas?.scene?.id))&&
    (!attack.restrictedTargetUuid||attack.restrictedTargetUuid===actor.uuid)&&
    (!attack.grapple||attack.attackerUuid!==actor.uuid));
  });
@@ -39,18 +42,18 @@ export async function openAttackReactionMenu(HK,message){
  await Dialog.prompt({
   title:"Ответ на объявленную атаку",
   content:'<p>Атака набрала <b>'+attack.successes+
-   '</b> успехов. Объявите, каким вашим жуком вы отвечаете. Исходный бросок не изменится.</p>'+
+   '</b> успехов. '+(area?'Выберите своего жука из числа поражённых обрушением.':
+    'Объявите, каким вашим жуком вы отвечаете. Исходный бросок не изменится.')+'</p>'+
    '<div class="form-group"><label>Жук, которому объявлена атака</label>'+
    '<select id="hkReactionTarget">'+options+'</select></div>'+
    '<div class="form-group"><label>Действие</label><select id="hkReactionChoice">'+
    '<option value="defense">Защита — выбрать способ</option>'+
    '<option value="dodge">Уклонение</option>'+
-   '<option value="shield">Парирование щитом</option>'+
-   '<option value="weapon">Парирование оружием</option>'+
+   (attack.area===true?'':'<option value="shield">Парирование щитом</option><option value="weapon">Парирование оружием</option>')+
    '<option value="none">Не защищаться</option>'+
-   (attack.grapple?'':'<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>')+
+   (attack.grapple||attack.area===true?'':'<option value="attack">Атака в ответ (Мастер разрешает вручную)</option>')+
    '</select></div>'+
-   (attack.grapple?'':'<p>Атака в ответ не отменяет попадание автоматически. Проверки реакции, расход Выносливости и урон подтверждаются отдельно.</p>'),
+   (attack.grapple||attack.area===true?'':'<p>Атака в ответ не отменяет попадание автоматически. Проверки реакции, расход Выносливости и урон подтверждаются отдельно.</p>'),
   label:"Продолжить",rejectClose:false,
   callback:html=>{
    const index=Number(html.find("#hkReactionTarget").val());
@@ -68,7 +71,7 @@ export async function openAttackReactionMenu(HK,message){
   return null;
  }
  if(picked.method==="attack"){
-  if(attack.grapple)return null;
+  if(attack.grapple||attack.area===true)return null;
   const requested=await requestCounterattackApproval(message,token.actor);
   return requested?{manual:true,method:"attack",targetUuid:token.actor.uuid,
     requestMessageId:requested.id,privateGMApproval:true}:null;
@@ -95,6 +98,8 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
  const responseIsOpen=()=>{
   const live=typeof game.messages?.get==="function"?game.messages.get(message.id):message;
   return Boolean(live&&JSON.stringify(reactionAttackFromMessage(live))===attackSnapshot&&
+   (attack.area!==true||(canvas?.tokens?.placeables?.includes(targetToken)&&
+     areaTargetMatches(areaTargetsFromMessage(live),targetToken,canvas?.scene?.id)))&&
    (actionFromMessage(live)?.id??null)===attackId&&actor.isOwner&&!mustUseGM(actor)&&
    !(attack.grapple?actor.getFlag?.("hk-rpg","appliedGrapples")?.[message.id]:damageAlreadyApplied(actor,message.id))&&
    !defenseResponses(game.messages,message.id,actor.uuid).length);
@@ -122,7 +127,8 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
     '<div class="form-group"><label>Дополнительно вложить Выносливость</label>'+
     '<input id="hkDefenseInvest" type="number" min="0" step="1" value="0" max="'+Math.max(0,stamina-1)+'"/></div>'+
     '<p>Сейчас Выносливости: '+stamina+'. Защита обычно стоит 1 + налоги + добровольное вложение.</p>'+
-    '<p class="hk-muted">Уклонение доступно не обездвиженному жуку. Перемещение на 1 клетку и Дисбаланс при уклонении разрешаются с Мастером. Щитом нельзя парировать неподходящую атаку.</p>'+
+    (attack.area===true?'<p>Уклонение от площадной атаки требует перемещения на 1 клетку и Дисбаланса. Согласуйте это с Мастером.</p>':
+     '<p class="hk-muted">Уклонение доступно не обездвиженному жуку. Перемещение на 1 клетку и Дисбаланс при уклонении разрешаются с Мастером. Щитом нельзя парировать неподходящую атаку.</p>')+
     '<p class="hk-muted">Выбор здесь ещё не списывает ресурсы и не наносит урон. Закрыть — отменить ответ.</p>',
    label:"Отправить ответ Мастеру",rejectClose:false,
    callback:html=>{

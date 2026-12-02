@@ -138,6 +138,12 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
   if (attack.grapple === true) {
     return { kind: "resolved", reply, response, successes, method: response.method, defenseCost: plan.cost };
   }
+  if (attack.area === true && attack.fixedDamage === true) {
+    return {
+      kind: "resolved", reply, response, successes, method: response.method,
+      payload: { ...attack, amount: successes < attack.successes ? attack.amount : 0, defenseCost: plan.cost }
+    };
+  }
   const calculated = resolvedParryDamage({
     baseDamage: attack.baseDamage,
     attackSuccesses: attack.successes,

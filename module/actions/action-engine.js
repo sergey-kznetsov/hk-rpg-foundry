@@ -53,12 +53,16 @@ function normalizeCosts(costs = {}) {
 }
 
 /**
- * Begin one actor-owned action without changing any Document.
+ * Begin an action without changing any Document. Only the active GM can use
+ * a standalone Item as the source of an environmental attack.
  */
 export function beginAction({ kind, actor, item = null, user = null, target = {}, context = {} } = {}) {
   if (!kind || typeof kind !== "string") return fail("invalid-kind");
-  if (!actor?.uuid || actor.isOwner !== true) return fail("actor-unavailable");
-  if (item?.actor?.uuid && item.actor.uuid !== actor.uuid) return fail("item-actor-mismatch");
+  const game = globalThis.game;
+  const gmItem = kind === "area-attack" && !actor && item?.uuid && item.isOwner === true &&
+    game?.user?.isGM === true && game.users?.activeGM?.id === game.user.id;
+  if (!gmItem && (!actor?.uuid || actor.isOwner !== true)) return fail("actor-unavailable");
+  if (item?.actor?.uuid && item.actor.uuid !== actor?.uuid) return fail("item-actor-mismatch");
   if (item && item.isOwner === false) return fail("item-unavailable");
 
   const action = {
@@ -66,10 +70,10 @@ export function beginAction({ kind, actor, item = null, user = null, target = {}
     id: makeId(),
     kind,
     status: "prepared",
-    actorUuid: actor.uuid,
+    actorUuid: actor?.uuid ?? null,
     itemUuid: item?.uuid ?? null,
     source: {
-      actorName: actor.name ?? "",
+      actorName: actor?.name ?? "",
       itemName: item?.name ?? "",
       itemImg: item?.img ?? null
     },
@@ -78,7 +82,8 @@ export function beginAction({ kind, actor, item = null, user = null, target = {}
       mode: String(target.mode ?? "none"),
       sceneId: target.sceneId ?? null,
       referenceTokenUuid: target.referenceTokenUuid ?? null,
-      selectedUuid: target.selectedUuid ?? null
+      selectedUuid: target.selectedUuid ?? null,
+      ...(target.mode === "area" ? { recipients: clone(target.recipients) ?? [] } : {})
     },
     costs: { values: {}, committed: false },
     parameters: {},
@@ -210,7 +215,10 @@ export async function recordActionResolution(message, {
       at: now()
     }];
     if (settleDeferredCost) next.costs.committed = true;
-    next.status = "applied";
+    const recipients = current.target?.mode === "area" ? current.target.recipients : null;
+    const allResolved = !Array.isArray(recipients) || recipients.every(({ actorUuid }) =>
+      next.resolutions.some(row => row?.targetUuid === actorUuid && row.outcome === "damage-applied"));
+    next.status = allResolved ? "applied" : "awaiting-resolution";
     next.updatedAt = now();
     await liveMessage.setFlag("hk-rpg", "action", next);
     const saved = actionFromMessage(liveMessage);
