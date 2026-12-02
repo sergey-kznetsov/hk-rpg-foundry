@@ -1,26 +1,23 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 14,
+    "sequence": 15,
     "date": "2026-12-02",
-    "baseCommit": "462e4619b037972e281d4f5a3b40eb4f82addb8d",
-    "scope": "D_C_G_ART_AUGMENT_FAMILY",
-    "summary": "Общий жизненный цикл 19 Искусств Усиления: 16 базовых оплат и 3 специальных подтверждения GM; 1 автоматический числовой маршрут, 6 гибридных, 12 ручных эффектов. Ожидание, −2 кубика кроме Впитывания, перенос лимита, одноразовая атака, Налог и восстановление снятия Дисбаланса; без полной автоматизации всей семьи.",
+    "baseCommit": "a65236de17a254f2d59968a1f7c024a9f82b5783",
+    "scope": "D_C_G_ART_REACTION_FAMILY",
+    "summary": "8 источниковых Реакций с профилями триггеров; Хватка Бальдра и Уклонение Аспида через штатные ответы защиты, GM-валидацию, Впитывание/парирование, общий расход и журнал урона; восстанавливаемое перенаправление Аспида. 6 остальных Реакций — ручное разрешение с точным триггером.",
     "changedPaths": [
-      "module/mechanics/art-augment-state.js",
-      "module/mechanics/art-augments.js",
-      "module/mechanics/art-focus.js",
-      "module/actions/art-focus-action.js",
-      "module/hk.js",
-      "module/actions/attack-action.js",
-      "module/actions/action-chat-card.js",
-      "module/actions/check-action.js",
-      "module/actions/mystery-cast.js",
+      "module/mechanics/art-reactions.js",
+      "module/actions/art-reflection-action.js",
       "module/mechanics/defense-reactions.js",
-      "module/sheets/actor-sheet.js",
-      "templates/actor-bug-sheet.hbs",
-      "tests/art-augments.test.mjs",
-      "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
+      "module/actions/defense-action.js",
+      "module/ui/incoming-defense.js",
+      "module/mechanics/damage-transaction.js",
+      "module/hk.js",
+      "module/actions/art-focus-action.js",
+      "tests/art-reactions.test.mjs",
+      "tests/art-reflection-action.test.mjs",
+      "docs/ART_REACTION_FAMILY_2026-12-02.md",
       "docs/INSTALL_AND_PLAY.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
@@ -31,18 +28,19 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with import/assert/test/fs/URL/clone adapters; syntax via Function after ESM stripping",
-        "testedCodeCommit": "35c8526abee14b4f1383fab47e039e75e1088949",
-        "passed": 51,
+        "engine": "V8 connector sandbox with split import/assert/test/fs/URL/clone adapters, synthetic Foundry/fixture adapters and static syntax checks",
+        "testedCodeCommit": "bad0170052301d61e3809917ce0476f30b35ebb8",
+        "passed": 49,
         "failed": 0,
         "tests": [
-          "tests/art-augments.test.mjs (15 scenarios)",
-          "tests/art-payment.test.mjs (12 regressions)",
-          "tests/art-focus-rest.test.mjs (12 regressions)",
-          "syntax (12 JS/MJS)"
+          "tests/art-reactions.test.mjs (15 scenarios in three batches)",
+          "tests/art-reflection-action.test.mjs (4 mocked publication scenarios)",
+          "tests/damage-transaction.test.mjs (9)",
+          "tests/defense-reactions.test.mjs (10 scenarios and 1 static integration check)",
+          "syntax (10 JS/MJS)"
         ],
-        "scope": "39 scenarios passed in two batches, 12 syntax checks; not full Node, Foundry or HBS compile",
-        "blobVerification": "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
+        "scope": "19 new scenarios, 19 regression scenarios, 1 static integration check, 10 syntax checks; not full Node, Foundry or ZIP",
+        "blobVerification": "docs/ART_REACTION_FAMILY_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -181,7 +179,8 @@
         "docs/CHATGPT_HANDOFF.md",
         "docs/TURN_SPEED_2026-12-02.md",
         "docs/STANDARD_OD_2026-12-02.md",
-        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
+        "docs/ART_REACTION_FAMILY_2026-12-02.md"
       ],
       "pending": [
         "живой QA общего расхода Скорости, обычных маршрутов, экипировки и Рывка; провокации, Отступление, особые маршруты и вынужденное перемещение, параллельные клиенты",
@@ -200,10 +199,11 @@
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
         "docs/ART_FOCUS_REST_2026-12-02.md",
         "docs/ART_PAYMENT_2026-12-02.md",
-        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
+        "docs/ART_REACTION_FAMILY_2026-12-02.md"
       ],
       "pending": [
-        "Фокусировка, GM-учёт, базовая оплата 13 Искусств, Передышка и общий цикл всех 19 Усилений — кандидаты; 1 автоматический числовой, 6 гибридных, 12 ручных маршрутов Усилений; проверить live. Реакции, специальные исключения, цели, последствия, доплаты и полный Налог требуют дальнейшего пакетного разрешения.",
+        "Фокусировка, GM-учёт, базовая оплата 13 Искусств, Передышка, цикл 19 Усилений (1 авто-числовой, 6 гибридных, 12 ручных эффектов), 8 профилей Реакций (2 интегрированы в защиту/урон, 6 ручных) — кандидаты. Проверить live, включая сохранение перенаправления Аспида; прочие триггеры, реальные эффекты, доплаты, цели, исключения и полный Налог требуют дальнейшего пакетного разрешения.",
         "49 самостоятельных Искусств с artRules: общий механизм типов действия, пределов, расходов и разрешения целей/эффектов; 34 новых manualResolution; контекст парности/тяжёлого/природного оружия",
         "54 карточки Тайн и 15 самостоятельных Искусств: полное разрешение затрат, бросков, целей, сложности, длительности и исключений; новые 64 manualResolution",
         "полная подготовка и применение Искусств",
@@ -259,7 +259,8 @@
         "docs/CAMP_LEARNING_2026-12-02.md",
         "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md",
         "docs/ART_PAYMENT_2026-12-02.md",
-        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
+        "docs/ART_REACTION_FAMILY_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -282,17 +283,18 @@
   ],
   "next": {
     "primaryBlock": "D",
-    "scenario": "Крупный функциональный пакет D: продолжить общий исполнитель Искусств/Тайн/амулетов после семейства Усилений. Пакет Реакций с фактическими триггерами и последствиями через штатную защиту/урон/одноразовый журнал; Впитывание Бальдура через существующую транзакцию защиты, другие Реакции через их источниковые условия. Общий исполнитель целей, длительности, сопротивления и эффектов для оставшихся Усилений, остальных Искусств и 54 Тайн/амулетов. Донор сначала: адаптация совместимого кода и проверка книги, без переписывания работающего движка; не считать покрытие карточек полной автоматизацией. Независимые B/C/E/F/G при наличии возможностей. Пакетная регрессия и живая приёмка GM+игрок.",
+    "scenario": "Крупный функциональный пакет D: общий исполнитель целей и эффектов (в том числе для 54 Тайн) с источниковыми параметрами, существующими проверками, противодействием, длительностью и повтором; завершить связанный контур внеочередных атак Реакций и провокаций (Шквал Удачи, Всплеск Отчаяния, Подбивающий/Олений Удар, Паучий Гамбит, Парирование скорпиона), не переписывая обычную атаку. Приоритет адаптации реального донорского кода; пакетная работа, параллельно B/C/E/F/G при наличии среды. Живая QA Бальдра и Аспида, особенно keepId/readback перенаправления и смена хода. Не считать 8 профилей или оплату полной автоматизацией.",
     "entryFiles": [
-      "module/mechanics/art-augments.js",
-      "module/mechanics/art-augment-state.js",
-      "module/actions/art-focus-action.js",
+      "module/mechanics/art-reactions.js",
+      "module/actions/art-reflection-action.js",
       "module/actions/defense-action.js",
       "module/ui/incoming-defense.js",
-      "module/mechanics/defense-reactions.js",
+      "module/ui/counterattack-approval.js",
+      "module/mechanics/art-augments.js",
       "module/actions/mystery-cast.js",
+      "module/actions/entangle-action.js",
+      "module/actions/charge-action.js",
       "module/actions/attack-action.js",
-      "module/mechanics/attack-turn-tax.js",
       "module/hk.js"
     ],
     "acceptance": "Проверять раздельную оплату и применение, Налог, действительные триггеры, одноразовые эффекты, прерывание, сохранение/повтор, подготовку, права и полноценный сценарий GM+игрок. Не подменять неопределённое правило домашним ограничением.",
@@ -337,7 +339,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh, новые тесты Усилений и прежние регрессии, затем живой GM+игрок. 39 V8 сценариев и 12 синтаксических проверок не заменяют Node/Foundry."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh, новые тесты Реакций/Усилений и прежние регрессии, затем живой GM+игрок. 49 целевых V8 проверок не заменяют Node/Foundry."
     }
   ],
   "uncommittedArtifacts": [],

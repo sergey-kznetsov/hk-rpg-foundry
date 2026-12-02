@@ -116,9 +116,9 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   ui.notifications.warn("Выбранная реакция недоступна этому жуку. Выберите другой способ.");
   return null;
  }
- const choices=methods.map(m=>'<option value="'+escape(m.value+(m.shieldId?":"+m.shieldId:"")+(m.weaponId?":"+m.weaponId:""))+'"'+
+ const choices=methods.map(m=>'<option value="'+escape(m.value+":"+(m.shieldId??m.weaponId??"")+":"+(m.artItemId??""))+'"'+
   (preferredMethod===m.value?" selected":"")+'>'+
-   escape(m.label+(m.cost? " · "+m.cost+" Выносливость · "+m.dice+"к6":""))+'</option>').join("");
+   escape(m.label+(m.cost? " · "+m.cost+" Выносливость · "+(m.soakBonus?"+"+m.soakBonus+"к6 Впитывания":m.dice+"к6"):""))+'</option>').join("");
   let answer=null;
   await Dialog.prompt({
    title:"Защита: "+actor.name,
@@ -136,9 +136,9 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
    callback:html=>{
     const selected=String(html.find("#hkDefenseAction").val()??"none");
     const invested=Number(html.find("#hkDefenseInvest").val());
-    const [method,equipmentId]=selected.split(":");
-    answer={method,shieldId:method==="shield"?equipmentId:undefined,
-     weaponId:method==="weapon"?equipmentId:undefined,invested};
+    const [method,equipmentId,artItemId]=selected.split(":");
+    answer={method,shieldId:["shield","aspid-shield"].includes(method)?equipmentId:undefined,
+     weaponId:["weapon","aspid-weapon"].includes(method)?equipmentId:undefined,artItemId:artItemId||undefined,invested};
    }
   });
   if(!answer)return null;
@@ -163,14 +163,15 @@ export async function openIncomingDefense(HK,message,{auto=false,targetToken=nul
   const {action,rolls,plan,response}=rolled;
   const current=defenseReactionPreview(actor,attack,answer);
   if(!responseIsOpen()||!current.allowed||current.dice!==plan.dice||
-     current.cost!==plan.cost||current.rerolls!==plan.rerolls){
+     current.cost!==plan.cost||current.rerolls!==plan.rerolls||JSON.stringify(current.art)!==JSON.stringify(plan.art)){
    ui.notifications.warn("Ответ защиты изменился или атака уже разрешена.");
    return null;
   }
-  const label={none:"Отказ от защиты",dodge:"Уклонение",weapon:"Парирование оружием",shield:"Парирование щитом"}[response.method];
+  const label=plan.art?.spec.name??{none:"Отказ от защиты",dodge:"Уклонение",weapon:"Парирование оружием",shield:"Парирование щитом"}[response.method];
   const content=renderActionChatCard({action,title:"Защита: "+actor.name,
    bodyHtml:'<p>'+escape(label)+'. Успехи защиты: '+response.successes+
-    '. Успехи атаки: '+response.attackSuccesses+'.</p>',
+    '. Успехи атаки: '+response.attackSuccesses+'.</p>'+(plan.soakBonus?'<p>+'+plan.soakBonus+' кубиков Впитывания; без парирования и уклонения.</p>':'')+
+   (plan.art?.spec.trigger==='ranged-parry'&&response.successes>0?'<p>После подтверждения исходной атаки Мастером доступно перенаправление с исходными успехами.</p><button type="button" class="hk-art-reflection-retry">Мастер: опубликовать / восстановить перенаправление</button>':''),
    notes:response.method==="dodge"?["Перемещение на клетку и Дисбаланс разрешает Мастер."]:[]});
   await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content,rolls,
    flags:{"hk-rpg":{action:actionMessageFlag(action),defenseResponse:response}}});

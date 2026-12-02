@@ -10,6 +10,7 @@ import {fixedArtPaymentSpec,planFixedArtPayment,planBreatherActivation,exception
 import {chooseGloryStamina} from "../ui/glory-stamina-dialog.js";
 import {augmentSpec,planAugmentActivation,planAugmentSetupRecovery,planCloseAugment} from "../mechanics/art-augments.js";
 import {augmentState,readAugment,augmentCombat} from "../mechanics/art-augment-state.js";
+import {reactionArtSpec} from "../mechanics/art-reactions.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const same=(a,b)=>a?.ok&&b?.ok&&JSON.stringify(a.updates)===JSON.stringify(b.updates);
 async function write(actor,plan,locks){
@@ -228,13 +229,15 @@ export async function recordManualArt(actor,item,locks){
   const choice=await Dialog.prompt({title:"Тип применения",content:"<select id='hkArtMode'><option value='normal'>В свой ход</option><option value='reaction'>Реакция</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkArtMode").val()});
   if(!choice)return;reaction=choice==="reaction";
  }
+ const reactionProfile=reaction?reactionArtSpec(item):null;
+ if(reactionProfile?.integrated)return ui.notifications.warn("Для документированной физической атаки в текущем бою выберите "+reactionProfile.name+" в ответе защиты на карточке атаки. В иных случаях разрешите Искусство вручную без автоматической записи/оплаты.");
  const pending=["waiting","preparing"].includes(readSoulFocus(actor)?.phase);
  const focusSpendConfirmed=Boolean(reaction&&pending&&((item.system?.cost?.stam??0)>0||(item.system?.cost?.soul??0)>0));
  const first=planManualArtUse(actor,item,combat,{reaction,triggerConfirmed:reaction,focusSpendConfirmed});
  const turnBefore=combat.id+":"+combat.round+":"+combat.combatant?.id;
  if(!first.ok)return ui.notifications.warn("Учёт Искусства недоступен: "+first.reason);
  const preview=previewArtRequirements(actor,item);
- const yes=await Dialog.confirm({title:"Учесть ручное применение",content:"<p>"+esc(item.name)+". "+esc(preview.summary)+". "+esc(item.system.description)+"</p><p>Подтвердите, что условия, триггер (если Реакция), Налог, особые ограничения, стоимость и эффекты разрешены Мастером. Записывается только факт применения, ресурсы НЕ списываются и атака НЕ выполняется. Для Уникальных/отложенных Усилений и исключений ведите особые правила вручную. "+(first.focused?"Одно право Фокусировки будет погашено.":"")+(first.interruptsFocus?" Подтвердите фактически потраченные вручную Душу/Выносливость: ожидающая Фокусировка будет прервана.":"")+"</p>",defaultYes:false});
+ const yes=await Dialog.confirm({title:"Учесть ручное применение",content:"<p>"+esc(item.name)+". "+esc(preview.summary)+". "+esc(item.system.description)+"</p>"+(reactionProfile?"<p><b>Точный триггер:</b> "+esc(reactionProfile.note)+"</p>":"")+"<p>Подтвердите, что условия, триггер (если Реакция), Налог, особые ограничения, стоимость и эффекты разрешены Мастером. Записывается только факт применения, ресурсы НЕ списываются и атака НЕ выполняется. Для Уникальных/отложенных Усилений и исключений ведите особые правила вручную. "+(first.focused?"Одно право Фокусировки будет погашено.":"")+(first.interruptsFocus?" Подтвердите фактически потраченные вручную Душу/Выносливость: ожидающая Фокусировка будет прервана.":"")+"</p>",defaultYes:false});
  if(!yes||!isActiveGM())return;
  const lock=locks.acquireResourceWrite(actor);if(!lock)return;
  try{

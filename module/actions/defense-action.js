@@ -2,6 +2,7 @@
 import { actionFromMessage, beginAction, configureAction, publishAction, resolveAction } from "./action-engine.js";
 import { rerollIndices, resolvedParryDamage } from "../mechanics/combat.js";
 import { defenseReactionPreview, verifyDefenseRolls } from "../mechanics/defense-reactions.js";
+import {sameReactionTurn,reflectionReceipt,ART_REFLECTION_PATH,readReflection} from "../mechanics/art-reactions.js";
 
 export function reactionAttackFromMessage(message) {
   const attack = message?.getFlag?.("hk-rpg", "attackDamage");
@@ -48,7 +49,8 @@ export async function rollDefenseAction({ actor, attackMessage, attack, request,
     method: plan.method,
     shieldId: plan.shieldId ?? null,
     weaponId: plan.weaponId ?? null,
-    invested: plan.invested
+    invested: plan.invested,
+    ...(plan.art?{artItemId:plan.artItemId,artScope:plan.artScope}:{})
   };
   const configured = configureAction(action, {
     costs: { stam: plan.cost - glorySpend, ...(glorySpend ? { gloryStam: glorySpend } : {}) },
@@ -129,6 +131,9 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     }
   }
   const plan = defenseReactionPreview(actor, attack, { ...response, allowGlory: false });
+  if(plan.art&&(!defenseAction||defenseAction.parameters?.artItemId!==response.artItemId||
+    !sameReactionTurn(plan.artScope,response.artScope)||!sameReactionTurn(defenseAction.parameters?.artScope,response.artScope)))return invalid("reaction-art-context-mismatch");
+  if(!plan.art&&(response.artItemId!=null||response.artScope!=null||defenseAction?.parameters?.artItemId!=null))return invalid("unexpected-reaction-art");
   if (!plan.allowed || plan.cost !== response.cost || plan.dice !== response.dice ||
       (defenseAction && plan.invested !== response.invested)) return invalid("reaction-no-longer-available");
   const rolls = reply.rolls ?? [];
@@ -142,8 +147,22 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
     if (verified === null || verified !== response.successes) return invalid("unverified-defense-roll");
     successes = verified;
   }
-  const parried = ["shield", "weapon"].includes(response.method);
+  const parried = ["shield", "weapon","aspid-shield","aspid-weapon"].includes(response.method);
   const payment = { defenseCost: plan.cost, ...(glorySpend ? { defenseGlory: glorySpend } : {}) };
+  let artDefense=null;
+  if(plan.art){
+    const updates={...plan.art.updates};
+    let reflection=null;
+    if(plan.art.spec.trigger==="ranged-parry"&&successes>0){
+      reflection=reflectionReceipt(actor,attack,attackMessage.id,reply.id,defenseAction.id,successes);
+      if(!reflection||readReflection(actor,attackMessage.id))return invalid("reflection-receipt-conflict");
+      updates[ART_REFLECTION_PATH+"."+attackMessage.id]=reflection;
+    }
+    artDefense={name:plan.art.spec.name,contentId:plan.art.spec.contentId,
+      soakBonus:plan.soakBonus??0,updates,reflection};
+    if(plan.art.spec.trigger==="incoming-soak")return {kind:"resolved",reply,response,successes,method:response.method,
+      payload:{...attack,...payment},artDefense};
+  }
   if (attack.grapple === true) {
     return { kind: "resolved", reply, response, successes, method: response.method, ...payment };
   }
@@ -164,6 +183,7 @@ export function checkRecordedDefense({ actor, attackMessage, attack, messages, u
   });
   return {
     kind: "resolved", reply, response, successes, method: response.method,
+    ...(artDefense?{artDefense}:{}),
     payload: {
       ...attack, amount: calculated.amount,
       degradeArmor: calculated.remaining > 0 && attack.degradeArmor,

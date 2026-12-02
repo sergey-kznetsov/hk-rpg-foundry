@@ -24,6 +24,8 @@ import {previewArtRequirements} from "./mechanics/art-requirements.js";
 import {previewBreatherAttack,discountedAttackSpend} from "./mechanics/art-payment.js";
 import {previewAugmentedAttack} from "./mechanics/art-augments.js";
 import {artWaitingPenalty} from "./mechanics/art-augment-state.js";
+import {reactionTurn,validReflectionMessage} from "./mechanics/art-reactions.js";
+import {publishArtReflection} from "./actions/art-reflection-action.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
@@ -293,7 +295,7 @@ export const HK = {
       + grappledPenalty(key,Boolean(actor.system?.combat?.statuses?.grappled));
   },
 
-  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null,bleedingReceipt=null,standardODReceipt=null} = {}) {
+  async applyAttackDamageToActor(targetActor, payload = {}, {beforeWrite=null,defenseReply=null,bleedingReceipt=null,standardODReceipt=null,artDefense=null} = {}) {
     if (!targetActor) return ui.notifications.warn("Не выбран получатель урона.");
     if(!validateDamageInput(payload))return ui.notifications.warn("Некорректная величина урона, стоимость защиты или ID операции.");
     const operationContext=damageOperationContext(game,targetActor);
@@ -306,6 +308,7 @@ export const HK = {
     pendingActorDamage.add(lock);
     try{
 
+    if(artDefense&&(!payload.messageId||!defenseReply||typeof beforeWrite!=="function"||!beforeWrite()||!game.user?.isGM))return ui.notifications.warn("Искусство Реакции требует проверенного ответа защиты.");
     const rawDamage = payload.amount;
     const defenseCost=payload.defenseCost??0;
     const requestedPool=payload.targetPool??"heart";
@@ -327,7 +330,7 @@ export const HK = {
       const softBody=bodyTraits(targetActor.items,targetActor.system).softBody;
       const resistance=previewDamageResistances(targetActor,{category:damageType,subtype:damageSubtype,armor:armor?.system});
       const defense=defenseProfile({damageType,damageSubtype,resistanceDice:resistance.resistanceDice,armor:armor?.system,shell:HK.effectiveStat(targetActor,"shell"),shellHalf:HK.effectiveStatHalf(targetActor,"shell"),
-        modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice,soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
+        modifier:HK.sumConditionModifier(targetActor,"defenseDiceDelta")+conditionalTraitModifiers(targetActor).soakDice+(artDefense?.soakBonus??0),soakPenalty:payload.soakPenalty,ignoreDR,ignoreArmorAbsorb:asBool(payload.ignoreArmorAbsorb),softBody});
       const absorption=Math.max(0,HK.effectiveMeta(targetActor,"absorption"));
       const durability=armor?n(armor.system?.defense?.durability?.value):null;
       const wear=Boolean(rawDamage>0&&degradeArmor&&armor&&modifiedArmorWear({armor:armor.system,damageType,damageSubtype,attackSixes}).wear);
@@ -359,7 +362,7 @@ export const HK = {
       return ui.notifications.warn("Урон из этой карточки уже применён.");
     if(beforeWrite&&!beforeWrite())
       return ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
-    const update={...plan.updates};
+    const update={...plan.updates,...(artDefense?.updates??{})};
     if(bleedingReceipt)update[BLEEDING_PATH]=bleedingReceipt;
     if(standardODReceipt){
       if(!validStandardODReceipt(targetActor,standardODReceipt,payload))return ui.notifications.warn("HKRPG: запись ОУ изменилась.");
@@ -483,6 +486,10 @@ export const HK = {
     if(!saved)return ui.notifications.warn("Старая карточка атаки. Сделайте новый бросок.");
     const payload={...saved,messageId:message.id};
     const attackSnapshot=JSON.stringify(saved);
+    if(saved.reflectionOrigin){
+      const reflector=await actorFromUuid(saved.reflectionOrigin.actorUuid);
+      if(!validReflectionMessage(reflector,message))return ui.notifications.warn("Перенаправление не подтверждено журналом исходной Реакции.");
+    }
     const attackActionId=actionFromMessage(message)?.id??null;
 
     const mode = button.dataset.mode ?? "stored";
@@ -552,6 +559,9 @@ export const HK = {
         }
         let resolved;
         if(recorded.kind==="resolved"){
+          if(recorded.artDefense&&!await Dialog.confirm({title:"Искусство Реакции: "+recorded.artDefense.name,
+            content:"<p>Подтвердите реальный триггер и объявленную цель. Расход Выносливости "+recorded.payload.defenseCost+
+             " и журнал Искусства будут записаны вместе с результатом атаки. "+(recorded.artDefense.soakBonus?"Впитывание +"+recorded.artDefense.soakBonus+" кубиков.":recorded.artDefense.reflection?"После исходного урона создаётся перенаправленная атака с первоначальными успехами.":"Перенаправления нет: парирование без успехов.")+"</p>",defaultYes:false}))return {status:"cancelled"};
           if(area&&recorded.method==="dodge"){
             const confirmed=await Dialog.confirm({
               title:"Уклонение от обрушения: "+actor.name,
@@ -586,15 +596,19 @@ export const HK = {
           const current=checkRecordedDefense({actor,attackMessage:live,attack:payload,
             messages:game.messages,users:game.users});
           return current.kind===recorded.kind&&current.reply?.id===recorded.reply?.id&&
-            JSON.stringify(current.response)===replySnapshot;
+            JSON.stringify(current.response)===replySnapshot&&JSON.stringify(current.artDefense)===JSON.stringify(recorded.artDefense);
         };
         if(!beforeWrite()){
           ui.notifications.warn("Ответ защиты или карточка атаки изменились. Подтвердите результат заново.");
           return {status:"changed"};
         }
         const result=await HK.applyAttackDamageToActor(actor,resolved,{
-          beforeWrite,defenseReply:recorded.reply
+          beforeWrite,defenseReply:recorded.reply,artDefense:recorded.artDefense??null
         });
+        if(result?.target?.uuid===actor.uuid&&recorded.artDefense?.reflection){
+          const reflected=await publishArtReflection(actor,message.id,recorded.reply.id);
+          if(!reflected.ok)ui.notifications.warn("Исходная атака учтена. Восстановите перенаправление с карточки защиты: "+reflected.reason);
+        }
         return {status:result?.target?.uuid===actor.uuid?"applied":"unconfirmed",result};
       }
       finally{pendingDamage.delete(lock);}
@@ -1069,6 +1083,7 @@ export const HK = {
       Math.max(0,n(weapon.system?.cost?.stamInvestMax));
     const weaponSnapshot=JSON.stringify(weapon.system??{});
     const attackCombat=combatContext?.id??null;
+    const reactionWindow=documented?reactionTurn(combatContext):null;
     const maxInvest=Math.min(investMax,Math.max(0,stamina.total-stamTax+breather.discount));
 
     const minInvest=documented&&!aug.active?1:0;
@@ -1322,7 +1337,7 @@ export const HK = {
       speaker: ChatMessage.getSpeaker({ actor }),
       flags:{"hk-rpg":{action:actionMessageFlag(attackAction),attackDamage:{amount:rawDamage,baseDamage:Math.floor(baseDamage),successes:succ,invested,ranged:attackKind==="ranged"||attackKind==="thrown",parryable:damageType==="physical"&&["melee","ranged","thrown"].includes(attackKind)&&!shieldIgnored(w,attackKind),nonadjacentParryPenalty:n(w.nonadjacentParryPenalty),restrictedTargetUuid:conditionalRerolls?targetUuid:"",soakPenalty:effective.soakPenalty,absorbThreshold:effective.absorbThreshold,damageCapBonus:effective.damageCapBonus,cruel:effective.cruel,hookShellReduction:Math.min(2,Math.max(0,Math.floor(n(w.hookShellReduction)))),damageType,damageSubtype,ignoreDR,ignoreArmorAbsorb,degradeArmor,attackSixes,sourceName:weapon.name,targetUuid,attackerUuid:actor.uuid,attackerTokenUuid:attackerToken?.document?.uuid??null,
         declaredRange:range,measuredDistance:distSq,rangePenalty,
-        attackWeaponWeight:effective.weight}}},
+        attackWeaponWeight:effective.weight,reactionTurn:reactionWindow,attackKind}}},
       content:renderActionChatCard({action:attackAction,
         title:`${actor.name} — атака: ${weapon.name}`,bodyHtml:attackBody,
         buttons:[
@@ -1696,6 +1711,21 @@ function bindDamageButtons(message,html){
            await openAttackReactionMenu(HK,attackMessage);
        });
      }
+   }
+   for(const button of root?.querySelectorAll(".hk-art-reflection-retry")??[]){
+     button.hidden=!game.user?.isGM||game.users?.activeGM?.id!==game.user.id;
+     if(button.hidden||boundDamageButtons.has(button))continue;
+     boundDamageButtons.add(button);
+     button.addEventListener("click",async ev=>{
+       ev.preventDefault();button.disabled=true;
+       try{
+         const response=message.getFlag("hk-rpg","defenseResponse");
+         const actor=response?.targetUuid?await actorFromUuid(response.targetUuid):null;
+         const result=await publishArtReflection(actor,response?.attackMessageId,message.id);
+         if(!result.ok)ui.notifications.warn("Перенаправление: "+result.reason);
+         else ui.notifications.info("Перенаправление подтверждено; повторной оплаты нет.");
+       }finally{button.disabled=false;}
+     });
    }
    for(const button of root?.querySelectorAll(".hk-chat-resolve-escape")??[]){
      if(boundDamageButtons.has(button))continue;

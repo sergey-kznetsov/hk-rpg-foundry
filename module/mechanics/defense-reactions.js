@@ -8,6 +8,7 @@ import {activeEntanglement} from "./entanglement.js";
 import {staminaAvailability} from "./glory-stamina.js";
 import {canActIndependently} from "./damage-pools.js";
 import {artWaitingPenalty} from "./art-augment-state.js";
+import {defenseArtPlan,reactionArtSpec} from "./art-reactions.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
@@ -26,14 +27,31 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  if(!owned)return {...base,reason:"not-owned"};
  if(!canActIndependently(actor))return {...base,reason:"actor-cannot-defend"};
  if(!Number.isSafeInteger(request.invested)||request.invested<0)return {...base,reason:"invalid-investment"};
+ const artMethod=["baldur","aspid-weapon","aspid-shield"].includes(method);
+ const art=artMethod?defenseArtPlan(actor,attack,request,{armorTax:armortax,loadTax:loadtax}):null;
+ if(artMethod&&!art.allowed)return {...base,reason:art.reason};
+ const cost=art?.cost??baseCost+invest;
  const glory=request.glorySpend??0;
- if(!Number.isSafeInteger(glory)||glory<0||glory>stamina.glory||glory>baseCost+invest)
+ if(!Number.isSafeInteger(glory)||glory<0||glory>stamina.glory||glory>cost)
   return {...base,reason:"invalid-glory-stamina"};
  const current=request.allowGlory===true?stamina.total:nat(stamina.normal)+glory;
- if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
+ if(current<cost)return {...base,reason:"insufficient-stamina",cost};
  const conditions=sumActiveConditionModifier(items,"defenseDiceDelta");
  // checkStatDice() already incorporates encumbrance for Grace/Power.
  const penalty=conditions-(status.grappled?1:0)+artWaitingPenalty(actor);
+ if(artMethod){
+  const common={...base,allowed:true,cost,invested:invest,artItemId:request.artItemId,artScope:art.scope,art};
+  if(method==="baldur")return {...common,soakBonus:art.soakBonus,
+   description:"Хватка Бальдра: принять удар, +"+art.soakBonus+" кубиков Впитывания. Расход при разрешении урона."};
+  if(method==="aspid-weapon")return {...common,weaponId:request.weaponId,
+   dice:Math.max(0,Math.floor(checkStatDice(actor,"pow")+penalty+art.parryBonus)),
+   rerolls:nat(effectiveStatHalf(actor,"pow")),description:"Аспид: парирование без штрафа дистанционной атаки; перенаправление при успехе."};
+  const shield=items.find(i=>i.id===request.shieldId);
+  const profile=shieldParryProfile({shield:shield.system,pow:effectiveStat(actor,"pow"),powHalf:effectiveStatHalf(actor,"pow"),
+   grace:effectiveStat(actor,"grace"),graceHalf:effectiveStatHalf(actor,"grace"),powDice:checkStatDice(actor,"pow"),
+   invested:0,ranged:false,modifier:penalty+art.parryBonus});
+  return profile.allowed?{...common,shieldId:shield.id,dice:profile.dice,rerolls:profile.rerolls,description:"Аспид: парирование щитом и перенаправление."}:{...base,reason:"shield-unavailable"};
+ }
  if(method==="dodge"){
   if(immobilized)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
   const weight=num(attack.attackWeaponWeight);
@@ -88,6 +106,20 @@ export function availableDefenseMethods(actor={},attack={},{allowGlory=false}={}
  for(const shield of Array.from(actor?.items??[]).filter(i=>i.type==="shield"&&shieldUsable(i.system))){
   const p=defenseReactionPreview(actor,attack,{method:"shield",shieldId:shield.id,invested:0,allowGlory});
   if(p.allowed)options.push({value:"shield",shieldId:shield.id,label:"Парировать: "+shield.name,cost:p.cost,dice:p.dice});
+ }
+ for(const item of Array.from(actor?.items??[])){
+  const spec=reactionArtSpec(item);
+  if(!spec?.integrated)continue;
+  const add=(method,equipment=null)=>{
+   const request={method,artItemId:item.id,invested:0,allowGlory,
+    ...(equipment?.type==="weapon"?{weaponId:equipment.id}:equipment?.type==="shield"?{shieldId:equipment.id}:{})};
+   const p=defenseReactionPreview(actor,attack,request);
+   if(p.allowed)options.push({value:method,artItemId:item.id,
+    ...(p.weaponId?{weaponId:p.weaponId}:p.shieldId?{shieldId:p.shieldId}:{}),
+    label:spec.name+(equipment?" — "+equipment.name:""),cost:p.cost,dice:p.dice,soakBonus:p.soakBonus});
+  };
+  if(spec.trigger==="incoming-soak")add("baldur");
+  else for(const e of Array.from(actor.items??[]))if(["weapon","shield"].includes(e.type))add("aspid-"+e.type,e);
  }
  return options;
 }
