@@ -21,6 +21,7 @@ import { shieldUsable, shieldParryProfile, remainingAttackSuccesses } from "./me
 import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {previewArtRequirements} from "./mechanics/art-requirements.js";
+import {previewBreatherAttack,discountedAttackSpend} from "./mechanics/art-payment.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
@@ -1047,15 +1048,17 @@ export const HK = {
     if(documented&&!taxPreview.allowed)
       return ui.notifications.warn("Сейчас не ход этого жука ("+taxPreview.reason+
         "). Для обычной атаки дождитесь своего хода; для ответной — отправьте приватный запрос Мастеру из карточки атаки в чате.");
+    const breather=previewBreatherAttack(actor,taxPreview,{documented,grapple:grappleAttack});
+    if(!breather.ok)return ui.notifications.warn("Передышка: "+breather.reason+". Мастер проверяет исключения вручную.");
     const baseTax=Math.max(0,(documented?0:n(weapon.system?.cost?.stamTax))+surcharge);
     const stamTax=baseTax+(documented?taxPreview.tax:0);
     const stamina=staminaAvailability(actor);
     if(stamina.total===null)return ui.notifications.warn("HKRPG: некорректная Выносливость.");
-    const investMax=documented?stamina.total:
+    const investMax=documented?stamina.total+breather.discount:
       Math.max(0,n(weapon.system?.cost?.stamInvestMax));
     const weaponSnapshot=JSON.stringify(weapon.system??{});
     const attackCombat=combatContext?.id??null;
-    const maxInvest=Math.min(investMax,Math.max(0,stamina.total-stamTax));
+    const maxInvest=Math.min(investMax,Math.max(0,stamina.total-stamTax+breather.discount));
 
     if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
     let invested = documented?1:0;
@@ -1073,7 +1076,7 @@ export const HK = {
         <p><b>${esc(actor.name)}</b> атакует: <b>${esc(weapon.name)}</b>.</p>
         <p><b>Цель не закрепляется за броском.</b> ${targetActor ? "Текущий Target «"+esc(targetActor.name)+"» используется только для оценки расстояния." : "Можно бросить без Target, затем объявить цель."} Защищающийся откроет меню правой кнопкой мыши по числу успехов в чате.</p>
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
-        <p>Выносливость: сейчас <b>${stamina.normal}</b>${stamina.glory?` + ${stamina.glory} Славы`:""}; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон.</p>
+        <p>Выносливость: сейчас <b>${stamina.normal}</b>${stamina.glory?` + ${stamina.glory} Славы`:""}; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон. ${breather.active?"Передышка: −1 к цене этой атаки; вложение в бросок сохраняется. Повторная обычная атака в этом ходу недоступна.":""}</p>
       </div>
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack?'<div class="form-group"><label>Дополнительные придатки для этого захвата (0–2)</label><input id="hkGrappleAppendages" type="number" min="0" max="2" step="1" value="0"/></div>':""}
@@ -1139,13 +1142,13 @@ export const HK = {
     }
     if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
-    const spend=attackStaminaSpend({invested,turnTax:stamTax});
+    const spend=discountedAttackSpend(attackStaminaSpend({invested,turnTax:stamTax}),breather);
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
     const glorySpend=await chooseGloryStamina(actor,spend);
     if(glorySpend===null)return null;
     const reachPenalty=grappleAttack?reachGrapplePowPenalty(w,grappleAtReach):0;
     const configured=configureWeaponAttackAction(attackAction,{
-      staminaCost:spend,glorySpend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,
+      staminaCost:spend,glorySpend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,artDiscount:breather.discount,
       measuredDistance:distSq,rangePenalty,combatId:attackCombat,
       grappleOptions:grappleAttack?{appendageDice,reachPenalty}:undefined
     });
@@ -1169,9 +1172,11 @@ export const HK = {
       const rechecked=documented?previewAttackTurnTax(actor,battle(),attackerToken):null;
       if(documented&&!sameAttackTurnTax(taxPreview,rechecked))
         return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
+      const liveBreather=previewBreatherAttack(actor,rechecked,{documented,grapple:grappleAttack});
+      if(JSON.stringify(liveBreather)!==JSON.stringify(breather))return ui.notifications.warn("Состояние Передышки изменилось; откройте атаку заново.");
       const debit=planResourceDebit(actor,{stam:spend},{gloryStamina:glorySpend});
       if(!debit.ok)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
-      const update={...debit.updates};
+      const update={...debit.updates,...liveBreather.updates};
       if(documented&&rechecked.writeCounter)update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
       const committed=await commitActionCost(attackAction,{
         lockKey:"attack:"+actor.uuid,

@@ -6,6 +6,8 @@ import {combatMatchesSelection,linkedCombatSceneId} from "../mechanics/group-ini
 import {confirmedAttackDebitWrite,updateResourceFields} from "../mechanics/resource-plans.js";
 import {previewArtRequirements,artRequirements} from "../mechanics/art-requirements.js";
 import {isActiveGM} from "./mystery-cast.js";
+import {fixedArtPaymentSpec,planFixedArtPayment,planBreatherActivation,exceptionalArtManualReason} from "../mechanics/art-payment.js";
+import {chooseGloryStamina} from "../ui/glory-stamina-dialog.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const same=(a,b)=>a?.ok&&b?.ok&&JSON.stringify(a.updates)===JSON.stringify(b.updates);
 async function write(actor,plan,locks){
@@ -84,12 +86,52 @@ export async function discardArtFocus(actor,locks){
  try{if(JSON.stringify(first)===JSON.stringify(readSoulFocus(actor)))await write(actor,planDiscardArtFocus(actor),locks);}
  finally{locks.releaseResourceWrite(lock);}
 }
+// GM-only, separate from the record-only route. The payment and use ledger
+// are written together; never roll an ordinary attack again to resolve them.
+async function usePaidOrBreather(actor,item,combat,locks,spec){
+ const turnBefore=combat.id+":"+combat.round+":"+combat.combatant?.id;
+ const glorySpend=spec.breather?0:await chooseGloryStamina(actor,spec.stam);
+ if(glorySpend===null||!isActiveGM())return;
+ const build=c=>spec.breather?planBreatherActivation(actor,item,c):planFixedArtPayment(actor,item,c,{glorySpend,gmConfirmed:true});
+ const first=build(combat);
+ if(!first.ok)return ui.notifications.warn("Искусство недоступно: "+first.reason);
+ const preview=previewArtRequirements(actor,item);
+ const itemSnapshot=JSON.stringify(item.system),requirementSnapshot=JSON.stringify(preview);
+ const content="<p><b>"+esc(item.name)+"</b>. "+esc(preview.summary)+". "+esc(item.system.description)+"</p>"+
+  (spec.breather?"<p>Подтвердите: в этом ходу ещё не было атак, включая ручные. Следующая обычная атака оружием в этом ходу стоит на 1 Выносливость меньше; больше одной атаки и Усиления недопустимы. Если действие переносится или особый маршрут — решает Мастер.</p>":
+  "<p>Списать только подтверждённую базовую стоимость: "+spec.stam+" Выносливости (из них "+glorySpend+" Славы), "+spec.soul+" Души. Подтвердите подходящее оружие, условия и что базовая цена ещё не оплачена. Дополнительные затраты, броски, цели, Налог для особых случаев и последствия разрешаются Мастером отдельно; обычную кнопку атаки для этого Искусства повторно не используйте. Обычное Искусство не меняет счётчик Налога.</p>");
+ if(!await Dialog.confirm({title:spec.breather?"Передышка":"Оплатить базовую стоимость Искусства",content,defaultYes:false})||!isActiveGM())return;
+ const lock=locks.acquireResourceWrite(actor);if(!lock)return ui.notifications.warn("Другая операция с запасами.");
+ try{
+  const c=currentCombat(actor);
+  if(!c||c.id+":"+c.round+":"+c.combatant?.id!==turnBefore)return ui.notifications.warn("Ход изменился.");
+  if(JSON.stringify(item.system)!==itemSnapshot||JSON.stringify(previewArtRequirements(actor,item))!==requirementSnapshot)return ui.notifications.warn("Карточка или доступное оружие изменились.");
+  const live=build(c);
+  if(!same(first,live)||JSON.stringify(first.before)!==JSON.stringify(live.before)||JSON.stringify(first.gloryBefore)!==JSON.stringify(live.gloryBefore))return ui.notifications.warn("Состояние Искусства или запасов изменилось.");
+  if(!await write(actor,live,locks))return ui.notifications.warn("Запись не подтверждена; перед повтором проверьте журнал и запасы.");
+  try{await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:"<p><b>"+esc(actor.name)+"</b>: "+esc(item.name)+". "+(spec.breather?"Передышка готова для одной обычной атаки в этом ходу.":"Базовая стоимость списана: "+spec.stam+" Выносливости (из них "+glorySpend+" Славы), "+spec.soul+" Души. Эффекты не разрешены автоматически.")+"</p>"});}
+  catch(error){console.error("HKRPG | Art chat after confirmed write",error);}
+  ui.notifications.info(spec.breather?"Передышка записана.":"Базовая стоимость и применение записаны; эффекты разрешает Мастер.");
+  return true;
+ }catch(error){console.error("HKRPG | Art payment uncertain",error);ui.notifications.warn("Результат неизвестен; проверьте журнал и запасы перед повтором.");}
+ finally{locks.releaseResourceWrite(lock);}
+}
 export async function recordManualArt(actor,item,locks){
  if(!actor?.isOwner||!isActiveGM())return ui.notifications.warn("Искусство и его условия разрешает Мастер; ресурсы не списаны.");
  const rules=artRequirements(item);
  if(!rules)return ui.notifications.warn("Тип Искусства не подтверждён; решение вручную.");
  const combat=currentCombat(actor);
  if(!combat)return ui.notifications.warn("Вне однозначного активного боя ведите Искусство вручную; ничего не записано.");
+ const spec=fixedArtPaymentSpec(item);
+ if(spec?.breather)return usePaidOrBreather(actor,item,combat,locks,spec);
+ const exception=exceptionalArtManualReason(item);
+ if(exception)return ui.notifications.warn("Особое правило Искусства: "+exception+" Ведите вручную; обычный лимит и ресурсы не изменены.");
+ if(spec){
+  const mode=await Dialog.prompt({title:"Как учитывать Искусство",content:"<p>Выберите ровно один маршрут.</p><select id='hkArtPayment'><option value='record'>Только учесть уже разрешённое вручную</option><option value='pay'>Списать ещё не оплаченную базовую стоимость и учесть</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkArtPayment").val()});
+  if(!mode)return;
+  if(mode==="pay")return usePaidOrBreather(actor,item,combat,locks,spec);
+  if(mode!=="record")return;
+ }
  let reaction=rules.activation==="reaction";
  if(["augmentOrReaction","specialOrReaction"].includes(rules.activation)){
   const choice=await Dialog.prompt({title:"Тип применения",content:"<select id='hkArtMode'><option value='normal'>В свой ход</option><option value='reaction'>Реакция</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkArtMode").val()});

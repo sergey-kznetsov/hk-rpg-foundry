@@ -53,3 +53,7 @@ brj496/UHkRPG MIT `1fcb4998594c4b3eb4012afffba697609e7c2625`: `module/data/actor
 ## Стартовые сочетания — 02.12.2026
 
 brj496/UHkRPG `1fcb4998594c4b3eb4012afffba697609e7c2625`, MIT, закрепление `6215521cb9c745f66d500439dedc90876890b6f8`: прочитаны `references/hkrpg/brj496/module/data/actor/character.mjs` и `module/data/item/weapon.mjs`. KEEP моделей и расчёта эффектов Фарлума; код и данные донора не копировались. Правила из RUS v1.8 и дополнения о стартовой экипировке.
+
+## Оплата Искусств и Передышка — 02.12.2026
+
+brj496/UHkRPG `1fcb4998594c4b3eb4012afffba697609e7c2625`, MIT, закрепление `6215521cb9c745f66d500439dedc90876890b6f8`: повторно прочитаны `references/hkrpg/brj496/module/data/item/technique.mjs` и `module/documents/item.mjs`. Раздельные activation/costType/prepared и обычная отправка броска; готовой подтверждённой транзакции конкретного Искусства нет. KEEP существующего учёта Фокусировки, planResourceDebit, общей блокировки, обычной атаки и readback; сторонний код не копировался. Правила из RUS v1.8, с.48–56,117,121.

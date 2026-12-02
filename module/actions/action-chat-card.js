@@ -63,6 +63,7 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
       ${action?.kind === "defense" ? "" : `<span><b>Цель:</b> ${esc(target)}</span>`}
     </div>
     <div class="hk-action-card__body">${bodyHtml}</div>
+    ${action?.kind==="attack"&&action.parameters?.artDiscount===1?'<p class="hk-muted">Передышка: −1 к цене атаки, вложение в бросок сохранено.</p>':""}
     ${notes.map(note => `<p class="hk-muted">${esc(note)}</p>`).join("")}
     ${buttons.length ? `<div class="hk-chat-actions">${buttons.map(button => renderButton(action, button)).join("")}</div>` : ""}
   </div>`;
