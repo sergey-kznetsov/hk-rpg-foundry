@@ -46,6 +46,7 @@ import { HKBugSheet } from "./sheets/actor-sheet.js";
 import { HKWeaponSheet, HKArmorSheet, HKGenericItemSheet } from "./sheets/item-sheets.js";
 import { HKContentImporter,registerImportCreationBackups } from "./content/importer.js";
 import {openCharacterWizard} from "./ui/character-wizard.js";
+import {openBookNpc} from "./ui/book-npc.js";
 import {openIncomingDefense,openAttackReactionMenu} from "./ui/incoming-defense.js";
 import {bindCounterattackApproval} from "./ui/counterattack-approval.js";
 import {checkRecordedDefense,defenseResponses,reactionAttackFromMessage} from "./actions/defense-action.js";
@@ -1757,6 +1758,7 @@ function exposeHKApi() {
     removeImbalance: actor => removeImbalance(actor,actionResourceLocks),
     setImbalance: actor => setImbalance(actor,actionResourceLocks),
     chooseCriticalState: actor => chooseCriticalState(actor,actionResourceLocks),
+    openBookNpc,
     escapeGrapple: actor => HK.escapeGrapple(actor),
     escapeEntangle: actor => escapeEntangle(HK,actor,actionResourceLocks),
     resolveOpposedEscapeFromChat: message => HK.resolveOpposedEscapeFromChat(message),
