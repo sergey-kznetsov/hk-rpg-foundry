@@ -19,8 +19,9 @@ const statusLabels = {
 const poolLabels = { stam: "Выносливость", soul: "Душа", heart: "Сердца", satiety: "Сытость" };
 
 function statusLabel(action) {
-  if (action?.kind === "area-attack") {
-    const count = action.resolutions?.filter(row => row?.outcome === "damage-applied").length ?? 0;
+  if (["area-attack", "heal"].includes(action?.kind) && action.target?.mode === "area") {
+    const outcome = action.kind === "heal" ? "healing-applied" : "damage-applied";
+    const count = action.resolutions?.filter(row => row?.outcome === outcome).length ?? 0;
     return `разрешено целей: ${count} из ${action.target?.recipients?.length ?? 0}`;
   }
   if (action?.kind === "defense" && action.status === "awaiting-resolution") return "ожидает решения Мастера";
@@ -70,7 +71,8 @@ export function renderActionChatCard({ action, title, bodyHtml = "", notes = [],
 function showConsequenceReceipts(root, action) {
   const card = Array.from(root.querySelectorAll(".hk-action-card")).find(el => el.dataset.hkActionId === action.id);
   if (!card || !Array.isArray(action.resolutions)) return;
-  const receipts = action.resolutions.filter(row => ["damage-applied", "grapple-applied"].includes(row?.outcome));
+  const receipts = action.resolutions.filter(row =>
+    ["damage-applied", "grapple-applied", "healing-applied"].includes(row?.outcome));
   card.querySelector(".hk-action-card__receipts")?.remove();
   if (!receipts.length) return;
   const doc = card.ownerDocument;
@@ -84,6 +86,8 @@ function showConsequenceReceipts(root, action) {
       text = [`${name}: ${details.caught ? "цель схвачена" : "цель защитилась"}`];
     } else if (outcome === "damage-applied" && Number.isSafeInteger(details.damage) && details.damage >= 0) {
       text = [`${name}: ${details.damage} урона`];
+    } else if (outcome === "healing-applied" && Number.isSafeInteger(details.restored) && details.restored >= 0) {
+      text = [details.restored > 0 ? `${name}: Сердца +${details.restored}` : `${name}: Сердца полны`];
     } else {
       continue;
     }
@@ -114,7 +118,7 @@ export function bindActionChatCard(message, html, handlers = {}) {
       control.hidden = true;
       continue;
     }
-    if (["grapple", "area-attack"].includes(action.kind) && action.status === "applied") {
+    if (["grapple", "area-attack", "heal"].includes(action.kind) && action.status === "applied") {
       control.hidden = true;
       continue;
     }

@@ -36,10 +36,10 @@ function selectedAreaTargets(scene) {
   return { tokens, identities };
 }
 
-export function areaTargetsFromMessage(message) {
+export function areaTargetsFromMessage(message, kind = "area-attack") {
   const action = actionFromMessage(message);
   const area = action?.target;
-  if (action?.kind !== "area-attack" || area?.mode !== "area" || !area.sceneId ||
+  if (action?.kind !== kind || area?.mode !== "area" || !area.sceneId ||
       !Array.isArray(area.recipients) || !area.recipients.length ||
       area.recipients.some(row => typeof row?.tokenUuid !== "string" || typeof row.actorUuid !== "string") ||
       new Set(area.recipients.map(row => row.actorUuid)).size !== area.recipients.length) return null;

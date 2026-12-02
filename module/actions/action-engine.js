@@ -216,8 +216,9 @@ export async function recordActionResolution(message, {
     }];
     if (settleDeferredCost) next.costs.committed = true;
     const recipients = current.target?.mode === "area" ? current.target.recipients : null;
+    const areaOutcome = current.kind === "heal" ? "healing-applied" : "damage-applied";
     const allResolved = !Array.isArray(recipients) || recipients.every(({ actorUuid }) =>
-      next.resolutions.some(row => row?.targetUuid === actorUuid && row.outcome === "damage-applied"));
+      next.resolutions.some(row => row?.targetUuid === actorUuid && row.outcome === areaOutcome));
     next.status = allResolved ? "applied" : "awaiting-resolution";
     next.updatedAt = now();
     await liveMessage.setFlag("hk-rpg", "action", next);
