@@ -7,6 +7,7 @@ import {effectiveWeaponStats} from "./weapon-modifications.js";
 import {activeEntanglement} from "./entanglement.js";
 import {staminaAvailability} from "./glory-stamina.js";
 import {canActIndependently} from "./damage-pools.js";
+import {artWaitingPenalty} from "./art-augment-state.js";
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const num=v=>typeof v==="number"&&Number.isFinite(v)?v:0;
 export function defenseReactionPreview(actor={},attack={},request={}){
@@ -32,7 +33,7 @@ export function defenseReactionPreview(actor={},attack={},request={}){
  if(current<baseCost+invest)return {...base,reason:"insufficient-stamina",cost:baseCost+invest};
  const conditions=sumActiveConditionModifier(items,"defenseDiceDelta");
  // checkStatDice() already incorporates encumbrance for Grace/Power.
- const penalty=conditions-(status.grappled?1:0);
+ const penalty=conditions-(status.grappled?1:0)+artWaitingPenalty(actor);
  if(method==="dodge"){
   if(immobilized)return {...base,reason:"immobilized",description:"Обездвиженный жук не может уклоняться."};
   const weight=num(attack.attackWeaponWeight);

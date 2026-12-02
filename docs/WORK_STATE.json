@@ -1,19 +1,26 @@
 {
   "schemaVersion": 1,
   "checkpoint": {
-    "sequence": 13,
+    "sequence": 14,
     "date": "2026-12-02",
-    "baseCommit": "d305f2318d5b7341aa6433867242bc45605b6726",
-    "scope": "D_G_ART_PAYMENT_BREATHER",
-    "summary": "Базовая оплата 13 фиксированных Искусств с общим журналом и запасами; Передышка интегрирована в штатную атаку своего хода; исключительные Искусства не подменяются обычным лимитом.",
+    "baseCommit": "462e4619b037972e281d4f5a3b40eb4f82addb8d",
+    "scope": "D_C_G_ART_AUGMENT_FAMILY",
+    "summary": "Общий жизненный цикл 19 Искусств Усиления: 16 базовых оплат и 3 специальных подтверждения GM; 1 автоматический числовой маршрут, 6 гибридных, 12 ручных эффектов. Ожидание, −2 кубика кроме Впитывания, перенос лимита, одноразовая атака, Налог и восстановление снятия Дисбаланса; без полной автоматизации всей семьи.",
     "changedPaths": [
-      "module/mechanics/art-payment.js",
+      "module/mechanics/art-augment-state.js",
+      "module/mechanics/art-augments.js",
+      "module/mechanics/art-focus.js",
       "module/actions/art-focus-action.js",
       "module/hk.js",
       "module/actions/attack-action.js",
       "module/actions/action-chat-card.js",
-      "tests/art-payment.test.mjs",
-      "docs/ART_PAYMENT_2026-12-02.md",
+      "module/actions/check-action.js",
+      "module/actions/mystery-cast.js",
+      "module/mechanics/defense-reactions.js",
+      "module/sheets/actor-sheet.js",
+      "templates/actor-bug-sheet.hbs",
+      "tests/art-augments.test.mjs",
+      "docs/ART_AUGMENT_FAMILY_2026-12-02.md",
       "docs/INSTALL_AND_PLAY.md",
       "docs/DONOR_USAGE_2026-12-02.md",
       "docs/IMPLEMENTATION_STATUS.md",
@@ -24,18 +31,18 @@
       "localSuite": "NOT_RUN",
       "nodeFocused": "NOT_RUN",
       "focusedJavaScript": {
-        "engine": "V8 connector sandbox with import/assert/test/fs/URL/clone adapters and static syntax checks",
-        "testedCodeCommit": "3993c53be40f0ac8cd91116bdcbe1b4a28c008ed",
-        "passed": 35,
+        "engine": "V8 connector sandbox with import/assert/test/fs/URL/clone adapters; syntax via Function after ESM stripping",
+        "testedCodeCommit": "35c8526abee14b4f1383fab47e039e75e1088949",
+        "passed": 51,
         "failed": 0,
         "tests": [
-          "tests/art-payment.test.mjs (12 including catalogue)",
-          "tests/art-focus-rest.test.mjs (12)",
-          "syntax (6)",
-          "static wiring (5)"
+          "tests/art-augments.test.mjs (15 scenarios)",
+          "tests/art-payment.test.mjs (12 regressions)",
+          "tests/art-focus-rest.test.mjs (12 regressions)",
+          "syntax (12 JS/MJS)"
         ],
-        "scope": "24 scenarios, 6 syntax, 5 wiring checks; not full Node or Foundry",
-        "blobVerification": "docs/ART_PAYMENT_2026-12-02.md"
+        "scope": "39 scenarios passed in two batches, 12 syntax checks; not full Node, Foundry or HBS compile",
+        "blobVerification": "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
       },
       "foundry": "NOT_RUN",
       "zip": "NOT_BUILT",
@@ -173,7 +180,8 @@
         "docs/LOCAL_ACCEPTANCE_2026-12-02.md",
         "docs/CHATGPT_HANDOFF.md",
         "docs/TURN_SPEED_2026-12-02.md",
-        "docs/STANDARD_OD_2026-12-02.md"
+        "docs/STANDARD_OD_2026-12-02.md",
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
       ],
       "pending": [
         "живой QA общего расхода Скорости, обычных маршрутов, экипировки и Рывка; провокации, Отступление, особые маршруты и вынужденное перемещение, параллельные клиенты",
@@ -191,10 +199,11 @@
         "docs/MYSTIC_CATALOG_2026-12-02.md",
         "docs/WEAPON_ARTS_CATALOG_2026-12-02.md",
         "docs/ART_FOCUS_REST_2026-12-02.md",
-        "docs/ART_PAYMENT_2026-12-02.md"
+        "docs/ART_PAYMENT_2026-12-02.md",
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
       ],
       "pending": [
-        "Фокусировка, GM-учёт, базовая оплата 13 Искусств и штатная Передышка — кандидат; проверить live. Реакции/спец. исключения/отложенные Усиления, дополнительные расходы, последствия, полная проверка Налога и иных маршрутов всё ещё требуют реализации.",
+        "Фокусировка, GM-учёт, базовая оплата 13 Искусств, Передышка и общий цикл всех 19 Усилений — кандидаты; 1 автоматический числовой, 6 гибридных, 12 ручных маршрутов Усилений; проверить live. Реакции, специальные исключения, цели, последствия, доплаты и полный Налог требуют дальнейшего пакетного разрешения.",
         "49 самостоятельных Искусств с artRules: общий механизм типов действия, пределов, расходов и разрешения целей/эффектов; 34 новых manualResolution; контекст парности/тяжёлого/природного оружия",
         "54 карточки Тайн и 15 самостоятельных Искусств: полное разрешение затрат, бросков, целей, сложности, длительности и исключений; новые 64 manualResolution",
         "полная подготовка и применение Искусств",
@@ -249,7 +258,8 @@
         "docs/ART_FOCUS_REST_2026-12-02.md",
         "docs/CAMP_LEARNING_2026-12-02.md",
         "docs/STARTER_LOADOUT_REVIEW_2026-12-02.md",
-        "docs/ART_PAYMENT_2026-12-02.md"
+        "docs/ART_PAYMENT_2026-12-02.md",
+        "docs/ART_AUGMENT_FAMILY_2026-12-02.md"
       ],
       "pending": [
         "связать все сценарии с листом, HUD, карточками, настройками GM",
@@ -272,18 +282,18 @@
   ],
   "next": {
     "primaryBlock": "D",
-    "scenario": "Крупный функциональный пакет D: сначала матрица реальных готовых реализаций и существующего движка (Rose combat/magic, Daniil rules/effects, brj496/Bobafett MIT, D&D activity architecture); адаптация совместимых решений, общий исполнитель действий/эффектов и декларативный охват всех 49 Искусств, 54 Тайн и амулетов. Усиления/Реакции, цели, стоимость, Налог, длительность, сопротивление, реальные последствия и источниковые исключения; отдельные обработчики только для уникальных случаев. Не останавливаться на оплате/одной карточке. Параллельно независимые пакеты B — Черты, Пути, природное оружие/Износ, проверка стартового аудита; C/E/F/G по доступности. Пакетные регрессии, общий отчёт и приёмка GM+игрок. При реальном блокере продолжить независимое; не считать весь объём готовым без фактического покрытия.",
+    "scenario": "Крупный функциональный пакет D: продолжить общий исполнитель Искусств/Тайн/амулетов после семейства Усилений. Пакет Реакций с фактическими триггерами и последствиями через штатную защиту/урон/одноразовый журнал; Впитывание Бальдура через существующую транзакцию защиты, другие Реакции через их источниковые условия. Общий исполнитель целей, длительности, сопротивления и эффектов для оставшихся Усилений, остальных Искусств и 54 Тайн/амулетов. Донор сначала: адаптация совместимого кода и проверка книги, без переписывания работающего движка; не считать покрытие карточек полной автоматизацией. Независимые B/C/E/F/G при наличии возможностей. Пакетная регрессия и живая приёмка GM+игрок.",
     "entryFiles": [
-      "module/mechanics/art-payment.js",
-      "module/mechanics/art-focus.js",
+      "module/mechanics/art-augments.js",
+      "module/mechanics/art-augment-state.js",
       "module/actions/art-focus-action.js",
-      "module/actions/attack-action.js",
       "module/actions/defense-action.js",
       "module/ui/incoming-defense.js",
-      "module/mechanics/art-requirements.js",
+      "module/mechanics/defense-reactions.js",
+      "module/actions/mystery-cast.js",
+      "module/actions/attack-action.js",
       "module/mechanics/attack-turn-tax.js",
-      "module/hk.js",
-      "module/mechanics/weapon-modifications.js"
+      "module/hk.js"
     ],
     "acceptance": "Проверять раздельную оплату и применение, Налог, действительные триггеры, одноразовые эффекты, прерывание, сохранение/повтор, подготовку, права и полноценный сценарий GM+игрок. Не подменять неопределённое правило домашним ограничением.",
     "parallelBlocks": [
@@ -327,7 +337,7 @@
       "status": "BLOCKED",
       "detail": "GitHub connector читает/пишет main; локальный git clone/ls-remote не работает из-за DNS, полные проверки и ZIP не проведены.",
       "evidence": "docs/TURN_SPEED_2026-12-02.md",
-      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh (новые тесты оплаты/Передышки и конструктора) и живую Foundry-приёмку; 24 V8 сценария и 11 статических/синтаксических проверок не заменяют полный Node-набор."
+      "nextAction": "В Work/локальной Git-копии выполнить verify_local.sh, новые тесты Усилений и прежние регрессии, затем живой GM+игрок. 39 V8 сценариев и 12 синтаксических проверок не заменяют Node/Foundry."
     }
   ],
   "uncommittedArtifacts": [],

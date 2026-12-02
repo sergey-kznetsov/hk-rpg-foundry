@@ -8,6 +8,7 @@ import { HK } from "../hk.js";
 import { inspectTraitSelections } from "../mechanics/trait-selection.js";
 import { isStandaloneTechnique } from "../mechanics/technique-kind.js";
 import {previewArtRequirements} from "../mechanics/art-requirements.js";
+import {augmentState} from "../mechanics/art-augment-state.js";
 import {recoverWeaponUpgrade} from "../mechanics/weapon-upgrade-purchase.js";
 import {actorPlayStatuses} from "../mechanics/equipment-play-status.js";
 import {openPathAdvancement} from "../ui/path-advancement-ui.js";
@@ -92,6 +93,9 @@ export class HKBugSheet extends ActorSheet {
       nightmareFlame:nightmareFlameState(this.actor,i)
     }));
     const focus=readSoulFocus(this.actor);
+    const augment=augmentState(this.actor);
+    data.artAugment=["waiting","stale","invalid"].includes(augment.status)?augment.record:null;
+    data.artAugmentLabel=({waiting:"ожидание: −2 к проверкам кроме Впитывания",stale:"прошлый бой; проверить запись",invalid:"проверьте журнал"})[augment.status]??"";
     data.artFocus=focus?.kind==="art"?focus:null;
     data.artFocusLabel=({waiting:"ожидает следующего хода",ready:"одно применение готово",interrupted:"прервана"})[focus?.phase]??"проверьте журнал";
     data.arts = byType("art").filter(isStandaloneTechnique).map(i=>({_id:i.id,name:i.name,system:i.system,artPreview:previewArtRequirements(this.actor,i),focused:focus?.kind==="art"&&focus.itemId===i.id?focus.phase:null}));
@@ -192,6 +196,7 @@ export class HKBugSheet extends ActorSheet {
     html.find(".hk-focus-soul").on("click", async () => HK.focusSoul(this.actor));
     html.find(".hk-focus-art").on("click", async ev => {await HK.focusArt(this.actor,this.actor.items.get(ev.currentTarget.dataset.itemId));this.render(false);});
     html.find(".hk-discard-art-focus").on("click", async()=>{await HK.discardArtFocus(this.actor);this.render(false);});
+    html.find(".hk-close-art-augment").on("click",async()=>{await HK.closeArtAugment(this.actor);this.render(false);});
     const restThenPrepare=async long=>{
       const result=await HK.rest(this.actor,{long,returnReceipt:true});
       if(result?.ok===true&&!result.dead&&this.actor.system?.kind==="character"&&

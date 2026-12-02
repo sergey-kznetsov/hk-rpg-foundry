@@ -2,6 +2,7 @@
 import { actionMessageFlag, beginAction, commitActionCost, configureAction, publishAction, resolveAction } from "./action-engine.js";
 import { chooseGloryStamina } from "../ui/glory-stamina-dialog.js";
 import { proficiencySkills } from "../mechanics/proficiencies.js";
+import {artWaitingPenalty} from "../mechanics/art-augment-state.js";
 
 const pendingChecks = new Set();
 
@@ -49,7 +50,7 @@ export async function rollCheckAction(HK, actor, { statKey, skillKey = null, pro
     const proficiency = proficiencyKey === null ? null : proficiencySkills(actor).find(skill => skill.key === proficiencyKey);
     if (proficiencyKey !== null && !proficiency) return ui.notifications.warn("Умение изменилось. Откройте проверку заново.");
     const skillDice = proficiency?.rank ?? (skillKey ? HK.effectiveSkill(actor, skillKey) : 0);
-    const modifier = HK.conditionalTraitModifiers(actor).statDice;
+    const modifier = HK.conditionalTraitModifiers(actor).statDice+artWaitingPenalty(actor);
     const dice = Math.max(0, Math.floor(statDice + skillDice + modifier));
     const reroll = Boolean(HK.effectiveStatHalf(actor, statKey));
     const configured = configureAction(action, {

@@ -7,6 +7,7 @@ import {artRequirements} from "./art-requirements.js";
 import {readSoulFocus,soulFocusDue,SOUL_FOCUS_PATH} from "./soul-focus.js";
 import {attackTurnScope} from "./attack-turn-tax.js";
 import {canActIndependently} from "./damage-pools.js";
+import {augmentState} from "./art-augment-state.js";
 export const ART_TURN_PATH="flags.hk-rpg.artTurn";
 export const ART_REACTION_PATH="flags.hk-rpg.artReaction";
 const fail=reason=>({ok:false,reason});
@@ -23,6 +24,7 @@ const matches=(f,a,i)=>validFocus(f)&&f.actorUuid===a.uuid&&f.itemId===id(i)&&f.
 export function planArtFocus(a,i,c,token=null){
  if(!own(a,i)||i.system?.prepared!==false||i.system?.manualResolution!==true||!artRequirements(i)||!canActIndependently(a))return fail("not-known-unprepared-art");
  if(readSoulFocus(a)!=null)return fail("focus-already-exists");
+ if(["waiting","invalid"].includes(augmentState(a,c).status))return fail("augment-already-waiting");
  const turn=attackTurnScope(a,c,token);
  if(!turn.allowed||!current(a,c)||uniqueCombatant(a,c)?.id!==c.combatant.id)return fail("own-unambiguous-turn-required");
  const focus={kind:"art",phase:"waiting",actorUuid:a.uuid,combatId:c.id,combatantId:c.combatant.id,round:c.round,itemId:id(i),name:i.name};
@@ -59,6 +61,7 @@ export function planManualArtUse(a,i,c,{reaction=false,triggerConfirmed=false,fo
  const focused=i.system.prepared!==true&&artFocusStatus(a,i,c)==="ready";
  if(i.system.prepared!==true&&!focused)return fail("art-not-prepared-or-focused");
  const activation=rules.activation;
+ if(!reaction&&["waiting","invalid"].includes(augmentState(a,c).status))return fail("augment-occupies-ordinary-art");
  const canReact=["reaction","augmentOrReaction","specialOrReaction"].includes(activation);
  if(reaction?(!canReact||triggerConfirmed!==true):activation==="reaction")return fail("reaction-trigger-required");
  if(!reaction&&(!current(a,c)||c.combatant.id!==cs.id))return fail("own-turn-required");

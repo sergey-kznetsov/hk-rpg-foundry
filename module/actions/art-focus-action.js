@@ -8,6 +8,8 @@ import {previewArtRequirements,artRequirements} from "../mechanics/art-requireme
 import {isActiveGM} from "./mystery-cast.js";
 import {fixedArtPaymentSpec,planFixedArtPayment,planBreatherActivation,exceptionalArtManualReason} from "../mechanics/art-payment.js";
 import {chooseGloryStamina} from "../ui/glory-stamina-dialog.js";
+import {augmentSpec,planAugmentActivation,planAugmentSetupRecovery,planCloseAugment} from "../mechanics/art-augments.js";
+import {augmentState,readAugment,augmentCombat} from "../mechanics/art-augment-state.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const same=(a,b)=>a?.ok&&b?.ok&&JSON.stringify(a.updates)===JSON.stringify(b.updates);
 async function write(actor,plan,locks){
@@ -116,12 +118,101 @@ async function usePaidOrBreather(actor,item,combat,locks,spec){
  }catch(error){console.error("HKRPG | Art payment uncertain",error);ui.notifications.warn("Результат неизвестен; проверьте журнал и запасы перед повтором.");}
  finally{locks.releaseResourceWrite(lock);}
 }
+// One activation/finish route for the entire Augment family.
+async function finishAugmentSetup(actor,locks){
+ const plan=planAugmentSetupRecovery(actor);
+ if(!plan.ok||!isActiveGM())return false;
+ if(plan.needsWrite)await plan.condition.update({"system.stacks.value":plan.operation.after});
+ const live=planAugmentSetupRecovery(actor);
+ if(!live.ok||live.needsWrite||JSON.stringify(live.record)!==JSON.stringify(plan.record))return false;
+ return write(actor,live,locks);
+}
+async function activateAugment(actor,item,combat,locks,spec){
+ const current=augmentState(actor,combat);
+ if(current.status==="waiting"&&current.record.itemId===item.id&&current.record.imbalanceRemoval){
+  const lock=locks.acquireResourceWrite(actor);if(!lock)return;
+  try{if(!await finishAugmentSetup(actor,locks))ui.notifications.warn("Оплата уже записана. Проверьте незавершённое снятие Дисбаланса; повторного расхода нет.");}
+  catch(error){console.error("HKRPG | augment setup recovery",error);ui.notifications.warn("Проверьте Дисбаланс и журнал; не платите повторно.");}
+  finally{locks.releaseResourceWrite(lock);}
+  return;
+ }
+ const stamp=combat.id+":"+combat.round+":"+combat.combatant?.id;
+ const glorySpend=spec.externalCost?0:await chooseGloryStamina(actor,spec.stam);
+ if(glorySpend===null||!isActiveGM())return;
+ const build=c=>planAugmentActivation(actor,item,c,{gmConfirmed:true,externalPaid:Boolean(spec.externalCost),glorySpend});
+ const first=build(combat);
+ if(!first.ok)return ui.notifications.warn("Усиление недоступно: "+first.reason);
+ const snapshot=JSON.stringify(item.system),req=JSON.stringify(previewArtRequirements(actor,item));
+ const content="<p><b>"+esc(item.name)+"</b>. "+esc(previewArtRequirements(actor,item).summary)+". "+esc(item.system.description)+"</p>"+
+  "<p>"+(spec.externalCost?"Подтвердите, что ВСЯ особая цена уже разрешена и оплачена вручную, включая Душу, Панцирь или предмет по книге. Система повторно не списывает.":"Списать базовую цену: "+spec.stam+" Выносливости (Слава "+glorySpend+"), "+spec.soul+" Души. Эта цена не является вложением в бросок.")+"</p>"+
+  "<p>Подтвердите условия и подходящее оружие. Пока Усиление ожидает подходящей атаки, −2 кубика к проверкам кроме Впитывания; в новом ходу занимает лимит Искусства. "+
+  (spec.route==="manual"?"Следующую подходящую атаку и эффект разрешите вручную, затем завершите запись на листе. Не используйте для неё обычный бросок.":
+   spec.route==="hybrid"?"Штатный бросок получает подключённые параметры; отдельные последствия: "+esc(spec.note):"Следующая подходящая штатная атака получит эффект.")+
+  (first.record.imbalanceRemoval?" Система также снимет 1 подтверждённый Дисбаланс.":"")+"</p>";
+ if(!await Dialog.confirm({title:"Подготовить Усиление",content,defaultYes:false})||!isActiveGM())return;
+ const lock=locks.acquireResourceWrite(actor);if(!lock)return ui.notifications.warn("Запасы заняты.");
+ try{
+  const c=currentCombat(actor);
+  if(!c||c.id+":"+c.round+":"+c.combatant?.id!==stamp||JSON.stringify(item.system)!==snapshot||JSON.stringify(previewArtRequirements(actor,item))!==req)return ui.notifications.warn("Ход, карточка или оружие изменились.");
+  const live=build(c);
+  if(!same(first,live)||JSON.stringify(first.before)!==JSON.stringify(live.before)||JSON.stringify(first.gloryBefore)!==JSON.stringify(live.gloryBefore))return ui.notifications.warn("Состояние изменилось.");
+  if(!await write(actor,live,locks))return ui.notifications.warn("Запись не подтверждена; сверить запасы и журнал.");
+  if(live.record.imbalanceRemoval&&!await finishAugmentSetup(actor,locks))return ui.notifications.warn("Усиление оплачено; повторно откройте его для завершения снятия Дисбаланса.");
+  try{await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:"<p><b>"+esc(actor.name)+"</b>: ожидает Усиление «"+esc(item.name)+"». "+(spec.externalCost?"Цена подтверждена Мастером.":"Базовая цена списана.")+" −2 к проверкам ожидания, кроме Впитывания.</p>"});}catch(error){console.error("HKRPG | augment chat",error);}
+  return true;
+ }catch(error){console.error("HKRPG | augment activation",error);ui.notifications.warn("Результат неизвестен: сверить журнал и запасы перед повтором.");}
+ finally{locks.releaseResourceWrite(lock);}
+}
+export async function closeArtAugment(actor,locks){
+ if(!isActiveGM()||!actor?.isOwner)return;
+ const first=readAugment(actor);
+ if(!first)return;
+ const startCombat=augmentCombat(first),startStamp=startCombat?.id+":"+startCombat?.round+":"+startCombat?.combatant?.id;
+ if(first.imbalanceRemoval){
+  if(!await Dialog.confirm({title:"Завершить снятие Дисбаланса",content:"<p>Оплата уже записана. Завершить снятие без нового расхода?</p>",defaultYes:false})||!isActiveGM())return;
+  const lock=locks.acquireResourceWrite(actor);if(!lock)return;
+  try{if(!await finishAugmentSetup(actor,locks))ui.notifications.warn("Дисбаланс изменился; сверить запись вручную.");}
+  catch(error){console.error("HKRPG | setup recovery",error);ui.notifications.warn("Сверить Дисбаланс перед повтором.");}
+  finally{locks.releaseResourceWrite(lock);}
+  return;
+ }
+ const choice=await Dialog.prompt({title:"Журнал Усиления",content:"<p>Завершить подтверждённое ручное применение или исправить ошибочную запись. Ресурсы не возвращаются; штраф и ожидание прекращаются. Если это ручная атака, Мастер учитывает дополнительные расходы, Налог, бросок и последствия.</p><select id='hkAugClose'><option value='resolved'>Ручная атака и последствия уже разрешены</option><option value='correction'>Исправить/закрыть запись по решению Мастера</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkAugClose").val()});
+ if(!["resolved","correction"].includes(choice)||!isActiveGM())return;
+ const resolved=choice==="resolved";
+ let manualAttackCount=null;
+ if(resolved){
+  const entered=await Dialog.prompt({title:"Налог ручной атаки",content:"<p>Сколько реально выполненных обычных атак ещё НЕ отражено в счётчике текущего хода? 0 — если уже учтены или книга не требует увеличения счётчика. Цену и эффекты Мастер уже разрешил; повторной оплаты нет.</p><input id='hkAugCount' type='number' min='0' step='1' value=''>",label:"Подтвердить",rejectClose:false,callback:h=>h.find("#hkAugCount").val()});
+  if(entered==null||entered==="")return;
+  manualAttackCount=Number(entered);
+  if(!Number.isSafeInteger(manualAttackCount)||manualAttackCount<0)return ui.notifications.warn("Укажите подтверждённое число атак.");
+ }
+ if(!await Dialog.confirm({title:"Закрыть Усиление",content:"<p>Подтвердите "+(resolved?"фактическое разрешение подходящей атаки без повторной оплаты":"исправление записи без возврата ресурсов")+".</p>",defaultYes:false})||!isActiveGM())return;
+ const lock=locks.acquireResourceWrite(actor);if(!lock)return;
+ try{
+  if(JSON.stringify(first)!==JSON.stringify(readAugment(actor)))return ui.notifications.warn("Запись изменилась.");
+  const combat=augmentCombat(first);
+  if(resolved&&combat?.id+":"+combat?.round+":"+combat?.combatant?.id!==startStamp)return ui.notifications.warn("Ход изменился; сверить вручную.");
+  const live=planCloseAugment(actor,combat,{gmConfirmed:true,resolved,manualAttackCount});
+  if(!live.ok||!await write(actor,live,locks))return ui.notifications.warn("Закрытие не подтверждено: "+(live.reason??"readback"));
+  return true;
+ }catch(error){console.error("HKRPG | close augment",error);ui.notifications.warn("Проверьте журнал перед повтором.");}
+ finally{locks.releaseResourceWrite(lock);}
+}
 export async function recordManualArt(actor,item,locks){
  if(!actor?.isOwner||!isActiveGM())return ui.notifications.warn("Искусство и его условия разрешает Мастер; ресурсы не списаны.");
  const rules=artRequirements(item);
  if(!rules)return ui.notifications.warn("Тип Искусства не подтверждён; решение вручную.");
  const combat=currentCombat(actor);
  if(!combat)return ui.notifications.warn("Вне однозначного активного боя ведите Искусство вручную; ничего не записано.");
+ const aug=augmentSpec(item);
+ if(aug){
+  if(aug.reaction){
+   const mode=await Dialog.prompt({title:"Подбивающий Удар",content:"<select id='hkAugMode'><option value='augment'>Подготовить Усиление</option><option value='reaction'>Реакция (ручное разрешение)</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkAugMode").val()});
+   if(!mode)return;
+   if(mode==="augment")return activateAugment(actor,item,combat,locks,aug);
+   if(mode!=="reaction")return;
+  }else return activateAugment(actor,item,combat,locks,aug);
+ }
  const spec=fixedArtPaymentSpec(item);
  if(spec?.breather)return usePaidOrBreather(actor,item,combat,locks,spec);
  const exception=exceptionalArtManualReason(item);
@@ -132,8 +223,8 @@ export async function recordManualArt(actor,item,locks){
   if(mode==="pay")return usePaidOrBreather(actor,item,combat,locks,spec);
   if(mode!=="record")return;
  }
- let reaction=rules.activation==="reaction";
- if(["augmentOrReaction","specialOrReaction"].includes(rules.activation)){
+ let reaction=rules.activation==="reaction"||Boolean(aug?.reaction);
+ if(!aug&&["augmentOrReaction","specialOrReaction"].includes(rules.activation)){
   const choice=await Dialog.prompt({title:"Тип применения",content:"<select id='hkArtMode'><option value='normal'>В свой ход</option><option value='reaction'>Реакция</option></select>",label:"Выбрать",rejectClose:false,callback:h=>h.find("#hkArtMode").val()});
   if(!choice)return;reaction=choice==="reaction";
  }

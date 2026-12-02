@@ -23,11 +23,11 @@ export function beginWeaponAttackAction({
 
 export function configureWeaponAttackAction(action, {
   staminaCost, glorySpend = 0, invested, turnTax, surcharge, attackKind, statKey, range,
-  measuredDistance, rangePenalty, combatId, grappleOptions, artDiscount = 0
+  measuredDistance, rangePenalty, combatId, grappleOptions, artDiscount = 0, augment = null
 } = {}) {
   return configureAction(action, {
     costs: { stam: staminaCost - glorySpend, ...(glorySpend > 0 ? { gloryStam: glorySpend } : {}) },
-    parameters: { invested, turnTax, surcharge, attackKind, statKey, range, rangePenalty, ...grappleOptions, ...(artDiscount?{artDiscount}:{}) },
+    parameters: { invested, turnTax, surcharge, attackKind, statKey, range, rangePenalty, ...grappleOptions, ...(artDiscount?{artDiscount}:{}), ...(augment?{augment}:{}) },
     context: { combatId, measuredDistance }
   });
 }

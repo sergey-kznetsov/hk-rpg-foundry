@@ -22,6 +22,8 @@ import { modifiedArmorWear } from "./mechanics/equipment-modifications.js";
 import { effectiveWeaponStats } from "./mechanics/weapon-modifications.js";
 import {previewArtRequirements} from "./mechanics/art-requirements.js";
 import {previewBreatherAttack,discountedAttackSpend} from "./mechanics/art-payment.js";
+import {previewAugmentedAttack} from "./mechanics/art-augments.js";
+import {artWaitingPenalty} from "./mechanics/art-augment-state.js";
 import {grappleAttackStat,grappledPenalty,grappleEscapeThreshold} from "./mechanics/grapple.js";
 import {confirmGrapple,previewEscape,spendEscapeStamina,finishEscape,releaseGrapple,resolveOpposedEscape,prepareHolderResistance,spendHolderResistance} from "./mechanics/grapple-actions.js";
 import { weaponInitiativeBonus, lowerInitiativeRerolls, weaponMode, initiativeTotal, lowestDieIndex } from "./mechanics/initiative.js";
@@ -67,7 +69,7 @@ import {useSpeedAction,useEquipmentSpeed,preventUnaccountedTurnMove} from "./act
 import {removeImbalance,setImbalance} from "./actions/imbalance-action.js";
 import {chooseCriticalState} from "./actions/critical-state-action.js";
 import {focusSoul,resolveSoulFocusForTurn} from "./actions/soul-focus-action.js";
-import {focusArt,resolveArtFocusForTurn,discardArtFocus,recordManualArt} from "./actions/art-focus-action.js";
+import {focusArt,resolveArtFocusForTurn,discardArtFocus,recordManualArt,closeArtAugment} from "./actions/art-focus-action.js";
 import {BLEEDING_PATH,resolveBleedingTurn} from "./actions/bleeding-action.js";
 import {STANDARD_OD_PATH} from "./mechanics/standard-delayed-state.js";
 import {resolveStandardODTurn,validStandardODReceipt,manageStandardOD,burnStandardOD} from "./actions/standard-delayed-action.js";
@@ -451,7 +453,7 @@ export const HK = {
     const armor=HK.getEquippedArmor(actor);
     const p=shieldParryProfile({shield:shield.system,pow:HK.effectiveStat(actor,"pow"),powHalf:HK.effectiveStatHalf(actor,"pow"),
       grace:HK.effectiveStat(actor,"grace"),graceHalf:HK.effectiveStatHalf(actor,"grace"),powDice:HK.checkStatDice(actor,"pow"),invested:choice.invested,ranged:payload.ranged===true,
-      armorTax:armor?.system?.defense?.reactionStamTax,encumbranceTax:actor.system?.derived?.staminaSurcharge,modifier:HK.sumConditionModifier(actor,"defenseDiceDelta")-whipParryPenalty(payload,choice.adjacent)});
+      armorTax:armor?.system?.defense?.reactionStamTax,encumbranceTax:actor.system?.derived?.staminaSurcharge,modifier:HK.sumConditionModifier(actor,"defenseDiceDelta")-whipParryPenalty(payload,choice.adjacent)+artWaitingPenalty(actor)});
     if(!p.allowed||p.cost>n(actor.system?.pools?.stam?.value))return ui.notifications.warn("Парирование недоступно: проверьте щит и Выносливость.");
     const speaker=ChatMessage.getSpeaker({actor});
     const {roll}=await HK.rollPool({dice:p.dice,speaker,flavor:`Парирование ${shield.name}: ${p.dice}d6; налог ${p.tax}; вложено ${p.investment}`});
@@ -701,7 +703,7 @@ export const HK = {
       });
       if(!debit.ok)return ui.notifications.warn("Расход освобождения не подтверждён. Сверьте запасы жука перед повтором.");
       paid=true;
-      const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,selection.stat))+selection.extraStamina+conditionalTraitModifiers(actor).statDice);
+      const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,selection.stat))+selection.extraStamina+conditionalTraitModifiers(actor).statDice+artWaitingPenalty(actor));
       const speaker=ChatMessage.getSpeaker({actor});
       const result=await HK.rollPool({dice,speaker,flavor:"Освобождение: "+actor.name+
         " ("+selection.stat+" "+dice+"d6; Выносливость "+preview.cost+")"});
@@ -826,7 +828,7 @@ export const HK = {
         const debit=await spendHolderResistance(holder,profile,{glorySpend:glory,attemptMessageId:message.id});
         if(!debit.ok)return ui.notifications.warn("Выносливость схватившего изменилась: "+debit.reason);
         const speaker=ChatMessage.getSpeaker({actor:holder});
-        const dice=Math.max(0,profile.dice+conditionalTraitModifiers(holder).statDice);
+        const dice=Math.max(0,profile.dice+conditionalTraitModifiers(holder).statDice+artWaitingPenalty(holder));
         const roll=await HK.rollPool({dice,speaker,
           flavor:"Сопротивление захвату: Мощь "+dice+
             "d6, вложено "+profile.cost+" Выносливости"+(glory?" (Славы "+glory+")":"")});
@@ -962,7 +964,7 @@ export const HK = {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");
     const expectedInitiative=combatantOverride?.initiative??null;
     const traitDice=initiativeTraitDice(actor);
-    const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace"))+traitDice);
+    const dice=Math.max(0,Math.floor(HK.checkStatDice(actor,"grace"))+traitDice+artWaitingPenalty(actor));
     const bonus=weaponInitiativeBonus(actor.items),speaker=ChatMessage.getSpeaker({actor});
     const {roll}=await HK.rollPool({dice,speaker,flavor:"Инициатива: "+dice+"d6 (черты "+traitDice+"; сумма, не успехи)"});
     const values=HK._resultsFromRoll(roll).slice();
@@ -1039,7 +1041,7 @@ export const HK = {
     let distSq = null;
     if (attackerToken && targetToken) distSq = HK.getSquaresBetween(attackerToken, targetToken);
     const autoExtra = distSq == null ? 0 : Math.max(0, distSq - range);
-    const autoRangePenalty = HK.distancePenalty(autoExtra);
+    let autoRangePenalty = HK.distancePenalty(autoExtra);
     const longShotOption=previewSlingLongShot(actor,{kind:dualMode?"ranged":attackKind,
       baseRange:dualMode?facetedRange(actor,effective.rangedRange,"ranged"):range,distance:distSq});
 
@@ -1050,6 +1052,15 @@ export const HK = {
         "). Для обычной атаки дождитесь своего хода; для ответной — отправьте приватный запрос Мастеру из карточки атаки в чате.");
     const breather=previewBreatherAttack(actor,taxPreview,{documented,grapple:grappleAttack});
     if(!breather.ok)return ui.notifications.warn("Передышка: "+breather.reason+". Мастер проверяет исключения вручную.");
+    const aug=previewAugmentedAttack(actor,weapon,combatContext,{kind:attackKind,documented,grapple:grappleAttack,actionId:attackAction.id});
+    if(!aug.ok)return ui.notifications.warn("Усиление: "+aug.reason+". Мастер завершает особый маршрут с листа.");
+    if(aug.active&&breather.active)return ui.notifications.warn("Передышка не совместима с Усилением.");
+    if(aug.active&&aug.route==="hybrid"&&(!game.user?.isGM||game.users?.activeGM?.id!==game.user.id))return ui.notifications.warn("Для этого Усиления активный Мастер подтверждает особые условия и последствия; обычная атака не выполнена.");
+    if(aug.active){
+      range+=aug.rangeDelta;
+      autoRangePenalty=distSq==null?0:HK.distancePenalty(Math.max(0,distSq-range));
+      baseDamage+=aug.damageDelta;
+    }
     const baseTax=Math.max(0,(documented?0:n(weapon.system?.cost?.stamTax))+surcharge);
     const stamTax=baseTax+(documented?taxPreview.tax:0);
     const stamina=staminaAvailability(actor);
@@ -1060,8 +1071,9 @@ export const HK = {
     const attackCombat=combatContext?.id??null;
     const maxInvest=Math.min(investMax,Math.max(0,stamina.total-stamTax+breather.discount));
 
-    if(documented&&maxInvest<1)return ui.notifications.warn("Для обычной атаки нужно вложить минимум 1 Выносливость.");
-    let invested = documented?1:0;
+    const minInvest=documented&&!aug.active?1:0;
+    if(stamina.total+breather.discount<stamTax||maxInvest<minInvest)return ui.notifications.warn("Недостаточно Выносливости для цены и Налога атаки.");
+    let invested = minInvest;
     let rangePenalty = autoRangePenalty;
     let confirmed = false;
     let grappleAtReach=distSq!=null&&distSq>1;
@@ -1070,6 +1082,7 @@ export const HK = {
     let selectedPathAttackStat="";
     let requestedLongShot=false;
     let usedLongShot=null;
+    let augmentConfirmed=aug.route!=="hybrid";
 
     const content = `
       <div class="hk-dialog-help">
@@ -1078,6 +1091,7 @@ export const HK = {
         <p>Дальность оружия: <b>${range}</b>. ${distSq == null ? "Дистанция не измерена автоматически." : `Дистанция: <b>${distSq}</b>; штраф дальности: <b>-${autoRangePenalty}</b> куб.`}</p>
         <p>Выносливость: сейчас <b>${stamina.normal}</b>${stamina.glory?` + ${stamina.glory} Славы`:""}; налог атаки <b>${stamTax}</b>${documented?` (ранее атак в этом ходу: ${taxPreview.count}, налог +${taxPreview.tax})`:""}${surcharge?`, включая +${surcharge} за перегруз`:""}. Налог не усиливает бросок и урон. ${breather.active?"Передышка: −1 к цене этой атаки; вложение в бросок сохраняется. Повторная обычная атака в этом ходу недоступна.":""}</p>
       </div>
+      ${aug.active?`<p><b>Усиление: ${esc(aug.name)}</b>. Базовая цена уже оплачена; дополнительные вложения от 0, Налог отдельно. ${esc(aug.note??"")}</p>${aug.route==="hybrid"?'<label><input id="hkAugConfirmed" type="checkbox"/> Мастер подтвердил особые условия и отдельные последствия.</label>':""}`:aug.waiting?'<p>Неподходящее оружие: Усиление сохраняется; −2 кубика.</p>':""}
       ${grappleAttack?'<p><b>Захват:</b> успешная атака не наносит урона; состояние и освобождение подтверждает мастер.</p>':""}
       ${grappleAttack?'<div class="form-group"><label>Дополнительные придатки для этого захвата (0–2)</label><input id="hkGrappleAppendages" type="number" min="0" max="2" step="1" value="0"/></div>':""}
       ${grappleAttack&&n(w.grappleReachPowPenalty)>0?`<div class="form-group"><label>Захват на расстоянии Досягаемости (−${n(w.grappleReachPowPenalty)} к Мощи)</label><input id="hkGrappleReach" type="checkbox" ${grappleAtReach?"checked":""}/></div>`:""}
@@ -1088,7 +1102,7 @@ export const HK = {
       ${weapon.system?.flags?.provokesAdjacent?'<p><b>Провокация:</b> если рядом есть противник, атака провоцирует его ответную атаку. Мастер разрешает реакцию вручную.</p>':""}
       ${weapon.system?.flags?.fireFromCover?'<p>Пращепульта допускает стрельбу по дуге из укрытия; укрытие учитывается Мастером.</p>':""}
       ${n(w.lowerInitiativeRerolls)>0?`<p>Переброс против меньшей Инициативы требует заранее определённого противника. При отложенном выборе цели не применяется автоматически; решает Мастер.</p>`:""}
-      <div class="form-group"><label>Вложенная выносливость (${documented?1:0}..${maxInvest})</label><input id="hkInvest" type="number" value="${documented?1:0}" min="${documented?1:0}" max="${maxInvest}"/></div>
+      <div class="form-group"><label>Вложенная выносливость (${minInvest}..${maxInvest})</label><input id="hkInvest" type="number" value="${minInvest}" min="${minInvest}" max="${maxInvest}"/></div>
 
       ${documented&&n(w.twoHandDamageBonus)>0?'<div class="form-group"><label>Оружие удерживается двумя или более руками</label><input id="hkTwoHands" type="checkbox"/></div>':""}
       ${documented&&n(w.afterMoveDamageBonus)>0?'<div class="form-group"><label>Сразу после Рывка, Прыжка или Удара с отскоком</label><input id="hkAfterMove" type="checkbox"/></div>':""}
@@ -1102,7 +1116,8 @@ export const HK = {
       rejectClose: false,
       callback: html => {
         confirmed = true;
-        invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? (documented?1:0), documented?1:0, maxInvest));
+        invested = Math.floor(HK.clampNumber(html.find("#hkInvest")?.val?.() ?? minInvest, minInvest, maxInvest));
+        if(aug.active&&aug.route==="hybrid")augmentConfirmed=html.find("#hkAugConfirmed").is(":checked");
 
         if(grappleAttack&&n(w.grappleReachPowPenalty)>0)grappleAtReach=html.find("#hkGrappleReach").is(":checked");
         if(grappleAttack)appendageDice=Number(html.find("#hkGrappleAppendages").val()??0);
@@ -1114,7 +1129,7 @@ export const HK = {
         rangePenalty = Math.floor(HK.clampNumber(html.find("#hkRangePenalty")?.val?.() ?? autoRangePenalty, 0, 99));
         if(dualMode){
           const mode=weaponMode(weaponAttack,html.find("#hkWeaponMode").val());
-          if(mode){statKey=grappleAttack?"pow":mode.stat;attackKind=mode.kind;range=facetedRange(actor,mode.range,mode.kind);}
+          if(mode){statKey=grappleAttack?"pow":mode.stat;attackKind=mode.kind;range=facetedRange(actor,mode.range,mode.kind)+(aug.active?aug.rangeDelta:0);}
           // The displayed distance modifier was calculated for melee. If left
           // untouched, recompute for the selected mode; otherwise honor manual modifier.
           if(rangePenalty===autoRangePenalty)rangePenalty=distSq==null?0:HK.distancePenalty(Math.max(0,distSq-range));
@@ -1123,6 +1138,9 @@ export const HK = {
     });
 
     if(!confirmed)return;
+    if(!augmentConfirmed)return ui.notifications.warn("Подтвердите особые условия Усиления; атака не оплачена.");
+    const selectedAug=previewAugmentedAttack(actor,weapon,combatContext,{kind:attackKind,documented,grapple:grappleAttack,actionId:attackAction.id});
+    if(JSON.stringify(selectedAug)!==JSON.stringify(aug))return ui.notifications.warn("Режим оружия не совпадает с выбранным Усилением; Мастер уточняет маршрут.");
     if(grappleAttack&&(!Number.isSafeInteger(appendageDice)||appendageDice<0||appendageDice>2))
       return ui.notifications.warn("Для захвата укажите от 0 до 2 дополнительных придатков.");
     let chosenPathStat=null;
@@ -1141,6 +1159,7 @@ export const HK = {
       rangePenalty=longShotCheck.penalty;
     }
     if(confirmedBeast)baseDamage+=effective.beastDamageBonus;
+    baseDamage=Math.max(0,baseDamage);
     if(documented&&distSq!=null&&distSq>range)return ui.notifications.warn("Цель за пределами дальности выбранного режима атаки.");
     const spend=discountedAttackSpend(attackStaminaSpend({invested,turnTax:stamTax}),breather);
     if(spend===null)return ui.notifications.warn("Неправильная стоимость атаки.");
@@ -1148,7 +1167,7 @@ export const HK = {
     if(glorySpend===null)return null;
     const reachPenalty=grappleAttack?reachGrapplePowPenalty(w,grappleAtReach):0;
     const configured=configureWeaponAttackAction(attackAction,{
-      staminaCost:spend,glorySpend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,artDiscount:breather.discount,
+      staminaCost:spend,glorySpend,invested,turnTax:stamTax,surcharge,attackKind,statKey,range,artDiscount:breather.discount,augment:aug.active?{contentId:aug.record.contentId,name:aug.name,route:aug.route,note:aug.note,damageDelta:aug.damageDelta,rangeDelta:aug.rangeDelta,suppressHeavy:aug.suppressHeavy}:null,
       measuredDistance:distSq,rangePenalty,combatId:attackCombat,
       grappleOptions:grappleAttack?{appendageDice,reachPenalty}:undefined
     });
@@ -1174,9 +1193,12 @@ export const HK = {
         return ui.notifications.warn("Ход или счётчик атак изменился. Откройте атаку заново.");
       const liveBreather=previewBreatherAttack(actor,rechecked,{documented,grapple:grappleAttack});
       if(JSON.stringify(liveBreather)!==JSON.stringify(breather))return ui.notifications.warn("Состояние Передышки изменилось; откройте атаку заново.");
+      const liveAug=previewAugmentedAttack(actor,weapon,battle(),{kind:attackKind,documented,grapple:grappleAttack,actionId:attackAction.id});
+      if(JSON.stringify(liveAug)!==JSON.stringify(aug))return ui.notifications.warn("Усиление изменилось; откройте атаку заново.");
+      if(aug.active&&aug.route==="hybrid"&&(!game.user?.isGM||game.users?.activeGM?.id!==game.user.id))return ui.notifications.warn("Требуется активный Мастер.");
       const debit=planResourceDebit(actor,{stam:spend},{gloryStamina:glorySpend});
       if(!debit.ok)return ui.notifications.warn("HKRPG: некорректный план списания атаки.");
-      const update={...debit.updates,...liveBreather.updates};
+      const update={...debit.updates,...liveBreather.updates,...liveAug.updates};
       if(documented&&rechecked.writeCounter)update["flags.hk-rpg.turnAttackTax"]=rechecked.record;
       const committed=await commitActionCost(attackAction,{
         lockKey:"attack:"+actor.uuid,
@@ -1195,7 +1217,7 @@ export const HK = {
 
     const statDice = Math.max(0,HK.checkStatDice(actor, statKey)-reachPenalty);
     const skillDice = !documented&&skillKey ? Math.max(0, HK.effectiveSkill(actor, skillKey)) : 0;
-    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier+conditionalTraitModifiers(actor).attackDice;
+    const conditionDice = HK.sumConditionModifier(actor, "attackDiceDelta")+effective.attackDiceModifier+conditionalTraitModifiers(actor).attackDice+aug.penalty;
     const dice = attackDice({stat:statDice,skill:skillDice,quality,invested,modifier:conditionDice+appendageDice,rangePenalty});
 
     const { roll, succ: initialSucc, message: attackRollMessage } = await HK.rollPool({
@@ -1424,6 +1446,7 @@ export const HK = {
   },
   async focusArt(actor,item){return focusArt(actor,item,actionResourceLocks);},
   async discardArtFocus(actor){return discardArtFocus(actor,actionResourceLocks);},
+  async closeArtAugment(actor){return closeArtAugment(actor,actionResourceLocks);},
 
   async rest(actor, { long = false, sleepActions = null, returnReceipt = false } = {}) {
     if(!actor?.isOwner)return ui.notifications.warn("Нет прав на персонажа.");

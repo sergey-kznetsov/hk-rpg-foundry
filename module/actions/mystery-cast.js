@@ -1,6 +1,7 @@
 /* Copyright © 2026 Sergey Kuznetsov. All rights reserved. See LICENSE. */
 import { commitActionCost } from "./action-engine.js";
 import { attackTurnScope } from "../mechanics/attack-turn-tax.js";
+import {artWaitingPenalty} from "../mechanics/art-augment-state.js";
 import { combatForAttacker } from "../mechanics/attack-combat-context.js";
 import { isBookBloomPath, isBookBloomSecret } from "../mechanics/mystic-secret-awards.js";
 import { confirmedAttackDebitWrite, planResourceDebit, updateResourceFields } from "../mechanics/resource-plans.js";
@@ -39,7 +40,7 @@ export function prepareBloomCast(item, actor, { contentId, soul, requireCombat =
 
 export function mysteryCharacteristicPool(HK, actor, stat) {
   return {
-    dice: Math.max(0, Math.floor(HK.checkStatDice(actor, stat) + HK.conditionalTraitModifiers(actor).statDice)),
+    dice: Math.max(0, Math.floor(HK.checkStatDice(actor, stat) + HK.conditionalTraitModifiers(actor).statDice+artWaitingPenalty(actor))),
     reroll: Boolean(HK.effectiveStatHalf(actor, stat))
   };
 }
